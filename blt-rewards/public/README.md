@@ -1,12 +1,12 @@
-# BACON GitHub Pages
+# BACON Public Assets & Documentation
 
-This directory contains the GitHub Pages website for the BACON (Blockchain Assisted Contribution Network) project.
+This directory contains static HTML documentation pages and assets for the BACON (Blockchain Assisted Contribution Network) project, served directly via Cloudflare Workers.
 
 ## 🌐 Live Site
 
 Visit the site at: https://rewards.owaspblt.org
 
-## 📚 Documentation
+## 📚 Documentation Pages
 
 The site includes comprehensive documentation for integrating the BACON ecosystem:
 
@@ -22,61 +22,44 @@ The site includes comprehensive documentation for integrating the BACON ecosyste
 
 ### Styling
 
-Edit `styles.css` to customize the appearance:
+Pages use Tailwind CSS via CDN along with `static/blt-theme.css`:
 
-- CSS variables are defined in `:root` for easy theming
+- Tailwind utility classes for layout, typography, and responsive design
+- Custom styles and theme definitions in `static/blt-theme.css`
 - Responsive design with mobile-first approach
-- Smooth animations and transitions
 
 ### Content
 
 All HTML files use semantic markup and can be edited directly. The site uses:
 
-- Custom CSS (no framework dependencies)
-- Vanilla JavaScript for interactivity
-- Mobile-responsive design
+- Tailwind CSS & BLT theme stylesheet
+- Mobile-responsive layout
 - SEO-optimized markup
 
 ## 🚀 Local Development
 
-To preview the site locally:
+To preview the pages locally:
 
 ```bash
-# Serve with Python
-cd docs
-python -m http.server 8000
+# Option 1: Preview via Wrangler (recommended)
+cd blt-rewards
+npx wrangler dev
 
-# Or with Node.js
-npx serve docs
-
-# Then open http://localhost:8000
+# Option 2: Serve static files directly with Python
+python -m http.server 8000 -d blt-rewards/public
 ```
 
-## 📦 Assets
+## 📦 Static Assets
 
-- `styles.css` - Main stylesheet
-- `script.js` - Interactive functionality
-- `_config.yml` - Jekyll/GitHub Pages configuration
-
-## 🔧 GitHub Pages Setup
-
-This site is configured to deploy from the `docs` folder:
-
-1. Go to repository Settings → Pages
-2. Set Source to "Deploy from a branch"
-3. Select branch: `main` (or your branch)
-4. Select folder: `/docs`
-5. Save
-
-GitHub Pages will automatically build and deploy the site.
+- `static/blt-theme.css` - Custom BLT theme stylesheet
+- `static/images/` - Image assets (`blt-rewards-logo.svg`, `logo.png`)
 
 ## 📝 Adding New Pages
 
-1. Create a new HTML file in the `docs` folder
-2. Copy the header and footer from an existing page
+1. Create a new HTML file in the `public/` directory
+2. Copy header navigation and footer from an existing page
 3. Add your content in the `<main>` section
-4. Update navigation links in all pages
-5. Add entry to sitemap if needed
+4. Update navigation links across all relevant pages
 
 ## 🤝 Contributing
 
@@ -85,7 +68,7 @@ Contributions to improve the documentation are welcome! Please:
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
-4. Test locally
+4. Test locally (`cd blt-rewards && npx wrangler dev`)
 5. Submit a pull request
 
 ## 📄 License

@@ -17,35 +17,57 @@ This is a Cloudflare Worker-based application with the following structure:
 
 ```
 blt-rewards/
-├── .env.example         # Environment variables template
-├── LICENSE              # License file
-├── package.json         # Node.js dependencies
-├── README.md            # This file
-├── setup_bacon_node.sh  # Setup script for BACON node
-├── wrangler.toml        # Cloudflare Worker configuration
-├── public/              # Static HTML pages and assets
-│   ├── static/          # Static assets
-│   │   └── images/      # Image files
-│   │       └── logo.png # BACON logo
-│   ├── _config.yml      # Jekyll configuration
-│   ├── README.md        # Public documentation readme
-│   ├── index.html       # Main landing page
-│   ├── getting-started.html      # Getting started guide
-│   ├── api-reference.html        # API documentation
-│   ├── bitcoin-integration.html  # Bitcoin integration guide
-│   ├── solana-integration.html   # Solana integration guide
-│   ├── github-actions.html       # GitHub Actions guide
-│   ├── security.html             # Security documentation
-│   ├── styles.css       # Tailwind CSS styles
-│   └── script.js        # Client-side JavaScript
-├── src/                 # Python worker source code
-│   └── index.py         # Main Cloudflare Worker entry point
-└── ord-server/          # Bitcoin Ordinals/Runes server
-    ├── .env.example     # Ord server environment variables
-    ├── example-split.yaml        # Example split configuration
-    ├── ord-api.py                # Ord API server
-    ├── ord-flask.service         # Flask service configuration
-    └── requirements.txt          # Python dependencies
+├── .env.example              # Root environment variables template
+├── .gitignore
+├── bacon-etch.yaml           # Runes etching configuration
+├── bacon.png                 # BACON artwork
+├── BLT BTC Runes documentation .md # Runes documentation
+├── CONTRIBUTING.md           # Contribution guidelines
+├── LICENSE                   # License file
+├── logo.png                  # BACON logo
+├── logo.svg                  # BACON SVG logo
+├── package.json              # Node.js dependencies
+├── README.md                 # Project readme
+├── setup-mainnet.sh          # Mainnet node setup script
+├── setup-ord.sh              # Ord server setup script
+├── setup_bacon_node.sh       # Setup script for BACON node
+├── wrangler.toml             # Cloudflare Worker configuration
+├── mainnet-1-ip-131/         # Mainnet Bitcoin configuration
+│   ├── bitcoin.conf
+│   └── bitcoind.service
+├── ord-server/               # Bitcoin Ordinals/Runes server
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── example-split.yaml
+│   ├── ord-api.py
+│   ├── ord-flask.service
+│   └── requirements.txt
+├── public/                   # Static HTML pages and assets
+│   ├── README.md             # Public documentation readme
+│   ├── api-reference.html    # API documentation
+│   ├── bitcoin-integration.html # Bitcoin integration guide
+│   ├── getting-started.html  # Getting started guide
+│   ├── github-actions.html   # GitHub Actions guide
+│   ├── index.html            # Main landing page
+│   ├── security.html         # Security documentation
+│   ├── solana-integration.html  # Solana integration guide
+│   └── static/               # Static assets
+│       ├── blt-theme.css     # BLT theme stylesheet
+│       └── images/           # Image assets
+│           ├── blt-rewards-logo.svg
+│           └── logo.png
+├── regtest/                  # Bitcoin regtest configuration
+│   ├── bitcoin.conf
+│   └── regtest.service
+├── sol-bacon/                # Solana BACON SPL token assets and setup
+│   ├── bacon-sol.jpeg
+│   ├── metadata.json
+│   └── setup-solana-bacon.sh
+├── src/                      # Python worker source code
+│   └── index.py              # Main Cloudflare Worker entry point
+└── tests/                    # Test suite
+    ├── conftest.py
+    └── test_index.py
 ```
 
 ## 🛠️ Development
