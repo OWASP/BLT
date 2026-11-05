@@ -19,7 +19,7 @@ from allauth.account.models import EmailAddress
 from allauth.account.signals import user_logged_in
 from allauth.socialaccount.models import SocialToken
 from better_profanity import profanity
-from bleach import clean
+import nh3
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
@@ -2918,9 +2918,9 @@ class GitHubIssuesView(ListView):
                     ],
                 )
                 issue.body_html = mark_safe(
-                    clean(
+                    nh3.clean(
                         html,
-                        tags=[
+                        tags={
                             "a",
                             "b",
                             "i",
@@ -2946,8 +2946,10 @@ class GitHubIssuesView(ListView):
                             "tr",
                             "th",
                             "td",
-                        ],
-                        strip=True,
+                        },
+                        clean_content_tags={"script", "style"},
+                        attributes={"a": {"href", "title"}},
+                        url_schemes={"http", "https", "mailto"},
                     )
                 )
 
@@ -3094,7 +3096,7 @@ class GitHubIssueDetailView(DetailView):
         # Add any additional context needed for the detail view
         context["comment_list"] = issue.get_comments()
         md_extensions = ["markdown.extensions.fenced_code", "markdown.extensions.tables", "markdown.extensions.nl2br"]
-        allowed_tags = [
+        allowed_tags = {
             "a",
             "b",
             "i",
@@ -3120,13 +3122,15 @@ class GitHubIssueDetailView(DetailView):
             "tr",
             "th",
             "td",
-        ]
+        }
         try:
             issue.body_html = mark_safe(
-                clean(
+                nh3.clean(
                     markdown.markdown(body, extensions=md_extensions),
                     tags=allowed_tags,
-                    strip=True,
+                    clean_content_tags={"script", "style"},
+                    attributes={"a": {"href", "title"}},
+                    url_schemes={"http", "https", "mailto"},
                 )
             )
         except Exception:
