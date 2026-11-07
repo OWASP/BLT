@@ -1,293 +1,267 @@
-/**
- * Tests for jobtracking.js
- * These tests verify the DOM structure and Chrome API interactions
- */
 
-describe('Job Tracking', () => {
-  beforeEach(() => {
-    // Set up the DOM structure similar to jobtracking.html
-    document.body.innerHTML = `
-      <div class="container">
-        <div class="header">
-          <div class="header-title">
-            <h1>Job Applications</h1>
-            <button class="theme-toggle" id="themeToggle">Toggle Theme</button>
-          </div>
-          <div>
-            <button id="exportBtn" class="btn">Export All</button>
-            <button id="addNewBtn" class="btn">Add New</button>
-          </div>
-        </div>
-        <table id="applicationsTable">
-          <thead>
-            <tr>
-              <th class="row-number">#</th>
-              <th><input type="checkbox" id="selectAll" class="row-checkbox"></th>
-              <th>Company</th>
-              <th>Position</th>
-              <th>Applied Date</th>
-              <th>Platform</th>
-              <th>Job URL</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="applicationsBody"></tbody>
-        </table>
-        <div class="pagination-controls">
-          <div class="items-per-page">
-            <select id="pageSize" class="page-size-select">
-              <option value="5">5</option>
-              <option value="10" selected>10</option>
-              <option value="20">20</option>
-            </select>
-          </div>
-          <div class="pagination-buttons">
-            <button id="prevPage" class="btn">Previous</button>
-            <span id="pageInfo">Page 1 of 1</span>
-            <button id="nextPage" class="btn">Next</button>
-          </div>
-        </div>
-      </div>
-      <div id="addModal" class="modal" style="display: none;">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h2>Add New Application</h2>
-            <span class="close">&times;</span>
-          </div>
-          <form id="addApplicationForm">
-            <input type="text" id="company" required>
-            <input type="text" id="position" required>
-            <input type="url" id="jobUrl">
-            <select id="platform" required>
-              <option value="LinkedIn">LinkedIn</option>
-              <option value="Indeed">Indeed</option>
-              <option value="Wellfound">Wellfound</option>
-            </select>
-            <select id="status" required>
-              <option value="Pending">Pending</option>
-              <option value="Applied">Applied</option>
-              <option value="Interview">Interview</option>
-            </select>
-            <input type="date" id="appliedDate" required>
-            <button type="submit" class="btn">Save</button>
-          </form>
-        </div>
-      </div>
-      <button id="deleteSelected" class="btn btn-danger" style="display: none;">Delete Selected</button>
-      <button id="exportSelected" class="btn" style="display: none;">Export Selected</button>
-    `;
+const fs = require('fs');
+const path = require('path');
 
-    document.documentElement.setAttribute('data-theme', 'light');
+describe('Job tracking dashboard', () => {
+    let applications;
 
-    // Reset localStorage mock
-    localStorage.clear();
-    localStorage.setItem('theme', 'light');
+    function loadDashboard(initialApplications = []) {
+        jest.resetModules();
 
-    jest.clearAllMocks();
-  });
+        applications = [...initialApplications];
 
-  afterEach(() => {
-    jest.resetModules();
-  });
+        const html = fs.readFileSync(
+            path.join(__dirname, '../jobtracking.html'),
+            'utf8'
+        );
 
-  describe('DOM Elements', () => {
-    it('should have all required elements present', () => {
-      expect(document.getElementById('addNewBtn')).not.toBeNull();
-      expect(document.getElementById('exportBtn')).not.toBeNull();
-      expect(document.getElementById('addModal')).not.toBeNull();
-      expect(document.getElementById('addApplicationForm')).not.toBeNull();
-      expect(document.getElementById('themeToggle')).not.toBeNull();
-      expect(document.getElementById('pageSize')).not.toBeNull();
-      expect(document.getElementById('prevPage')).not.toBeNull();
-      expect(document.getElementById('nextPage')).not.toBeNull();
-      expect(document.getElementById('selectAll')).not.toBeNull();
-    });
+        document.body.innerHTML = html.match(
+            /<body[^>]*>([\s\S]*)<\/body>/i
+        )[1];
 
-    it('should have form inputs for application data', () => {
-      expect(document.getElementById('company')).not.toBeNull();
-      expect(document.getElementById('position')).not.toBeNull();
-      expect(document.getElementById('jobUrl')).not.toBeNull();
-      expect(document.getElementById('platform')).not.toBeNull();
-      expect(document.getElementById('status')).not.toBeNull();
-      expect(document.getElementById('appliedDate')).not.toBeNull();
-    });
+        // Defer only the first storage callback until the dashboard
+        // has finished initializing its variables.
+        let deferFirstGet = true;
+        let firstGetCallback;
 
-    it('should have table body for displaying applications', () => {
-      expect(document.getElementById('applicationsBody')).not.toBeNull();
-    });
-  });
+        chrome.storage.local.get.mockImplementation((keys, callback) => {
+            if (deferFirstGet) {
+                deferFirstGet = false;
+                firstGetCallback = callback;
+                return;
+            }
 
-  describe('Chrome Storage API', () => {
-    it('should be available for storing job applications', () => {
-      expect(chrome.storage.local.get).toBeDefined();
-      expect(chrome.storage.local.set).toBeDefined();
-      expect(chrome.storage.local.remove).toBeDefined();
-    });
+            callback({ jobApplications: [...applications] });
+        });
 
-    it('should get job applications from storage', (done) => {
-      chrome.storage.local.get('jobApplications', (result) => {
-        expect(result).toBeDefined();
-        done();
-      });
-    });
+        chrome.storage.local.set.mockImplementation((data, callback) => {
+            applications = [...data.jobApplications];
 
-    it('should set job applications in storage', (done) => {
-      const testData = {
-        jobApplications: [{
-          company: 'Test Company',
-          position: 'Developer',
-          platform: 'LinkedIn',
-          status: 'Applied',
-          appliedDate: '2024-01-15'
-        }]
-      };
+            if (callback) {
+                callback();
+            }
+        });
 
-      chrome.storage.local.set(testData, () => {
-        expect(chrome.storage.local.set).toHaveBeenCalled();
-        done();
-      });
-    });
-  });
+        // Capture and remove the DOMContentLoaded listener after
+        // dispatching it, so listeners don't accumulate between tests.
+        let readyListener;
+        const originalAddEventListener =
+            document.addEventListener.bind(document);
 
-  describe('Job Application Data Structure', () => {
-    it('should have required fields for a job application', () => {
-      const jobApplication = {
-        company: 'Test Company',
-        position: 'Software Engineer',
-        jobUrl: 'https://example.com/job',
-        platform: 'LinkedIn',
-        status: 'Applied',
-        appliedDate: '2024-01-15'
-      };
+        const addEventListenerSpy = jest.spyOn(
+            document,
+            'addEventListener'
+        ).mockImplementation((type, listener, options) => {
+            if (type === 'DOMContentLoaded') {
+                readyListener = listener;
+            }
 
-      expect(jobApplication).toHaveProperty('company');
-      expect(jobApplication).toHaveProperty('position');
-      expect(jobApplication).toHaveProperty('jobUrl');
-      expect(jobApplication).toHaveProperty('platform');
-      expect(jobApplication).toHaveProperty('status');
-      expect(jobApplication).toHaveProperty('appliedDate');
-    });
+            return originalAddEventListener(type, listener, options);
+        });
 
-    it('should validate status values', () => {
-      const validStatuses = ['Pending', 'Applied', 'Interview', 'Accepted', 'Rejected'];
-      const testStatus = 'Applied';
-      
-      expect(validStatuses).toContain(testStatus);
-    });
+        require('../jobtracking.js');
 
-    it('should validate platform values', () => {
-      const validPlatforms = ['LinkedIn', 'Indeed', 'Wellfound', 'Other'];
-      const testPlatform = 'LinkedIn';
-      
-      expect(validPlatforms).toContain(testPlatform);
-    });
-  });
+        document.dispatchEvent(new Event('DOMContentLoaded'));
 
-  describe('Theme Functionality', () => {
-    it('should have light theme by default', () => {
-      expect(document.documentElement.getAttribute('data-theme')).toBe('light');
-    });
-
-    it('should store theme in localStorage', () => {
-      localStorage.setItem('theme', 'dark');
-      expect(localStorage.getItem('theme')).toBe('dark');
-    });
-  });
-
-  describe('Modal Functionality', () => {
-    it('should be hidden by default', () => {
-      const modal = document.getElementById('addModal');
-      expect(modal.style.display).toBe('none');
-    });
-
-    it('should have close button', () => {
-      const closeBtn = document.querySelector('.close');
-      expect(closeBtn).not.toBeNull();
-    });
-  });
-
-  describe('Pagination Controls', () => {
-    it('should have page size options', () => {
-      const pageSize = document.getElementById('pageSize');
-      const options = pageSize.options;
-      
-      expect(options.length).toBeGreaterThan(0);
-      expect(pageSize.value).toBe('10');
-    });
-
-    it('should have navigation buttons', () => {
-      const prevBtn = document.getElementById('prevPage');
-      const nextBtn = document.getElementById('nextPage');
-      
-      expect(prevBtn).not.toBeNull();
-      expect(nextBtn).not.toBeNull();
-    });
-
-    it('should have page info display', () => {
-      const pageInfo = document.getElementById('pageInfo');
-      expect(pageInfo).not.toBeNull();
-      expect(pageInfo.textContent).toContain('Page');
-    });
-  });
-
-  describe('Export Functionality', () => {
-    it('should have export button', () => {
-      const exportBtn = document.getElementById('exportBtn');
-      expect(exportBtn).not.toBeNull();
-    });
-
-    it('should generate valid CSV content', () => {
-      const applications = [
-        {
-          company: 'Test Co',
-          position: 'Dev',
-          appliedDate: '2024-01-15',
-          platform: 'LinkedIn',
-          jobUrl: 'https://test.com',
-          status: 'Applied'
+        if (readyListener) {
+            document.removeEventListener(
+                'DOMContentLoaded',
+                readyListener
+            );
         }
-      ];
 
-      const csvHeader = 'Company,Position,Applied Date,Platform,Job URL,Status';
-      const csvRow = `${applications[0].company},${applications[0].position},${applications[0].appliedDate},${applications[0].platform},${applications[0].jobUrl},${applications[0].status}`;
-      
-      expect(csvHeader).toContain('Company');
-      expect(csvHeader).toContain('Position');
-      expect(csvRow).toContain('Test Co');
-      expect(csvRow).toContain('Dev');
-    });
-  });
+        addEventListenerSpy.mockRestore();
 
-  describe('Multi-Select Functionality', () => {
-    it('should have select all checkbox', () => {
-      const selectAll = document.getElementById('selectAll');
-      expect(selectAll).not.toBeNull();
-      expect(selectAll.type).toBe('checkbox');
-    });
+        // Run the initial storage callback after initialization.
+        firstGetCallback({ jobApplications: [...applications] });
+    }
 
-    it('should have bulk delete button', () => {
-      const deleteSelected = document.getElementById('deleteSelected');
-      expect(deleteSelected).not.toBeNull();
-    });
+    function fillApplication() {
+        document.getElementById('company').value = 'OpenAI';
+        document.getElementById('position').value = 'Software Intern';
+        document.getElementById('jobUrl').value =
+            'https://example.com/job';
+        document.getElementById('platform').value = 'LinkedIn';
+        document.getElementById('status').value = 'Applied';
+        document.getElementById('appliedDate').value = '2026-11-07';
+    }
 
-    it('should have bulk export button', () => {
-      const exportSelected = document.getElementById('exportSelected');
-      expect(exportSelected).not.toBeNull();
-    });
-  });
+    test('loads the real dashboard and initializes the application table', () => {
+        loadDashboard();
 
-  describe('Date Handling', () => {
-    it('should format dates correctly', () => {
-      const date = new Date('2024-01-15');
-      const formattedDate = date.toISOString().split('T')[0];
-      expect(formattedDate).toBe('2024-01-15');
+        expect(document.getElementById('applicationsTable')).not.toBeNull();
+        expect(document.getElementById('addApplicationForm')).not.toBeNull();
+        expect(document.getElementById('pageInfo').textContent).toBe(
+            'Page 1 of 0'
+        );
+
+        expect(chrome.storage.local.get).toHaveBeenCalledWith(
+            'jobApplications',
+            expect.any(Function)
+        );
     });
 
-    it('should handle date input', () => {
-      const dateInput = document.getElementById('appliedDate');
-      dateInput.value = '2024-01-15';
-      expect(dateInput.value).toBe('2024-01-15');
+    test('opens the add application modal', () => {
+        loadDashboard();
+
+        document.getElementById('addNewBtn').click();
+
+        expect(document.getElementById('addModal').style.display).toBe('block');
+        expect(
+            document.querySelector('.modal-header h2').textContent
+        ).toBe('Add New Application');
+
+        expect(
+            document.getElementById('addApplicationForm').dataset.updating
+        ).toBe('false');
     });
-  });
+
+    test('saves a new application through the form', () => {
+        loadDashboard();
+
+        document.getElementById('addNewBtn').click();
+        fillApplication();
+
+        document.getElementById('addApplicationForm').dispatchEvent(
+            new Event('submit', { bubbles: true, cancelable: true })
+        );
+
+        expect(applications).toHaveLength(1);
+        expect(applications[0]).toMatchObject({
+            company: 'OpenAI',
+            position: 'Software Intern',
+            jobUrl: 'https://example.com/job',
+            platform: 'LinkedIn',
+            status: 'Applied',
+            appliedDate: '2026-11-07'
+        });
+
+        expect(
+            document.querySelector('#applicationsBody').textContent
+        ).toContain('OpenAI');
+
+        expect(document.getElementById('addModal').style.display).toBe('none');
+    });
+
+    test('loads existing applications into the table', () => {
+        loadDashboard([{
+            company: 'Example Corp',
+            position: 'Developer',
+            jobUrl: 'https://example.com',
+            platform: 'Indeed',
+            status: 'Pending',
+            appliedDate: '2026-11-01'
+        }]);
+
+        expect(
+            document.querySelector('#applicationsBody').textContent
+        ).toContain('Example Corp');
+
+        expect(
+            document.querySelector('#applicationsBody').textContent
+        ).toContain('Developer');
+    });
+
+    test('toggles the dashboard theme and saves the preference', () => {
+        loadDashboard();
+
+        document.getElementById('themeToggle').click();
+
+        expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+        expect(localStorage.setItem).toHaveBeenCalledWith('theme', 'dark');
+
+        document.getElementById('themeToggle').click();
+
+        expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+        expect(localStorage.setItem).toHaveBeenCalledWith('theme', 'light');
+    });
+
+    test('closes the modal using the close control', () => {
+        loadDashboard();
+
+        document.getElementById('addNewBtn').click();
+        document.querySelector('.close').click();
+
+        expect(document.getElementById('addModal').style.display).toBe('none');
+    });
+
+    test('updates an existing application', () => {
+        loadDashboard([{
+            company: 'Example Corp',
+            position: 'Developer',
+            jobUrl: '',
+            platform: 'Indeed',
+            status: 'Pending',
+            appliedDate: '2026-11-01'
+        }]);
+
+        document.querySelector('#applicationsBody button').click();
+
+        expect(document.getElementById('addModal').style.display).toBe('block');
+        expect(document.getElementById('company').value).toBe('Example Corp');
+
+        expect(
+            document.querySelector('.modal-header h2').textContent
+        ).toBe('Update Application');
+
+        document.getElementById('status').value = 'Interview';
+
+        document.getElementById('addApplicationForm').dispatchEvent(
+            new Event('submit', { bubbles: true, cancelable: true })
+        );
+
+        expect(applications[0].status).toBe('Interview');
+        expect(applications).toHaveLength(1);
+    });
+
+    test('deletes an application after confirmation', () => {
+        loadDashboard([{
+            company: 'Example Corp',
+            position: 'Developer',
+            jobUrl: '',
+            platform: 'Indeed',
+            status: 'Pending',
+            appliedDate: '2026-11-01'
+        }]);
+
+        const confirmSpy = jest.spyOn(window, 'confirm').mockReturnValue(true);
+
+        document.querySelectorAll('#applicationsBody button')[1].click();
+
+        expect(confirmSpy).toHaveBeenCalled();
+        expect(applications).toHaveLength(0);
+
+        confirmSpy.mockRestore();
+    });
+
+    test('changes the page size and updates pagination', () => {
+        loadDashboard(
+            Array.from({ length: 12 }, (_, index) => ({
+                company: `Company ${index + 1}`,
+                position: 'Developer',
+                jobUrl: '',
+                platform: 'LinkedIn',
+                status: 'Pending',
+                appliedDate: '2026-11-01'
+            }))
+        );
+
+        const pageSize = document.getElementById('pageSize');
+        pageSize.value = '5';
+        pageSize.dispatchEvent(new Event('change', { bubbles: true }));
+
+        expect(
+            document.querySelectorAll('#applicationsBody tr')
+        ).toHaveLength(5);
+
+        expect(document.getElementById('pageInfo').textContent).toBe(
+            'Page 1 of 3'
+        );
+
+        document.getElementById('nextPage').click();
+
+        expect(document.getElementById('pageInfo').textContent).toBe(
+            'Page 2 of 3'
+        );
+    });
 });
