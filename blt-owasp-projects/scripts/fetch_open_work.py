@@ -125,7 +125,7 @@ def fetch(repo, kind):
             break
         conn = ((data.get('data') or {}).get('repository') or {}).get('items')
         if not conn:
-            print(f'{repo} {kind}: {data.get("errors") or resp.status_code}')
+            print(f'{repo} {kind}: {data.get("errors") or "no repository in response"}')
             break
         items += conn['nodes']
         if not conn['pageInfo']['hasNextPage']:
