@@ -127,7 +127,7 @@ ${image ? `  <meta property="og:image" content="${escapeHtml(absolute(image))}" 
     <a href="/">Posts</a>
     <a href="/tags/">Tags</a>
     <a href="/feed.xml" slot="actions">RSS</a>
-    <a href="https://git.owaspblt.org/BLT/BLT-Blog" slot="actions" data-primary>Write a post</a>
+    <a href="https://git.owaspblt.org/BLT/tree/blt-blog/posts" slot="actions" data-primary>Write a post</a>
   </blt-nav>
   <main>
 ${body}
