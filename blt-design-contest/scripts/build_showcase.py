@@ -392,7 +392,7 @@ def extract_description(fields: dict) -> str:
     # Strip any remaining lone opening/closing fence markers (unmatched fences)
     desc = re.sub(r"^```\w*\s*$", "", desc, flags=re.MULTILINE)
     # Strip markdown checkbox noise
-    desc = re.sub(r"^[-*]\s+\[[ x]\].*$", "", desc, flags=re.MULTILINE)
+    desc = re.sub(r"^[-*]\s+\[[ xX]\].*$", "", desc, flags=re.MULTILINE)
     desc = desc.strip()
     if len(desc) > 200:
         desc = desc[:197] + "…"
