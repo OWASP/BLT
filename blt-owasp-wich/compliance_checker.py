@@ -37,6 +37,7 @@ class OWASPComplianceChecker:
         Returns:
             Dictionary containing compliance results and score
         """
+        self.current_score = 0
         self.results = {
             "url": repo_url,
             "score": 0,
@@ -56,6 +57,8 @@ class OWASPComplianceChecker:
             if len(path_parts) >= 2:
                 owner, repo_name = path_parts[0], path_parts[1]
                 self._check_github_repo(owner, repo_name)
+            else:
+                self.results["error"] = "Invalid GitHub repository URL. Must be in the format: https://github.com/owner/repo"
         else:
             # Check website compliance
             self._check_website_compliance(repo_url)
