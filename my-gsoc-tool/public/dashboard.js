@@ -18,26 +18,32 @@ async function loadConfig() {
 function getDefaultConfig() {
     return {
         student: {
-            name: "",
-            bio: "",
-            avatar: "assets/images/sample-avatar.svg",
+            name: "GSoC Student",
+            bio: "Google Summer of Code Contributor",
+            avatar: "https://via.placeholder.com/120",
             github: "",
             email: "",
             blog: "",
             linkedin: ""
         },
         project: {
-            title: "",
-            description: "",
-            organization: "",
-            timeline: "",
-            repository: ""
+            title: "My GSoC Project",
+            description: "Working on an amazing open-source project through Google Summer of Code",
+            organization: "Open Source Organization",
+            timeline: "May 2024 - August 2024"
         },
         slack: {
             workspaceUrl: "",
             channels: []
         },
-        mentors: []
+        mentors: [
+            {
+                name: "Mentor Name",
+                email: "",
+                avatar: "https://via.placeholder.com/80",
+                role: "Lead Mentor"
+            }
+        ]
     };
 }
 
@@ -114,66 +120,59 @@ async function loadMilestones() {
     }
 }
 
-// Values still holding the template's placeholders (config.example.json) are left out.
-const PLACEHOLDER = /^(your\b|tbd$|mentor name$|co-mentor name$|lead mentor$|co-mentor [12]$)|example\.com|yourblog\.dev|YOUR-|MENTOR-USERNAME|PROJECT-REPOSITORY|20XX|\/xxx$/i;
-
-function filled(value) {
-    const text = String(value == null ? '' : value).trim();
-    return text && !PLACEHOLDER.test(text) ? text : '';
-}
-
 // Render header
 function renderHeader(config) {
-    const student = config.student || {};
-    const avatar = document.getElementById('student-avatar');
-    const studentName = filled(student.name) || 'Contributor';
-const avatarName = filled(student.name) || 'Anonymous Contributor';
+    document.getElementById('student-name').textContent = config.student.name;
+    document.getElementById('student-bio').textContent = config.student.bio;
+    document.getElementById('student-avatar').src = config.student.avatar;
+    document.getElementById('student-avatar').alt = config.student.name;
 
-document.getElementById('student-name').textContent = studentName;
-    document.getElementById('student-bio').textContent =
-        filled(student.bio) || 'Open-source contributor';
+    const socialLinks = document.getElementById('social-links');
+    socialLinks.innerHTML = '';
 
-    avatar.src = httpsUrl(student.avatar) || 'assets/images/sample-avatar.svg';
-    avatar.alt = avatarName;
-    document.title = `${studentName} | GSoC Dashboard`;
-
-    const links = [
-        [httpsUrl(filled(student.github)), 'fab fa-github', 'GitHub'],
-        [httpsUrl(filled(student.linkedin)), 'fab fa-linkedin', 'LinkedIn'],
-        [/^[^\s@<>"']+@[^\s@<>"']+$/.test(filled(student.email)) ? `mailto:${filled(student.email)}` : '', 'fas fa-envelope', 'Email'],
-        [httpsUrl(filled(student.blog)), 'fas fa-blog', 'Blog'],
-    ];
-
-    document.getElementById('social-links').innerHTML = links
-        .filter(([url]) => url)
-        .map(([url, icon, label]) => `
-            <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
-                <i class="${icon}"></i> ${label}
+    if (config.student.github) {
+        socialLinks.innerHTML += `
+            <a href="${config.student.github}" target="_blank">
+                <i class="fab fa-github"></i> GitHub
             </a>
-        `).join('');
+        `;
+    }
+
+    if (config.student.linkedin) {
+        socialLinks.innerHTML += `
+            <a href="${config.student.linkedin}" target="_blank">
+                <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+        `;
+    }
+
+    if (config.student.email) {
+        socialLinks.innerHTML += `
+            <a href="mailto:${config.student.email}">
+                <i class="fas fa-envelope"></i> Email
+            </a>
+        `;
+    }
+
+    if (config.student.blog) {
+        socialLinks.innerHTML += `
+            <a href="${config.student.blog}" target="_blank">
+                <i class="fas fa-blog"></i> Blog
+            </a>
+        `;
+    }
 }
 
 // Render project info
 function renderProjectInfo(config) {
-    const project = config.project || {};
-    const repository = httpsUrl(filled(project.repository));
-
-    document.getElementById('project-title').textContent =
-        filled(project.title) || 'Project information not added yet';
-
-    document.getElementById('project-description').textContent =
-        filled(project.description) || 'No project description available.';
-
-    const meta = [
-        ['fas fa-building', 'Organization', escapeHtml(filled(project.organization))],
-        ['fas fa-calendar', 'Timeline', escapeHtml(filled(project.timeline))],
-        ['fas fa-code-branch', 'Repository', repository
-            ? `<a href="${escapeHtml(repository)}" target="_blank" rel="noopener noreferrer">${escapeHtml(repository.replace(/^https:\/\//, ''))}</a>` : ''],
-    ].filter(([, , value]) => value);
-
-    document.getElementById('project-meta').innerHTML = meta
-        .map(([icon, label, value]) => `<span class="meta-item"><i class="${icon}"></i> ${label}: ${value}</span>`)
-        .join('');
+    document.getElementById('project-title').textContent = config.project.title;
+    document.getElementById('project-description').textContent = config.project.description;
+    document.getElementById('organization').innerHTML = `
+        <i class="fas fa-building"></i> Organization: ${config.project.organization}
+    `;
+    document.getElementById('timeline').innerHTML = `
+        <i class="fas fa-calendar"></i> Timeline: ${config.project.timeline}
+    `;
 }
 
 // Contributions come from GitHub event data, which carries other people's issue and PR titles
@@ -191,6 +190,7 @@ function httpsUrl(url) {
     const value = String(url || '').trim();
     return /^https:\/\/[^\s"'<>]+$/i.test(value) ? value : '';
 }
+
 // Render GitHub stats
 function renderGitHubStats(data) {
     document.getElementById('total-commits').textContent = data.stats.commits || 0;
@@ -211,58 +211,28 @@ function renderGitHubStats(data) {
             </div>
         `).join('');
     } else {
-        contributionList.innerHTML = '<p class="empty-note">No public GitHub activity yet. It is refreshed daily from your GitHub profile.</p>';
+        contributionList.innerHTML = '<p class="empty-note">No contributions data available yet. The GitHub Actions workflow will populate this automatically.</p>';
     }
 }
-function renderGitHubStats(data) {
-    document.getElementById('total-commits').textContent =
-        data.stats.commits || 0;
-    document.getElementById('total-prs').textContent =
-        data.stats.pullRequests || 0;
-    document.getElementById('total-issues').textContent =
-        data.stats.issues || 0;
-    document.getElementById('total-reviews').textContent =
-        data.stats.reviews || 0;
 
-    const contributionList =
-        document.getElementById('contribution-list');
-
-    if (data.contributions && data.contributions.length > 0) {
-        contributionList.innerHTML = data.contributions.map(contrib => `
-            <div class="contribution-item">
-                <h4>${escapeHtml(contrib.title)}</h4>
-                <p>${escapeHtml(contrib.description)}</p>
-                <div class="date">
-                    <i class="fas fa-clock"></i>
-                    ${escapeHtml(formatDate(contrib.date))}
-                    ${httpsUrl(contrib.url) ? `| <a href="${escapeHtml(httpsUrl(contrib.url))}" target="_blank" rel="noopener noreferrer">View on GitHub</a>` : ''}
-                </div>
-            </div>
-        `).join('');
-    } else {
-        contributionList.innerHTML =
-            '<p class="empty-note">No public GitHub activity yet. It is refreshed daily from your GitHub profile.</p>';
-    }
-}
 // Render Slack info
 function renderSlackInfo(config) {
     const slackChannels = document.getElementById('slack-channels');
     const slackLink = document.getElementById('slack-link');
 
-    config.slack = config.slack || {};
     if (config.slack.channels && config.slack.channels.length > 0) {
         slackChannels.innerHTML = config.slack.channels.map(channel => `
             <div class="channel-item">
                 <i class="fas fa-hashtag"></i>
-                <span>${escapeHtml(channel)}</span>
+                <span>${channel}</span>
             </div>
         `).join('');
     } else {
         slackChannels.innerHTML = '<p class="empty-note">Configure your Slack channels in config.json</p>';
     }
 
-    if (httpsUrl(filled(config.slack.workspaceUrl))) {
-        slackLink.href = httpsUrl(config.slack.workspaceUrl);
+    if (config.slack.workspaceUrl) {
+        slackLink.href = config.slack.workspaceUrl;
         slackLink.hidden = false;
     }
 }
@@ -273,26 +243,22 @@ function renderBlogPosts(posts, config) {
     const blogLink = document.getElementById('blog-link');
 
     if (posts && posts.length > 0) {
-        blogList.innerHTML = posts.map(post => {
-            const url = httpsUrl(filled(post.url));
-            const title = escapeHtml(post.title);
-            return `
+        blogList.innerHTML = posts.map(post => `
             <div class="blog-post">
-                <h3>${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${title}</a>` : title}</h3>
+                <h3 onclick="window.open('${post.url}', '_blank')">${post.title}</h3>
                 <div class="post-meta">
-                    <i class="fas fa-calendar"></i> ${escapeHtml(formatDate(post.date))}
-                    ${post.readTime ? `· <i class="fas fa-clock"></i> ${escapeHtml(post.readTime)}` : ''}
+                    <i class="fas fa-calendar"></i> ${formatDate(post.date)}
+                    ${post.readTime ? `| <i class="fas fa-clock"></i> ${post.readTime}` : ''}
                 </div>
-                <p>${escapeHtml(post.excerpt)}</p>
+                <p>${post.excerpt}</p>
             </div>
-        `;
-        }).join('');
+        `).join('');
     } else {
         blogList.innerHTML = '<p class="empty-note">No blog posts yet. Add your posts to data/blog-posts.json</p>';
     }
 
-    if (httpsUrl(filled(config.student.blog))) {
-        blogLink.href = httpsUrl(config.student.blog);
+    if (config.student.blog) {
+        blogLink.href = config.student.blog;
         blogLink.hidden = false;
     }
 }
@@ -312,6 +278,7 @@ function renderMentorInfo(config, feedback) {
         return;
     }
 
+    // Normalize mentors: support both old single "mentor" and new "mentors" array
     let mentors = [];
     if (Array.isArray(config.mentors) && config.mentors.length > 0) {
         mentors = config.mentors;
@@ -319,30 +286,51 @@ function renderMentorInfo(config, feedback) {
         mentors = [config.mentor];
     }
 
-    // Only display mentors with actual names.
-    const shownMentors = mentors.filter(
-        (mentor) => mentor && filled(mentor.name)
+    // Always show 3 mentor slots, with defaults for unfilled slots
+    const defaultMentors = [
+        { name: 'Lead Mentor', role: 'Lead Mentor', isPlaceholder: true },
+        { name: 'Co-Mentor 1', role: 'Co-Mentor', isPlaceholder: true },
+        { name: 'Co-Mentor 2', role: 'Co-Mentor', isPlaceholder: true },
+    ];
+
+    // Fill in actual mentors, preserving order (first = lead, rest = co-mentors)
+    const displayMentors = defaultMentors.map((defaultMentor, index) =>
+        index < mentors.length ? mentors[index] : defaultMentor,
     );
 
-    if (shownMentors.length === 0) {
+    if (displayMentors.length === 0) {
         mentorDetails.innerHTML =
-            '<p class="empty-note">Add your mentors to <code>mentors</code> in config.json.</p>';
+            '<p class="empty-note">Mentor information not configured.</p>';
     } else {
-        mentorDetails.innerHTML = shownMentors
+        mentorDetails.innerHTML = displayMentors
             .map((mentor, index) => {
-                const github = httpsUrl(filled(mentor.github));
-                const email = filled(mentor.email);
+                // Check if this is a placeholder (default mentor that wasn't filled in)
+                // Also check if mentor has default placeholder name (Co-Mentor 1, Co-Mentor 2, Lead Mentor) without email/github
+                const hasDefaultPlaceholderName =
+                    (mentor.name === 'Lead Mentor' ||
+                        mentor.name === 'Co-Mentor 1' ||
+                        mentor.name === 'Co-Mentor 2') &&
+                    (!mentor.email || mentor.email === '') &&
+                    (!mentor.github || mentor.github === '');
+                const isPlaceholder =
+                    mentor.isPlaceholder || index >= mentors.length || hasDefaultPlaceholderName;
+                const placeholderStyle = isPlaceholder
+                    ? 'data-placeholder=\"true\"'
+                    : '';
+                const blankIndicator = isPlaceholder
+                    ? '<span class=\"blank-note\">(blank)</span>'
+                    : '';
+
                 return `
-                <div class="mentor-card">
-                    <img src="${escapeHtml(httpsUrl(filled(mentor.avatar)) || 'assets/images/sample-mentor.svg')}"
-                         alt="" class="mentor-avatar" data-fallback="assets/images/sample-mentor.svg">
+                <div class="mentor-card" ${placeholderStyle}>
+                    <img src="${mentor.avatar || 'assets/images/sample-mentor.svg'}"
+                         alt="${mentor.name}"
+                         class="mentor-avatar">
                     <div class="mentor-info">
-                        <h3>${escapeHtml(filled(mentor.name))}</h3>
-                        <p>${escapeHtml(filled(mentor.role) || (index === 0 ? 'Lead Mentor' : 'Co-Mentor'))}</p>
-                        <p class="mentor-links">
-                            ${github ? `<a href="${escapeHtml(github)}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>` : ''}
-                            ${/^[^\s@<>"']+@[^\s@<>"']+$/.test(email) ? `<a href="mailto:${escapeHtml(email)}"><i class="fas fa-envelope"></i> Email</a>` : ''}
-                        </p>
+                        <h3>${mentor.name} ${blankIndicator}</h3>
+                        <p>${mentor.role || (index === 0 ? 'Lead Mentor' : 'Co-Mentor')}</p>
+                        ${mentor.email ? `<p><i class="fas fa-envelope"></i> ${mentor.email}</p>` : ''}
+                        ${mentor.github ? `<p><a href="${mentor.github}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></p>` : ''}
                     </div>
                 </div>
                 `;
@@ -351,11 +339,14 @@ function renderMentorInfo(config, feedback) {
     }
 
     if (feedback && feedback.length > 0) {
-        const actualMentorNames = shownMentors.map((m) => filled(m.name));
-        const primaryMentorName = actualMentorNames[0] || 'Mentor';
+        // Get all mentor names (actual mentors only, not placeholders)
+        const actualMentorNames = mentors.map((m) => m.name).filter(Boolean);
+        const primaryMentorName =
+            actualMentorNames[0] || (config.mentor && config.mentor.name) || 'Mentor';
 
         feedbackList.innerHTML = feedback
             .map((item, index) => {
+                // Replace placeholder "Mentor Name" with actual mentor name, or use provided name
                 let displayName = item.from;
                 if (!displayName || displayName === 'Mentor Name') {
                     if (actualMentorNames.length > 0) {
@@ -371,10 +362,10 @@ function renderMentorInfo(config, feedback) {
                 return `
                 <div class="feedback-item">
                     <div class="feedback-header">
-                        <strong>${escapeHtml(displayName)}</strong>
-                        <span class="feedback-date">${escapeHtml(dateText)}</span>
+                        <strong>${displayName}</strong>
+                        <span class="feedback-date">${dateText}</span>
                     </div>
-                    <div class="feedback-content">${escapeHtml(item.content)}</div>
+                    <div class="feedback-content">${item.content || ''}</div>
                 </div>
                 `;
             })
@@ -391,10 +382,10 @@ function renderWeeklyUpdates(updates) {
     if (updates && updates.length > 0) {
         timeline.innerHTML = updates.map(update => `
             <div class="timeline-item">
-                <h4>${escapeHtml(update.title)}</h4>
-                <p>${escapeHtml(update.summary)}</p>
+                <h4>${update.title}</h4>
+                <p>${update.summary}</p>
                 <div class="timeline-date">
-                    <i class="fas fa-calendar"></i> ${escapeHtml(formatDate(update.date))}
+                    <i class="fas fa-calendar"></i> ${formatDate(update.date)}
                 </div>
             </div>
         `).join('');
@@ -410,13 +401,13 @@ function renderMilestones(milestones) {
         milestoneList.innerHTML = milestones.map(milestone => `
             <div class="milestone-item">
                 <div class="milestone-icon">
-                    <i class="fas fa-${/^[a-z0-9-]+$/.test(milestone.icon || '') ? milestone.icon : 'trophy'}"></i>
+                    <i class="fas fa-${milestone.icon || 'trophy'}"></i>
                 </div>
                 <div class="milestone-content">
-                    <h4>${escapeHtml(milestone.title)}</h4>
-                    <p>${escapeHtml(milestone.description)}</p>
+                    <h4>${milestone.title}</h4>
+                    <p>${milestone.description}</p>
                     <div class="milestone-date">
-                        <i class="fas fa-calendar"></i> ${escapeHtml(formatDate(milestone.date))}
+                        <i class="fas fa-calendar"></i> ${formatDate(milestone.date)}
                     </div>
                 </div>
             </div>
@@ -429,60 +420,28 @@ function renderMilestones(milestones) {
 // Format date helper
 function formatDate(dateString) {
     const date = new Date(dateString);
-    if (Number.isNaN(date.getTime())) return '';
     const options = { year: 'numeric', month: 'long', day: 'numeric' };
     return date.toLocaleDateString('en-US', options);
 }
 
-// When the GitHub activity was last refreshed
-function updateLastUpdated(githubData) {
+// Update last updated timestamp
+function updateLastUpdated() {
     const lastUpdated = document.getElementById('last-updated');
-    const when = githubData && Date.parse(githubData.lastUpdated);
-    lastUpdated.textContent = when ? new Date(when).toLocaleString() : 'not yet';
+    lastUpdated.textContent = new Date().toLocaleString();
 }
-
-// A few other live dashboards, linking to the full directory (directory.js has the sources).
-async function renderPeers(config) {
-    const row = document.getElementById('peer-row');
-    if (!row) return;
-    let data = null;
-    for (const source of ['data/directory.json', 'https://gsoc-tool.owaspblt.org/data/directory.json']) {
-        try {
-            const response = await fetch(source);
-            if (response.ok) data = await response.json();
-        } catch (error) {
-            data = null;
-        }
-        if (data && Array.isArray(data.sites) && data.sites.length) break;
-    }
-    const here = location.origin + location.pathname.replace(/[^/]*$/, '');
-    const sites = ((data && data.sites) || [])
-        .filter((site) => httpsUrl(site.url) && site.url !== here)
-        .sort((a, b) => ((b.stats || {}).mergedPullRequests || 0) - ((a.stats || {}).mergedPullRequests || 0));
-    document.getElementById('peer-count').textContent = `${sites.length || 'Other'} students using this dashboard`;
-    row.innerHTML = sites.slice(0, 12).map((site) => `
-        <a class="peer" href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer">
-            <img src="${escapeHtml(httpsUrl(site.avatar) || 'assets/images/sample-avatar.svg')}" alt="" loading="lazy" data-fallback="assets/images/sample-avatar.svg">
-            <span>${escapeHtml(site.name || site.username)}</span>
-            ${site.stats && site.stats.mergedPullRequests ? `<small title="Merged pull requests">${Number(site.stats.mergedPullRequests)}</small>` : ''}
-        </a>
-    `).join('') || '<p class="empty-note">No other dashboards found yet.</p>';
-}
-
-// Broken image links fall back to the sample picture.
-document.addEventListener('error', (event) => {
-    const img = event.target;
-    if (img.tagName === 'IMG' && img.dataset.fallback && !img.src.endsWith(img.dataset.fallback)) img.src = img.dataset.fallback;
-}, true);
 
 // Initialize dashboard
 async function initDashboard() {
     try {
+        // Load all data
         const config = await loadConfig();
-        const [githubData, blogPosts, feedback, weeklyUpdates, milestones] = await Promise.all([
-            loadGitHubData(config), loadBlogPosts(), loadFeedback(), loadWeeklyUpdates(), loadMilestones(),
-        ]);
+        const githubData = await loadGitHubData(config);
+        const blogPosts = await loadBlogPosts();
+        const feedback = await loadFeedback();
+        const weeklyUpdates = await loadWeeklyUpdates();
+        const milestones = await loadMilestones();
 
+        // Render all sections
         renderHeader(config);
         renderProjectInfo(config);
         renderGitHubStats(githubData);
@@ -491,8 +450,7 @@ async function initDashboard() {
         renderMentorInfo(config, feedback);
         renderWeeklyUpdates(weeklyUpdates);
         renderMilestones(milestones);
-        updateLastUpdated(githubData);
-        renderPeers(config);
+        updateLastUpdated();
     } catch (error) {
         console.error('Error initializing dashboard:', error);
     }
