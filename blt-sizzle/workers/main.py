@@ -2477,6 +2477,74 @@ async def handle_update_org_member_role(request, env, org_name, target_user_id):
         return json_error("Role could not be updated", 500)
 
 
+async def handle_update_org_settings(request, env, org_name):
+    """Update an organization's name, description and check-in setting. Owners and admins only.
+    Only the fields present in the request body are changed; the slug is immutable."""
+    try:
+        admin_id, org, error = await require_org_admin(request, env, org_name)
+        if error:
+            return error
+        data = await safe_request_json(request)
+        if not isinstance(data, dict):
+            return json_error("Invalid JSON body", 400)
+        updates, params = [], []
+        if "name" in data or "orgName" in data:
+            name = str(data.get("name") or data.get("orgName") or "").strip()
+            if not name:
+                return json_error("Organization name cannot be empty", 400)
+            updates.append("name = ?")
+            params.append(name)
+        if "description" in data:
+            updates.append("description = ?")
+            params.append(str(data.get("description") or "").strip()[:500])
+        if "checkinEnabled" in data or "checkin_enabled" in data:
+            enabled = data.get("checkinEnabled")
+            if enabled is None:
+                enabled = data.get("checkin_enabled")
+            updates.append("checkin_enabled = ?")
+            params.append(1 if enabled else 0)
+        if not updates:
+            return json_error("No settings to update", 400)
+        params.append(org.get("id"))
+        await env.sizzle_db.prepare(
+            "UPDATE organizations SET " + ", ".join(updates)
+            + ", updated_at = CURRENT_TIMESTAMP WHERE id = ?"
+        ).bind(*params).run()
+        updated = await get_org_by_slug(env, org.get("slug") or org_name)
+        return json_response({"success": True, "org": org_row_to_api(updated) if updated else None})
+    except Exception as e:
+        logger.error("Error updating org settings: %s", e, exc_info=True)
+        return json_error("Organization settings could not be updated", 500)
+
+
+async def handle_remove_org(request, env, org_name):
+    """Delete an organization. Owners only. Memberships are removed and the org's check-ins are
+    unfiled (org_id set to NULL, the schema's 'personal check-in' state) so history is kept."""
+    try:
+        admin_id, org, error = await require_org_admin(request, env, org_name)
+        if error:
+            return error
+        role_proxy = await env.sizzle_db.prepare("""
+            SELECT role FROM user_organizations
+            WHERE user_id = ? AND org_id = ? AND status = 'approved'
+        """).bind(admin_id, org.get("id")).first()
+        role_row = role_proxy.to_py() if hasattr(role_proxy, "to_py") else role_proxy
+        if not isinstance(role_row, dict) or role_row.get("role") != "owner":
+            return json_error("Only an owner can remove the organization", 403)
+        org_id = org.get("id")
+        # checkins and user_organizations reference organizations(id) without ON DELETE CASCADE,
+        # so clear those references before deleting the organization row.
+        await env.sizzle_db.prepare("UPDATE checkins SET org_id = NULL WHERE org_id = ?").bind(org_id).run()
+        await env.sizzle_db.prepare("DELETE FROM user_organizations WHERE org_id = ?").bind(org_id).run()
+        result = await env.sizzle_db.prepare("DELETE FROM organizations WHERE id = ?").bind(org_id).run()
+        if d1_changes(result) == 0:
+            return json_error("Organization not found", 404)
+        return json_response({"success": True})
+    except Exception as e:
+        logger.error("Error removing org: %s", e, exc_info=True)
+        return json_error("Organization could not be removed", 500)
+
+
 async def handle_get_org_checkins(request, env, org_name):
     """Fetch today's check-ins for all approved members of an org.
     Caller must be an approved member. Org-key-encrypted data is decrypted server-side."""
