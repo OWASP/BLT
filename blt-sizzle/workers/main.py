@@ -2489,18 +2489,35 @@ async def handle_update_org_settings(request, env, org_name):
             return json_error("Invalid JSON body", 400)
         updates, params = [], []
         if "name" in data or "orgName" in data:
-            name = str(data.get("name") or data.get("orgName") or "").strip()
+            name = data.get("name") if "name" in data else data.get("orgName")
+            # Validate the type instead of str()-coercing: a list or number must not become its repr.
+            if name is not None and not isinstance(name, str):
+                return json_error("Organization name must be a string", 400)
+            name = (name or "").strip()
             if not name:
                 return json_error("Organization name cannot be empty", 400)
+            if len(name) > 200:
+                return json_error("Organization name must be 200 characters or fewer", 400)
             updates.append("name = ?")
             params.append(name)
         if "description" in data:
+            description = data.get("description")
+            if description is None:
+                description = ""
+            if not isinstance(description, str):
+                return json_error("description must be a string", 400)
+            description = description.strip()
+            # Reject over-length input rather than silently truncating it (a surprise later).
+            if len(description) > 500:
+                return json_error("description must be 500 characters or fewer", 400)
             updates.append("description = ?")
-            params.append(str(data.get("description") or "").strip()[:500])
+            params.append(description)
         if "checkinEnabled" in data or "checkin_enabled" in data:
-            enabled = data.get("checkinEnabled")
-            if enabled is None:
-                enabled = data.get("checkin_enabled")
+            enabled = data["checkinEnabled"] if "checkinEnabled" in data else data["checkin_enabled"]
+            # Validate the type: the string "false" is truthy, so truthiness-testing whatever
+            # arrives would turn it into 1. Only an actual boolean is accepted.
+            if not isinstance(enabled, bool):
+                return json_error("checkinEnabled must be true or false", 400)
             updates.append("checkin_enabled = ?")
             params.append(1 if enabled else 0)
         if not updates:
@@ -2532,12 +2549,23 @@ async def handle_remove_org(request, env, org_name):
         if not isinstance(role_row, dict) or role_row.get("role") != "owner":
             return json_error("Only an owner can remove the organization", 403)
         org_id = org.get("id")
-        # checkins and user_organizations reference organizations(id) without ON DELETE CASCADE,
-        # so clear those references before deleting the organization row.
-        await env.sizzle_db.prepare("UPDATE checkins SET org_id = NULL WHERE org_id = ?").bind(org_id).run()
-        await env.sizzle_db.prepare("DELETE FROM user_organizations WHERE org_id = ?").bind(org_id).run()
-        result = await env.sizzle_db.prepare("DELETE FROM organizations WHERE id = ?").bind(org_id).run()
-        if d1_changes(result) == 0:
+        # Two tables reference organizations(id), both without ON DELETE CASCADE, and a scan of the
+        # migrations confirms there is no third: user_organizations.org_id and checkins.org_id. The
+        # org's check-ins are unfiled (org_id = NULL, the schema's "personal check-in" state, so the
+        # history is kept) and memberships removed, then the org row is deleted.
+        #
+        # All three run as ONE D1 batch (a single transaction): a worker kill, or the final DELETE
+        # failing on an as-yet-unknown constraint, must not be able to leave an organization that
+        # still exists but has lost its members and detached its check-ins. It is all-or-nothing.
+        db = env.sizzle_db
+        results = await db.batch(to_js([
+            db.prepare("UPDATE checkins SET org_id = NULL WHERE org_id = ?").bind(org_id),
+            db.prepare("DELETE FROM user_organizations WHERE org_id = ?").bind(org_id),
+            db.prepare("DELETE FROM organizations WHERE id = ?").bind(org_id),
+        ]))
+        results_py = results.to_py() if hasattr(results, "to_py") else results
+        # The last statement is the org delete; 0 rows changed means the org was already gone.
+        if not results_py or d1_changes(results_py[-1]) == 0:
             return json_error("Organization not found", 404)
         return json_response({"success": True})
     except Exception as e:
