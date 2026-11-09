@@ -100,18 +100,21 @@ def session():
 
 
 def query(kind, owner, name, after, tries=4):
-    """One page; GitHub's GraphQL answers big pull request pages with an occasional 502 or timeout,
-    so those are retried."""
+    """One page, as (status_code, parsed_json). GitHub's GraphQL answers big pull request pages
+    with an occasional 502 or timeout, so those are retried; (None, None) when they never clear.
+    The status is returned so the caller can report *why* a repository came back unreadable: a 401
+    (bad or expired token) or 403 (rate limit) body has neither `data` nor `errors`, so without it
+    the only thing left to log is a generic 'no repository' message that blames the wrong thing."""
     for attempt in range(tries):
         try:
             resp = session().post(GRAPHQL, json={'query': QUERIES[kind], 'variables': {
                 'owner': owner, 'name': name, 'after': after}}, timeout=90)
             if resp.status_code < 500:
-                return resp.json()
+                return resp.status_code, resp.json()
         except (requests.RequestException, ValueError):
             pass
         time.sleep(2 * (attempt + 1))
-    return None
+    return None, None
 
 
 def fetch(repo, kind):
@@ -119,13 +122,13 @@ def fetch(repo, kind):
     owner, name = repo.split('/', 1)
     items, after = [], None
     for _ in range(MAX_PAGES):
-        data = query(kind, owner, name, after)
+        status, data = query(kind, owner, name, after)
         if data is None:
             print(f'{repo} {kind}: GitHub kept failing; keeping the {len(items)} read so far')
             break
         conn = ((data.get('data') or {}).get('repository') or {}).get('items')
         if not conn:
-            print(f'{repo} {kind}: {data.get("errors") or "no repository in response"}')
+            print(f'{repo} {kind}: {data.get("errors") or f"HTTP {status}"}')
             break
         items += conn['nodes']
         if not conn['pageInfo']['hasNextPage']:
