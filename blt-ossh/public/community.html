@@ -280,10 +280,8 @@
     </div>
   </footer>
 
+  <script src="js/profile-issue-url.js"></script>
   <script>
-    const REPO_OWNER = 'OWASP-BLT';
-    const REPO_NAME = 'BLT-OSSH';
-    
     let allProfiles = [];
     let displayedProfiles = [];
     const profilesPerPage = 12;
@@ -293,7 +291,7 @@
 
     // Create profile button
     document.getElementById('create-profile-btn').addEventListener('click', () => {
-      window.open(`https://github.com/${REPO_OWNER}/${REPO_NAME}/issues/new?template=user_profile.yml`, '_blank');
+      window.open(OSSHProfileIssue.createProfileIssueUrl(), '_blank', 'noopener');
     });
 
     // Load profiles on page load
