@@ -2,9 +2,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 
 const require = createRequire(import.meta.url);
 const { createProfileIssueUrl } = require('../public/js/profile-issue-url.js');
+
+test('classic browser scripts can use the shared profile URL helper', () => {
+  const source = readFileSync(new URL('../public/js/profile-issue-url.js', import.meta.url), 'utf8');
+  const browser = { URLSearchParams };
+  runInNewContext(source, browser);
+  assert.equal(browser.OSSHProfileIssue.createProfileIssueUrl(), createProfileIssueUrl());
+});
 
 test('Community profile button uses a prefilled forge issue URL', () => {
   const communityPage = readFileSync(new URL('../public/community.html', import.meta.url), 'utf8');
