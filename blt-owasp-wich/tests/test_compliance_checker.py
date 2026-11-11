@@ -124,6 +124,7 @@ class TestScoreReset(unittest.TestCase):
 
     def test_consecutive_calls_produce_identical_scores(self):
         checker = OWASPComplianceChecker()
+        self.assertEqual(checker.current_score, 0)
         repo = _fake_repo()
         url = "https://github.com/OWASP/project"
         with patch.object(
@@ -134,6 +135,7 @@ class TestScoreReset(unittest.TestCase):
         self.assertGreater(first["score"], 0)
         self.assertEqual(first["score"], second["score"])
         self.assertEqual(first["percentage"], second["percentage"])
+        self.assertEqual(checker.current_score, first["score"])
 
 
 class TestURLParsing(unittest.TestCase):
@@ -272,13 +274,15 @@ class TestFullComplianceRun(unittest.TestCase):
 
     def test_category_scores_sum_to_total(self):
         cat_total = sum(c["score"] for c in self.result["categories"].values())
-        self.assertEqual(self.result["score"], cat_total)
+        self.assertEqual(cat_total, 93)
+        self.assertEqual(self.result["score"], 93)
 
     def test_percentage_matches_score_over_max(self):
         expected_pct = round(
             (self.result["score"] / self.result["max_score"]) * 100, 2
         )
-        self.assertEqual(self.result["percentage"], expected_pct)
+        self.assertEqual(expected_pct, 93.0)
+        self.assertEqual(self.result["percentage"], 93.0)
 
     def test_result_metadata(self):
         self.assertEqual(self.result["max_score"], 100)
@@ -286,6 +290,25 @@ class TestFullComplianceRun(unittest.TestCase):
             self.result["url"], "https://github.com/OWASP/project"
         )
         self.assertNotIn("error", self.result)
+
+    def test_exact_score_and_failed_checks(self):
+        failed = {
+            check["name"]
+            for category in self.result["categories"].values()
+            for check in category["checks"]
+            if not check["passed"]
+        }
+        self.assertEqual(failed, {
+            "Dependency scanning configured",
+            "Automated fuzz testing",
+            "Load testing performed",
+            "Monitoring integration",
+            "Alerts configured",
+            "Incident response playbook",
+            "Users informed of data collection",
+        })
+        self.assertEqual(self.result["score"], 93)
+        self.assertEqual(self.result["percentage"], 93.0)
 
 
 if __name__ == "__main__":

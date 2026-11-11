@@ -26,18 +26,26 @@ class OWASPComplianceChecker:
         self.github_client = Github(github_token) if github_token else Github()
         self.results = {}
         self.max_score = 100
-        self.current_score = 0
+
+    @property
+    def current_score(self) -> int:
+        """Overall score from the most recent compliance check."""
+        return self.results.get("score", 0)
         
     def check_compliance(self, repo_url: str) -> Dict:
         """Run all compliance checks on a repository.
         
         Args:
-            repo_url: GitHub repository URL or HTTPS URL
+            repo_url: GitHub repository URL or HTTPS URL. For non-GitHub
+                URLs this makes an outbound request to the given address
+                with no scheme allowlist or private-address filtering, so
+                the URL is treated as trusted caller input (CLI use).
+                Callers passing untrusted URLs (e.g. from a web form) must
+                validate them first to avoid SSRF.
             
         Returns:
             Dictionary containing compliance results and score
         """
-        self.current_score = 0
         self.results = {
             "url": repo_url,
             "score": 0,
@@ -64,8 +72,13 @@ class OWASPComplianceChecker:
             self._check_website_compliance(repo_url)
         
         # Calculate final score and percentage
-        self.results["score"] = self.current_score
-        self.results["percentage"] = round((self.current_score / self.max_score) * 100, 2)
+        total_score = sum(
+            cat["score"] for cat in self.results["categories"].values()
+        )
+        self.results["score"] = total_score
+        self.results["percentage"] = round(
+            (total_score / self.max_score) * 100, 2
+        )
         
         return self.results
     
@@ -125,7 +138,6 @@ class OWASPComplianceChecker:
         
         if passed:
             self.results["categories"][category]["score"] += points
-            self.current_score += points
         
         self.results["categories"][category]["max_score"] += points
         self.results["categories"][category]["checks"].append({
@@ -687,7 +699,8 @@ class OWASPComplianceChecker:
         """Check compliance for a non-GitHub website.
         
         Args:
-            url: Website URL
+            url: Website URL. Fetched as-is with no target filtering;
+                callers must validate untrusted input (see check_compliance).
         """
         try:
             response = requests.get(url, timeout=10, verify=True, allow_redirects=False)
