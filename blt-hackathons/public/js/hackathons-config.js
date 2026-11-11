@@ -12,6 +12,7 @@ const OWASP_BLT_PROJECT_FOLDERS = [
     "blt-action",
     "blt-api",
     "blt-autopatch",
+    "blt-blog",
     "blt-byte",
     "blt-cli",
     "blt-cron",
