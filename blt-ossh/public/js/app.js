@@ -620,6 +620,7 @@ function setupCreateProfileButton(data) {
 
 function buildProfileIssueUrl(data) {
   const githubStats = data.github_stats;
+  const baseUrl = 'https://git.owaspblt.org/BLT/issues/new';
 
   const skills = (githubStats.languages || []).slice(0, 10).join(', ');
   const topLanguages = (githubStats.languages || []).slice(0, 3).join(', ');
@@ -687,8 +688,10 @@ ${(data.recommended_discussion_channels || []).map(ch => { const c = ch.item || 
     .map(a => { const art = a.item || a; return `**${art.title}** - ${art.category || ''}\n\u{1F517} [Read](${art.url || '#'})`; })
     .join('\n\n');
 
-  return OSSHProfileIssue.createProfileIssueUrl({
+  const params = new URLSearchParams({
+    template: 'user_profile.yml',
     title: `[PROFILE] ${githubStats.name || githubStats.username}`,
+    labels: 'profile',
     'github_username': githubStats.username,
     'display_name': githubStats.name || githubStats.username,
     'bio': githubStats.bio || `Open source developer passionate about ${topLanguages}`,
@@ -697,8 +700,11 @@ ${(data.recommended_discussion_channels || []).map(ch => { const c = ch.item || 
     'recommended_projects': recommendedProjectsDisplay,
     'recommended_communities': recommendedCommunitiesDisplay,
     'recommended_reading': recommendedArticlesDisplay,
-    body: bodyContent,
   });
+
+  params.append('body', bodyContent);
+
+  return `${baseUrl}?${params.toString()}`;
 }
 
 // Analyze another profile button handler

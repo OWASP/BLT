@@ -280,7 +280,6 @@
     </div>
   </footer>
 
-  <script src="js/profile-issue-url.js"></script>
   <script>
     let allProfiles = [];
     let displayedProfiles = [];
@@ -291,7 +290,7 @@
 
     // Create profile button
     document.getElementById('create-profile-btn').addEventListener('click', () => {
-      window.open(OSSHProfileIssue.createProfileIssueUrl(), '_blank', 'noopener');
+      window.open('https://git.owaspblt.org/BLT/issues/new', '_blank', 'noopener');
     });
 
     // Load profiles on page load
