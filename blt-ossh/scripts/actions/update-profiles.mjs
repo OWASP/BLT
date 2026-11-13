@@ -36,7 +36,7 @@ export function extractCheckboxes(body, fieldName) {
 }
 
 export function isUnlabelledProfileSubmission(issue) {
-  if (!issue || labelNames(issue).includes("profile") || !/^\[PROFILE\]\s+\S/.test(issue.title || "")) return false;
+  if (issue?.state !== "open" || labelNames(issue).includes("profile") || !/^\[PROFILE\]\s+\S/.test(issue.title || "")) return false;
   const body = issue.body || "";
   return ["GitHub Username", "Display Name", "Bio", "Skills & Technologies"]
     .every((field) => extractField(body, field));

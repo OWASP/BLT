@@ -42,6 +42,9 @@ test("complete Community submissions can receive the profile label", () => {
   ].join("\n");
   const submission = issue({ title: "[PROFILE] Octo Cat", body: completeBody, labels: [] });
   assert.equal(isUnlabelledProfileSubmission(submission), true);
+  assert.equal(isUnlabelledProfileSubmission({ ...submission, state: "closed" }), false);
+  assert.equal(isUnlabelledProfileSubmission({ ...submission, title: "[PROFILE]" }), false);
+  assert.equal(isUnlabelledProfileSubmission({ ...submission, title: "[PROFILE]Octo Cat" }), false);
   assert.equal(toProfile(submission), null);
   assert.equal(isUnlabelledProfileSubmission({ ...submission, body: completeBody.replace("octo", "") }), false);
   assert.equal(isUnlabelledProfileSubmission({ ...submission, body: completeBody.replace("Open source contributor", "") }), false);
