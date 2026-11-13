@@ -242,6 +242,17 @@
       .btn-primary:hover {
         transform: translateY(-2px);
       }
+      .btn-primary:disabled,
+      .btn-secondary:disabled,
+      .btn-primary[aria-disabled="true"],
+      .btn-secondary[aria-disabled="true"] {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .btn-primary:disabled:hover,
+      .btn-primary[aria-disabled="true"]:hover {
+        transform: none;
+      }
 
       .close-button {
         padding: 8px 16px;
@@ -272,6 +283,11 @@
       .btn-secondary:hover {
         background-color: #f1f5f9;
         border-color: #cbd5e1;
+      }
+      .btn-secondary:disabled:hover,
+      .btn-secondary[aria-disabled="true"]:hover {
+        background-color: var(--surface-light);
+        border-color: var(--border-light);
       }
       .input-field {
         background-color: var(--surface-light);
@@ -506,7 +522,7 @@
                     <i class="fa-solid fa-envelope text-red-600 mr-2"></i>
                     <span>Send test email</span>
                   </button>
-                  <button class="btn-secondary text-left py-3" onclick="openImportUsersModal()">
+                  <button id="quick-import-users-btn" class="btn-secondary text-left py-3" aria-disabled="true" title="Not available yet">
                     <i class="fa-solid fa-file-import text-red-600 mr-2"></i>
                     <span>Import subscribers</span>
                   </button>
@@ -531,8 +547,8 @@
                 <button class="btn-secondary px-3" data-status-filter="bounced" onclick="filterByStatus('bounced')">Bounced</button>
                 <button class="btn-secondary px-3" data-status-filter="unsubscribed" onclick="filterByStatus('unsubscribed')">Unsubscribed</button>
                 <button class="btn-secondary px-3" data-status-filter="suppressed" onclick="filterByStatus('suppressed')">Suppressed</button>
-                <button class="btn-secondary px-3" onclick="openImportUsersModal()">Import</button>
-                <button class="btn-secondary px-3" onclick="showToast('Export started')">Export</button>
+                <button id="users-import-btn" class="btn-secondary px-3" aria-disabled="true" title="Not available yet">Import</button>
+                <button id="users-export-btn" class="btn-secondary px-3" aria-disabled="true" title="Not available yet">Export</button>
               </div>
             </div>
 
@@ -789,7 +805,7 @@
         </div>
       </div>
       <div class="border-t p-6 space-y-3 flex-none" style="border-top-color: var(--border-light);">
-        <button class="btn-secondary w-full" onclick="showToast('Subscriber suppressed')">
+        <button id="subscriber-suppress-btn" class="btn-secondary w-full" aria-disabled="true" title="Not available yet">
           <i class="fa-solid fa-ban mr-2"></i>
           Suppress subscriber
         </button>
@@ -935,6 +951,7 @@
     </div>
 
     <!-- Import Users Modal -->
+    <!-- TODO: Reserved for future subscriber import support (#25) -->
     <div id="import-users-modal" class="modal-overlay">
       <div class="modal p-6 max-w-md">
         <h2 class="text-lg font-semibold mb-2">Import subscribers</h2>
@@ -950,7 +967,7 @@
         </label>
         <div class="flex gap-3">
           <button class="btn-secondary flex-1" onclick="closeImportUsersModal()">Cancel</button>
-          <button class="btn-primary flex-1" onclick="showToast('Import started'); closeImportUsersModal();">Import</button>
+          <button id="modal-import-btn" class="btn-primary flex-1" aria-disabled="true" title="Not available yet">Import</button>
         </div>
       </div>
     </div>
@@ -1657,6 +1674,7 @@
         }
       }
 
+      // TODO: Reserved for future subscriber import support (#25)
       function openImportUsersModal() {
         document.getElementById('import-users-modal').classList.add('active');
       }
@@ -1891,10 +1909,15 @@
         }
       });
 
-      // Click outside to close
+      // Click outside to close and handle aria-disabled buttons
       document.addEventListener('click', (e) => {
         if (e.target.id === 'sheet-overlay') closeAllSheets();
         if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('active');
+        const disabledControl = e.target.closest('[aria-disabled="true"]');
+        if (disabledControl) {
+          e.preventDefault();
+          showToast(disabledControl.getAttribute('title') || 'Not available yet');
+        }
       });
     </script>
   </body>
