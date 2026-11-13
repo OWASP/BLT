@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 // Keeps public/data/profiles.json in sync with open issues labelled `profile`.
+// ForkMesh's issue composer cannot preselect a label, so valid [PROFILE] issues
+// opened from the Community page receive that label from this job.
 // Run by .forkmesh/blt-ossh--update-profiles.yml (ported from the GitHub workflow update-profiles.yml).
 //
 // The job API cannot list issues, so instead of rebuilding the file from every open `profile` issue:
@@ -10,13 +12,13 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readEvent, eventName, getIssue, labelNames, issueUrl, commitBack, run } from "../../../scripts/actions/forge.mjs";
+import { readEvent, eventName, getIssue, labelNames, changeLabels, issueUrl, commitBack, run } from "../../../scripts/actions/forge.mjs";
 
 const PROJECT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DATA = "public/data/profiles.json";
 
 export function extractField(body, fieldName) {
-  const match = body.match(new RegExp(`### ${fieldName}\\s*\\n\\s*(.+?)(?=\\n###|$)`, "s"));
+  const match = body.match(new RegExp(`(?:^|\\n)### ${fieldName}[ \\t]*\\r?\\n([\\s\\S]*?)(?=\\r?\\n### |$)`));
   if (!match) return null;
   const value = match[1].trim();
   return value === "_No response_" || value === "" ? null : value;
@@ -31,6 +33,13 @@ export function extractCheckboxes(body, fieldName) {
     if (match) checked.push(match[1].trim());
   }
   return checked;
+}
+
+export function isUnlabelledProfileSubmission(issue) {
+  if (!issue || labelNames(issue).includes("profile") || !/^\[PROFILE\]\s+\S/.test(issue.title || "")) return false;
+  const body = issue.body || "";
+  return ["GitHub Username", "Display Name", "Bio", "Skills & Technologies"]
+    .every((field) => extractField(body, field));
 }
 
 /** Profile for an issue, or null when the issue is not an open, valid profile. */
@@ -91,7 +100,13 @@ async function main() {
   const issues = new Map();
 
   if (eventName() === "issues") {
-    const issue = readEvent().issue;
+    const event = readEvent();
+    const issue = event.issue;
+    if (issue && ["opened", "edited"].includes(event.action) && isUnlabelledProfileSubmission(issue)) {
+      await changeLabels(issue.number, { add: ["profile"] });
+      // Bot label changes do not trigger another workflow run.
+      issue.labels = [...(issue.labels || []), { name: "profile" }];
+    }
     if (issue) issues.set(issue.number, issue);
   } else {
     const extra = [...process.argv.slice(2), ...(process.env.PROFILE_ISSUES || "").split(/[\s,]+/)]

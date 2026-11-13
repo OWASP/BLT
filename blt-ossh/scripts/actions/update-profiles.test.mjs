@@ -1,7 +1,7 @@
 // node --test 'scripts/actions/*.test.mjs'
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { applyIssues, toProfile, extractCheckboxes } from "./update-profiles.mjs";
+import { applyIssues, toProfile, extractCheckboxes, isUnlabelledProfileSubmission } from "./update-profiles.mjs";
 
 const body = [
   "### GitHub Username", "", "octo",
@@ -31,4 +31,21 @@ test("issues add, keep, update and remove profiles", () => {
   assert.equal(profiles.length, 0);
   ({ profiles } = applyIssues([], new Map([[4, issue({ labels: ["other"] })], [5, null]])));
   assert.equal(profiles.length, 0);
+});
+
+test("complete Community submissions can receive the profile label", () => {
+  const completeBody = [
+    "### GitHub Username", "", "octo",
+    "### Display Name", "", "Octo Cat",
+    "### Bio", "", "Open source contributor",
+    "### Skills & Technologies", "", "JavaScript, Python",
+  ].join("\n");
+  const submission = issue({ title: "[PROFILE] Octo Cat", body: completeBody, labels: [] });
+  assert.equal(isUnlabelledProfileSubmission(submission), true);
+  assert.equal(toProfile(submission), null);
+  assert.equal(isUnlabelledProfileSubmission({ ...submission, body: completeBody.replace("octo", "") }), false);
+  assert.equal(isUnlabelledProfileSubmission({ ...submission, body: completeBody.replace("Open source contributor", "") }), false);
+  assert.equal(isUnlabelledProfileSubmission({ ...submission, title: "Unrelated issue" }), false);
+  assert.equal(isUnlabelledProfileSubmission({ ...submission, labels: [{ name: "profile" }] }), false);
+  assert.equal(toProfile({ ...submission, labels: [{ name: "profile" }] }).github_username, "octo");
 });
