@@ -14,7 +14,9 @@ and the helper reported "There's a problem with OpenAI" with
 import json
 from unittest import mock
 
+from allauth.socialaccount.models import SocialAccount, SocialApp, SocialToken
 from django.contrib.auth import get_user_model
+from django.http import HttpResponse
 from django.test import RequestFactory, TestCase
 
 from website.views import issue as issue_views
@@ -60,3 +62,41 @@ class GenerateGithubIssueOpenAITests(TestCase):
         self.assertNotIn("error", result)
         self.assertEqual(result["title"], "Crash on login")
         self.assertEqual(result["labels"], ["bug"])
+
+
+class GithubIssueViewMultipleTokensTests(TestCase):
+    """A user can link more than one GitHub account, so more than one GitHub
+    SocialToken. GithubIssueView.post used SocialToken.objects.get(...), which
+    raises MultipleObjectsReturned in that case (only DoesNotExist was caught),
+    crashing the request. The view now takes the most recently created token."""
+
+    def setUp(self):
+        self.factory = RequestFactory()
+        self.user = User.objects.create_user(username="u", password="x")
+        app = SocialApp.objects.create(provider="github", name="github", client_id="id", secret="secret")
+        self.tokens = []
+        for i in range(2):
+            account = SocialAccount.objects.create(user=self.user, provider="github", uid=str(i))
+            self.tokens.append(SocialToken.objects.create(app=app, account=account, token=f"tok-{i}"))
+
+    def test_post_with_multiple_tokens_uses_most_recent(self):
+        request = self.factory.post(
+            "/github-issue/",
+            {
+                "issue_title": "T",
+                "description": "D",
+                "repository_url": "https://github.com/o/r",
+                "labels": "bug",
+            },
+        )
+        request.user = self.user
+        most_recent = self.tokens[-1]
+        with mock.patch.object(
+            GithubIssueView, "create_github_issue", return_value={"id": 1, "number": 5, "title": "T"}
+        ) as create, mock.patch("website.views.issue.render", return_value=HttpResponse("ok")):
+            response = GithubIssueView.as_view()(request)
+
+        self.assertEqual(response.status_code, 200)
+        create.assert_called_once()
+        # create_github_issue(self, repo, title, description, access_token, labels_list)
+        self.assertEqual(create.call_args.args[3], most_recent.token)

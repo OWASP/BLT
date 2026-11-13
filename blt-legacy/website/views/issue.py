@@ -2710,9 +2710,14 @@ class GithubIssueView(TemplateView):
         repository = repository_url.replace("https://github.com/", "").replace(".git", "")
         labels = request.POST.get("labels")
         labels_list = [label.strip() for label in labels.split(",")] if labels else []
-        try:
-            access_token = SocialToken.objects.get(account__user=request.user, account__provider="github")
-        except SocialToken.DoesNotExist:
+        # A user can have more than one linked GitHub account/token, so .get() would raise
+        # MultipleObjectsReturned; take the most recently created token instead.
+        access_token = (
+            SocialToken.objects.filter(account__user=request.user, account__provider="github")
+            .order_by("-id")
+            .first()
+        )
+        if access_token is None:
             logger.warning("Access token not found")
             return redirect("github_login")
 
