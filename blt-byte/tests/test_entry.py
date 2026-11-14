@@ -48,6 +48,7 @@ class TestGetOnboardingGuide:
         assert guide["role"] == "contributor"
         assert isinstance(guide["steps"], list)
         assert len(guide["steps"]) > 0
+        assert any("blt-legacy" in s for s in guide["steps"])
         assert "resources" in guide
 
     def test_bug_hunter_guide(self):
@@ -117,6 +118,7 @@ class TestPromptContent:
     def test_faq_context_mentions_onboarding(self):
         lower = FAQ_CONTEXT.lower()
         assert "onboarding" in lower or "contributing" in lower or "fork" in lower
+        assert "blt-legacy" in lower
 
     def test_faq_context_mentions_gsoc(self):
         lower = FAQ_CONTEXT.lower()
@@ -133,3 +135,35 @@ class TestPromptContent:
 
     def test_scan_prompt_requests_json(self):
         assert "JSON" in SCAN_SYSTEM_PROMPT or "json" in SCAN_SYSTEM_PROMPT.lower()
+
+    def test_faq_context_scan_is_ai_generated_checklist(self):
+        scan_lines = [
+            line.strip()
+            for line in FAQ_CONTEXT.splitlines()
+            if line.strip().startswith("- /api/scan:")
+        ]
+        assert len(scan_lines) == 1
+        assert "ai-generated checklist" in scan_lines[0].lower()
+        assert "ssl/tls checks" not in scan_lines[0].lower()
+        assert "sensitive file checks" not in scan_lines[0].lower()
+
+    def test_faq_context_mcp_tools_in_manifest(self):
+        mcp_lines = [
+            line.strip()
+            for line in FAQ_CONTEXT.splitlines()
+            if line.strip().startswith("- /api/mcp:")
+        ]
+        assert len(mcp_lines) == 1
+        tools_part = mcp_lines[0].split(":", 1)[1]
+        advertised_tools = [tool.strip().rstrip(".") for tool in tools_part.split(",") if tool.strip().rstrip(".")]
+        manifest_tools = {tool["name"] for tool in MCP_MANIFEST.get("tools", [])}
+
+        assert len(advertised_tools) > 0
+        for tool in advertised_tools:
+            assert tool in manifest_tools
+
+        # Ensure nonexistent tools are not advertised
+        nonexistent = {"search_bugs", "submit_bug", "get_leaderboard"}
+        for tool in nonexistent:
+            assert tool not in advertised_tools
+            assert tool not in FAQ_CONTEXT
