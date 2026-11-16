@@ -13,7 +13,7 @@ void main() {
       expect(result, 'Your email is required');
     });
 
-    test('returns error for invalid email formats', () {
+    group('returns error for invalid email formats', () {
       const invalidEmails = [
         'plainaddress',
         '#@%^%#\$@#\$@#.com',
@@ -24,16 +24,20 @@ void main() {
         'email@example',
         'email@example.c',
         'email @example.com',
+        ' email@example.com', // leading whitespace
+        'email@example.com ', // trailing whitespace
+        'a..b@example.com', // consecutive dots
       ];
 
       for (final email in invalidEmails) {
-        final result = validateEmail(email);
-        expect(result, 'Please provide a valid email address',
-            reason: 'Failed for invalid email: $email');
+        test('rejects "$email"', () {
+          final result = validateEmail(email);
+          expect(result, 'Please provide a valid email address');
+        });
       }
     });
 
-    test('returns null for valid email formats', () {
+    group('returns null for valid email formats', () {
       const validEmails = [
         'email@example.com',
         'firstname.lastname@example.com',
@@ -49,8 +53,10 @@ void main() {
       ];
 
       for (final email in validEmails) {
-        final result = validateEmail(email);
-        expect(result, isNull, reason: 'Failed for valid email: $email');
+        test('accepts "$email"', () {
+          final result = validateEmail(email);
+          expect(result, isNull);
+        });
       }
     });
   });
@@ -75,13 +81,17 @@ void main() {
       expect(result, 'Your Password is required');
     });
 
-    test('returns error when password is too short (< 8 characters)', () {
-      final result = validatePassword('Aa1@xyz');
+    test('returns error when password is too short (7 characters, min - 1 boundary)', () {
+      final tooShortPassword = 'Aa1@' + 'b' * 3; // 7 characters
+      expect(tooShortPassword.length, 7);
+      final result = validatePassword(tooShortPassword);
       expect(result, expectedErrorMessage);
     });
 
-    test('returns error when password is too long (> 20 characters)', () {
-      final result = validatePassword('Aa1@abcdefghijklmnopqr');
+    test('returns error when password is too long (21 characters, max + 1 boundary)', () {
+      final tooLongPassword = 'Aa1@' + 'b' * 17; // 21 characters
+      expect(tooLongPassword.length, 21);
+      final result = validatePassword(tooLongPassword);
       expect(result, expectedErrorMessage);
     });
 
@@ -113,9 +123,36 @@ void main() {
       expect(resultWithSpace, expectedErrorMessage);
     });
 
-    test('returns null for valid passwords with each allowed special character', () {
+    test('returns error for whitespace-only password (8 spaces)', () {
+      final result = validatePassword('        ');
+      expect(result, expectedErrorMessage);
+    });
+
+    group('returns error when password fails multiple rules simultaneously', () {
+      test('fails when all lowercase (missing uppercase, digit, special char)', () {
+        expect(validatePassword('abcdefgh'), expectedErrorMessage);
+      });
+
+      test('fails when all digits (missing lowercase, uppercase, special char)', () {
+        expect(validatePassword('12345678'), expectedErrorMessage);
+      });
+
+      test('fails when all uppercase (missing lowercase, digit, special char)', () {
+        expect(validatePassword('ABCDEFGH'), expectedErrorMessage);
+      });
+
+      test('fails when only special chars (missing lowercase, uppercase, digit)', () {
+        expect(validatePassword('!@#\$%*?&'), expectedErrorMessage);
+      });
+
+      test('fails when too short despite having all character classes', () {
+        expect(validatePassword('Aa1@'), expectedErrorMessage);
+      });
+    });
+
+    group('returns null for valid passwords with each allowed special character', () {
       // Allowed special characters: @, $, !, %, *, #, ?, &
-      final allowedSpecialCharPasswords = [
+      const allowedSpecialCharPasswords = [
         'Password@1',
         'Password\$1',
         'Password!1',
@@ -127,9 +164,10 @@ void main() {
       ];
 
       for (final password in allowedSpecialCharPasswords) {
-        final result = validatePassword(password);
-        expect(result, isNull,
-            reason: 'Failed for valid password: $password');
+        test('accepts "$password"', () {
+          final result = validatePassword(password);
+          expect(result, isNull);
+        });
       }
     });
 
