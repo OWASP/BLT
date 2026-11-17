@@ -1,3 +1,4 @@
+import logging
 from datetime import datetime
 
 import pytz
@@ -10,6 +11,8 @@ from django.utils import timezone
 
 from website.forms import ReminderSettingsForm
 from website.models import ReminderSettings
+
+logger = logging.getLogger(__name__)
 
 
 @login_required
@@ -69,6 +72,15 @@ def reminder_settings(request):
 def send_test_reminder(request):
     """Send a test reminder email to the user."""
     if request.method == "POST":
+        # Don't attempt a send when the account has no email address: it can only
+        # fail (an empty recipient), so give a clear message instead.
+        if not request.user.email:
+            messages.error(
+                request,
+                "Add an email address to your account before sending a test reminder.",
+            )
+            return redirect("reminder_settings")
+
         try:
             # Get user's reminder settings
             reminder_settings = ReminderSettings.objects.filter(user=request.user).first()
@@ -161,6 +173,9 @@ The BLT Team"""
 
             messages.success(request, "Test reminder sent successfully!")
         except Exception:
+            # Log the failure (with traceback) so a broken mail config is
+            # diagnosable instead of silently swallowed.
+            logger.exception("Failed to send test reminder to user %s", request.user.pk)
             messages.error(request, "Failed to send test reminder. Please try again later.")
 
     return redirect("reminder_settings")
