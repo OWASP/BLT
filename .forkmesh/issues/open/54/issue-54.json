@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "atul192"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -131,6 +133,17 @@
             "sig": "Z6TvqY7K-WLtr5akIbURGkPZ6sfMMFzZo88X_GVLKeVs1QL05DG0Lob0MfSJY3DB7kKQZECC2iIIO1mricn7AQ",
             "ts": 1795111542124,
             "type": "comment"
+        },
+        {
+            "assignee": "atul192",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1795111569014-ElKBYhoE",
+            "sig": "6dsmR7176VVG163wfgviKQHRSDyiU1i5KbHnwZ2NpEe7SPg29amioZI5uh_TzYGFWFeK1ac0PCgvaMx8EmeDDw",
+            "ts": 1795111569014,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -147,6 +160,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ketchup: add the missing Font Awesome webfonts so icons render",
-    "updatedAt": 1795111542124,
+    "updatedAt": 1795111569014,
     "votes": 0
 }
