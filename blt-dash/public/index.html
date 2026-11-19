@@ -217,7 +217,6 @@
       gap: 5px;
       min-height: 68px;
       min-width: 0;
-      cursor: pointer;
       transition: border-color .2s, background-color .2s, box-shadow .2s;
     }
     .tile:hover { border-color: var(--brand-ring); background: var(--brand-soft); }
@@ -353,6 +352,7 @@
       .tile-label { font-size: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       .tile.active, .tile.alert { animation: none; }
       .tile { transition: none; }
     }
@@ -815,22 +815,49 @@
 
 <script>
   // Animate tiles randomly to simulate live data
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const tiles = document.querySelectorAll('.tile');
+  let tileTimer = null;
+
   function animateTiles() {
-    const tiles = document.querySelectorAll('.tile');
+    if (!tiles.length) return;
     const randomTile = tiles[Math.floor(Math.random() * tiles.length)];
     randomTile.classList.add('flash');
     setTimeout(() => randomTile.classList.remove('flash'), 800);
   }
-  setInterval(animateTiles, reduceMotion ? 2000 : 400);
 
-  // Update timestamp (page clock and tab title)
+  function syncMotion() {
+    const isReduced = !!(motionQuery && motionQuery.matches);
+    const mapSvg = document.querySelector('.world-map-svg');
+
+    if (isReduced) {
+      if (tileTimer) {
+        clearInterval(tileTimer);
+        tileTimer = null;
+      }
+      document.querySelectorAll('.tile.flash').forEach(t => t.classList.remove('flash'));
+      if (mapSvg && mapSvg.pauseAnimations) mapSvg.pauseAnimations();
+    } else {
+      if (!tileTimer) {
+        tileTimer = setInterval(animateTiles, 400);
+      }
+      if (mapSvg && mapSvg.unpauseAnimations) mapSvg.unpauseAnimations();
+    }
+  }
+
+  syncMotion();
+  if (motionQuery && motionQuery.addEventListener) {
+    motionQuery.addEventListener('change', syncMotion);
+  } else if (motionQuery && motionQuery.addListener) {
+    motionQuery.addListener(syncMotion);
+  }
+
+  // Update timestamp (page clock)
   const clockEl = document.getElementById('clock');
   function updateTime() {
     const now = new Date();
     const ts = now.toISOString().replace('T', ' ').substring(0, 19) + ' UTC';
     if (clockEl) clockEl.textContent = ts;
-    document.title = 'Cyber Security Dashboard — ' + ts;
   }
   updateTime();
   setInterval(updateTime, 1000);
