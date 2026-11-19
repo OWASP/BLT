@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import test from "node:test";
 import {
   COOLDOWN_DAYS, DEFAULT_FILTERS, bumpBlocker, cooldown, since, bumpUrl, checklist, escapeHtml, filtersFromQuery, filtersToQuery, idleYears,
@@ -186,6 +186,49 @@ print(json.dumps(g.repo_record(g._rest_shape(node))))`], { cwd: here, encoding: 
   assert.equal(r.title, "OWASP X");
   assert.equal(r.level, 2);
   assert.equal(r.kind, "site");
+});
+
+test("fetch_repos: 30s timeout; network errors print a clear message and exit 1", () => {
+  const here = new URL("..", import.meta.url).pathname;
+  const run = (body) => spawnSync("python3", ["-c", `
+import io, sys, urllib.error; sys.path.insert(0, '.'); import generate_repo_list as g
+${body}`], { cwd: here, encoding: "utf8" });
+
+  // The timeout is passed, and an empty page ends the loop.
+  const ok = run(`
+seen = {}
+def fake(req, timeout=None):
+    seen["timeout"] = timeout
+    return io.BytesIO(b"[]")
+g.urllib.request.urlopen = fake
+print(g.fetch_repos("owasp"), seen["timeout"])`);
+  assert.equal(ok.status, 0, ok.stderr);
+  assert.equal(ok.stdout.trim(), "[] 30");
+
+  // Unreachable host: urlopen raises URLError. Stalled connection: reading the body raises a bare TimeoutError.
+  // Both: readable message, exit 1, no traceback.
+  const unreachable = "def fake(req, timeout=None): raise urllib.error.URLError('Name or service not known')";
+  const stalled = `class Stalled(io.BytesIO):
+    def read(self, *args): raise TimeoutError('timed out')
+def fake(req, timeout=None): return Stalled()`;
+  for (const [fake, reason] of [[unreachable, /Name or service not known/], [stalled, /timed out/]]) {
+    const r = run(`
+${fake}
+g.urllib.request.urlopen = fake
+g.fetch_repos("owasp")`);
+    assert.equal(r.status, 1, r.stderr);
+    assert.match(r.stderr, /^Error fetching repositories: could not reach https:\/\/api\.github\.com\/orgs\/owasp\/repos/);
+    assert.match(r.stderr, reason);
+    assert.doesNotMatch(r.stderr, /Traceback/);
+  }
+
+  // HTTPError (a URLError subclass) keeps its own message with GitHub's response body.
+  const http = run(`
+def fake(req, timeout=None): raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, io.BytesIO(b"token refused"))
+g.urllib.request.urlopen = fake
+g.fetch_repos("owasp")`);
+  assert.equal(http.status, 1, http.stderr);
+  assert.match(http.stderr, /Response: token refused/);
 });
 
 test("project mapping: homepage links a code repo to its owasp.org project page; topic opts out", () => {
