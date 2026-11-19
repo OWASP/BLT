@@ -109,6 +109,17 @@
             "sig": "D9Nb390LlB5YrDf_XAgqWyX-IowSwaq6u2V4fmDsRjWOo0uLAnzwsSXqYUjDA1gkMCbRlZp3jfwrvuPfN5XaDA",
             "ts": 1795081997781,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@jay24 you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:jay24:1794993499219 --\u003e",
+            "id": "actions-1795081998047-FNSemNVm",
+            "sig": "qK3Mis0iRODARKdTHxwG_zVFG5_TjbOBMIvcjut_qHKhfMIxKAKZNzV3yrNIx4bOf3Bq7lDU1rh3Wmq5N06bAw",
+            "ts": 1795081998047,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -125,6 +136,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ketchup: add the missing Font Awesome webfonts so icons render",
-    "updatedAt": 1795081997781,
+    "updatedAt": 1795081998047,
     "votes": 0
 }
