@@ -43,6 +43,17 @@
             "sig": "NLqts4AvqLXGzQvdczZcqVzGLKW2kDf337nFbYER7nBUWOFI43FF6AM74BtVzSoRKzCkYw7D392yPM6dpwvaCQ",
             "ts": 1795113272753,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@atul192 you can't be assigned to this issue because you are already assigned to #54. Please open a pull request for it, or comment `/unassign` there, before taking another issue. \u003c!-- blt-assign-refused:atul192 --\u003e \u003c!-- blt-assign:ca693a3701e6833db309 --\u003e",
+            "id": "actions-1795113296416-DHQAob4Y",
+            "sig": "-F-O7RCxipMz9mxVQ7CWsb9wU0sMjtNL-X9oFXtomUpvmZKCaojg3fmhBbheWssKDRV2nIcy2S8rD94OH4P8Aw",
+            "ts": 1795113296416,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -59,6 +70,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ketchup: fix the Tailwind build paths after the move to public/",
-    "updatedAt": 1795113272753,
+    "updatedAt": 1795113296416,
     "votes": 0
 }
