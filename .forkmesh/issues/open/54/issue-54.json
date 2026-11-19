@@ -144,6 +144,17 @@
             "sig": "6dsmR7176VVG163wfgviKQHRSDyiU1i5KbHnwZ2NpEe7SPg29amioZI5uh_TzYGFWFeK1ac0PCgvaMx8EmeDDw",
             "ts": 1795111569014,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@atul192 you're assigned to this issue. Please open a pull request for it within 24 hours. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:577ec657fd80324d52de --\u003e",
+            "id": "actions-1795111569584-3Gt_FzBP",
+            "sig": "n7z5aTjmy7EB0HsKZzYfNvOyroNkY0_v8l8Wgp24q7u8gpSAfQNHwU3WR0SAmM2y87lSXaLR6tkQKWNSlWvOBw",
+            "ts": 1795111569584,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -160,6 +171,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ketchup: add the missing Font Awesome webfonts so icons render",
-    "updatedAt": 1795111569014,
+    "updatedAt": 1795111569584,
     "votes": 0
 }
