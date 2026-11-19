@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "jay24"
-    ],
+    "assignees": [],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -100,6 +98,17 @@
             "sig": "EzT6pjepdRBcsFJVzqeIjTqFwYuiDUgsL5-Y7V2y-N7S6ZtmtQ6FqFDZvdfSl3pYtvSTWOE6cAIoWIq9zlFqBA",
             "ts": 1795060395924,
             "type": "comment"
+        },
+        {
+            "assignee": "jay24",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1795081997781-lzxqPc1r",
+            "sig": "D9Nb390LlB5YrDf_XAgqWyX-IowSwaq6u2V4fmDsRjWOo0uLAnzwsSXqYUjDA1gkMCbRlZp3jfwrvuPfN5XaDA",
+            "ts": 1795081997781,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -116,6 +125,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ketchup: add the missing Font Awesome webfonts so icons render",
-    "updatedAt": 1795060395924,
+    "updatedAt": 1795081997781,
     "votes": 0
 }
