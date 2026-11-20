@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "aaudhkumar"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -12,7 +14,7 @@
             "attachments": [],
             "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
             "authorName": "blt-tasks[bot]",
-            "body": "## Context\n\n`blt-sizzle/package.json` has `\"wrangler\": \"^3.0.0\"`; every other project uses 4.x (e.g. blt-leaf ^4.75.0, blt-monitor 4.95.0).\n\n## What to do\n\n1. Bump wrangler to the same ^4 range other projects use (there is no lockfile to update).\n2. Check `npm run dev` still starts.\n\n## Acceptance criteria\n\n- [ ] wrangler is ^4\n- [ ] `npm install && npm run dev` starts\n- [ ] Tests pass\n\n## How to test locally\n\n```bash\nscripts/ci/test.sh blt-sizzle\ncd blt-sizzle && npm install && npm run dev\n```\n\n---\nSize: **S** · good first issue. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
+            "body": "## Context\n\n`blt-sizzle/package.json` has `\"wrangler\": \"^3.0.0\"`; every other project uses 4.x (e.g. blt-leaf ^4.75.0, blt-monitor 4.95.0).\n\n## What to do\n\n1. Bump wrangler to the same ^4 range other projects use (there is no lockfile to update).\n2. Check `npm run dev` still starts.\n\n## Acceptance criteria\n\n- [ ] wrangler is ^4\n- [ ] `npm install \u0026\u0026 npm run dev` starts\n- [ ] Tests pass\n\n## How to test locally\n\n```bash\nscripts/ci/test.sh blt-sizzle\ncd blt-sizzle \u0026\u0026 npm install \u0026\u0026 npm run dev\n```\n\n---\nSize: **S** · good first issue. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
             "id": "blt-tasks-issue-137",
             "sig": "X8vSYVKGiqOq8P4PsJEO47xSsY7oHP-_Z1PGRJjgxTyaMjPCGNHYc-bmeePX9deu7xbWneFcul5QZX5Cq2uXCw",
             "title": "blt-sizzle: update the old wrangler ^3 dev dependency to 4.x",
@@ -32,6 +34,17 @@
             "sig": "UOv-uICIUjETa84vPrt81bPVmq_MyPWMV8ISP0VbNxJ4ePcPO6XCijf_YbxAzb-aChumj8jg0sqBquuR7pwiBw",
             "ts": 1792547524230,
             "type": "labels"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795186947001-1wu83a1",
+            "sig": "6MttRvWfd6EOl-yV5JPjqz3__0PQ6Bzbuu2widMNLRM8xrEjQlfl6GWPgI9ajfVGPxA2hOEVYfnICf4gfCnXAw",
+            "ts": 1795186947001,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -48,6 +61,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sizzle: update the old wrangler ^3 dev dependency to 4.x",
-    "updatedAt": 1792547524230,
+    "updatedAt": 1795186947001,
     "votes": 0
 }
