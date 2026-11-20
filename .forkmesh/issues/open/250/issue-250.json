@@ -66,6 +66,17 @@
             "sig": "Cbzab8yjC-1cFjppYaSttjOUMs7l46-ema_O2KT7oa8LxIP_vd4pG7OHxa_3YNQwiGN6kem4R5BJXqmc92RFDg",
             "ts": 1794731154186,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "body": "pr pulled #148",
+            "id": "comment-web-1795195470824",
+            "sig": "aova0QqaH9mS2QN8xiNTd8fuBrD4vhu_e41fHNeQV4v34UP_6ECckMbQzMmkLGDOvc-e47r8P-urBNH2DqxiBQ",
+            "ts": 1795195470824,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -77,6 +88,6 @@
     "startDate": 0,
     "status": "open",
     "title": "Implement backend authentication integration with BLT API",
-    "updatedAt": 1794731154186,
+    "updatedAt": 1795195470824,
     "votes": 0
 }
