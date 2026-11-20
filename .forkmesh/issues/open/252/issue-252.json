@@ -19,6 +19,17 @@
             "title": "Add end-to-end tests for BLT Next password recovery",
             "ts": 1795204239003,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "body": "pr pulled #150",
+            "id": "comment-web-1795204328873",
+            "sig": "buUMarOt9R6pNmzRd44YDZ71pLwEjbJ84dTNC_iQrQLolk65qBXKIunYSeqgEqqb6dbxz8ajAYzegsTnDTpgCg",
+            "ts": 1795204328873,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "Add end-to-end tests for BLT Next password recovery",
-    "updatedAt": 1795204239003,
+    "updatedAt": 1795204328873,
     "votes": 0
 }
