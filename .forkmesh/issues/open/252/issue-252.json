@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+    "authorName": "preetam",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1795204239003,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "body": "Parent issue: #241\nAdd end-to-end tests for the password recovery flow introduced in PR #150.\n\nScope:\n\nTest submitting an email on the forgot-password page.\n\nVerify the reset link and token handling.\n\nTest successful password reset.\n\nTest invalid, expired, and missing reset tokens.\n\nTest password validation and mismatched passwords.\n\nVerify API error messages are displayed correctly.\n\nEnsure existing authentication functionality remains unaffected.\n\nAcceptance Criteria:\n\nForgot-password flow is tested.\n\nReset-password flow is tested.\n\nInvalid and expired tokens are handled correctly.\n\nPassword validation is covered.\n\nTests pass without breaking existing functionality.\n\nRelated PR: #150 – Add password recovery pages.",
+            "id": "open-web-1795204239003",
+            "sig": "g1MWtuOaJ-j5X_uuw8eTpdQnIvgDfIcGbeM6SiEksacHEjCYp0_Eow9y-lr_AjpUvHm0KEI3bjH1AwswrUj3BQ",
+            "title": "Add end-to-end tests for BLT Next password recovery",
+            "ts": 1795204239003,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 252,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "Add end-to-end tests for BLT Next password recovery",
+    "updatedAt": 1795204239003,
+    "votes": 0
+}
