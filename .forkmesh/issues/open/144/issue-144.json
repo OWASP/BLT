@@ -45,6 +45,15 @@
             "sig": "I2VTFupEavEubaU_UmJy5TeeYnb2UaaogNwCCE5pfagtz_QvQvtkr0CXoc1fosg-DCnjbOLLeVojYJ0hXmmpCw",
             "ts": 1795204695549,
             "type": "claim"
+        },
+        {
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "id": "vote-web-1795212134937-7jta17",
+            "sig": "K7iNmAmKA6KV8DBge8kzFcNS-pwfTAsnfXBLnHhaKcbQFwdPlny7y953NMulU16pE-bC2i_jHUZo1pcyIg3iCQ",
+            "ts": 1795212134937,
+            "type": "vote"
         }
     ],
     "labels": [
@@ -61,6 +70,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-metadata: pin Chart.js on charts.html instead of loading the latest from jsDelivr",
-    "updatedAt": 1795204695549,
-    "votes": 0
+    "updatedAt": 1795212134937,
+    "votes": 1
 }
