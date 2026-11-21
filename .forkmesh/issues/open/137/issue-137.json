@@ -45,6 +45,17 @@
             "sig": "6MttRvWfd6EOl-yV5JPjqz3__0PQ6Bzbuu2widMNLRM8xrEjQlfl6GWPgI9ajfVGPxA2hOEVYfnICf4gfCnXAw",
             "ts": 1795186947001,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Raised a PR for the issue https://git.owaspblt.org/BLT/pull/149",
+            "id": "comment-web-1795261088552",
+            "sig": "PHEeR0S8DdzTNexW_auiFLBMJXtFAuh6KBdBata1sr7igdQEsPuTbF1MIZLyNXn-sXo3ocQ4tqHijTNNZ7F0CQ",
+            "ts": 1795261088552,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -61,6 +72,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sizzle: update the old wrangler ^3 dev dependency to 4.x",
-    "updatedAt": 1795186947001,
+    "updatedAt": 1795261088552,
     "votes": 0
 }
