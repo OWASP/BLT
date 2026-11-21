@@ -159,7 +159,7 @@ Legacy `/auth/*` and `/v2/auth/*` API paths are still accepted during the namesp
 | GET | `/bugs` | List all bugs (paginated) |
 | GET | `/bugs/{id}` | Get a specific bug with screenshots and tags |
 | POST | `/bugs` | Create a new bug |
-| PATCH | `/bugs/{id}` | Update bug details |
+| PATCH | `/bugs/{id}` | Update bug details (owner updates report content; staff updates privileged triage fields) |
 | DELETE | `/bugs/{id}` | Delete a bug report |
 | GET | `/bugs/search?q={query}` | Search bugs by URL or description |
 

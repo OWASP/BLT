@@ -385,6 +385,18 @@ def _make_mock_bug_qs(get_return=None, first_return=None, update_side_effect=Non
     return mock_bug, mock_qs
 
 
+def _make_mock_user_qs(user_data=None):
+    """Build a mock User ORM queryset for PATCH tests."""
+    mock_qs = MagicMock()
+    mock_qs.get = AsyncMock(return_value=user_data)
+    mock_qs.filter.return_value = mock_qs
+    mock_qs.values.return_value = mock_qs
+    mock_qs.first = AsyncMock(return_value=user_data)
+    mock_user = MagicMock()
+    mock_user.objects.return_value = mock_qs
+    return mock_user
+
+
 class TestUpdateBug:
     """Tests for PATCH /bugs/{id}."""
 
@@ -455,9 +467,11 @@ class TestUpdateBug:
     async def test_invalid_status_returns_400(self):
         bug = {"id": 1, "user": 1, "status": "open"}
         mock_bug, _ = _make_mock_bug_qs(get_return=bug)
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 1})
         db = MockDB()
         with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
-             patch("handlers.bugs.Bug", mock_bug):
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
             resp = await handle_bugs(
                 MockRequest(method="PATCH", body={"status": "banana"}, headers=_make_auth_header(1)),
                 MockEnv(), {"id": "1"}, {}, "/bugs/1",
@@ -467,9 +481,11 @@ class TestUpdateBug:
     async def test_verified_not_bool_returns_400(self):
         bug = {"id": 1, "user": 1, "status": "open"}
         mock_bug, _ = _make_mock_bug_qs(get_return=bug)
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 1})
         db = MockDB()
         with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
-             patch("handlers.bugs.Bug", mock_bug):
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
             resp = await handle_bugs(
                 MockRequest(method="PATCH", body={"verified": "yes"}, headers=_make_auth_header(1)),
                 MockEnv(), {"id": "1"}, {}, "/bugs/1",
@@ -479,9 +495,11 @@ class TestUpdateBug:
     async def test_score_not_int_returns_400(self):
         bug = {"id": 1, "user": 1, "status": "open"}
         mock_bug, _ = _make_mock_bug_qs(get_return=bug)
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 1})
         db = MockDB()
         with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
-             patch("handlers.bugs.Bug", mock_bug):
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
             resp = await handle_bugs(
                 MockRequest(method="PATCH", body={"score": "high"}, headers=_make_auth_header(1)),
                 MockEnv(), {"id": "1"}, {}, "/bugs/1",
@@ -491,9 +509,11 @@ class TestUpdateBug:
     async def test_bool_as_score_returns_400(self):
         bug = {"id": 1, "user": 1, "status": "open"}
         mock_bug, _ = _make_mock_bug_qs(get_return=bug)
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 1})
         db = MockDB()
         with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
-             patch("handlers.bugs.Bug", mock_bug):
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
             resp = await handle_bugs(
                 MockRequest(method="PATCH", body={"score": True}, headers=_make_auth_header(1)),
                 MockEnv(), {"id": "1"}, {}, "/bugs/1",
@@ -508,7 +528,7 @@ class TestUpdateBug:
         with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
              patch("handlers.bugs.Bug", mock_bug):
             resp = await handle_bugs(
-                MockRequest(method="PATCH", body={"status": "closed"}, headers=_make_auth_header(1)),
+                MockRequest(method="PATCH", body={"description": "updated"}, headers=_make_auth_header(1)),
                 MockEnv(), {"id": "999"}, {}, "/bugs/999",
             )
         assert resp.status == 404
@@ -516,11 +536,13 @@ class TestUpdateBug:
     async def test_non_owner_returns_403(self):
         bug = {"id": 1, "user": 42, "status": "open"}  # owned by user 42
         mock_bug, _ = _make_mock_bug_qs(get_return=bug)
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 0})
         db = MockDB()
         with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
-             patch("handlers.bugs.Bug", mock_bug):
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
             resp = await handle_bugs(
-                MockRequest(method="PATCH", body={"status": "closed"}, headers=_make_auth_header(1)),  # user 1 trying
+                MockRequest(method="PATCH", body={"description": "updated"}, headers=_make_auth_header(1)),  # user 1 trying
                 MockEnv(), {"id": "1"}, {}, "/bugs/1",
             )
         assert resp.status == 403
@@ -528,25 +550,299 @@ class TestUpdateBug:
     async def test_null_owner_returns_403(self):
         bug = {"id": 1, "user": None, "status": "open"}
         mock_bug, _ = _make_mock_bug_qs(get_return=bug)
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 0})
         db = MockDB()
         with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
-             patch("handlers.bugs.Bug", mock_bug):
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
             resp = await handle_bugs(
-                MockRequest(method="PATCH", body={"status": "closed"}, headers=_make_auth_header(1)),
+                MockRequest(method="PATCH", body={"description": "updated"}, headers=_make_auth_header(1)),
                 MockEnv(), {"id": "1"}, {}, "/bugs/1",
             )
         assert resp.status == 403
 
-    # -- Success tests --
+    # -- Privileged fields restriction tests --
+
+    async def test_non_admin_can_update_report_content(self):
+        bug = {"id": 1, "user": 1, "title": "Old Title", "description": "Old desc"}
+        updated = {"id": 1, "user": 1, "title": "New Title", "description": "New desc"}
+        mock_bug, mock_qs = _make_mock_bug_qs()
+        mock_qs.get = AsyncMock(side_effect=[bug, updated])
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 0})
+        db = MockDB()
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
+            resp = await handle_bugs(
+                MockRequest(method="PATCH", body={"title": "New Title", "description": "New desc"}, headers=_make_auth_header(1)),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 200
+        mock_qs.update.assert_called_once_with(title="New Title", description="New desc")
+
+    async def test_admin_can_update_other_user_bug(self):
+        """Admins can triage/verify bugs submitted by other users."""
+        bug = {"id": 1, "user": 99, "status": "open", "verified": 0}
+        updated = {"id": 1, "user": 99, "status": "closed", "verified": 1}
+        mock_bug, mock_qs = _make_mock_bug_qs()
+        mock_qs.get = AsyncMock(side_effect=[bug, updated])
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 1})
+        db = MockDB()
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
+            resp = await handle_bugs(
+                MockRequest(method="PATCH", body={"status": "closed", "verified": True}, headers=_make_auth_header(1)),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 200
+        mock_qs.update.assert_called_once_with(status="closed", verified=1)
+
+    async def test_superuser_can_update_privileged_fields(self):
+        """Users with is_superuser=1 but is_staff=0 can update privileged fields."""
+        bug = {"id": 1, "user": 1, "status": "open", "verified": 0}
+        updated = {"id": 1, "user": 1, "status": "open", "verified": 1}
+        mock_bug, mock_qs = _make_mock_bug_qs()
+        mock_qs.get = AsyncMock(side_effect=[bug, updated])
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 0, "is_superuser": 1})
+        db = MockDB()
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
+            resp = await handle_bugs(
+                MockRequest(method="PATCH", body={"verified": True}, headers=_make_auth_header(1)),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 200
+        mock_qs.update.assert_called_once_with(verified=1)
+
+    async def test_non_admin_mixed_payload_rejected_without_updates(self):
+        """A mixed payload with valid and privileged fields is rejected with 403."""
+        bug = {"id": 1, "user": 1, "title": "Old Title", "status": "open"}
+        mock_bug, mock_qs = _make_mock_bug_qs(get_return=bug)
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 0, "is_superuser": 0})
+        db = MockDB()
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
+            resp = await handle_bugs(
+                MockRequest(method="PATCH", body={"title": "New Title", "verified": True}, headers=_make_auth_header(1)),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 403
+        mock_qs.update.assert_not_called()
+
+    async def test_missing_or_deleted_user_returns_403(self):
+        """If user lookup returns None, privileged field update is denied with 403."""
+        bug = {"id": 1, "user": 1, "status": "open"}
+        mock_bug, mock_qs = _make_mock_bug_qs(get_return=bug)
+        mock_user = _make_mock_user_qs(None)
+        db = MockDB()
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
+            resp = await handle_bugs(
+                MockRequest(method="PATCH", body={"verified": True}, headers=_make_auth_header(1)),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 403
+        mock_qs.update.assert_not_called()
+
+    @pytest.mark.parametrize("field,value", [
+        ("verified", True),
+        ("score", 100),
+        ("status", "closed"),
+        ("cve_id", "CVE-2026-0001"),
+        ("cve_score", "9.8"),
+        ("closed_by", 2),
+        ("closed_date", "2026-11-21"),
+        ("is_hidden", True),
+    ])
+    async def test_each_privileged_field_rejected_for_non_admin(self, field, value):
+        """All 8 privileged fields must be rejected for non-admin owners."""
+        bug = {"id": 1, "user": 1, "status": "open"}
+        mock_bug, mock_qs = _make_mock_bug_qs(get_return=bug)
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 0, "is_superuser": 0})
+        db = MockDB()
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
+            resp = await handle_bugs(
+                MockRequest(method="PATCH", body={field: value}, headers=_make_auth_header(1)),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 403
+        mock_qs.update.assert_not_called()
+
+    async def test_user_lookup_db_error_fails_closed_returns_500(self):
+        """DB errors during user lookup must fail closed and return 500 without updating."""
+        bug = {"id": 1, "user": 1, "status": "open"}
+        mock_bug, mock_qs = _make_mock_bug_qs(get_return=bug)
+        mock_user_qs = MagicMock()
+        mock_user_qs.filter.return_value.values.return_value.first = AsyncMock(side_effect=Exception("D1 connection failed"))
+        mock_user_qs.get = AsyncMock(side_effect=Exception("D1 connection failed"))
+        mock_user = MagicMock()
+        mock_user.objects.return_value = mock_user_qs
+        db = MockDB()
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
+            resp = await handle_bugs(
+                MockRequest(method="PATCH", body={"title": "Updated"}, headers=_make_auth_header(1)),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 500
+        mock_qs.update.assert_not_called()
+
+    async def test_staff_can_update_reporter_fields_on_other_user_bug(self):
+        """Staff members can edit content/reporter fields on bugs reported by others."""
+        bug = {"id": 1, "user": 99, "title": "Old", "description": "Old"}
+        updated = {"id": 1, "user": 99, "title": "Cleaned", "description": "Cleaned"}
+        mock_bug, mock_qs = _make_mock_bug_qs()
+        mock_qs.get = AsyncMock(side_effect=[bug, updated])
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 1})
+        db = MockDB()
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
+            resp = await handle_bugs(
+                MockRequest(method="PATCH", body={"title": "Cleaned", "description": "Cleaned"}, headers=_make_auth_header(1)),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 200
+        mock_qs.update.assert_called_once_with(title="Cleaned", description="Cleaned")
+
+    async def test_inactive_superuser_cannot_update_privileged_fields(self):
+        """Inactive superusers (is_active=0) are refused privileged field updates with 403."""
+        bug = {"id": 1, "user": 1, "status": "open", "verified": 0}
+        mock_bug, mock_qs = _make_mock_bug_qs(get_return=bug)
+        mock_user = _make_mock_user_qs({"id": 1, "is_active": 0, "is_staff": 0, "is_superuser": 1})
+        db = MockDB()
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
+            resp = await handle_bugs(
+                MockRequest(method="PATCH", body={"verified": True}, headers=_make_auth_header(1)),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 403
+        mock_qs.update.assert_not_called()
+
+    async def test_staff_can_update_bug_with_no_owner(self):
+        """Staff can triage/update privileged fields on bugs with no owner (user=None)."""
+        bug = {"id": 1, "user": None, "status": "open", "verified": 0}
+        updated = {"id": 1, "user": None, "status": "closed", "verified": 1}
+        mock_bug, mock_qs = _make_mock_bug_qs()
+        mock_qs.get = AsyncMock(side_effect=[bug, updated])
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 1})
+        db = MockDB()
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
+            resp = await handle_bugs(
+                MockRequest(method="PATCH", body={"status": "closed", "verified": True}, headers=_make_auth_header(1)),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 200
+        mock_qs.update.assert_called_once_with(status="closed", verified=1)
+
+    async def test_superuser_can_update_other_user_bug(self):
+        """Superusers (is_superuser=1, is_staff=0) can triage/update other users' bugs."""
+        bug = {"id": 1, "user": 99, "status": "open", "verified": 0}
+        updated = {"id": 1, "user": 99, "status": "closed", "verified": 1}
+        mock_bug, mock_qs = _make_mock_bug_qs()
+        mock_qs.get = AsyncMock(side_effect=[bug, updated])
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 0, "is_superuser": 1})
+        db = MockDB()
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
+            resp = await handle_bugs(
+                MockRequest(method="PATCH", body={"status": "closed", "verified": True}, headers=_make_auth_header(1)),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 200
+        mock_qs.update.assert_called_once_with(status="closed", verified=1)
+
+    async def test_api_key_with_non_staff_jwt_cannot_update_privileged_fields(self):
+        """Providing an API key with a non-staff JWT does not bypass privileged field check."""
+        bug = {"id": 1, "user": 1, "status": "open"}
+        mock_bug, mock_qs = _make_mock_bug_qs(get_return=bug)
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 0, "is_superuser": 0})
+        db = MockDB()
+        headers = _make_auth_header(1)
+        headers["x-api-key"] = "test-fake-api-key"
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
+            resp = await handle_bugs(
+                MockRequest(method="PATCH", body={"verified": True}, headers=headers),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 403
+        mock_qs.update.assert_not_called()
+
+    async def test_inactive_staff_cannot_update_privileged_fields(self):
+        """Deactivated or banned staff account with valid JWT loses admin triage power."""
+        bug = {"id": 1, "user": 1, "status": "open"}
+        mock_bug, mock_qs = _make_mock_bug_qs(get_return=bug)
+        # is_staff is True, but is_active is 0
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 1, "is_active": 0})
+        db = MockDB()
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
+            resp = await handle_bugs(
+                MockRequest(method="PATCH", body={"verified": True}, headers=_make_auth_header(1)),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 403
+        mock_qs.update.assert_not_called()
+
+    async def test_inactive_staff_cannot_edit_other_users_bugs(self):
+        """Deactivated staff cannot edit bugs reported by other users."""
+        bug = {"id": 1, "user": 2, "title": "Old title"}
+        mock_bug, mock_qs = _make_mock_bug_qs(get_return=bug)
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 1, "is_active": 0})
+        db = MockDB()
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
+            resp = await handle_bugs(
+                MockRequest(method="PATCH", body={"title": "New title"}, headers=_make_auth_header(1)),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 403
+        mock_qs.update.assert_not_called()
+
+    async def test_non_dict_body_returns_400(self):
+        """JSON payload that is a list rather than an object returns 400."""
+        bug = {"id": 1, "user": 1, "status": "open"}
+        mock_bug, mock_qs = _make_mock_bug_qs(get_return=bug)
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 0})
+        db = MockDB()
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
+            resp = await handle_bugs(
+                MockRequest(method="PATCH", body=[1, 2, 3], headers=_make_auth_header(1)),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 400
+        assert "Request body must be a JSON object" in str(resp.body)
+
+    # -- Success tests (Admin) --
 
     async def test_update_status_success(self):
         bug = {"id": 1, "user": 1, "status": "open"}
         updated = {"id": 1, "user": 1, "status": "closed"}
         mock_bug, mock_qs = _make_mock_bug_qs()
         mock_qs.get = AsyncMock(side_effect=[bug, updated])
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 1})
         db = MockDB()
         with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
-             patch("handlers.bugs.Bug", mock_bug):
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
             resp = await handle_bugs(
                 MockRequest(method="PATCH", body={"status": "closed"}, headers=_make_auth_header(1)),
                 MockEnv(), {"id": "1"}, {}, "/bugs/1",
@@ -561,9 +857,11 @@ class TestUpdateBug:
         updated = {"id": 1, "user": 1, "status": "open", "verified": 1}
         mock_bug, mock_qs = _make_mock_bug_qs()
         mock_qs.get = AsyncMock(side_effect=[bug, updated])
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 1})
         db = MockDB()
         with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
-             patch("handlers.bugs.Bug", mock_bug):
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
             resp = await handle_bugs(
                 MockRequest(method="PATCH", body={"verified": True}, headers=_make_auth_header(1)),
                 MockEnv(), {"id": "1"}, {}, "/bugs/1",
@@ -576,9 +874,11 @@ class TestUpdateBug:
         updated = {"id": 1, "user": 1, "status": "closed", "score": 90}
         mock_bug, mock_qs = _make_mock_bug_qs()
         mock_qs.get = AsyncMock(side_effect=[bug, updated])
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 1})
         db = MockDB()
         with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
-             patch("handlers.bugs.Bug", mock_bug):
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
             resp = await handle_bugs(
                 MockRequest(method="PATCH", body={"status": "closed", "score": 90}, headers=_make_auth_header(1)),
                 MockEnv(), {"id": "1"}, {}, "/bugs/1",
@@ -592,9 +892,11 @@ class TestUpdateBug:
         updated = {"id": 1, "user": 1, "status": "closed"}
         mock_bug, mock_qs = _make_mock_bug_qs()
         mock_qs.get = AsyncMock(side_effect=[bug, updated])
+        mock_user = _make_mock_user_qs({"id": 1, "is_staff": 1})
         db = MockDB()
         with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
-             patch("handlers.bugs.Bug", mock_bug):
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
             resp = await handle_bugs(
                 MockRequest(method="PATCH", body={"status": "closed", "id": 999, "created": "2020-01-01", "user": 99}, headers=_make_auth_header(1)),
                 MockEnv(), {"id": "1"}, {}, "/bugs/1",
