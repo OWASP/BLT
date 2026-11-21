@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+    "authorName": "preetam",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1795264298150,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "body": "Parent issue: #241\n\nPassword recovery implementation\n\nDescription\n\nThe password recovery flow currently needs protection against repeated password-reset token submissions.\n\nAdd IP-based rate limiting to the reset-password endpoint to reduce brute-force attempts against password reset tokens.\n\nProposed changes\n\nApply IP-based rate limiting to POST /auth/reset-password.\n\nAllow a maximum of 5 attempts per IP within 60 seconds.\n\nReturn HTTP 429 Too Many Requests when the limit is exceeded.\n\nEnsure blocked requests do not reach database operations.\n\nAdd regression tests covering the rate-limit behavior.\n\nAcceptance criteria\n\nReset-password submissions are rate-limited by client IP.\n\nRequests exceeding the limit receive HTTP 429.\n\nBlocked requests do not access the database.\n\nExisting password recovery functionality remains unchanged.\n\nRelevant tests pass.\n\nRelated work\n\nImplementation branch: pr/preetam/blt-api-password-recovery-security\n\nRelated PR: Password recovery backend implementation (PR  #148)",
+            "id": "open-web-1795264298150",
+            "sig": "e3zKiVHiOj7fZ_jPkLWA5ofpMMG1MUNU7FGWBClDk6Hl6LilWOqIsHW6qsEJiPXtQaIemfBYKE38uHNcnK8ICQ",
+            "title": "Add IP-based rate limiting to password reset submissions",
+            "ts": 1795264298150,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 253,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "Add IP-based rate limiting to password reset submissions",
+    "updatedAt": 1795264298150,
+    "votes": 0
+}
