@@ -6,7 +6,7 @@ from typing import Any, Dict
 from utils import error_response, parse_pagination_params, parse_json_body, convert_d1_results
 from libs.db import get_db_safe
 from libs.jwt_utils import decode_jwt
-from models import Bug
+from models import Bug, User
 from workers import Response
 from libs.api_key import require_scope, SCOPE_WRITE_BUGS
 import logging
@@ -17,12 +17,17 @@ _RATE_LIMIT_WINDOW_SECONDS = 60
 _RATE_LIMIT_MAX_REQUESTS = 10
 
 
-_UPDATABLE_FIELDS = {
-    "status", "verified", "score", "markdown_description",
-    "description", "github_url", "cve_id", "cve_score",
-    "is_hidden", "closed_by", "closed_date", "label",
-    "title", "severity", "bug_type", "steps_to_reproduce",
+_REPORTER_FIELDS = {
+    "title", "description", "markdown_description", "steps_to_reproduce",
+    "severity", "bug_type", "github_url", "label",
 }
+
+_PRIVILEGED_FIELDS = {
+    "verified", "score", "status", "cve_id",
+    "cve_score", "closed_by", "closed_date", "is_hidden",
+}
+
+_UPDATABLE_FIELDS = _REPORTER_FIELDS | _PRIVILEGED_FIELDS
 
 _VALID_STATUSES = {"open", "closed", "in-progress", "reviewing"}
 
@@ -58,7 +63,7 @@ async def handle_bugs(
         GET /bugs - List bugs with pagination and optional filters (status, domain, verified)
         GET /bugs/{id} - Get detailed bug info with screenshots and tags
         POST /bugs - Create a new bug report (requires url and description)
-        PATCH /bugs/{id} - Update a bug (auth required, owner only)
+        PATCH /bugs/{id} - Update a bug (auth required; owner can edit content, staff can edit privileged fields)
         GET /bugs/search - Search bugs by URL or description text (requires 'q' param)
     
     Query parameters for listing:
@@ -533,7 +538,7 @@ async def handle_bugs(
 
 
 async def update_bug(db: Any, request: Any, env: Any, bug_id_str: str, logger: Any) -> Any:
-    """Update a bug. Requires JWT Bearer token. API key auth not yet supported for PATCH."""
+    """Update a bug. Requires JWT Bearer token. Owner can edit report content; staff can edit privileged fields (verified, score, status, cve_id, cve_score, closed_by, closed_date, is_hidden). API key auth not yet supported for PATCH."""
     try:
         if not bug_id_str.isdigit():
             return error_response("Invalid bug ID", status=400)
@@ -559,12 +564,29 @@ async def update_bug(db: Any, request: Any, env: Any, bug_id_str: str, logger: A
         if not bug:
             return error_response("Bug not found", status=404)
 
-        if bug.get("user") is None or bug["user"] != user_id:
-            return error_response("You can only update your own bugs", status=403)
-
         body = await parse_json_body(request)
         if not body:
             return error_response("Request body is required", status=400)
+        if not isinstance(body, dict):
+            return error_response("Request body must be a JSON object", status=400)
+
+        current_user = (
+            await User.objects(db)
+            .filter(id=user_id)
+            .values("is_active", "is_staff", "is_superuser")
+            .first()
+        )
+        is_staff = bool(
+            current_user
+            and current_user.get("is_active", 1)
+            and (current_user.get("is_staff") or current_user.get("is_superuser"))
+        )
+        is_owner = bug.get("user") is not None and bug["user"] == user_id
+
+        if not is_owner and not is_staff:
+            return error_response("You can only update your own bugs", status=403)
+        if not is_staff and any(field in _PRIVILEGED_FIELDS for field in body):
+            return error_response("Only staff can update privileged fields", status=403)
 
         updates = {}
         for field in body:
