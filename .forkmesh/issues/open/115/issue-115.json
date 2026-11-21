@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "aaudhkumar"
-    ],
+    "assignees": [],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -56,6 +54,17 @@
             "sig": "XEsHHGX4SeP3XzjmBgBifQ85Qc1ZuKnySQczPN0Xl4NZNyboOC9YNjHYbK5rvC8la81xsrxJgkRgLWewe03oDA",
             "ts": 1794728719198,
             "type": "comment"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1795260665248-qdxa8t",
+            "sig": "S70asRANhHotA1E1ER7xRDPRMY71AZZdqbG-LlT2JKA_FwaBPRueXfeya0tFEQdjRY2P-cIgIZfDi1jlu_DnAw",
+            "ts": 1795260665248,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -72,6 +81,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-byte: give the chat textarea an accessible label",
-    "updatedAt": 1794728719198,
+    "updatedAt": 1795260665248,
     "votes": 0
 }
