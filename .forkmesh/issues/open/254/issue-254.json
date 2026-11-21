@@ -32,6 +32,17 @@
             "sig": "Hlu9HWtEB1cF5dBTvw-faZ1hOlQs_WvQoSGe4hVHmz4zSAfWum21PPDoS7paHvFJCbcoTIK3I1h03oldPv-mDw",
             "ts": 1795279318913,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "PR Raised!\n\nhttps://git.owaspblt.org/BLT/pull/157",
+            "id": "comment-web-1795294027328",
+            "sig": "Hu9eEkludib2-Aio3CWFLiVIaLQyaEFuDvvI1iskHZ0VRZHkZnjjksRagEWyOIelBvM-HXiq7b8tioSJn_00Aw",
+            "ts": 1795294027328,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: restrict privileged fields on PATCH /bugs/{id} to staff",
-    "updatedAt": 1795279318913,
+    "updatedAt": 1795294027328,
     "votes": 0
 }
