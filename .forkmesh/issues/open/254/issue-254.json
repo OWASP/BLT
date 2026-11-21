@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+    "authorName": "hrinkar01",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1795279179855,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "### Description\n\nIn `blt-api/src/handlers/bugs.py`, `PATCH /bugs/{id}` currently allows any bug reporter to update privileged fields on their own bug report without requiring staff or admin authorization.\n\nCurrently, `_UPDATABLE_FIELDS` includes administrative and triage fields:\n- `verified` (official verification status)\n- `score` (awarded leaderboard points)\n- `cve_id` and `cve_score` (universal CVE identifiers and CVSS ratings assigned during triage)\n- `status`, `closed_by`, `closed_date`, and `is_hidden` (triage and lifecycle state)\n\nWhile `POST /bugs` explicitly disallows client mass assignment of these fields at creation time, `PATCH /bugs/{id}` permits the bug owner to mutate them.",
+            "id": "open-web-1795279179855",
+            "sig": "UOLmEGXdbTs8qVV-0m0msf0fqXSwZTJrRzpFeBSKfNvhkdQIbIIPBrOhfjZT4NUeDpR_04AyvPmL7_EbxerHCQ",
+            "title": "blt-api: restrict privileged fields on PATCH /bugs/{id} to staff",
+            "ts": 1795279179855,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 254,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: restrict privileged fields on PATCH /bugs/{id} to staff",
+    "updatedAt": 1795279179855,
+    "votes": 0
+}
