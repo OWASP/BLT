@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "aaudhkumar"
-    ],
+    "assignees": [],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -56,6 +54,17 @@
             "sig": "9pDam847tn5CmD72WSlWtK3UynNtg5BDmVQ1Emv61r7plJ5XJwJ45ipryNkpknZC3VhJ0uN2kmH0wxrLmIaMAA",
             "ts": 1794827613664,
             "type": "comment"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1795260791948-fqv7yk",
+            "sig": "9cdbZ6tK40bIsYRK0evd5EvIK0ibYOeZC9yGpvy6A4FvH-_T_o6gnelYE4d9xR3NV3x-GllfQ64fB7sLAk5mBg",
+            "ts": 1795260791948,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -72,6 +81,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-preflight: rename tests/tests_cli.py so pytest collects it",
-    "updatedAt": 1794827613664,
+    "updatedAt": 1795260791948,
     "votes": 0
 }
