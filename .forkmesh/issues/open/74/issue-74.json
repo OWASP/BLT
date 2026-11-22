@@ -154,6 +154,17 @@
             "sig": "O9bNHBny9DtZ9M2mcJit_bRceWjBGQewDMOq9FXnZ85Z8U2qWvGfOzrCBt1Zbd3mVH8E-8MZheQoXKiYzcmDCg",
             "ts": 1795384396150,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "ZrNrv4aPwgwmqeneGZY_iDpt6Hg5RBi9WqCDx7BQ1C0",
+            "authorName": "shreyanshsingh23",
+            "authorVerified": true,
+            "body": "still active here. if the tests on main cover it, ok to close as done? otherwise point me to the gap and i'll put up a PR for it",
+            "id": "comment-web-1795385643487",
+            "sig": "3GaUYVFlzKpN-ZDh0f0xmorU5_xtpqzh8hryhk95NzlkmcmWdGaaCcWsQ7nppRbmy3nY_FAY-w9N4dKwJbe_Cg",
+            "ts": 1795385643487,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -170,6 +181,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: add unit tests for payload_redact.py",
-    "updatedAt": 1795384396150,
+    "updatedAt": 1795385643487,
     "votes": 0
 }
