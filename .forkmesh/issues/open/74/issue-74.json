@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "shreyanshsingh23"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -97,6 +99,17 @@
             "sig": "29JxfMI4RgzjbkFmlfIA36AAEE31UJHC6g5JVv1Cs-SY-QQwOrOstTkjRWbk7sePp8NUfgPNw0M86DmW99brCw",
             "ts": 1795315862593,
             "type": "comment"
+        },
+        {
+            "assignee": "shreyanshsingh23",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1795315885463-ApdJGwzk",
+            "sig": "mrQYEhC3lpD1kmPO3hZCCcswnbnyBB2w4Zj-DF32oPsLRff0mEDVn1sM2BTKG73ncTVVBUQ31DLRhjXK1d_aDQ",
+            "ts": 1795315885463,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -113,6 +126,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: add unit tests for payload_redact.py",
-    "updatedAt": 1795315862593,
+    "updatedAt": 1795315885463,
     "votes": 0
 }
