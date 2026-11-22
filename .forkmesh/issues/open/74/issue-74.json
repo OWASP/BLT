@@ -121,6 +121,17 @@
             "sig": "eECyk0GP6WSMwbr1wYXWZkUXe3HSlPc8GaDJzdZcCLlqXpyi9Bfy7hzfvxiv3-rv2vyJ34dHDGLtfzGxPm3xCA",
             "ts": 1795315885660,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "ZrNrv4aPwgwmqeneGZY_iDpt6Hg5RBi9WqCDx7BQ1C0",
+            "authorName": "shreyanshsingh23",
+            "authorVerified": true,
+            "body": "will add tests/test_payload_redact.py for top level keys, case insensitivity, nested dicts, lists of dicts and non dict passthrough.\n\nany key that slips through redaction like access_token or api-key goes in as an xfail with a note, no behaviour change",
+            "id": "comment-web-1795315910228",
+            "sig": "dotSe0BHahJlLT-qnbL1te9Z-PrASKjgnr1rbqcJASaJyUC8wKjTIGAsDnOyrQD_XUxqG8oKeBycQjjWqMUlDw",
+            "ts": 1795315910228,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -137,6 +148,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: add unit tests for payload_redact.py",
-    "updatedAt": 1795315885660,
+    "updatedAt": 1795315910228,
     "votes": 0
 }
