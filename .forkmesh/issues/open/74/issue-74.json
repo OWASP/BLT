@@ -86,6 +86,17 @@
             "sig": "umC8VHjbBGwLmnzZDSXVOWy2j_RLpfft2Fct9QmjtK0DbadpX1NGqQntO-QNtqVL8UKcjXGOSfcIWV8GVLZlDw",
             "ts": 1794025017676,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "ZrNrv4aPwgwmqeneGZY_iDpt6Hg5RBi9WqCDx7BQ1C0",
+            "authorName": "shreyanshsingh23",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1795315862593",
+            "sig": "29JxfMI4RgzjbkFmlfIA36AAEE31UJHC6g5JVv1Cs-SY-QQwOrOstTkjRWbk7sePp8NUfgPNw0M86DmW99brCw",
+            "ts": 1795315862593,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -102,6 +113,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: add unit tests for payload_redact.py",
-    "updatedAt": 1794025017676,
+    "updatedAt": 1795315862593,
     "votes": 0
 }
