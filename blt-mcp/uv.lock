@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.12.*"
 
 [[package]]
@@ -62,7 +62,7 @@ requires-dist = [
     { name = "click" },
     { name = "httpx" },
     { name = "mcp", specifier = "<2" },
-    { name = "mcp-vcr", marker = "extra == 'dev'", specifier = "==0.2.1" },
+    { name = "mcp-vcr", marker = "extra == 'dev'", specifier = "==0.2.2" },
     { name = "pydantic" },
     { name = "pytest", marker = "extra == 'dev'" },
     { name = "pytest-asyncio", marker = "extra == 'dev'" },
@@ -71,7 +71,7 @@ requires-dist = [
 provides-extras = ["dev"]
 
 [package.metadata.requires-dev]
-dev = [{ name = "mcp-vcr", specifier = "==0.2.1" }]
+dev = [{ name = "mcp-vcr", specifier = "==0.2.2" }]
 
 [[package]]
 name = "certifi"
@@ -283,7 +283,7 @@ wheels = [
 
 [[package]]
 name = "mcp-vcr"
-version = "0.2.1"
+version = "0.2.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -291,9 +291,9 @@ dependencies = [
     { name = "pydantic" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/12/5d/c7bb47f11eedc239acbebf4ac32a22288ab5b43f3671bbae15dc475d564c/mcp_vcr-0.2.1.tar.gz", hash = "sha256:b436e101b90efcae52b805e6fcd874c8acf6334598f370be18eb6f60ffde2158", size = 76474, upload-time = "2026-08-14T11:05:27.471Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/08/a6/56469e893d78cf2ea326e4c107cf40aca9080a1fd993e0190a64948e70b4/mcp_vcr-0.2.2.tar.gz", hash = "sha256:12226ddee3396129b697c283050ca98906dc8743ed3fd7c7c6b9edd38d37917d", size = 136076, upload-time = "2026-09-05T15:28:57.583Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/58/50/6bd30cb67c72a17199c6807bd43a77d8cd9822121cbb69a74c5960021c46/mcp_vcr-0.2.1-py3-none-any.whl", hash = "sha256:98866a7686f27b5e85266d1fc07531a002a78a0dbf402ebff49a79032f4b8949", size = 52135, upload-time = "2026-08-14T11:05:25.773Z" },
+    { url = "https://files.pythonhosted.org/packages/79/7a/f3c5abeb6c51a329dcd6d4095560107ea7d79ceef3e659a6c72c445e3df0/mcp_vcr-0.2.2-py3-none-any.whl", hash = "sha256:4d8cf13ebf0e2ca8b4468b50309a373c8caf5c9202b2481f6214d7ecd087cd54", size = 99069, upload-time = "2026-09-05T15:28:55.559Z" },
 ]
 
 [[package]]
