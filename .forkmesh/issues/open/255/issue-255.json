@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+    "authorName": "hrinkar01",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1795458097739,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "### Problem\nIn blt-api/src/handlers/users.py, the create_user handler (POST /users) inserts new user records with is_active: False and responds with:\n\"User created. Please verify email to activate account.\"\n\nHowever, the handler does not complete the registration flow:\n1. **No verification email is sent:** EmailService.send_verification_email is never invoked, and no verification JWT token is generated.\n2. **Missing authentication identity:** It does not insert a corresponding UserAuthIdentity record (provider=\"local\"), unlike the canonical signup flow in handlers/auth.py.\n\n### Impact\n- **Permanent Account Lockout:** When a user attempts to log in via POST /auth/signin, the request is rejected with 403 Account not verified. Because no activation email or token was ever produced, the user has no way to activate their account.\n- **Identifier Deadlock:** Because the username and email hashes are already stored in the database, any subsequent signup attempts via POST /auth/signup fail with 409 Conflict (\"Username or email already exists\"). The user can neither activate the created account nor re-register using the same credentials.",
+            "id": "open-web-1795458097739",
+            "sig": "FOG2k65jvkxr-YwyDle56QqvCECv8ZMRqwmsIhTxWv6xWlTNUcIn84WETRiImYT6bHyEe1dHbFMcwDgwBtzdCg",
+            "title": "blt-api: send verification email and create auth identity on POST /users",
+            "ts": 1795458097739,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 255,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: send verification email and create auth identity on POST /users",
+    "updatedAt": 1795458097739,
+    "votes": 0
+}
