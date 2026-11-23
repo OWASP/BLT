@@ -11,6 +11,6 @@
     "deploy": "npx wrangler@4 deploy"
   },
   "devDependencies": {
-    "tailwindcss": "3.4.17"
+    "tailwindcss": "3.4.19"
   }
 }
