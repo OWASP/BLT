@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "hrinkar01"
+    ],
     "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
     "authorName": "hrinkar01",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-api: send verification email and create auth identity on POST /users",
             "ts": 1795458097739,
             "type": "open"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795458148759-1a9ibke",
+            "sig": "FWxACDxpdCVyL3nBaxQlTOV7D47phxz1BW0AZBEX_pqaal_V3HCuC5zlQk_bE6TI0zyPNqPkCvSAt6fa3jK8Dw",
+            "ts": 1795458148759,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: send verification email and create auth identity on POST /users",
-    "updatedAt": 1795458097739,
+    "updatedAt": 1795458148759,
     "votes": 0
 }
