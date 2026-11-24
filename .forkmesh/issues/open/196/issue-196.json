@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -53,6 +55,17 @@
             "sig": "AEyAnuR47D9HEeUEEiBs8ncFkwESbBZbdY1CwzxAFh8xoG2Tnez2Tn79GReDbPPMcnQpf66xMvNr-tEw5p7MCw",
             "ts": 1795008444970,
             "type": "claim"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795539753088-166u9l4",
+            "sig": "RoP3hia3QUlV8TYTU38u7aIoUvc43FwyVllyc-GFnig7APvH4MxAhfZvZ6Hg6a3OksbDr9DgZGXhbBohZuyPBQ",
+            "ts": 1795539753088,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -68,6 +81,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-dash: reach the gold standard (bronze today, 2 steps)",
-    "updatedAt": 1795008444970,
+    "updatedAt": 1795539753088,
     "votes": 0
 }
