@@ -45,6 +45,17 @@
             "sig": "6wclAoNzygxKj4lf4NeIutlA0GjyD1hhYn705w8CcwUCGhOuFGN3_j5KQN5rhpgAlKEFANUDkb1Ecwp3UHcdCg",
             "ts": 1794121204771,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "AeP_iCAa8wgM-aHpRBgiZOKWX0gACzBL1IA5HH9BB3c",
+            "authorName": "kaifblt",
+            "authorVerified": true,
+            "body": "Linked pull request #155",
+            "id": "comment-web-1795545172428",
+            "sig": "xZcmzW_N6UnW_KHxz1_yR61jZOE6s6WfnypKsmkCqEXChFeNRUmi1sotXejd8Pr-bHEwUcRqxHrMMwlDLDmLAA",
+            "ts": 1795545172428,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -61,6 +72,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-projects: add timeouts to every requests call in the refresh scripts",
-    "updatedAt": 1794121204771,
+    "updatedAt": 1795545172428,
     "votes": 0
 }
