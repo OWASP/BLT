@@ -1,7 +1,6 @@
 {
     "assignees": [
-        "aaudhkumar",
-        "himanshu-pandey"
+        "aaudhkumar"
     ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
@@ -67,6 +66,17 @@
             "sig": "D99FgzRpjT-tcCgJh2b1Iz8bWSPRvXDM3XXWulT9tmouvo9o4jf9lqDn_OK90wQQztoKZhyST3CgaSVok1l0BA",
             "ts": 1795539674672,
             "type": "claim"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1795539678099-1gj6ic4",
+            "sig": "vXGt1eOlzKgun-KbAFZCebo2Nl8z9UZckGonF4S3IhxqBWZiuznaefKEmLZSWPXRgCJInl_GkdfAX601BpNCAQ",
+            "ts": 1795539678099,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -82,6 +92,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-toasty: give the dashboard's icon-only and toggle buttons accessible names and state",
-    "updatedAt": 1795539674672,
+    "updatedAt": 1795539678099,
     "votes": 0
 }
