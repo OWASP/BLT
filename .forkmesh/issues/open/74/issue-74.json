@@ -196,6 +196,17 @@
             "sig": "SEvPsbobFayui8QfQQrJFm1jHtANBKcx9PaSN1d9fU8nCd0-UUW2N3ZK1xLicR4jUObOBizHJL_ahy_091EoCw",
             "ts": 1795535600530,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@shreyanshsingh23 you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:shreyanshsingh23:1795449173827 --\u003e",
+            "id": "actions-1795535600639-xhQv98gs",
+            "sig": "CevggbINYfEDuFYmrpOysa-M3RG9pF21X5gfaeXCcmFQ2E-Rds1-wSKnZuS3-ePSm3ze0WZmvbUko0fJ8KTsDA",
+            "ts": 1795535600639,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -212,6 +223,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: add unit tests for payload_redact.py",
-    "updatedAt": 1795535600530,
+    "updatedAt": 1795535600639,
     "votes": 0
 }
