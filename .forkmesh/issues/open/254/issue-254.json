@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "hrinkar01"
-    ],
+    "assignees": [],
     "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
     "authorName": "hrinkar01",
     "bountyAddress": "",
@@ -43,6 +41,17 @@
             "sig": "Hu9eEkludib2-Aio3CWFLiVIaLQyaEFuDvvI1iskHZ0VRZHkZnjjksRagEWyOIelBvM-HXiq7b8tioSJn_00Aw",
             "ts": 1795294027328,
             "type": "comment"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1795558651697-1ib4bm0",
+            "sig": "pYlM1XGA3PVFx8QJkkD3UKkla7IKxlatxwOLtDBnXYVI7NY4UdxG_EtV3_58oD9TjAQfsu7AYNKIbjTPJoVCDQ",
+            "ts": 1795558651697,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -54,6 +63,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: restrict privileged fields on PATCH /bugs/{id} to staff",
-    "updatedAt": 1795294027328,
+    "updatedAt": 1795558651697,
     "votes": 0
 }
