@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "qY51hIb1Lo1qre81jfclH_vdp6eiIcIImp4nhZ7A7Ws",
+    "authorName": "cjyhjy",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1795638359888,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "qY51hIb1Lo1qre81jfclH_vdp6eiIcIImp4nhZ7A7Ws",
+            "authorName": "cjyhjy",
+            "authorVerified": true,
+            "body": "### Reproduction\n\nClone BLT into a directory whose name has a space or Chinese characters. From the checkout root, run:\n\n```bash\nbash scripts/ci/test.sh blt-owasp-bumper\n```\n\nAt `e29f00a` on macOS arm64 with Node 26.7.0 and Python 3.9.6, a plain ASCII checkout passed all 28 tests. Checkouts named `with space`, `中文`, `中文 space`, and `literal%20` each passed 22 tests and failed six with errors such as `spawnSync python3 ENOENT` or `spawnSync bash ENOENT`.\n\n### Cause\n\nSix child-process calls in `test/bumper.test.mjs`, `test/sweep.test.mjs`, and `test/worker.test.mjs` pass a file URL's `.pathname` as `cwd`. It leaves those characters percent-encoded. Passing the file URL directly should let Node resolve the native path.\n\nDrafted with GPT-6.2 Sol via Codex.",
+            "id": "open-web-1795638359888",
+            "sig": "Kx_kSzCoUP1a2GlWxWt1VHv4AhLCQvvk81ABrkdqleYWrg7wXiTieaP5cUGMx677F-KXuCTylxM2BCqyzogiBg",
+            "title": "blt-owasp-bumper: tests fail when the checkout path contains spaces or Unicode",
+            "ts": 1795638359888,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 256,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-owasp-bumper: tests fail when the checkout path contains spaces or Unicode",
+    "updatedAt": 1795638359888,
+    "votes": 0
+}
