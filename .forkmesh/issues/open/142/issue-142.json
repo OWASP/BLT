@@ -45,6 +45,17 @@
             "sig": "tapic64pxwfdvj23vj2bp_QQHRVLrfasKh3VmJsyxJgutU-gqDKfp-xtDNP4_cxyLW2p39Kq_izDdZsLrWAXBw",
             "ts": 1795109287352,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Raised PR for the issue https://git.owaspblt.org/BLT/pull/147",
+            "id": "comment-web-1795627537035",
+            "sig": "aqa3q9s6O7RFK1ATxppI6ZUK9AZMlwfwULImr8XnNI0OkAX38gdQ5nqvf8G4zQbzlPKQEgL941jtz88LUgZvCw",
+            "ts": 1795627537035,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -61,6 +72,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-bumper: add a timeout and network-error handling to fetch_repos",
-    "updatedAt": 1795109287352,
+    "updatedAt": 1795627537035,
     "votes": 0
 }
