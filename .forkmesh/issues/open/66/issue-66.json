@@ -45,6 +45,17 @@
             "sig": "CuodOsLXF1J1akPr0wMvtPooD-XSIQ59RjSU8RO4meQZVL7WS8_ox5VsRo7su-I0w4SdC_IDMQ2IsV_eGN0jDA",
             "ts": 1795189320879,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Raised PR for the issue https://git.owaspblt.org/BLT/pull/151",
+            "id": "comment-web-1795627415870",
+            "sig": "n0qsNW5xlwM7FfAKI7ELQJzFnqXfT5-ehwVBhva3YTwgVX2qN8a6yNWVCQiD_ZdIOYR8r9h-rOZtcOTXaRUoBw",
+            "ts": 1795627415870,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -61,6 +72,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-zero: pin the @zip.js/zip.js CDN import to an exact version",
-    "updatedAt": 1795189320879,
+    "updatedAt": 1795627415870,
     "votes": 0
 }
