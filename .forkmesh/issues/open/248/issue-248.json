@@ -41,6 +41,17 @@
             "sig": "sbMuBgjYG69lJxP65P7rfYIE9IMm3RBsxTinyTuHHa9Av-VfUmd5SDyOomJcUrnyYOu9QA2kCmTspEMxLtEPAw",
             "ts": 1795597905497,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "BS68HG7eSSc0YYMQMZcA6lK5lE6zGbEyvieP7NsccEo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Hi @himaneeesh the intended behaviour is \nAnyone can approve the pr except the author and only 1 approval is needed to be 100% , \nU can close the issue",
+            "id": "comment-web-1795598936198",
+            "sig": "b2jWF0oY8Q4ZLDaOvXp0LsJSwRhMjKb5TSiVnzcfzDJxgc1kWvDQxmH4QrpfO9zQmy9MKn4ZFIBW5k_1ink5Dg",
+            "ts": 1795598936198,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -52,6 +63,6 @@
     "startDate": 0,
     "status": "open",
     "title": "Approval percentage shows 100% before all requested reviewers approve",
-    "updatedAt": 1795597905497,
+    "updatedAt": 1795598936198,
     "votes": 0
 }
