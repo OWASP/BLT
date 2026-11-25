@@ -19,6 +19,8 @@ import json
 import subprocess
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).parent.parent
 JS_DIR = ROOT / 'public' / 'js'
 
@@ -159,36 +161,48 @@ def test_notes_js_exports_public_api():
         assert name in js, f'notes.js does not export: {name}'
 
 
-def test_notes_js_exports_text_helpers():
-    public_api = _read('notes.js').rsplit('return {', 1)[1]
-    for name in ['summarize', 'extractKeyPoints', 'extractActionItems', 'wordFrequency']:
-        assert name in public_api, f'notes.js does not export: {name}'
+def _eval_notes_js(expression: str):
+    """Evaluate a JS expression after loading notes.js under Node.js with a stub document."""
+    script = (f'globalThis.document = {{ addEventListener() {{}} }};\n{_read("notes.js")}\n'
+              f'process.stdout.write(JSON.stringify({expression}));')
+    result = subprocess.run(['node', '-e', script],
+                            capture_output=True,
+                            encoding='utf-8',
+                            timeout=30)
+    assert result.returncode == 0, f'notes.js failed under Node.js:\n{result.stderr}'
+    return json.loads(result.stdout)
 
 
 def _summarize(text: str) -> str:
-    """Run NotesApp.summarize() from notes.js under Node.js, with a stub document."""
-    script = (f'globalThis.document = {{ addEventListener() {{}} }};\n{_read("notes.js")}\n'
-              f'process.stdout.write(NotesApp.summarize({json.dumps(text)}));')
-    result = subprocess.run(['node', '-e', script],
-                            capture_output=True,
-                            check=True,
-                            encoding='utf-8',
-                            timeout=30)
-    return result.stdout
+    return _eval_notes_js(f'NotesApp.summarize({json.dumps(text)})')
 
 
-def test_notes_js_summarize_keeps_last_unpunctuated_sentence():
-    text = 'Meeting notes. We agreed to encrypt everything before launch'
-    assert _summarize(text) == f'📝 Summary:\n{text}'
+@pytest.mark.parametrize('name',
+                         ['summarize', 'extractKeyPoints', 'extractActionItems', 'wordFrequency'])
+def test_notes_js_exports_text_helpers(name):
+    assert _eval_notes_js(f'typeof NotesApp.{name}') == 'function'
 
 
-def test_notes_js_summarize_drops_trailing_whitespace():
-    assert _summarize('One. Two!  \n') == '📝 Summary:\nOne. Two!'
+@pytest.mark.parametrize('text,expected', [
+    ('Meeting notes. We agreed to encrypt everything before launch',
+     'Meeting notes. We agreed to encrypt everything before launch'),
+    ('First one. Second one. Third one', 'First one. Second one. Third one'),
+    ('Just one line', 'Just one line'),
+    ('One. Two.', 'One. Two.'),
+    ('One. Two!  \n', 'One. Two!'),
+    ('.5 percent growth expected', '.5 percent growth expected'),
+])
+def test_notes_js_summarize_keeps_every_sentence(text, expected):
+    assert _summarize(text) == f'📝 Summary:\n{expected}'
 
 
-def test_notes_js_summarize_keeps_leading_punctuation():
-    text = '.5 percent growth expected'
-    assert _summarize(text) == f'📝 Summary:\n{text}'
+def test_notes_js_summarize_whitespace_only_input():
+    assert _summarize('  \n') == '(no content to summarize)'
+
+
+def test_notes_js_summarize_splits_dots_inside_tokens():
+    """Known limit: a dot inside a token ends a sentence. Change this on purpose."""
+    assert 'v1. 2. 3 before launch' in _summarize('Update to v1.2.3 before launch')
 
 
 def test_notes_js_uses_crypto_save_encrypted():
