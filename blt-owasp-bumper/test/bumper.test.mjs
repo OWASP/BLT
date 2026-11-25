@@ -74,7 +74,7 @@ test("sorting and the shareable query string", () => {
 });
 
 test("the generator writes compact records the page reads", () => {
-  const here = new URL("..", import.meta.url).pathname;
+  const here = new URL("..", import.meta.url);
   const out = execFileSync("python3", ["-c", `
 import json, sys; sys.path.insert(0, '.'); import generate_repo_list as g
 d = g.build_data([{"name": "www-chapter-x", "html_url": "https://github.com/OWASP/www-chapter-x", "archived": False,
@@ -163,7 +163,7 @@ test("last bump: reminder status, replies, closed reminders and your own bumps",
 });
 
 test("the GraphQL path maps a repository node to the same record", () => {
-  const here = new URL("..", import.meta.url).pathname;
+  const here = new URL("..", import.meta.url);
   const out = execFileSync("python3", ["-c", `
 import json, sys; sys.path.insert(0, '.'); import generate_repo_list as g
 node = {"name": "www-project-x", "url": "https://github.com/OWASP/www-project-x", "stargazerCount": 12, "forkCount": 3,
@@ -189,7 +189,7 @@ print(json.dumps(g.repo_record(g._rest_shape(node))))`], { cwd: here, encoding: 
 });
 
 test("project mapping: homepage links a code repo to its owasp.org project page; topic opts out", () => {
-  const here = new URL("..", import.meta.url).pathname;
+  const here = new URL("..", import.meta.url);
   const out = execFileSync("python3", ["-c", `
 import json, sys; sys.path.insert(0, '.'); import generate_repo_list as g
 rows = [

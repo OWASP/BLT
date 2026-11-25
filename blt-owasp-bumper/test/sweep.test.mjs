@@ -96,7 +96,7 @@ test("filtering, sorting, the shareable view and the exports", () => {
 });
 
 test("generate_sweep.py joins Bumper's repositories with the Matrix's projects and pull requests", () => {
-  const here = new URL("..", import.meta.url).pathname;
+  const here = new URL("..", import.meta.url);
   const out = execFileSync("python3", ["-c", `
 import json, sys; sys.path.insert(0, '.'); import generate_sweep as g
 from datetime import datetime, timezone
@@ -120,7 +120,7 @@ print(json.dumps(g.build(projects, repos, prs, datetime(2026, 11, 7, tzinfo=time
 });
 
 test("generate_repo_list.py links repositories to owasp.org projects and spots template pages", () => {
-  const here = new URL("..", import.meta.url).pathname;
+  const here = new URL("..", import.meta.url);
   const out = execFileSync("python3", ["-c", `
 import json, sys; sys.path.insert(0, '.'); import generate_repo_list as g
 links = g.project_links([{"slug": "x", "title": "OWASP X", "level": "lab", "url": "https://owasp.org/projects/x", "repo_name": "OWASP/X-Tool", "www_repo": "OWASP/www-project-x"},
