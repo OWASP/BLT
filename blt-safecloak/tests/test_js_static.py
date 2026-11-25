@@ -3,7 +3,7 @@ Static analysis tests for the JavaScript modules in public/js/.
 
 These tests read the source files directly and assert that the expected
 function definitions, exports, and constants are present, without requiring
-a browser or Node.js runtime.
+a browser. The summarize() tests also run notes.js under Node.js.
 
 Coverage:
   - crypto.js   – all public API members are exported
@@ -15,6 +15,8 @@ Coverage:
   - video-lobby.js   – key functions and constants present
 """
 
+import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
@@ -155,6 +157,38 @@ def test_notes_js_exports_public_api():
     js = _read('notes.js')
     for name in ['init', 'createNote', 'deleteNote', 'exportNote', 'exportAllNotes']:
         assert name in js, f'notes.js does not export: {name}'
+
+
+def test_notes_js_exports_text_helpers():
+    public_api = _read('notes.js').rsplit('return {', 1)[1]
+    for name in ['summarize', 'extractKeyPoints', 'extractActionItems', 'wordFrequency']:
+        assert name in public_api, f'notes.js does not export: {name}'
+
+
+def _summarize(text: str) -> str:
+    """Run NotesApp.summarize() from notes.js under Node.js, with a stub document."""
+    script = (f'globalThis.document = {{ addEventListener() {{}} }};\n{_read("notes.js")}\n'
+              f'process.stdout.write(NotesApp.summarize({json.dumps(text)}));')
+    result = subprocess.run(['node', '-e', script],
+                            capture_output=True,
+                            check=True,
+                            encoding='utf-8',
+                            timeout=30)
+    return result.stdout
+
+
+def test_notes_js_summarize_keeps_last_unpunctuated_sentence():
+    text = 'Meeting notes. We agreed to encrypt everything before launch'
+    assert _summarize(text) == f'📝 Summary:\n{text}'
+
+
+def test_notes_js_summarize_drops_trailing_whitespace():
+    assert _summarize('One. Two!  \n') == '📝 Summary:\nOne. Two!'
+
+
+def test_notes_js_summarize_keeps_leading_punctuation():
+    text = '.5 percent growth expected'
+    assert _summarize(text) == f'📝 Summary:\n{text}'
 
 
 def test_notes_js_uses_crypto_save_encrypted():
