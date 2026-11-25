@@ -45,6 +45,17 @@
             "sig": "2wkfEnBVb7VeEyOE-BDxkA4_WyA5ubdZgxYl5mjOkQ8T_Zj4Sd6tAk35MDJWNm80EcMvi6WA3CRNTAHYw4B9Ag",
             "ts": 1795607046259,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Raised PR for the issue https://git.owaspblt.org/BLT/pull/170",
+            "id": "comment-web-1795627255722",
+            "sig": "RZOc_HmyXiFD4RkGljd3nqPrk4SiS3ESdKfH8F15toI_4iNL64-A9hsVSm2pgXPRgAe4y3b2_J1K3-RGdykGBg",
+            "ts": 1795627255722,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -61,6 +72,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-safecloak: stop Notes \"Summarize\" from dropping the last unpunctuated sentence",
-    "updatedAt": 1795607046259,
+    "updatedAt": 1795627255722,
     "votes": 0
 }
