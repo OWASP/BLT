@@ -30,6 +30,17 @@
             "sig": "m2Xt_BDpr_AVREcSECnmaeNSczFkUUxpn1SlwZvxrHsrbo1D9ZjYm1KEr_hHxxZUVBDim_tl9uTN-WdFAls0Cg",
             "ts": 1794684820773,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "s3hhVb22t037OCG2vjJx291ljjPDh7-mX6PliP4yDAI",
+            "authorName": "himaneeesh",
+            "authorVerified": true,
+            "body": "If that is the case I can shut down the issue- needs confirmation from maintainers",
+            "id": "comment-web-1795597905497",
+            "sig": "sbMuBgjYG69lJxP65P7rfYIE9IMm3RBsxTinyTuHHa9Av-VfUmd5SDyOomJcUrnyYOu9QA2kCmTspEMxLtEPAw",
+            "ts": 1795597905497,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "Approval percentage shows 100% before all requested reviewers approve",
-    "updatedAt": 1794684820773,
+    "updatedAt": 1795597905497,
     "votes": 0
 }
