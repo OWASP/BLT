@@ -3,11 +3,11 @@ Static analysis tests for the JavaScript modules in public/js/.
 
 These tests read the source files directly and assert that the expected
 function definitions, exports, and constants are present, without requiring
-a browser. The summarize() tests also run notes.js under Node.js.
+a browser. Some notes.js tests also run the file under Node.js.
 
 Coverage:
   - crypto.js   – all public API members are exported
-  - notes.js    – internal AI functions defined, public API exported
+  - notes.js    – AI functions defined, public API exported
   - consent.js  – record/verify/export functions defined, public API exported
   - ui.js       – global utility functions defined
   - theme.js    – ThemeManager API exported
@@ -16,6 +16,7 @@ Coverage:
 """
 
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -163,6 +164,8 @@ def test_notes_js_exports_public_api():
 
 def _eval_notes_js(expression: str):
     """Evaluate a JS expression after loading notes.js under Node.js with a stub document."""
+    if shutil.which('node') is None:
+        pytest.skip('node not installed')
     script = (f'globalThis.document = {{ addEventListener() {{}} }};\n{_read("notes.js")}\n'
               f'process.stdout.write(JSON.stringify({expression}));')
     result = subprocess.run(['node', '-e', script],
