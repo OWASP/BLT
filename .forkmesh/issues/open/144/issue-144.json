@@ -63,6 +63,17 @@
             "sig": "SJmKXt2Dnq8JvzQFBlJ8Ixm7eO8CdTxlgmpgslJA9v_LvkArvsGCSzimkrXJMlcmQ9Mc_ps8N1IvTZApffczAQ",
             "ts": 1795212139183,
             "type": "vote"
+        },
+        {
+            "attachments": [],
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Raised PR for the issue https://git.owaspblt.org/BLT/pull/153",
+            "id": "comment-web-1795627333653",
+            "sig": "W0RVOg377x6j0LK8gOkFTwmtEzTOFrUwTwIQ3OQ63yalrPb2TukHGAhAEE7as2JfdHfq86RHX06eacWj5-KWCQ",
+            "ts": 1795627333653,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -79,6 +90,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-metadata: pin Chart.js on charts.html instead of loading the latest from jsDelivr",
-    "updatedAt": 1795212139183,
+    "updatedAt": 1795627333653,
     "votes": 2
 }
