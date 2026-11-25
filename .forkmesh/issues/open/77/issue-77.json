@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "aaudhkumar"
-    ],
+    "assignees": [],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -56,6 +54,17 @@
             "sig": "RZOc_HmyXiFD4RkGljd3nqPrk4SiS3ESdKfH8F15toI_4iNL64-A9hsVSm2pgXPRgAe4y3b2_J1K3-RGdykGBg",
             "ts": 1795627255722,
             "type": "comment"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1795627260800-jtf80v",
+            "sig": "NpAwJALOr59Vu1_kMC7oG-oiYstISniyPJoOCqQvGJdnnBC1zEErhWzRQGc7MORXQoO9MW906dGDK13j94R5Dg",
+            "ts": 1795627260800,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -72,6 +81,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-safecloak: stop Notes \"Summarize\" from dropping the last unpunctuated sentence",
-    "updatedAt": 1795627255722,
+    "updatedAt": 1795627260800,
     "votes": 0
 }
