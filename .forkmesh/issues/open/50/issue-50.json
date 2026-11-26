@@ -56,6 +56,17 @@
             "sig": "yC4j0VNXK0PnE3XuLlOWFTYJlqxr5O2dDfRiZJJI4vsc75Z39bf8bfhPqDs1O1uTxsIg6CU52uKxzDyFGw-1Dg",
             "ts": 1795700166096,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@cherrybowcharm you're assigned to this issue. Please open a pull request for it within 24 hours. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:b8bae7cd784af96894cc --\u003e",
+            "id": "actions-1795700166390-6mSowsUl",
+            "sig": "LuHApVuJ8QToFqqv-MGEi1VN6PlRciSdVJsP3k77BO_8Dwvb_yLYwoPLaCA22292yvfrKT-EyhuYLEn3YHjSCg",
+            "ts": 1795700166390,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -72,6 +83,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-pool: run test_checks_api.py and test_check_orchestrator.py in CI",
-    "updatedAt": 1795700166096,
+    "updatedAt": 1795700166390,
     "votes": 0
 }
