@@ -32,6 +32,17 @@
             "sig": "hdo67oGmQiiKwH3Tok96lTYa-MP6cIzbPyRJeSam3ehVOrNZrYzgoXh6kLhPX6_NvR0xyQxzCTL4uiu_tNjiCg",
             "ts": 1792547524380,
             "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "body": "pr #180 pulled",
+            "id": "comment-web-1795725973097",
+            "sig": "O2xV29x-w99GT8f5MfjtioMeG6zqKIqKYiEjVNMTBSqPzP7ttK7BOojtB3KFoOEwBDz6VIZeARvNBrMudggNAw",
+            "ts": 1795725973097,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -48,6 +59,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-wich: make the CLI exit non-zero on errors and add --min-score",
-    "updatedAt": 1792547524380,
+    "updatedAt": 1795725973097,
     "votes": 0
 }
