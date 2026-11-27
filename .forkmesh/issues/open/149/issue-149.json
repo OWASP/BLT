@@ -31,6 +31,17 @@
             "sig": "n5pNLtW57t6sgCo4hBmCXp-Y7NB2-9oy4BNDe_KnSc5T6u6E-1CiA8V95rEJqSyyEYeQX20ze1f_V-WO-vVrBQ",
             "ts": 1792547524350,
             "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "body": "pr pilled #189",
+            "id": "comment-web-1795811683201",
+            "sig": "KPg0RfkQuZvMnWNNJta01llYanrYy5hS1VWeoS6vJGpETz5F5PqwQSeLLSCpV7NTRg5BDch9iXM7cDCaOuisCw",
+            "ts": 1795811683201,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -46,6 +57,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-projects: upgrade jQuery and DataTables and use one version on all three pages",
-    "updatedAt": 1792547524350,
+    "updatedAt": 1795811683201,
     "votes": 0
 }
