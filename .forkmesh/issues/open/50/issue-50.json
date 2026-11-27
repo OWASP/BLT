@@ -67,6 +67,17 @@
             "sig": "LuHApVuJ8QToFqqv-MGEi1VN6PlRciSdVJsP3k77BO_8Dwvb_yLYwoPLaCA22292yvfrKT-EyhuYLEn3YHjSCg",
             "ts": 1795700166390,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "i have raised pr #176",
+            "id": "comment-web-1795772693987",
+            "sig": "oCOGfcxMKOSKLFM9CrNGkWTh4gTshkeSV_gwTLjJgufketFcJPZY3IT3bxeAJOlDwCTnBKlUAM0MpOnXaKcvCQ",
+            "ts": 1795772693987,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -83,6 +94,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-pool: run test_checks_api.py and test_check_orchestrator.py in CI",
-    "updatedAt": 1795700166390,
+    "updatedAt": 1795772693987,
     "votes": 0
 }
