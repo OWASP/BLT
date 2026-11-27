@@ -189,21 +189,30 @@ def funding_links_from_yaml(content):
             links.append(link)
     return links
 
-
 def parse_funding_file(funding_url):
     """(funding_details, funding_links): the raw values joined, as before, and the links."""
     response = http("GET", funding_url)
     if response is None or response.status_code != 200:
         return "", []
+
     try:
         content = yaml.safe_load(response.text)
-    except yaml.YAMLError:
+    except yaml.YAMLError as e:
+        print(f"Skipping invalid FUNDING.yml at {funding_url}: {e}")
         return "", []
+
+    if content is None:
+        print(f"Skipping empty FUNDING.yml at {funding_url}")
+        return "", []
+
     if not isinstance(content, dict):
+        print(f"Skipping non-mapping FUNDING.yml at {funding_url}")
         return "", []
+
     values = []
     for value in content.values():
         values.extend(value if isinstance(value, list) else [value])
+
     details = ", ".join(str(v) for v in values if v is not None)
     return details, funding_links_from_yaml(content)
 

@@ -1,3 +1,4 @@
+
 """Regression tests: the funding page escapes project names and FUNDING.yml values (controlled by
 third-party repo owners) and only links http(s) URLs."""
 
@@ -6,6 +7,7 @@ import sys
 import types
 import unittest
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 SCRIPT = Path(__file__).resolve().parents[1] / ".github/scripts/funding/owasp_funding_yml_scraper.py"
 
@@ -130,6 +132,48 @@ class Tomato1000Test(unittest.TestCase):
         user = {"login": "a", "hasSponsorsListing": True, "sponsors": {"totalCount": 0},
                 "repositories": {"nodes": [{"name": "r", "url": "https://github.com/a/r", "stargazerCount": 7}, None]}}
         self.assertEqual(scraper.profile_from_graphql(user)["repos"], [{"name": "r", "url": "https://github.com/a/r", "stars": 7}])
+
+
+class ParseFundingFileTest(unittest.TestCase):
+    @patch("builtins.print")
+    @patch.object(scraper, "http")
+    def test_empty_funding_file_is_skipped(self, mock_http, mock_print):
+        mock_http.return_value = Mock(status_code=200, text="")
+
+        details, links = scraper.parse_funding_file("https://example.com/FUNDING.yml")
+
+        self.assertEqual(details, "")
+        self.assertEqual(links, [])
+        self.assertTrue(mock_print.called)
+        self.assertIn("Skipping", mock_print.call_args.args[0])
+
+    @patch("builtins.print")
+    @patch.object(scraper, "http")
+    def test_invalid_yaml_is_skipped(self, mock_http, mock_print):
+        mock_http.return_value = Mock(
+            status_code=200,
+            text="github: [unterminated"
+        )
+
+        details, links = scraper.parse_funding_file("https://example.com/FUNDING.yml")
+
+        self.assertEqual(details, "")
+        self.assertEqual(links, [])
+        self.assertTrue(mock_print.called)
+        self.assertIn("Skipping", mock_print.call_args.args[0])
+
+    @patch.object(scraper, "http")
+    def test_valid_yaml_is_parsed(self, mock_http):
+        mock_http.return_value = Mock(
+            status_code=200,
+            text="github: octocat"
+        )
+
+        details, links = scraper.parse_funding_file("https://example.com/FUNDING.yml")
+
+        self.assertEqual(details, "octocat")
+        self.assertEqual(len(links), 1)
+        self.assertEqual(links[0]["handle"], "octocat")
 
 
 class RateLimitTest(unittest.TestCase):
