@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "TDK9m5XiMx0dPC8h8n_r2NzZ6f5CyL9Og-iE9HhBdGc",
+    "authorName": "atul192",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1795765777727,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "TDK9m5XiMx0dPC8h8n_r2NzZ6f5CyL9Og-iE9HhBdGc",
+            "authorName": "atul192",
+            "authorVerified": true,
+            "body": "scripts/deploy/projects.tsv:24 runs `npm ci \u0026\u0026 npm run build` for blt-ketchup, but the project has no package-lock.json, so npm ci cannot run there. the other projects with an npm ci prebuild (blt-blog, blt-jobs, blt-toasty frontend) all have a lock file committed, blt-ketchup is the only one missing it.\n\nscripts/ci/test.sh already falls back to npm install when there is no lock file, the deploy script does not.\n\ntwo ways to fix:\n1. commit a package-lock.json for blt-ketchup (keeps npm ci and reproducible deploys)\n2. or change the prebuild to npm install like test.sh does\n\nhappy to open a pr for whichever the maintainers prefer. spotted by @kaifblt in #146.",
+            "id": "open-web-1795765777727",
+            "sig": "hBSluVYVHlxhevYJ7uhce0dEF_rdSlFfdi4rNjfEJKGlABrFsJLKKU-6Osw7eySK0wIY9uEO9JRNwbz2V-juCg",
+            "title": "blt-ketchup: add a package-lock.json so the deploy prebuild (npm ci) can run",
+            "ts": 1795765777727,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 257,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-ketchup: add a package-lock.json so the deploy prebuild (npm ci) can run",
+    "updatedAt": 1795765777727,
+    "votes": 0
+}
