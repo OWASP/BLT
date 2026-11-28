@@ -30,6 +30,17 @@
             "sig": "eNmD0S3TIxLSm38-98IgH0SMbwIYa2qMavA-Z0dV5DqwhraJzS2FCqB1wLUVVkoHZ6Fkrttc5xxUhV9vQ5ORBQ",
             "ts": 1795882236616,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@arnavghai19 you can't be assigned to this issue because you are already assigned to #245. Please open a pull request for it, or comment `/unassign` there, before taking another issue. \u003c!-- blt-assign-refused:arnavghai19 --\u003e \u003c!-- blt-assign:450bebd4bcb8c1a49c47 --\u003e",
+            "id": "actions-1795882257489-K6bxM4Oz",
+            "sig": "tVB2B_rZ_1sgmsMzSskN29t9dwZev5N96Ry6U3ZBFvIbVGSQTuiRIqasfg7K-XAgYOiXyoe9DlcLWHqhjuFMAg",
+            "ts": 1795882257489,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-legacy: queue access-denial redirects use an invalid URL name",
-    "updatedAt": 1795882236616,
+    "updatedAt": 1795882257489,
     "votes": 0
 }
