@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "VJAr5lCdBD4mHhE9xI32zT-lIIkXDt6C3dZdu7JLqZ0",
+    "authorName": "arnavghai19",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1795881354945,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "VJAr5lCdBD4mHhE9xI32zT-lIIkXDt6C3dZdu7JLqZ0",
+            "authorName": "arnavghai19",
+            "authorVerified": true,
+            "body": "### Description\n\nThe queue view in `blt-legacy/website/views/queue.py` uses `redirect(\"index\")` when an unauthenticated or unauthorized user attempts to access the queue.\n\nThe URL name `index` is not registered for the homepage. The correct URL name is `home`.\n\n### Expected behavior\n\nUnauthenticated and unauthorized users should receive an error message and be redirected to the homepage without encountering a URL resolution error.\n\n### Actual behavior\n\nThe queue view attempts to reverse the nonexistent URL name `index`, which can raise `NoReverseMatch` instead of completing the intended redirect.\n\n### Proposed fix\n\nReplace the invalid `redirect(\"index\")` calls in the queue view with `redirect(\"home\")` and add regression tests covering both denial paths.\n\n### Scope\n\nThis report concerns the redirect behavior only. Queue authorization is being reported through the private security channel.",
+            "id": "open-web-1795881354945",
+            "sig": "Xj-5Jr8sbnbr2N8U10rwAfAEf3BE1tsy8cd0Z-KxaSDdDhL-OkTrs3GQMjq_ku2bL4VkNL1xQYj2pwZIwpBCAw",
+            "title": "blt-legacy: queue access-denial redirects use an invalid URL name",
+            "ts": 1795881354945,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 258,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-legacy: queue access-denial redirects use an invalid URL name",
+    "updatedAt": 1795881354945,
+    "votes": 0
+}
