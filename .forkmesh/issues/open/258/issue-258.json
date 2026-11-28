@@ -19,6 +19,17 @@
             "title": "blt-legacy: queue access-denial redirects use an invalid URL name",
             "ts": 1795881354945,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "VJAr5lCdBD4mHhE9xI32zT-lIIkXDt6C3dZdu7JLqZ0",
+            "authorName": "arnavghai19",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1795882236616",
+            "sig": "eNmD0S3TIxLSm38-98IgH0SMbwIYa2qMavA-Z0dV5DqwhraJzS2FCqB1wLUVVkoHZ6Fkrttc5xxUhV9vQ5ORBQ",
+            "ts": 1795882236616,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-legacy: queue access-denial redirects use an invalid URL name",
-    "updatedAt": 1795881354945,
+    "updatedAt": 1795882236616,
     "votes": 0
 }
