@@ -45,6 +45,17 @@
             "sig": "XCGF-_o6J7t_qMhTuSZwQij3QJ49fkGni-naPexb9TACNamxhxbG9sCX0N0yC6f7IvbFRVXAqORfXUmF00jGBg",
             "ts": 1795868484590,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "body": "pr pulled #190",
+            "id": "comment-web-1795873354976",
+            "sig": "rMyqbKe512nW19elW8YwWWo_t-E3XSSKZFwe22HfQIPqpSa3eL47v4iDj9fsdnw_KLBxxZIjssbDKMiF_QJhAg",
+            "ts": 1795873354976,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -61,6 +72,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ossh: point the Community page's \"Create profile\" button at git.owaspblt.org",
-    "updatedAt": 1795868484590,
+    "updatedAt": 1795873354976,
     "votes": 0
 }
