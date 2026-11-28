@@ -65,6 +65,17 @@
             "sig": "t96ot5GUOxv_B_SsmAeTu0wQuoqYcuUeM4UOXsL04AuIEYqmrw0YmdbuNQShTui-pQzzYAulSpeq5gFCFZioDA",
             "ts": 1795882307059,
             "type": "claim"
+        },
+        {
+            "assignee": "arnavghai19",
+            "author": "VJAr5lCdBD4mHhE9xI32zT-lIIkXDt6C3dZdu7JLqZ0",
+            "authorName": "arnavghai19",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795882307384-6pkqji",
+            "sig": "_Zbe155Fn3BUJg8e-pHd1XBXEidACDRmmw-KxisugJ1028TuBLFg1EfXEntr0VlQKgUV_GHw4EVP3VhgX9QZCA",
+            "ts": 1795882307384,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -76,6 +87,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-legacy: queue access-denial redirects use an invalid URL name",
-    "updatedAt": 1795882307059,
+    "updatedAt": 1795882307384,
     "votes": 0
 }
