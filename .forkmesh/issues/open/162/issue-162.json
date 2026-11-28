@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "preetam"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -32,6 +34,17 @@
             "sig": "HPavcFRjYgkTLFicYsGMK-3wKU--s8NysQ_t51Mc4rouxdzPPRuOEkG-god0ef0HRtEpgzImdgMtfYZ01YNFDw",
             "ts": 1792547524480,
             "type": "labels"
+        },
+        {
+            "assignee": "preetam",
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795868484590-54iday",
+            "sig": "XCGF-_o6J7t_qMhTuSZwQij3QJ49fkGni-naPexb9TACNamxhxbG9sCX0N0yC6f7IvbFRVXAqORfXUmF00jGBg",
+            "ts": 1795868484590,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -48,6 +61,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ossh: point the Community page's \"Create profile\" button at git.owaspblt.org",
-    "updatedAt": 1792547524480,
+    "updatedAt": 1795868484590,
     "votes": 0
 }
