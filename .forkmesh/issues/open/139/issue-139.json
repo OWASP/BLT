@@ -67,6 +67,17 @@
             "sig": "JhZIB8B_qu3byi2Sd6CEkxwjziA-QLOBUXfhCVTC1aoDgdGoPet37OgLM8Z5j2r0-zv1Decdo0lNOYCXxpROBg",
             "ts": 1795944845692,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@himanshu-pandey you are already assigned to this issue. \u003c!-- blt-assign-refused:himanshu-pandey --\u003e \u003c!-- blt-assign:66ac884702085297d5b0 --\u003e",
+            "id": "actions-1795944850654-ckdC-xK1",
+            "sig": "noR1Bu9qyVVaihGyRlJWmaBEny2W7deuEke5NuFe0P8r1kpR4dzfznmj7RDoUTWC9VlYGQ4eZBV-zkV97-qbAg",
+            "ts": 1795944850654,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -83,6 +94,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-bumper: parse quoted values and YAML-list tags in index.md front matter",
-    "updatedAt": 1795944845692,
+    "updatedAt": 1795944850654,
     "votes": 0
 }
