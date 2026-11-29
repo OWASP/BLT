@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "arnavghai19"
+    ],
     "author": "VJAr5lCdBD4mHhE9xI32zT-lIIkXDt6C3dZdu7JLqZ0",
     "authorName": "arnavghai19",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-legacy: prevent submitters from setting BACON approval status and amount",
             "ts": 1795954316581,
             "type": "open"
+        },
+        {
+            "assignee": "arnavghai19",
+            "author": "VJAr5lCdBD4mHhE9xI32zT-lIIkXDt6C3dZdu7JLqZ0",
+            "authorName": "arnavghai19",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795954348426-1cd4dr",
+            "sig": "I0vcQFVqLp3JWF8Yug_zlhR8Mye2YlU_UlNV23HKYHcuYwI76I52TrFtVbO-1qB4ebvB234RmHtgt6yA-VkRCg",
+            "ts": 1795954348426,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-legacy: prevent submitters from setting BACON approval status and amount",
-    "updatedAt": 1795954316581,
+    "updatedAt": 1795954348426,
     "votes": 0
 }
