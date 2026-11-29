@@ -45,6 +45,17 @@
             "sig": "xhs4MgJlbuD8tWf14O-V-MAp_gtZHDgZvPo0cTMS-M8Am2DSR9Xwoy103ZSuQqwr293dObnXc2rVTuDBUmQsDw",
             "ts": 1795944665653,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1795944832191",
+            "sig": "Tptd00UnPRHNZ-Om77cYCySgyx_QFHu5eNt30gweY0GUJqupGQzWaz7BUcYMBNxUyF6ZWRNLYMj3QgB2NTVqCw",
+            "ts": 1795944832191,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -61,6 +72,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-bumper: parse quoted values and YAML-list tags in index.md front matter",
-    "updatedAt": 1795944665653,
+    "updatedAt": 1795944832191,
     "votes": 0
 }
