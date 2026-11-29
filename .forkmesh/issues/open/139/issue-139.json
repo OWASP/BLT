@@ -56,6 +56,17 @@
             "sig": "Tptd00UnPRHNZ-Om77cYCySgyx_QFHu5eNt30gweY0GUJqupGQzWaz7BUcYMBNxUyF6ZWRNLYMj3QgB2NTVqCw",
             "ts": 1795944832191,
             "type": "comment"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795944845692-1sluzqq",
+            "sig": "JhZIB8B_qu3byi2Sd6CEkxwjziA-QLOBUXfhCVTC1aoDgdGoPet37OgLM8Z5j2r0-zv1Decdo0lNOYCXxpROBg",
+            "ts": 1795944845692,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -72,6 +83,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-bumper: parse quoted values and YAML-list tags in index.md front matter",
-    "updatedAt": 1795944832191,
+    "updatedAt": 1795944845692,
     "votes": 0
 }
