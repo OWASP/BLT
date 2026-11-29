@@ -42,6 +42,17 @@
             "sig": "AFcs4srq0FiBc3O3eB_w3PbBZhSRitno9iuikdGQ_ZCBg4R55_6YEzXCv0mA1XSw6OM4wjKRyE0KOTnuqM2hBw",
             "ts": 1795954612932,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@cherrybowcharm you can't be assigned to this issue because you are already assigned to #50. Please open a pull request for it, or comment `/unassign` there, before taking another issue. \u003c!-- blt-assign-refused:cherrybowcharm --\u003e \u003c!-- blt-assign:2217004a1a0e30b0c506 --\u003e",
+            "id": "actions-1795954634374-SfrqHvMt",
+            "sig": "geW1Nxb89VbVkXJIwdLlnF-jOY5BxZIaW_vaIQYLhJQpy0583N37BNnqukZh3P8EKeVRY6t28AWjF0MAgJBoDw",
+            "ts": 1795954634374,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -57,6 +68,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-extension: handle captureVisibleTab failures and missing content scripts in the popup",
-    "updatedAt": 1795954612932,
+    "updatedAt": 1795954634374,
     "votes": 0
 }
