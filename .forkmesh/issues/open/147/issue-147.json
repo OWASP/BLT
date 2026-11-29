@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "granger"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -32,6 +34,17 @@
             "sig": "1VahavEbaDOHO1Zt24H6HDWtxLqAmiHa-mUtcw-XDvFbKZGQW3_D9hw1Ig9gAMiwCfeXpGsvmU9-a487ulPpDg",
             "ts": 1792547524330,
             "type": "labels"
+        },
+        {
+            "assignee": "granger",
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795982930600-3z9zsd",
+            "sig": "ssrXLr33dJKMzI8ALCxXXIPyVVE2Kjw7kAXspHumv3_HST5jtICjO5ihEhr5UYOaicg6KhkmdlzbMMGiNBoPBA",
+            "ts": 1795982930600,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -48,6 +61,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-projects: fix getTextBrightness, which never parses the rgb() colours it gets",
-    "updatedAt": 1792547524330,
+    "updatedAt": 1795982930600,
     "votes": 0
 }
