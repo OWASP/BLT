@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -42,6 +44,17 @@
             "sig": "H9dazWJOW_B5HzFkPcOeoM1J_u3ZwFZSBTlm2z1uKwfhGk_2gkHEFb_ghZ_c3k0KiTlMUMnFOK0H8dtT9BEhBA",
             "ts": 1795945466995,
             "type": "comment"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795945476093-ukeoyn",
+            "sig": "WAfPvaaewEsgHqHA5LX1n4BJ44uBpxa6kB3teZNWxH1yaxzuXKu-8KerosQFAJpwxRNyVeYx1r6vFvty34SGBg",
+            "ts": 1795945476093,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -57,6 +70,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-design-contest: show video entries (.mp4) with \u003cvideo\u003e instead of a broken \u003cimg\u003e",
-    "updatedAt": 1795945466995,
+    "updatedAt": 1795945476093,
     "votes": 0
 }
