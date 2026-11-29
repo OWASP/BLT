@@ -54,6 +54,17 @@
             "sig": "V16KoxtvWVwyUaE9uHnlSdX2SC7Vzl67EFnb241SGewqw_5sBz5UYci3_ijv8m0_E1JO6a_FI99peKbRcZl-Aw",
             "ts": 1795777009474,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "i have raised pr #185",
+            "id": "comment-web-1795955492049",
+            "sig": "AtRxWYpV2yLuodq1EKzoIAbVotlpnbDxkpx4RPYLD6IT-iHfuY02ImEGg_5DDCGmyN09esHsu3aEy876cKzpAA",
+            "ts": 1795955492049,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -70,6 +81,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-tomato: add request timeouts and skip empty or invalid FUNDING.yml files",
-    "updatedAt": 1795777009474,
+    "updatedAt": 1795955492049,
     "votes": 0
 }
