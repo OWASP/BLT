@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "VJAr5lCdBD4mHhE9xI32zT-lIIkXDt6C3dZdu7JLqZ0",
+    "authorName": "arnavghai19",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1795954316581,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "VJAr5lCdBD4mHhE9xI32zT-lIIkXDt6C3dZdu7JLqZ0",
+            "authorName": "arnavghai19",
+            "authorVerified": true,
+            "body": "## Description\n\n`BaconSubmissionView.post` currently trusts the `status` and `bacon_amount` fields supplied in the submission request.\n\nAn authenticated user can submit a contribution with `status: \"accepted\"` and an arbitrary `bacon_amount`, and these values are stored directly when the submission is created.\n\nNew submissions should always start with a server-controlled status of `in_review` and a BACON amount of `0`. Approval decisions and reward amounts should only be assigned through the authorized review workflow.\n\n## Steps to Reproduce\n\n1. Authenticate as a regular user.\n2. Submit a valid BACON contribution request.\n3. Include `status: \"accepted\"` and `bacon_amount: 50` in the JSON body.\n4. Observe that the submission is created with the client-supplied status and amount.\n\n## Expected Behavior\n\n- New submissions always start with `status=\"in_review\"`.\n- New submissions always start with `bacon_amount=0`.\n- Client-supplied status and reward amount must not influence the created record.\n- Authorized reviewers retain the ability to approve or decline submissions and assign reward amounts.\n\n## Acceptance Criteria\n\n- Enforce server-controlled initial status and amount.\n- Add regression tests for malicious client-supplied values.\n- Preserve existing submission validation and notification behavior.",
+            "id": "open-web-1795954316581",
+            "sig": "hBPAdr_TCV68trj0OhOpkYfaMVOY056I1xfZP_q4V5ZHLesVcCXmLFVaMWQ1DPIPDFqHCm91KmOYlbaScO_KAA",
+            "title": "blt-legacy: prevent submitters from setting BACON approval status and amount",
+            "ts": 1795954316581,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 260,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-legacy: prevent submitters from setting BACON approval status and amount",
+    "updatedAt": 1795954316581,
+    "votes": 0
+}
