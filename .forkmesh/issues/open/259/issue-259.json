@@ -32,6 +32,17 @@
             "sig": "tfsZVmqVzISxm-GMlppgF91ezXsUonmOP5qBu117XXTqG4kidlB7izXipguakKcXfKnO4bzncg249YYK6-t_Ag",
             "ts": 1795926137601,
             "type": "claim"
+        },
+        {
+            "assignee": "arnavghai19",
+            "author": "VJAr5lCdBD4mHhE9xI32zT-lIIkXDt6C3dZdu7JLqZ0",
+            "authorName": "arnavghai19",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795954026159-1ni563p",
+            "sig": "04qpWe6AiQO1QpRshACvIlWMZYVwGB5XPR88a954L8mDt4lf1Ej_rb512oeBPECuAXd25IoKo51v1VBNnZ_JDw",
+            "ts": 1795954026159,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-legacy: organization referrals fail due to missing SAMPLE_INVITE_EMAIL_PATTERN import",
-    "updatedAt": 1795926137601,
+    "updatedAt": 1795954026159,
     "votes": 0
 }
