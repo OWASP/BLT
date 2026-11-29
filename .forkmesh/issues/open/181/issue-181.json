@@ -53,6 +53,17 @@
             "sig": "geW1Nxb89VbVkXJIwdLlnF-jOY5BxZIaW_vaIQYLhJQpy0583N37BNnqukZh3P8EKeVRY6t28AWjF0MAgJBoDw",
             "ts": 1795954634374,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "i have raised pr #199",
+            "id": "comment-web-1795962333374",
+            "sig": "_b4rIVTHy6aRVMsKQ-nKjeKtLjKVfxwV08BNH2xn0aVOUvtqmTsE1e-6nt-B1Y9siWzrpn14Jvl_M1e2wbsrCQ",
+            "ts": 1795962333374,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -68,6 +79,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-extension: handle captureVisibleTab failures and missing content scripts in the popup",
-    "updatedAt": 1795954634374,
+    "updatedAt": 1795962333374,
     "votes": 0
 }
