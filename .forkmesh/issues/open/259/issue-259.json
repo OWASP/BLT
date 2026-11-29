@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "VJAr5lCdBD4mHhE9xI32zT-lIIkXDt6C3dZdu7JLqZ0",
+    "authorName": "arnavghai19",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1795925788040,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "VJAr5lCdBD4mHhE9xI32zT-lIIkXDt6C3dZdu7JLqZ0",
+            "authorName": "arnavghai19",
+            "authorVerified": true,
+            "body": "## Bug\n\nIn `blt-legacy/website/views/company.py`, `RegisterOrganizationView.post` references `SAMPLE_INVITE_EMAIL_PATTERN` while processing organization referrals.\n\nThe constant is defined in `website/views/core.py`, but it is not imported into `company.py`.\n\nAs a result, processing an otherwise valid referral raises a `NameError`. The broad exception handler catches the error, allowing organization registration to succeed while referral processing fails.\n\nConsequences:\n- The referrer does not receive the expected 5 points.\n- The invite remains unused (`points_awarded=False`).\n- The invite is not linked to the newly created organization.\n- The registering user receives a referral failure message containing `NameError`.\n\n## Suggested fix\n\nImport `SAMPLE_INVITE_EMAIL_PATTERN` from `website.views.core` in `company.py`.\n\nAdd regression tests covering:\n- A valid referral awards exactly 5 points and marks the invite as used and linked to the organization.\n- Sample-email referrals are rejected.\n- Already-used and unknown referral codes do not award points.\n- Invites without a sender do not award points.\n\n**AI disclosure:** Drafted with assistance from Claude Code (Claude Opus 5.5).",
+            "id": "open-web-1795925788040",
+            "sig": "OPd8f-R4k9PBCSojI0Drm3eamlXqbh7_bBb1yExfm4wgOmlbz_uTigvpcStz23lXOYoJZwEZtWHoLnVho5ZHAg",
+            "title": "blt-legacy: organization referrals fail due to missing SAMPLE_INVITE_EMAIL_PATTERN import",
+            "ts": 1795925788040,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 259,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-legacy: organization referrals fail due to missing SAMPLE_INVITE_EMAIL_PATTERN import",
+    "updatedAt": 1795925788040,
+    "votes": 0
+}
