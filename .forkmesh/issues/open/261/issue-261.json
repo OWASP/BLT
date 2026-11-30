@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+    "authorName": "el-psy-congro",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796013174142,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "body": "## Description\nBoth `blt-action/forge/assign.mjs` and `blt-action/forge/stale.mjs` check whether they are being executed as the main module using:\n\n```js\nif (import.meta.url === `file://${process.argv[1]}`) forge.run(main);\n```\n\nOn Windows, `process.argv[1]` uses backslashes and lacks a leading `/` (e.g., `D:\\GSOC\\BLT\\blt-action\\forge\\assign.mjs`), so `` `file://${process.argv[1]}` `` evaluates to `file://D:\\GSOC\\BLT\\blt-action\\forge\\assign.mjs`, which never matches `import.meta.url` (`file:///D:/GSOC/BLT/blt-action/forge/assign.mjs`). As a result, invoking the script directly exits with code `0` without running `main()`.\n\n## Steps to Reproduce\n1. On Windows, run `node --test blt-action/forge/assign.test.mjs`.\n2. Observe the end-to-end tests that spawn `node blt-action/forge/assign.mjs` as a child process.\n3. See the assertion failures where `assign.mjs` exits with code `0` but performs no API calls or ledger updates.\n\n## Expected Behavior\nRunning `node blt-action/forge/assign.mjs` or `node blt-action/forge/stale.mjs` directly on any platform (Windows, macOS, Linux) should match `import.meta.url` and invoke `forge.run(main)`.\n\n## Actual Behavior / Error Logs\n```text\n# Subtest: workflow run through the job API: assigns there, pushes nothing, refuses an unverified author\nnot ok 20 - workflow run through the job API: assigns there, pushes nothing, refuses an unverified author\n  ---\n  location: 'blt-action\\\\forge\\\\assign.test.mjs:464:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n\n    + []\n    - [\n    -   '/api/actions/job/issues/27/comments'\n    - ]\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n```\n\n## Proposed Fix\nReplace `` `file://${process.argv[1]}` `` with `pathToFileURL(resolve(process.argv[1])).href` (guarded by `process.argv[1]`) using `node:url` and `node:path` in both `blt-action/forge/assign.mjs` and `blt-action/forge/stale.mjs`.",
+            "id": "open-web-1796013174142",
+            "sig": "QlI0LAGh56cPlwyuaScAtn3Oy4SL9ctkwC--HYZW7rj8Fi5DJyhtJLcAQz4XFcfIlmuAqRJLG0mbpswrzh2TBg",
+            "title": "ESM entrypoint guard in `blt-action/forge` scripts silently skips execution on Windows",
+            "ts": 1796013174142,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 261,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "ESM entrypoint guard in `blt-action/forge` scripts silently skips execution on Windows",
+    "updatedAt": 1796013174142,
+    "votes": 0
+}
