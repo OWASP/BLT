@@ -700,9 +700,23 @@ def generate_html(ideas, overlap_matrix):
       background: #ffffff;
     }}
     #ideas-table thead th {{
+      white-space: nowrap;
+    }}
+    #ideas-table thead th button {{
       cursor: pointer;
       user-select: none;
-      white-space: nowrap;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+    }}
+    #ideas-table thead th button:focus-visible {{
+      outline: 2px solid #dc2626;
+      outline-offset: 2px;
+      border-radius: 0.25rem;
     }}
     #ideas-table td {{
       padding: 0.75rem;
@@ -1021,14 +1035,14 @@ def generate_html(ideas, overlap_matrix):
             <table id="ideas-table" class="min-w-full divide-y divide-gray-200 text-sm">
               <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-600">
                 <tr>
-                  <th data-col="{COL_IDEA}" class="px-3 py-3 text-left font-bold">Idea</th>
-                  <th data-col="{COL_TITLE}" class="px-3 py-3 text-left font-bold">Title</th>
-                  <th data-col="{COL_ONELINER}" class="px-3 py-3 text-left font-bold">One-Liner</th>
-                  <th data-col="{COL_REPO}" class="px-3 py-3 text-left font-bold">BLT Repo</th>
-                  <th data-col="{COL_DISCUSSION}" class="px-3 py-3 text-left font-bold">Discussion</th>
-                  <th data-col="{COL_UPVOTES}" class="px-3 py-3 text-center font-bold">👍 Upvotes</th>
-                  <th data-col="{COL_OVERLAPS}" class="px-3 py-3 text-left font-bold">Overlapping Ideas</th>
-                  <th data-col="{COL_CONTRIBUTORS}" class="px-3 py-3 text-left font-bold">Interested Contributors</th>
+                  <th data-col="{COL_IDEA}" aria-sort="none" class="px-3 py-3 text-left font-bold"><button type="button">Idea</button></th>
+                  <th data-col="{COL_TITLE}" aria-sort="none" class="px-3 py-3 text-left font-bold"><button type="button">Title</button></th>
+                  <th data-col="{COL_ONELINER}" aria-sort="none" class="px-3 py-3 text-left font-bold"><button type="button">One-Liner</button></th>
+                  <th data-col="{COL_REPO}" aria-sort="none" class="px-3 py-3 text-left font-bold"><button type="button">BLT Repo</button></th>
+                  <th data-col="{COL_DISCUSSION}" aria-sort="none" class="px-3 py-3 text-left font-bold"><button type="button">Discussion</button></th>
+                  <th data-col="{COL_UPVOTES}" aria-sort="none" class="px-3 py-3 text-center font-bold"><button type="button">👍 Upvotes</button></th>
+                  <th data-col="{COL_OVERLAPS}" aria-sort="none" class="px-3 py-3 text-left font-bold"><button type="button">Overlapping Ideas</button></th>
+                  <th data-col="{COL_CONTRIBUTORS}" aria-sort="none" class="px-3 py-3 text-left font-bold"><button type="button">Interested Contributors</button></th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-100 bg-white text-gray-700">
@@ -1036,6 +1050,7 @@ def generate_html(ideas, overlap_matrix):
               </tbody>
             </table>
           </div>
+          <p id="no-results" class="py-6 text-center text-sm text-gray-500" aria-live="polite" hidden>No matching ideas found.</p>
         </section>
 
         <section id="overlap-matrix" class="rounded-2xl border border-neutral-border bg-white p-5 shadow-sm sm:p-6">
@@ -1091,14 +1106,20 @@ def generate_html(ideas, overlap_matrix):
       const rows = Array.from(tbody.rows);
       rows.sort((a, b) => getVal(a, col) < getVal(b, col) ? -sortDir : sortDir);
       rows.forEach(r => tbody.appendChild(r));
-      table.tHead.querySelectorAll('th[data-col]').forEach((th, i) => {{
+      table.tHead.querySelectorAll('th[data-col]').forEach((th) => {{
+        const thCol = parseInt(th.dataset.col, 10);
         th.classList.remove('sorted-asc', 'sorted-desc');
-        if (i === col) th.classList.add(sortDir === 1 ? 'sorted-asc' : 'sorted-desc');
+        if (thCol === col) {{
+          th.classList.add(sortDir === 1 ? 'sorted-asc' : 'sorted-desc');
+          th.setAttribute('aria-sort', sortDir === 1 ? 'ascending' : 'descending');
+        }} else {{
+          th.setAttribute('aria-sort', 'none');
+        }}
       }});
     }}
 
-    document.querySelectorAll('thead th[data-col]').forEach(th => {{
-      th.addEventListener('click', () => sortTable(parseInt(th.dataset.col)));
+    document.querySelectorAll('thead th[data-col] button').forEach(btn => {{
+      btn.addEventListener('click', () => sortTable(parseInt(btn.closest('th').dataset.col, 10)));
     }});
     // Default: sort by upvotes (col {COL_UPVOTES}) descending
     sortCol = {COL_UPVOTES}; sortDir = -1;
@@ -1107,6 +1128,7 @@ def generate_html(ideas, overlap_matrix):
     // ── Search / filter ──────────────────────────────────────────────────
     const searchInput = document.getElementById('search');
     const repoFilter = document.getElementById('filter-repo');
+    const noResults = document.getElementById('no-results');
 
     // Populate repo dropdown
     const repos = [...new Set(
@@ -1129,6 +1151,7 @@ def generate_html(ideas, overlap_matrix):
         row.style.display = show ? '' : 'none';
         if (show) visible++;
       }});
+      if (noResults) noResults.hidden = visible > 0;
     }}
 
     searchInput.addEventListener('input', applyFilter);
