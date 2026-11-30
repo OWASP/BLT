@@ -197,8 +197,9 @@ def parse_funding_file(funding_url):
 
     try:
         content = yaml.safe_load(response.text)
-    except yaml.YAMLError as e:
-        print(f"Skipping invalid FUNDING.yml at {funding_url}: {e}")
+    except (yaml.YAMLError, ValueError, RecursionError) as e:
+        error = " ".join(str(e).split())
+        print(f"Skipping invalid FUNDING.yml at {funding_url}: {error}")
         return "", []
 
     if content is None:
