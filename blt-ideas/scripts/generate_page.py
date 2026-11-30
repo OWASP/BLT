@@ -12,9 +12,11 @@ from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
-REPO_OWNER = "OWASP-BLT"
+REPO_OWNER = "OWASP-BLT"  # GitHub org, still used for the API calls below
 REPO_NAME = "BLT-Ideas"
-REPO_URL = f"https://github.com/{REPO_OWNER}/{REPO_NAME}"
+FORGE_URL = "https://git.owaspblt.org/BLT"
+REPO_URL = f"{FORGE_URL}/{REPO_NAME}"  # the forge redirects this to the blt-ideas/ folder
+IDEAS_BLOB_URL = f"{FORGE_URL}/blob/blt-ideas"
 ORG = "OWASP-BLT"
 
 # Maximum number of contributors to display per idea row before truncating
@@ -30,39 +32,39 @@ COL_UPVOTES = 5
 COL_OVERLAPS = 6
 COL_CONTRIBUTORS = 7
 
-# Known BLT org repos for each idea (matched against OWASP-BLT GitHub org)
+# BLT project for each idea, by repo name; FORGE_URL/<name> opens its monorepo folder
 IDEA_REPO_MAP = {
-    "A": "OWASP-BLT/BLT-CVE",          # CVE Detection & Validation Pipeline
-    "B": "OWASP-BLT/BLT-Rewards",       # Security Contribution Gamification & BACON
-    "C": "OWASP-BLT/BLT-University",    # Security Labs & Community Intelligence
-    "D": "OWASP-BLT/BLT",               # Knowledge Sharing & Community Impact
-    "E": "OWASP-BLT/BLT",               # Fallback for un-suffixed Idea E references
-    "E.1": "OWASP-BLT/BLT-Preflight",  # AI-Assisted Security Remediation Triage
-    "E.2": "OWASP-BLT/BLT-Leaf",       # PR Risk Intelligence & Readiness Dashboard
-    "F": "OWASP-BLT/BLT-Hackathons",   # Contributor Quality Leaderboards
-    "G": "OWASP-BLT/BLT-NetGuardian",  # Zero-Trust Encrypted Web Scanner
-    "H": "OWASP-BLT/BLT-Sizzle",       # Sizzle-First Contributor Growth
-    "I": "OWASP-BLT/BLT-docs",         # First-Time Contributor Experience
-    "J": "OWASP-BLT/BLT-CVE",          # Cybersecurity Intelligence Dashboard
-    "K": "OWASP-BLT/BLT-Next",         # BLT Migration to Next.js/Cloudflare
-    "L": "OWASP-BLT/BLT-Rewards",      # Automated Bounty & Reward Pipeline
-    "L2": "OWASP-BLT/BLT-Preflight",   # Pre-Contribution Security Intent & Guidance
-    "M": "OWASP-BLT/BLT-CVE",          # CVE Remediation Pipeline
-    "M-S": "OWASP-BLT/BLT",            # Security Knowledge Mining & Pattern Intelligence
-    "N": "OWASP-BLT/BLT",              # RAG AI Agent for Onboarding
-    "O": "OWASP-BLT/BLT-Extension",    # BLT Browser Extension
-    "P": "OWASP-BLT/BLT-API",          # API v2 — Django Ninja Migration
-    "Q": "OWASP-BLT/BLT-Toasty",       # Toasty AI Triage Assistant
-    "R": "OWASP-BLT/BLT-Flutter",      # BLT Flutter Mobile App
-    "RS": "OWASP-BLT/BLT",             # Report Signal Intelligence & Pre-Triage
-    "S": "OWASP-BLT/BLT-CVE",          # BLT-CVE Explorer
-    "T": "OWASP-BLT/BLT-NetGuardian",  # BLT Target Registry
-    "U": "OWASP-BLT/BLT-Preflight",    # Pre-Contribution Security Intent & Guidance
-    "V": "OWASP-BLT/BLT-API",          # Unified Event-Driven Gamification Engine
-    "W": "OWASP-BLT/BLT-Hackathons",   # BLT Security Campaigns
-    "X": "OWASP-BLT/BLT-OWASP-Bumper", # RepoTrust Score
-    "Y": "OWASP-BLT/BLT-SafeCloak",    # SecureCall: Privacy-First Video Note Taker
-    "Z": "OWASP-BLT/BLT-MCP",          # BLT Model Context Protocol Server
+    "A": "BLT-CVE",           # CVE Detection & Validation Pipeline
+    "B": "BLT-Rewards",       # Security Contribution Gamification & BACON
+    "C": "BLT-University",    # Security Labs & Community Intelligence
+    "D": "BLT",               # Knowledge Sharing & Community Impact
+    "E": "BLT",               # Fallback for un-suffixed Idea E references
+    "E.1": "BLT-Preflight",   # AI-Assisted Security Remediation Triage
+    "E.2": "BLT-Leaf",        # PR Risk Intelligence & Readiness Dashboard
+    "F": "BLT-Hackathons",    # Contributor Quality Leaderboards
+    "G": "BLT-NetGuardian",   # Zero-Trust Encrypted Web Scanner
+    "H": "BLT-Sizzle",        # Sizzle-First Contributor Growth
+    "I": "BLT-docs",          # First-Time Contributor Experience
+    "J": "BLT-CVE",           # Cybersecurity Intelligence Dashboard
+    "K": "BLT-Next",          # BLT Migration to Next.js/Cloudflare
+    "L": "BLT-Rewards",       # Automated Bounty & Reward Pipeline
+    "L2": "BLT-Preflight",    # Pre-Contribution Security Intent & Guidance
+    "M": "BLT-CVE",           # CVE Remediation Pipeline
+    "M-S": "BLT",             # Security Knowledge Mining & Pattern Intelligence
+    "N": "BLT",               # RAG AI Agent for Onboarding
+    "O": "BLT-Extension",     # BLT Browser Extension
+    "P": "BLT-API",           # API v2 — Django Ninja Migration
+    "Q": "BLT-Toasty",        # Toasty AI Triage Assistant
+    "R": "BLT-Flutter",       # BLT Flutter Mobile App
+    "RS": "BLT",              # Report Signal Intelligence & Pre-Triage
+    "S": "BLT-CVE",           # BLT-CVE Explorer
+    "T": "BLT-NetGuardian",   # BLT Target Registry
+    "U": "BLT-Preflight",     # Pre-Contribution Security Intent & Guidance
+    "V": "BLT-API",           # Unified Event-Driven Gamification Engine
+    "W": "BLT-Hackathons",    # BLT Security Campaigns
+    "X": "BLT-OWASP-Bumper",  # RepoTrust Score
+    "Y": "BLT-SafeCloak",     # SecureCall: Privacy-First Video Note Taker
+    "Z": "BLT-MCP",           # BLT Model Context Protocol Server
 }
 
 LARGE_PROJECT_GROUPS = [
@@ -304,11 +306,10 @@ def parse_idea_file(path):
         r"\*?\*?Repository[:\s]+\*?\*?\s*(OWASP[-/]\S+)", content, re.IGNORECASE
     )
     if repo_match:
-        blt_repo = repo_match.group(1).rstrip(")")
-        # Normalise OWASP/ → OWASP-BLT/
-        blt_repo = re.sub(r"^OWASP/", "OWASP-BLT/", blt_repo)
+        # "OWASP/BLT-API" or "OWASP-BLT/BLT-API" -> "BLT-API"
+        blt_repo = repo_match.group(1).rstrip(")").split("/")[-1]
     else:
-        blt_repo = IDEA_REPO_MAP.get(idea_id, f"{REPO_OWNER}/BLT")
+        blt_repo = IDEA_REPO_MAP.get(idea_id, "BLT")
 
     # Find related ideas — any mention of "Idea X" where X is a known idea ID format:
     # single letter (A–Z), two-letter compound (RS), digit-suffixed (E.1, E.2, L2).
@@ -396,7 +397,7 @@ def render_idea_group_links(idea_ids, ideas_by_id):
         idea = ideas_by_id.get(idea_id)
         if not idea:
             raise ValueError(f"Unknown curated idea ID: {idea_id}")
-        file_url = f"{REPO_URL}/blob/main/{idea['filename']}"
+        file_url = f"{IDEAS_BLOB_URL}/{idea['filename']}"
         links.append(
             f'<a href="{file_url}" target="_blank" class="badge" title="{html_escape(idea["title"])}">Idea&nbsp;{html_escape(idea_id)}</a>'
         )
@@ -519,13 +520,13 @@ def generate_html(ideas, overlap_matrix):
         )
 
         # Idea file link (in this repo)
-        file_url = f"{REPO_URL}/blob/main/{idea['filename']}"
+        file_url = f"{IDEAS_BLOB_URL}/{idea['filename']}"
         idea_link = f'<a href="{file_url}" title="{html_escape(idea["raw_title"])}" target="_blank">Idea&nbsp;{html_escape(idea_id)}</a>'
 
         # BLT org repo link
         blt_repo = idea["blt_repo"]
-        repo_url = f"https://github.com/{blt_repo}"
-        repo_link = f'<a href="{repo_url}" target="_blank">{html_escape(blt_repo.split("/")[-1])}</a>'
+        repo_url = f"{FORGE_URL}/{blt_repo}"
+        repo_link = f'<a href="{repo_url}" target="_blank">{html_escape(blt_repo)}</a>'
 
         # Discussion link
         if idea["discussion_url"]:
@@ -539,7 +540,7 @@ def generate_html(ideas, overlap_matrix):
             # Find the idea with this ID to get its file URL
             rel_idea = next((i for i in ideas if i["id"] == rel), None)
             if rel_idea:
-                rel_file_url = f"{REPO_URL}/blob/main/{rel_idea['filename']}"
+                rel_file_url = f"{IDEAS_BLOB_URL}/{rel_idea['filename']}"
                 related_links.append(
                     f'<a href="{rel_file_url}" target="_blank" class="badge">Idea&nbsp;{html_escape(rel)}</a>'
                 )
@@ -598,7 +599,7 @@ def generate_html(ideas, overlap_matrix):
     matrix_rows = []
     for row_idea in ideas:
         rid = row_idea["id"]
-        file_url = f"{REPO_URL}/blob/main/{row_idea['filename']}"
+        file_url = f"{IDEAS_BLOB_URL}/{row_idea['filename']}"
         cells = f'<td class="matrix-label"><a href="{file_url}" target="_blank">{html_escape(rid)}</a></td>'
         for col_id in all_ids:
             if col_id == rid:
@@ -931,12 +932,12 @@ def generate_html(ideas, overlap_matrix):
               </div>
               <div class="flex min-w-[180px] flex-1 flex-col justify-between rounded-xl border border-neutral-border bg-white p-5 shadow-sm lg:flex-none">
                 <p class="text-xs font-semibold uppercase tracking-widest text-gray-400">Repository</p>
-                <a href="https://git.owaspblt.org/BLT/BLT-Ideas" target="_blank" rel="noopener noreferrer"
+                <a href="{REPO_URL}" target="_blank" rel="noopener noreferrer"
                    class="mt-3 flex items-center gap-2 font-bold text-primary transition-opacity hover:opacity-70">
-                  <i class="fa-brands fa-github text-lg leading-none" aria-hidden="true"></i>
-                  <span class="text-sm leading-none">OWASP-BLT/BLT-Ideas</span>
+                  <i class="fa-solid fa-code-branch text-lg leading-none" aria-hidden="true"></i>
+                  <span class="text-sm leading-none">BLT/blt-ideas</span>
                 </a>
-                <p class="mt-1.5 text-xs text-gray-400">View on GitHub</p>
+                <p class="mt-1.5 text-xs text-gray-400">Source code on git.owaspblt.org</p>
               </div>
             </div>
           </div>
