@@ -32,6 +32,17 @@
             "sig": "p3cIBWgsIWfhflSixCqWZZzkoBmUea6W0UnhQgNJZtLF93eIWSCMCN-WyOLTgeAxeBCMCzSSmozosqY5X15qBg",
             "ts": 1792782010862,
             "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "body": "pr pulled #230",
+            "id": "comment-web-1796105627375",
+            "sig": "gyvSIDxrH_m9cHGIonqqU8N5Pe9MkgNOF9amO8lvcVvMOCLRSB8_yV4YIdxeFtfkOYsXxNejg1N9JRvI0srVCQ",
+            "ts": 1796105627375,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -48,6 +59,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-design-contest: reach the gold standard (silver today, 1 step)",
-    "updatedAt": 1792782010862,
+    "updatedAt": 1796105627375,
     "votes": 0
 }
