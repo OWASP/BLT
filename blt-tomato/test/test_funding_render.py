@@ -134,7 +134,10 @@ class Tomato1000Test(unittest.TestCase):
         self.assertEqual(scraper.profile_from_graphql(user)["repos"], [{"name": "r", "url": "https://github.com/a/r", "stars": 7}])
 
 
-
+@unittest.skipUnless(
+    hasattr(scraper.yaml, "safe_load"),
+    "PyYAML safe_load is unavailable",
+)
 class ParseFundingFileTest(unittest.TestCase):
     @patch("builtins.print")
     @patch.object(scraper, "http")
@@ -163,39 +166,78 @@ class ParseFundingFileTest(unittest.TestCase):
         self.assertTrue(mock_print.called)
         self.assertIn("Skipping", mock_print.call_args.args[0])
 
+
     @patch("builtins.print")
     @patch.object(scraper, "http")
     def test_non_mapping_yaml_is_skipped(self, mock_http, mock_print):
         mock_http.return_value = Mock(status_code=200, text="- github\n- octocat")
 
-        details, links = scraper.parse_funding_file("https://example.com/FUNDING.yml")
+        details, links = scraper.parse_funding_file(
+            "https://example.com/FUNDING.yml"
+        )
 
         self.assertEqual(details, "")
         self.assertEqual(links, [])
         self.assertIn("non-mapping", mock_print.call_args.args[0])
 
     @patch("builtins.print")
-    @patch.object(scraper.yaml, "safe_load", side_effect=RecursionError("deeply nested YAML"))
+    @patch.object(
+        scraper.yaml,
+        "safe_load",
+        side_effect=RecursionError("deeply nested YAML"),
+        create=True,
+    )
     @patch.object(scraper, "http")
-    def test_deeply_nested_yaml_is_skipped(self, mock_http, mock_safe_load, mock_print):
+    def test_deeply_nested_yaml_is_skipped(
+        self, mock_http, mock_safe_load, mock_print
+    ):
         mock_http.return_value = Mock(
             status_code=200,
             text="[" * 1100 + "0" + "]" * 1100,
         )
 
-        details, links = scraper.parse_funding_file("https://example.com/FUNDING.yml")
+        details, links = scraper.parse_funding_file(
+            "https://example.com/FUNDING.yml"
+        )
 
         self.assertEqual(details, "")
         self.assertEqual(links, [])
+
         warning = mock_print.call_args.args[0]
         self.assertIn("Skipping invalid FUNDING.yml", warning)
         self.assertNotIn("\n", warning)
 
     @patch("builtins.print")
-    @patch.object(scraper.yaml, "safe_load", side_effect=ValueError("invalid YAML value"))
+    @patch.object(
+        scraper.yaml,
+        "safe_load",
+        side_effect=ValueError("invalid YAML value"),
+        create=True,
+    )
     @patch.object(scraper, "http")
-    def test_value_error_is_skipped(self, mock_http, mock_safe_load, mock_print):
+    def test_value_error_is_skipped(
+        self, mock_http, mock_safe_load, mock_print
+    ):
         mock_http.return_value = Mock(status_code=200, text="invalid: yaml")
+
+        details, links = scraper.parse_funding_file(
+            "https://example.com/FUNDING.yml"
+        )
+
+        self.assertEqual(details, "")
+        self.assertEqual(links, [])
+
+        warning = mock_print.call_args.args[0]
+        self.assertIn("Skipping invalid FUNDING.yml", warning)
+        self.assertNotIn("\n", warning)
+
+    @patch("builtins.print")
+    @patch.object(scraper, "http")
+    def test_invalid_timestamp_is_skipped(self, mock_http, mock_print):
+        mock_http.return_value = Mock(
+            status_code=200,
+            text="a: 2001-02-30",
+        )
 
         details, links = scraper.parse_funding_file(
             "https://example.com/FUNDING.yml"
