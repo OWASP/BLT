@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "AeP_iCAa8wgM-aHpRBgiZOKWX0gACzBL1IA5HH9BB3c",
+    "authorName": "kaifblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796149291451,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "AeP_iCAa8wgM-aHpRBgiZOKWX0gACzBL1IA5HH9BB3c",
+            "authorName": "kaifblt",
+            "authorVerified": true,
+            "body": "## Context\n\n`format_contributor_blocks` in `blt-sammich/src/worker.py` sizes the User column from the usernames only:\n\n```python\nuser_width = max(len(str(row[\"user\"])) for row in rows)\n```\n\nThe other three columns use `max(len(\u003cheader\u003e), ...)`. So when every username is shorter than \"User\" (4 chars), the header is wider than its column and the rest of the header no longer lines up with the separator and the rows.\n\nWith one row `{\"user\": \"al\", \"prs\": 1, \"issues\": 2, \"comments\": 3}` the table comes out as:\n\n```\nUser  PRs Merged  Issues Closed  Comments\n--  ----------  -------------  --------\nal  1           2              3\n```\n\n## What to do\n\n1. Use `max(len(\"User\"), max(len(str(row[\"user\"])) for row in rows))` for `user_width`.\n2. Add a test with a short username that checks the header, separator and row line up.\n\n## Acceptance criteria\n\n- [ ] Header, separator and rows are the same width with short usernames\n- [ ] Regression test passes in `scripts/ci/test.sh blt-sammich`\n\nFound while adding tests for issue 135 (pull 244). Drafted with Claude, checked by me.",
+            "id": "open-web-1796149291451",
+            "sig": "fou32U7uS_qGI82rVA4w1ilyzr6UipdOIh-yMVkMsg8XgxzGkCrDb9XwjAv5gLrM24zSK5WIIIo07mthscbwBw",
+            "title": "blt-sammich: contributor table header is misaligned when every username is shorter than 4 characters",
+            "ts": 1796149291451,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 263,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-sammich: contributor table header is misaligned when every username is shorter than 4 characters",
+    "updatedAt": 1796149291451,
+    "votes": 0
+}
