@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "himanshu-pandey"
-    ],
+    "assignees": [],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -66,6 +64,17 @@
             "sig": "ywmnb2Qn8z-UCQYfEV3sWUnDQsxHFRWUVzLkc4PzgYs1Bn4iUrXZuD70Ja974Z7Oede6IgO7u7MQCirl-Gn-AA",
             "ts": 1796107741433,
             "type": "claim"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1796109287929-1k9bv0v",
+            "sig": "ooRkrLTp-OArAym4zv_jtwXr33U-QST_8rhYRkSmYd88cKcAwqdkFnnUblEr-mrsS-zmxqKUEMy0m1UFKUpqAQ",
+            "ts": 1796109287929,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -81,6 +90,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: make the Report Bug form send data the worker can parse",
-    "updatedAt": 1796107741433,
+    "updatedAt": 1796109287929,
     "votes": 0
 }
