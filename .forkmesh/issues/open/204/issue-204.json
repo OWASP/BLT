@@ -32,6 +32,17 @@
             "sig": "8ozYKKKARyJcXRo1P8ghfFoQoWRktpKQwjBT5CZWzksM9iiOnQRDZloVhl_euis64vksIqCt5mAHV5OFsRsdBg",
             "ts": 1792782010874,
             "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "body": "pr pulled #229",
+            "id": "comment-web-1796104167844",
+            "sig": "vxEUwL1G_RYJTPYFBn2KYc9WuVzn2Am-F9wHhtNpIhf5sF99MwXOeW92FSQEXUeq_MDqn9x42SDK0AEGu770Dw",
+            "ts": 1796104167844,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -48,6 +59,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-gsoc: reach the gold standard (bronze today, 1 step)",
-    "updatedAt": 1792782010874,
+    "updatedAt": 1796104167844,
     "votes": 0
 }
