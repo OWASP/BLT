@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "hiralmodi"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -12,7 +14,7 @@
             "attachments": [],
             "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
             "authorName": "blt-tasks[bot]",
-            "body": "## Context\n\nREADME runs `python3 -m http.server 8000` from the project root, but pages fetch `data/jobs.json` relative to `public/`. It also mentions `.assetsignore` and `assets/`, which don't exist (`wrangler.toml` serves `./public`).\n\n## What to do\n\n1. Use `python3 -m http.server 8000 -d public`.\n2. Remove the `.assetsignore` / `assets/` references from the text and tree.\n\n## Acceptance criteria\n\n- [ ] Following the README shows the jobs list\n- [ ] No references to missing paths\n\n## How to test locally\n\n```bash\ncd blt-jobs && npm ci && npm run build:jobs && python3 -m http.server 8000 -d public\n```\n\n---\nSize: **S** · good first issue. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
+            "body": "## Context\n\nREADME runs `python3 -m http.server 8000` from the project root, but pages fetch `data/jobs.json` relative to `public/`. It also mentions `.assetsignore` and `assets/`, which don't exist (`wrangler.toml` serves `./public`).\n\n## What to do\n\n1. Use `python3 -m http.server 8000 -d public`.\n2. Remove the `.assetsignore` / `assets/` references from the text and tree.\n\n## Acceptance criteria\n\n- [ ] Following the README shows the jobs list\n- [ ] No references to missing paths\n\n## How to test locally\n\n```bash\ncd blt-jobs \u0026\u0026 npm ci \u0026\u0026 npm run build:jobs \u0026\u0026 python3 -m http.server 8000 -d public\n```\n\n---\nSize: **S** · good first issue. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
             "id": "blt-tasks-issue-105",
             "sig": "Qk7lHHtGknA7MMdTizSlzyAHTzMJcRTv3SgD5ctESrloBa0dGPSge4Sl0C81sYHsBnlXwu_eJrx25RDuflDKBw",
             "title": "blt-jobs: fix the README local-dev command and references to files that don't exist",
@@ -32,6 +34,17 @@
             "sig": "TbUT8xmvs6yBC3A8ddR6kSmjki0qaRafaRyMLu8WgQL0oVhT52gUZz8FeMaWaNh4SMgeNHh7gBai9ko5Uxy9Bg",
             "ts": 1792547523910,
             "type": "labels"
+        },
+        {
+            "assignee": "hiralmodi",
+            "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
+            "authorName": "hiralmodi",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796110720899-1k6ad4",
+            "sig": "fmprk-ENEfsnXw51P7BNefM2a0bFVbaQGrllLdPzKiaTvdr2RK2ih1Kup6GHmTlBlmz0k-zjddzacu7dq7EqCw",
+            "ts": 1796110720899,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -48,6 +61,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-jobs: fix the README local-dev command and references to files that don't exist",
-    "updatedAt": 1792547523910,
+    "updatedAt": 1796110720899,
     "votes": 0
 }
