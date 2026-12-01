@@ -19,6 +19,15 @@
             "title": "blt-sammich: contributor table header is misaligned when every username is shorter than 4 characters",
             "ts": 1796149291451,
             "type": "open"
+        },
+        {
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "id": "vote-web-1796156975549-1wljz06",
+            "sig": "bzSM4NJ-hlXz5Eyx9mFK1YPhKntNiyY1dsWAnfft1_dXcPDSORJTOygsxelXFpq8ivq2KB58mUvXR83T7sjxAQ",
+            "ts": 1796156975549,
+            "type": "vote"
         }
     ],
     "labels": [],
@@ -30,6 +39,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sammich: contributor table header is misaligned when every username is shorter than 4 characters",
-    "updatedAt": 1796149291451,
-    "votes": 0
+    "updatedAt": 1796156975549,
+    "votes": 1
 }
