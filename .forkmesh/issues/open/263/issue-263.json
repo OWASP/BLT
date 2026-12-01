@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "xnishidh"
+    ],
     "author": "AeP_iCAa8wgM-aHpRBgiZOKWX0gACzBL1IA5HH9BB3c",
     "authorName": "kaifblt",
     "bountyAddress": "",
@@ -39,6 +41,17 @@
             "sig": "9fwpNatLQ1m85SdB3taZwh4FTtX089VMoS6w7fYpRlW2DQk1B-w-g6uALrtD95Rr6-NUqfh3AsAhAXRdoEe_Aw",
             "ts": 1796156997834,
             "type": "comment"
+        },
+        {
+            "assignee": "xnishidh",
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796157009062-1oobjrm",
+            "sig": "nq664ld_twOuydbvfQFxWSB8Zpeu70Uyh46XLRsSJw-Ds9-pufEK66DTaWnN_WDyN760Vr0b_2M7FSVis9dBAg",
+            "ts": 1796157009062,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -50,6 +63,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sammich: contributor table header is misaligned when every username is shorter than 4 characters",
-    "updatedAt": 1796156997834,
+    "updatedAt": 1796157009062,
     "votes": 1
 }
