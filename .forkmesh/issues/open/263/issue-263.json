@@ -63,6 +63,17 @@
             "sig": "EIT1gmtgfMLZKDV1xbIa25ptua5DAv3YE8D83bdB-0zLoHqVoqzEZkDvmSP2cO5p7-1wpCtrvsyUa8Nzy1JFCg",
             "ts": 1796157010489,
             "type": "claim"
+        },
+        {
+            "assignee": "xnishidh",
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796157010641-1hlleu5",
+            "sig": "f2VdTMMYTS6Fh25j8JZsAPtXXQWRAOoCqGT-lliCAK52DTY2g4yU3Bn1dtuYhMSqt7LuE9vWFd0CdhZMQ7VrAw",
+            "ts": 1796157010641,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -74,6 +85,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sammich: contributor table header is misaligned when every username is shorter than 4 characters",
-    "updatedAt": 1796157010489,
+    "updatedAt": 1796157010641,
     "votes": 1
 }
