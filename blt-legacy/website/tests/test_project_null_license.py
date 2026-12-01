@@ -27,6 +27,18 @@ class ProjectNullLicenseTestCase(TestCase):
         )
         self.client.force_login(self.user)
 
+    def _post_technical_update(self, repo, repo_payload):
+        def fake_get(url, headers=None, **kwargs):
+            if url == "https://api.github.com/repos/example/no-license-repo":
+                return _mock_response(200, repo_payload)
+            return _mock_response(404, {})
+
+        with mock.patch("website.views.project.requests.get", side_effect=fake_get):
+            return self.client.post(
+                reverse("repo_detail", kwargs={"slug": repo.slug}),
+                {"section": "technical"},
+            )
+
     @override_settings(GITHUB_TOKEN="fake-token")
     def test_repo_detail_technical_update_handles_null_license(self):
         project = Project.objects.create(name="Test Project", description="Desc")
@@ -38,25 +50,49 @@ class ProjectNullLicenseTestCase(TestCase):
             license="MIT",
         )
 
-        def fake_get(url, headers=None, **kwargs):
-            if url == "https://api.github.com/repos/example/no-license-repo":
-                return _mock_response(
-                    200,
-                    {
-                        "language": "Python",
-                        "size": 42,
-                        "license": None,
-                    },
-                )
-            if url.endswith("/releases/latest"):
-                return _mock_response(404, {})
-            return _mock_response(404, {})
+        response = self._post_technical_update(repo, {"language": "Python", "size": 42, "license": None})
 
-        with mock.patch("website.views.project.requests.get", side_effect=fake_get):
-            response = self.client.post(
-                reverse("repo_detail", kwargs={"slug": repo.slug}),
-                {"section": "technical"},
-            )
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body["status"], "success")
+        self.assertEqual(body["data"]["license"], "Not specified")
+        repo.refresh_from_db()
+        self.assertIsNone(repo.license)
+
+    @override_settings(GITHUB_TOKEN="fake-token")
+    def test_repo_detail_technical_update_sets_valid_license(self):
+        project = Project.objects.create(name="Test Project", description="Desc")
+        repo = Repo.objects.create(
+            project=project,
+            slug="no-license-repo",
+            name="no-license-repo",
+            repo_url="https://github.com/example/no-license-repo",
+            license=None,
+        )
+
+        response = self._post_technical_update(
+            repo, {"language": "Python", "size": 42, "license": {"name": "MIT License"}}
+        )
+
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body["status"], "success")
+        self.assertEqual(body["data"]["license"], "MIT License")
+        repo.refresh_from_db()
+        self.assertEqual(repo.license, "MIT License")
+
+    @override_settings(GITHUB_TOKEN="fake-token")
+    def test_repo_detail_technical_update_handles_missing_license_key(self):
+        project = Project.objects.create(name="Test Project", description="Desc")
+        repo = Repo.objects.create(
+            project=project,
+            slug="no-license-repo",
+            name="no-license-repo",
+            repo_url="https://github.com/example/no-license-repo",
+            license="MIT",
+        )
+
+        response = self._post_technical_update(repo, {"language": "Python", "size": 42})
 
         self.assertEqual(response.status_code, 200)
         body = response.json()
