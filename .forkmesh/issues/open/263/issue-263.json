@@ -28,6 +28,17 @@
             "sig": "bzSM4NJ-hlXz5Eyx9mFK1YPhKntNiyY1dsWAnfft1_dXcPDSORJTOygsxelXFpq8ivq2KB58mUvXR83T7sjxAQ",
             "ts": 1796156975549,
             "type": "vote"
+        },
+        {
+            "attachments": [],
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "body": "Hey @kaifblt  from what I understand, the User column width is calculated using only usernames, which causes misalignment when usernames are shorter than the header. I'll fix this by including the header length in the width calculation and add a regression test to verify the header, separator, and rows align correctly. Could you assign this to me?",
+            "id": "comment-web-1796156997834",
+            "sig": "9fwpNatLQ1m85SdB3taZwh4FTtX089VMoS6w7fYpRlW2DQk1B-w-g6uALrtD95Rr6-NUqfh3AsAhAXRdoEe_Aw",
+            "ts": 1796156997834,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -39,6 +50,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sammich: contributor table header is misaligned when every username is shorter than 4 characters",
-    "updatedAt": 1796156975549,
+    "updatedAt": 1796156997834,
     "votes": 1
 }
