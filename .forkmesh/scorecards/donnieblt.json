@@ -1,10 +1,10 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "DonnieBLT",
- "generated": "2026-11-15",
+ "generated": "2026-12-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "3740c15af7afadc1",
- "score": 68,
+ "inputs": "c5fc53bb5eca64c7",
+ "score": 67,
  "level": "Strong contributor",
  "areas": [
   {
@@ -30,20 +30,21 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 96
   }
  ],
- "headline": "You made a big impact on BLT with 3732 commits.",
+ "headline": "You made a strong impact on OWASP BLT this month.",
  "strengths": [
-  "3732 commits to BLT",
-  "1 merged pull request",
-  "60 reviews given"
+  "3732 commits to BLT history",
+  "60 reviews given on pull requests",
+  "1 merged pull request on the forge"
  ],
  "grow": [
-  "Sharing your bio and expertise can help others find you",
-  "Exploring community discussions on issues can broaden your impact"
+  "Sharing your bio and expertise on your profile can help others find you",
+  "Engaging with issues by casting votes or opening new ones can enhance community involvement",
+  "Exploring other projects on git.owaspblt.org can lead to new contributions"
  ],
- "next_step": "Update your profile with a bio and review an open issue in one of the 30 projects you've touched, like blt-leaf or…",
+ "next_step": "Update your profile with a bio and consider opening a new issue or commenting on an existing one in a project like…",
  "stats": {
   "commits": 3732,
   "pulls_merged": 1,

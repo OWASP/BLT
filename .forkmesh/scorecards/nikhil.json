@@ -1,9 +1,9 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "nikhil",
- "generated": "2026-11-07",
- "model": "Claude Code",
- "inputs": "b1ef0dd409286cc0",
+ "generated": "2026-12-01",
+ "model": "llama-3.3-70b-instruct-fp8-fast",
+ "inputs": "1f482d6962c4e676",
  "score": 20,
  "level": "Getting started",
  "areas": [
@@ -30,19 +30,19 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 93
   }
  ],
- "headline": "Welcome to BLT! You joined the conversation in your first week.",
+ "headline": "You joined OWASP BLT recently and got started quickly.",
  "strengths": [
-  "Joined git.owaspblt.org this week",
-  "Shared a comment on an issue"
+  "1 comment on an issue",
+  "Joined the community in November"
  ],
  "grow": [
-  "A good first issue is a friendly way to open your first pull request",
-  "A short bio on your profile helps the team say hello"
+  "Exploring projects on git.owaspblt.org can help you find a good fit",
+  "Adding a bio to your profile can help others get to know you"
  ],
- "next_step": "Browse open issues on git.owaspblt.org/BLT/issues and pick one to try",
+ "next_step": "Browse open issues on git.owaspblt.org and consider commenting on one that interests you this week",
  "stats": {
   "commits": 0,
   "pulls_merged": 0,

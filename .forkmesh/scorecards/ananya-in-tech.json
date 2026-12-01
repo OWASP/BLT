@@ -1,10 +1,10 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "ananya-in-tech",
- "generated": "2026-11-15",
+ "generated": "2026-12-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "a83fb8825a8d7a0e",
- "score": 40,
+ "inputs": "6f9bc68d8dca55b9",
+ "score": 39,
  "level": "Rising star",
  "areas": [
   {
@@ -30,19 +30,19 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 96
   }
  ],
- "headline": "You made a great start with 89 commits to BLT projects.",
+ "headline": "You made a strong start with 89 commits this year.",
  "strengths": [
   "89 commits across 8 projects",
-  "1 issue opened for community discussion"
+  "1 issue opened to spark discussion"
  ],
  "grow": [
-  "Sharing your expertise through a bio and links on your profile can help others find you",
-  "Exploring pull requests to review can deepen your involvement in BLT projects"
+  "Sharing your expertise through pull request reviews can enhance collaboration",
+  "Adding a bio to your profile can help others connect with you"
  ],
- "next_step": "Update your profile with a bio and consider commenting on an open issue in one of your contributed projects like…",
+ "next_step": "Explore the blt-ideas project and consider opening a pull request or leaving a comment on an issue to get involved",
  "stats": {
   "commits": 89,
   "pulls_merged": 0,

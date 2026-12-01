@@ -1,10 +1,10 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "prabhat1",
- "generated": "2026-11-07",
- "model": "Claude Code",
- "inputs": "14751fe1157bc1d0",
- "score": 27,
+ "generated": "2026-12-01",
+ "model": "llama-3.3-70b-instruct-fp8-fast",
+ "inputs": "49256b7b6f6ddd8e",
+ "score": 26,
  "level": "Getting started",
  "areas": [
   {
@@ -30,20 +30,20 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 94
   }
  ],
- "headline": "5 pull requests across blt-gsoc and blt-start. Great energy!",
+ "headline": "You made a strong start with 5 pull requests this month.",
  "strengths": [
-  "5 pull requests opened, 1 merged",
-  "Work in blt-gsoc and blt-start",
-  "8 comments on issues and pull requests"
+  "5 opened pull requests across projects",
+  "1 merged pull request",
+  "4 comments on pull requests"
  ],
  "grow": [
-  "Answering review comments will help your 3 open pull requests land",
-  "Reviewing someone else's pull request is a great way to learn"
+  "Review a teammate's pull request to share your expertise",
+  "Adding a bio to your profile can help others connect with you"
  ],
- "next_step": "Push an update to one of your open pull requests, then review a teammate's",
+ "next_step": "Pick an open issue in blt-gsoc or blt-start and leave a comment or review on a pull request this week on…",
  "stats": {
   "commits": 0,
   "pulls_merged": 1,

@@ -1,10 +1,10 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "psamuelvijay",
- "generated": "2026-11-07",
- "model": "Claude Code",
- "inputs": "a0fe5e4221dd1cef",
- "score": 26,
+ "generated": "2026-12-01",
+ "model": "llama-3.3-70b-instruct-fp8-fast",
+ "inputs": "368e0de6872ff379",
+ "score": 25,
  "level": "Getting started",
  "areas": [
   {
@@ -30,20 +30,20 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 94
   }
  ],
- "headline": "Your first pull request in blt-legacy is merged. Well done!",
+ "headline": "You started strong with blt-legacy contributions.",
  "strengths": [
   "1 merged pull request in blt-legacy",
-  "A commit in BLT's history",
+  "1 commit to blt-legacy",
   "4 comments on issues"
  ],
  "grow": [
-  "Another blt-legacy issue is a great next step while it is fresh",
-  "Reviewing a teammate's pull request is a great way to learn the codebase"
+  "Review a teammate's pull request to expand your impact",
+  "Adding a bio to your profile helps others connect with you"
  ],
- "next_step": "Pick another open blt-legacy issue on git.owaspblt.org and open a pull request",
+ "next_step": "Browse open issues in blt-legacy and consider opening a new issue or commenting on an existing one on git.owaspblt.org",
  "stats": {
   "commits": 1,
   "pulls_merged": 1,

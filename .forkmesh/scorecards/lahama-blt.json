@@ -1,9 +1,9 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "lahama-blt",
- "generated": "2026-11-07",
- "model": "Claude Code",
- "inputs": "d487247fe4ac9ec7",
+ "generated": "2026-12-01",
+ "model": "llama-3.3-70b-instruct-fp8-fast",
+ "inputs": "cace24fa2a3fa40d",
  "score": 20,
  "level": "Getting started",
  "areas": [
@@ -30,20 +30,19 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 95
   }
  ],
- "headline": "Welcome! Your first pull request and 6 comments in your first days.",
+ "headline": "You started strong with lahama-blt this month.",
  "strengths": [
-  "1 pull request opened",
-  "6 comments on issues",
-  "Jumped in within days of joining"
+  "6 thoughtful comments on issues",
+  "1 opened pull request on the forge"
  ],
  "grow": [
-  "Answering review comments will help your pull request land",
-  "Putting the project name in your titles helps reviewers find your work"
+  "Reviewing a teammate's pull request can help you learn new skills",
+  "Adding a bio to your profile can help others find you"
  ],
- "next_step": "Check your open pull request for review comments and push an update",
+ "next_step": "Pick an open issue and leave a comment or try opening a new pull request on git.owaspblt.org this week",
  "stats": {
   "commits": 0,
   "pulls_merged": 0,
