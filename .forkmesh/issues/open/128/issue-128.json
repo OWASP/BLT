@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -53,6 +55,17 @@
             "sig": "qeHoc2_LO8SsQ8J2dxwZYcZ_QgtB8yG2ZkP7I08jiq2YQZ_kAkuMOQKUxKJE9bc3UUx6IXInKwJKLOnsQgaxAw",
             "ts": 1796109160409,
             "type": "comment"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796109298830-13ubkv1",
+            "sig": "QOgKI4IqdkPqR9bfh-k82WQtEmgOcCeZxu-q_1_KASPqb8Q8-t1aVmmjpxKLWNCq-CLnjqKL-mFQtIwFPBEDCg",
+            "ts": 1796109298830,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -68,6 +81,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: handle non-200 responses in LeaderboardApiClient and test them",
-    "updatedAt": 1796109160409,
+    "updatedAt": 1796109298830,
     "votes": 0
 }
