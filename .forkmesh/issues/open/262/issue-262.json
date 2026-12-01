@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+    "authorName": "el-psy-congro",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796129792971,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "body": "## Description\nFollow-up to #261 / PR #208.\n\nThe same `file://${process.argv[1]}` ESM main-module guard is still used in:\n- `blt-pool/forge/mentor.mjs` (line 351):\n  ```js\n  if (import.meta.url === `file://${process.argv[1]}`) forge.run(main);\n  ```\n- `scripts/renovate/apply.mjs` (line 509):\n  ```js\n  if (process.argv[1] \u0026\u0026 import.meta.url === new URL(`file://${process.argv[1]}`).href) forge.run(main);\n  ```\n\nOn Windows (where `process.argv[1]` uses backslashes and a drive letter without a leading `/`), neither expression matches `import.meta.url` (`file:///...`), causing direct CLI execution to exit `0` without running `main()`.\n\n## Proposed Fix\nUpdate both files to use `pathToFileURL(resolve(process.argv[1])).href` (from `node:url` and `node:path`), matching `blt-action/forge/assign.mjs` and `blt-action/forge/stale.mjs`:\n\n```js\nif (process.argv[1] \u0026\u0026 import.meta.url === pathToFileURL(resolve(process.argv[1])).href) forge.run(main);\n```",
+            "id": "open-web-1796129792971",
+            "sig": "IlRC39dW0dNBcuwdcyn94PxMU8orCDy3v9GpNd3PIUuYu-Q6VCojHDpulJo909_3H5GpZ4_Weq8aBlTpefSWDQ",
+            "title": "Use `pathToFileURL` for ESM entrypoint guard in `blt-pool/forge/mentor.mjs` and `scripts/renovate/apply.mjs`",
+            "ts": 1796129792971,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 262,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "Use `pathToFileURL` for ESM entrypoint guard in `blt-pool/forge/mentor.mjs` and `scripts/renovate/apply.mjs`",
+    "updatedAt": 1796129792971,
+    "votes": 0
+}
