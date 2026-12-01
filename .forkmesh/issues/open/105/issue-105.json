@@ -56,6 +56,17 @@
             "sig": "ueKyBRdeDFabC89w_I8pZ-_YR_dsSnHc7dYkWoiYUD6bsZPBE1ikZswS3Mdw4iQqRtYbqHEVvYFG7L6pm_H5Dg",
             "ts": 1796110720983,
             "type": "claim"
+        },
+        {
+            "assignee": "hiralmodi",
+            "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
+            "authorName": "hiralmodi",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796110721048-1wd5sfu",
+            "sig": "1whk5lc_4Q9SVnsfCRyIhdl5ZTXELQ9qJTUFKZyLa6ny--tQldSIwbFfLdNXyqv_8oWqbghOTgi0q5j2WoJyBg",
+            "ts": 1796110721048,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -72,6 +83,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-jobs: fix the README local-dev command and references to files that don't exist",
-    "updatedAt": 1796110720983,
+    "updatedAt": 1796110721048,
     "votes": 0
 }
