@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "hrinkar01"
+    ],
     "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
     "authorName": "hrinkar01",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-legacy: fix stored XSS and missing URL scheme in DomainAdmin.get_url_icon",
             "ts": 1796223823981,
             "type": "open"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796223917183-dmcvlp",
+            "sig": "TuaqNgUQWW-o0I79fiI91LE-8KuazVg0F55OiwlQ92xaFMZMaTjsiIN2l3oQRjuSxV946T2jBPBplHlx2JOGDQ",
+            "ts": 1796223917183,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-legacy: fix stored XSS and missing URL scheme in DomainAdmin.get_url_icon",
-    "updatedAt": 1796223823981,
+    "updatedAt": 1796223917183,
     "votes": 0
 }
