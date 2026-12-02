@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+    "authorName": "hrinkar01",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796223823981,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "## Summary\nIn blt-legacy/website/admin.py (lines 302–307), DomainAdmin.get_url_icon builds an anchor tag using an f-string with urlparse(obj.url).netloc and wraps it in mark_safe(...), which skips Django's HTML escaping.\n\n## Why this is a problem\n- Stored XSS in Django Admin: Because mark_safe disables escaping and urlparse().netloc doesn't strip quotes or angle brackets, a crafted obj.url with \" in the netloc can break out of the href attribute and inject arbitrary HTML/event handlers into the Admin list view.\n- Broken link: href=\"{domain_part}\" is missing the http:// or https:// scheme, so clicking the icon in Admin resolves as a relative path.\n- Missing rel=\"noopener noreferrer\" on target=\"_blank\".",
+            "id": "open-web-1796223823981",
+            "sig": "bubdvHmj2yVoCrVNbrWYXANQ4FBipQmC484iR5ZpqQPPeoAINTXbH6AEhF5vJ_-ZREBHO5fczdb1syZuCm8BAw",
+            "title": "blt-legacy: fix stored XSS and missing URL scheme in DomainAdmin.get_url_icon",
+            "ts": 1796223823981,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 264,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-legacy: fix stored XSS and missing URL scheme in DomainAdmin.get_url_icon",
+    "updatedAt": 1796223823981,
+    "votes": 0
+}
