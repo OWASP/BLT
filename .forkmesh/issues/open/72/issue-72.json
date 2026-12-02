@@ -31,6 +31,17 @@
             "sig": "mqSgwbTeBWOx6UXJtCfjjoWiOa_3Ki7wjqIQINwp7W9PjbMndsvWnykX_Pa-3SdiB15BvW0vwa6-S0cp2A61Dw",
             "ts": 1792547523580,
             "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "623ZO6mU8qsP55234JwZlPYuI_z4Tp_B4o9Eofne2Fo",
+            "authorName": "sliced-potato",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1796221839333",
+            "sig": "IoKaBWJoQ_EVgJY2pfGXI600x-r_mTAM-xYmJJJlzT-5OkSrrwFBN8XvSDfmK8aqCFuwJqvyIFluItmMCAyiBg",
+            "ts": 1796221839333,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -46,6 +57,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian-client: add unit tests for the Target and AgentResult models and their managers",
-    "updatedAt": 1792547523580,
+    "updatedAt": 1796221839333,
     "votes": 0
 }
