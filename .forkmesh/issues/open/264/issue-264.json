@@ -32,6 +32,17 @@
             "sig": "TuaqNgUQWW-o0I79fiI91LE-8KuazVg0F55OiwlQ92xaFMZMaTjsiIN2l3oQRjuSxV946T2jBPBplHlx2JOGDQ",
             "ts": 1796223917183,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "Working on it!",
+            "id": "comment-web-1796233739708",
+            "sig": "4_y6qs5je7LUJTCRPAiByS8TXyvOJIXA2BJMu0PQ0hVZUFekfEhl5gBRtboHGsKddirzU-cl5dyfikqvrB2YAg",
+            "ts": 1796233739708,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-legacy: fix stored XSS and missing URL scheme in DomainAdmin.get_url_icon",
-    "updatedAt": 1796223917183,
+    "updatedAt": 1796233739708,
     "votes": 0
 }
