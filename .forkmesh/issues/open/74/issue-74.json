@@ -207,6 +207,17 @@
             "sig": "CevggbINYfEDuFYmrpOysa-M3RG9pF21X5gfaeXCcmFQ2E-Rds1-wSKnZuS3-ePSm3ze0WZmvbUko0fJ8KTsDA",
             "ts": 1795535600639,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "623ZO6mU8qsP55234JwZlPYuI_z4Tp_B4o9Eofne2Fo",
+            "authorName": "sliced-potato",
+            "authorVerified": true,
+            "body": "It looks like this one may already be done — `tests/test_payload_redact.py` exists with 14 test functions, added across three commits (28b3c69c8, 25fe105f3, 669c265b3, the last from the #20 review). Maybe it can be closed, unless there's remaining scope I'm missing?",
+            "id": "comment-web-1796222655818",
+            "sig": "Y6D7LoS9FwSurNGd-uf04bqDvG1gE2dpY8VWEW3oDq-fK1c_Mq5GSS6a3tdQcEiss_LfJmwBXZ7ko_G9zI-jCw",
+            "ts": 1796222655818,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -223,6 +234,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: add unit tests for payload_redact.py",
-    "updatedAt": 1795535600639,
+    "updatedAt": 1796222655818,
     "votes": 0
 }
