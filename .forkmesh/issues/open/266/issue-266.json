@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+    "authorName": "el-psy-congro",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796230431918,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "body": "## Description\nIn `blt-api/src/handlers/domains.py`, `handle_domains` has two issues:\n\n1. **Internal Error Disclosure (CWE-209):** All four exception handlers return raw `str(e)` directly in the JSON error response to unauthenticated clients without logging the exception server-side:\n   - `get_db_safe(env)` failure returns `error_response(str(e), status=503)`\n   - `GET /domains/{id}/tags` returns `error_response(f\"Failed to fetch domain tags: {str(e)}\", status=500)`\n   - `GET /domains/{id}` returns `error_response(f\"Failed to fetch domain: {str(e)}\", status=500)`\n   - `GET /domains` returns `error_response(f\"Failed to fetch domains: {str(e)}\", status=500)`\n   This can expose D1/SQLite table names, query errors, or internal runtime details.\n\n2. **Missing CORS Headers on Success Responses:** The three `200` responses use `Response.json(...)` directly without `cors_headers()` (unlike `json_response(...)` in `blt-api/src/handlers/repos.py` or `headers=cors_headers()` in `blt-api/src/handlers/auth.py`), which causes cross-origin browser requests to `/domains`, `/domains/{id}`, and `/domains/{id}/tags` to fail CORS checks.\n\n## Proposed Fix\n- Log exceptions server-side with `logger.exception(...)` and return generic error messages (`\"Database connection error\"`, `\"Failed to fetch domain tags\"`, `\"Failed to fetch domain\"`, `\"Failed to fetch domains\"`).\n- Replace `Response.json(...)` with `utils.json_response(...)` on all success responses in `blt-api/src/handlers/domains.py` so `cors_headers()` are included consistently.\n- Add unit tests in `blt-api/tests/test_domains_handler.py` covering success responses, CORS headers, and error redaction.",
+            "id": "open-web-1796230431918",
+            "sig": "7hboni7X7OzuTPR33amzy7RuL0mPVtGtp6zWaJ8WUE6IRTJo-5OTs6dm43CwJSFXaWGcTa-toFD74X1GWtO4Ag",
+            "title": "[blt-api] `handle_domains` leaks internal exception details in 500/503 responses and omits CORS headers",
+            "ts": 1796230431918,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 266,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "[blt-api] `handle_domains` leaks internal exception details in 500/503 responses and omits CORS headers",
+    "updatedAt": 1796230431918,
+    "votes": 0
+}
