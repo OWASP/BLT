@@ -55,6 +55,17 @@
             "sig": "UVGjZsG_KSGt7qJHN85bNIXpluY5mw7rF7EmTN13uVhh4GCDRqeC3IMcBO_lCBhbqU2k27QyGcZfED8cIzBmCw",
             "ts": 1796221842331,
             "type": "claim"
+        },
+        {
+            "assignee": "sliced-potato",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1796221858539-AYkoa6N3",
+            "sig": "XMdM1BLr_a8vsZ1s_M_tU4BL-q0gGbt0oSuzPNktXw4SNTbe6xGLZ21VsJMjU9iO-y4IBgeG41Z_7ILSStSEBQ",
+            "ts": 1796221858539,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -70,6 +81,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian-client: add unit tests for the Target and AgentResult models and their managers",
-    "updatedAt": 1796221842331,
+    "updatedAt": 1796221858539,
     "votes": 0
 }
