@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "el-psy-congro"
-    ],
+    "assignees": [],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -44,6 +42,17 @@
             "sig": "9SNioU6SImEbkFq6b4MMhotNvgrYWKzWC8-Dnib9I7WOZwcCJ-64gb2psRCrZ_qfF8cEgbrUr6RInpkiH-HeAQ",
             "ts": 1796230442559,
             "type": "claim"
+        },
+        {
+            "assignee": "el-psy-congro",
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1796230449647-1yi10nk",
+            "sig": "wIV0_NzIggOO5dEY51eR6meacRNQSdVFVpQ2fXN0hCOeZDWkb4C6xSMH8fS7DgvDMVxD4CBQU8Bqt3kgrnkjBQ",
+            "ts": 1796230449647,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -59,6 +68,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: add unit tests for the hunts handler",
-    "updatedAt": 1796230442559,
+    "updatedAt": 1796230449647,
     "votes": 0
 }
