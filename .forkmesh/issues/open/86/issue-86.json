@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -12,7 +14,7 @@
             "attachments": [],
             "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
             "authorName": "blt-tasks[bot]",
-            "body": "## Context\n\nSorting is a click listener on plain `<th data-col>` elements (generated in `scripts/generate_page.py`), which aren't focusable and have no `aria-sort`. `applyFilter` counts visible rows but never uses the count, so a search with no matches leaves an empty table.\n\n## What to do\n\n1. Wrap header labels in `<button type=\"button\">` and set `aria-sort` on the active column.\n2. Add a `#no-results` message with `aria-live=\"polite\"` shown when nothing matches.\n\n## Acceptance criteria\n\n- [ ] Tab reaches headers; Enter/Space sorts\n- [ ] `aria-sort` reflects state\n- [ ] Searching \"zzzz\" shows the message\n\n## How to test locally\n\n```bash\ncd blt-ideas && python3 scripts/generate_page.py && python3 -m http.server -d dist 8000   # then open http://localhost:8000\n```\n\n---\nSize: **S**. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
+            "body": "## Context\n\nSorting is a click listener on plain `\u003cth data-col\u003e` elements (generated in `scripts/generate_page.py`), which aren't focusable and have no `aria-sort`. `applyFilter` counts visible rows but never uses the count, so a search with no matches leaves an empty table.\n\n## What to do\n\n1. Wrap header labels in `\u003cbutton type=\"button\"\u003e` and set `aria-sort` on the active column.\n2. Add a `#no-results` message with `aria-live=\"polite\"` shown when nothing matches.\n\n## Acceptance criteria\n\n- [ ] Tab reaches headers; Enter/Space sorts\n- [ ] `aria-sort` reflects state\n- [ ] Searching \"zzzz\" shows the message\n\n## How to test locally\n\n```bash\ncd blt-ideas \u0026\u0026 python3 scripts/generate_page.py \u0026\u0026 python3 -m http.server -d dist 8000   # then open http://localhost:8000\n```\n\n---\nSize: **S**. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
             "id": "blt-tasks-issue-86",
             "sig": "GiUjDxoZf2dYjgQOWsXqos9HHmDymuw7pbzAKdr9v0MwqEqyi4sjzrAmyQjMGmvxc4M9rex0AUHb4dmg9THKBQ",
             "title": "blt-ideas: make the ideas table keyboard-sortable and show a \"no results\" message",
@@ -31,6 +33,17 @@
             "sig": "Vq1J_3N5gDN5C2kILzM1_KUL_UNyv2TvbcHz6X6fANdbymY8DmZeGR8xBKIItFfpn83uvtx3KhEBA1AED1eJCA",
             "ts": 1792547523720,
             "type": "labels"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796222957850-1fuc6uo",
+            "sig": "D1dN7G55F5pzyV6Rr1dnGV6deFG8QK0WcWhYc4Jfk-oxt3xQjXa5i9wXKh1Vd74TDItzRvfhEaREOBvHAbMCBg",
+            "ts": 1796222957850,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -46,6 +59,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: make the ideas table keyboard-sortable and show a \"no results\" message",
-    "updatedAt": 1792547523720,
+    "updatedAt": 1796222957850,
     "votes": 0
 }
