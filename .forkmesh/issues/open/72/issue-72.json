@@ -66,6 +66,17 @@
             "sig": "XMdM1BLr_a8vsZ1s_M_tU4BL-q0gGbt0oSuzPNktXw4SNTbe6xGLZ21VsJMjU9iO-y4IBgeG41Z_7ILSStSEBQ",
             "ts": 1796221858539,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@sliced-potato you're assigned to this issue. Please open a pull request for it within 24 hours. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:701780f10159f5b0fb5f --\u003e",
+            "id": "actions-1796221858669-ta1GuTHS",
+            "sig": "dCPwUVlHkHwWZDvgkJvTc-jCYGezHHlq3zBQbkxEufHpSwuW_K2fA4cH_4yOGFqrpWMCRMUk1JMpdDnaN4zCAg",
+            "ts": 1796221858669,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -81,6 +92,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian-client: add unit tests for the Target and AgentResult models and their managers",
-    "updatedAt": 1796221858539,
+    "updatedAt": 1796221858669,
     "votes": 0
 }
