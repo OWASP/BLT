@@ -48,15 +48,12 @@ This project follows the [OWASP Code of Conduct](https://owasp.org/www-policy/op
 ### Development Setup
 
 ```bash
-# Clone your fork
-git clone https://github.com/YOUR_USERNAME/OWASP-Wich.git
-cd OWASP-Wich
+# Clone your fork (or upstream)
+git clone https://git.owaspblt.org/YOUR_USERNAME/BLT.git
+cd BLT/blt-owasp-wich
 
 # Install dependencies
 pip install -r requirements.txt
-
-# Run tests
-python -m pytest tests/
 
 # Test the CLI
 python compliance_checker.py https://github.com/OWASP/owasp-mastg
