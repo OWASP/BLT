@@ -75,7 +75,7 @@ The full rules are in [CONTRIBUTING.md](https://git.owaspblt.org/BLT/blob/main/C
 
 ## Using AI
 
-AI tools are welcome. Follow the [BLT AI Policy](https://git.owaspblt.org/BLT/blob/main/AI_POLICY.md): disclose the model you used in the pull request's AI model field, review and test everything, and keep secrets out of AI services. See also [Agentic development guidance](agentic-development.md).
+AI tools are welcome. Follow the [BLT AI Policy](https://git.owaspblt.org/BLT/blob/main/AI_POLICY.md): you own and must understand and test every line you submit, keep the pull request to the changes the issue needs (no drive-by rewrites or reformatting), disclose the model you used in the pull request's AI model field, check any AI-assisted review before you post it, and keep secrets out of AI services. See also [Agentic development guidance](agentic-development.md).
 
 ## Communication
 

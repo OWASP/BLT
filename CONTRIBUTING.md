@@ -46,7 +46,9 @@ you can paste into a coding agent to start.
    git switch -c blt-leaf/fix-login-redirect
    ```
 
-3. Make your change inside the project folder. Keep it to one issue and one concern; don't touch unrelated projects.
+3. Make your change inside the project folder. Keep it to one issue and one concern; don't touch unrelated projects,
+   and don't let an agent reformat or rewrite code the issue didn't ask about
+   (see [Keep pull requests scoped](https://git.owaspblt.org/BLT/blob/AI_POLICY.md#keep-pull-requests-scoped)).
 4. Run that project's tests (see below).
 5. Push to your fork and choose **Contribute: Open pull request** on the forge to open a pull request into `BLT` `main`.
 6. Fill in the pull request form, including the required **AI model** field, and link the issue it addresses (for example `#123`).
@@ -94,7 +96,7 @@ changes need a test. Each project's README has its own setup and local-run instr
 - **AI disclosure (required):** every pull request fills in the **AI model** field with the model(s) and tool you
   used, for example `Claude Opus 5.5 via Claude Code`, or `None`. The forge enforces this
   (`.forkmesh/pulls.json` sets `requireAiDisclosure`). Commits written or substantially edited by an agent end with
-  a trailer naming the model:
+  a trailer naming the model (details in the [AI Policy](https://git.owaspblt.org/BLT/blob/AI_POLICY.md#disclose-the-tool-and-model)):
 
   ```
   Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

@@ -1,105 +1,129 @@
 # AI Policy for Contributors
 
-OWASP BLT is a pro-AI project. We want you to use AI tools to contribute: coding agents, chat assistants, code review bots and local models all help good work reach the project faster. This policy explains how to use them so that BLT stays high-quality, honest and secure.
+OWASP BLT is a pro-AI project. Coding agents, chat assistants, review bots and local models all help good work reach
+the project faster, and we want you to use them. We also value human input immensely, even when the human is using
+AI. This policy says how to do both.
 
-## TL;DR
+## The short version
 
-- **Use AI.** Agents such as Claude Code, Codex, Copilot, Cursor or a local model are welcome and recommended for issues, pull requests, tests and docs.
-- **Disclose it.** Every pull request fills in the **AI model** field with the model(s) and tool(s) you used, or `None`. Commits made with an agent carry a `Co-Authored-By:` trailer naming the model.
-- **You own it.** You must understand and be able to explain every line, run the tests locally, and review the AI's output before you submit. No blind copy-paste.
-- **Keep it small and real.** Focused PRs, tests for behaviour changes, no AI-generated noise. Maintainers may close low-effort AI spam.
-- **Keep secrets out of AI tools.** No secrets, tokens or private vulnerability details in third-party AI services. Report vulnerabilities through the repository's Security tab.
-- **Respect licences.** Everything you submit must be compatible with the project's licence, whoever or whatever wrote it.
+- **Use AI.** Claude Code, Codex, Copilot, Cursor, a local model: all welcome, for code, tests, docs, issues and reviews.
+- **You own it.** You understand every line, you have run it, and you can explain it in review. "The AI did it" is
+  never an answer.
+- **Stay in scope.** One issue, one concern. No drive-by rewrites, reformatting or renames the issue didn't ask for.
+- **Say which tool.** Fill in the pull request's **AI model** field (or `None`), and add a `Co-Authored-By:` trailer
+  to agent-written commits.
+- **Reviews are real reviews.** AI can help you review; you still own what you post.
+- **Keep secrets and vulnerabilities out of AI services and public places.** Report security issues privately.
 
-## Why we encourage AI
+## You own your pull request
 
-BLT is a security project run largely by volunteers. AI agents let a contributor read an unfamiliar codebase quickly, write tests they would otherwise skip, and find bugs that humans miss. We'd rather you use them well than avoid them. Banning AI would not stop people using it. It would only stop them telling us.
+Every issue has a **copy AI prompt** you can paste into your agent to start. It gets you started; it doesn't finish
+the job. The person who opens a pull request is responsible for all of it, whatever tools produced it. Before you
+submit:
 
-What AI does not replace is your judgement. The AI helps you do the work; the decisions in the work are yours.
+1. **Read the whole diff** and be able to explain every change. If you can't explain a line, remove it or find out
+   what it does.
+2. **Run the tests locally:** `scripts/ci/test.sh <project>`. Don't rely on CI to tell you whether it works, and test
+   behaviour changes by hand too.
+3. **Check what the AI invented.** Agents make up functions, config keys, flags, packages, links, issue numbers and
+   CVEs. Check each one against the real code or docs.
+4. **Write the description yourself:** what changed, why, and how you tested it. Not a generic AI summary.
 
-## Starting work: the "copy AI prompt"
+If you are new to programming or to BLT, use AI to learn rather than to skip the learning. Mentors and reviewers will
+ask about your changes.
 
-Every BLT issue has a one-line **copy AI prompt**. It is the recommended way to start: copy it, paste it into your agent, and the agent gets the issue, the repository and the conventions it needs to begin.
+## Keep pull requests scoped
 
-The prompt gets you started. It doesn't finish the job. You still read the issue yourself, steer the agent, check its output and own the result.
+Agents make big diffs easy to produce and hard to review. "Too many unrelated changes" is the most common review
+comment on AI-assisted pull requests here, so:
 
-## Disclosure (required)
+- **Change only what the issue needs.** No reformatting, reordering imports, renaming, rewording docs or "tidying"
+  code you didn't otherwise have to touch, and no changes to other projects' folders.
+- **Tell your agent the scope** ("only change files in `blt-leaf/`, don't reformat"), then check `git diff --stat`
+  before you push and revert anything that doesn't belong.
+- **Spotted something else worth fixing?** Open an issue or a separate pull request for it.
+- **No contribution farming:** many trivial pull requests (typo sweeps, rewording) opened to collect points.
 
-**Pull requests.** Every pull request on git.owaspblt.org has a required **AI model** field. Put in it:
+## Disclose the tool and model
 
-- the model(s) you used, and the tool or agent that ran them, for example `Claude Opus 5.5 via Claude Code`, `GPT-5 via Codex`, `Copilot (VS Code)`, or `Qwen2.5-Coder 32B via Ollama`;
-- `None` if you didn't use AI. That's a perfectly good answer.
+**Pull requests.** The forge requires the **AI model** field. Name the model and the tool that ran it, for example
+`Claude Opus 5.5 via Claude Code`, `GPT-5 via Codex`, `Copilot (VS Code)` or `Qwen2.5-Coder 32B via Ollama`, or
+write `None`. If AI did a large part of the work, add a sentence saying which part ("the agent wrote the tests; I
+wrote the migration"). That tells reviewers where to look harder; it doesn't count against you.
 
-If AI played a significant part, add a sentence or two to the description saying what it did (for example "the agent wrote the tests; I wrote the migration by hand"). This helps reviewers know where to look harder. It doesn't count against you.
-
-**Commits.** When an agent writes or substantially edits a commit, end the commit message with a trailer naming the model:
+**Commits.** When an agent writes or substantially edits a commit, end it with a trailer naming the model, using
+whatever name and address your tool emits:
 
 ```
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
 
-Use whatever name and address your tool emits. If it emits none, the model name alone is enough.
+**Issues and comments.** AI-drafted is fine. Say so briefly ("drafted with Claude, checked by me") and check every
+fact, path and link first.
 
-**Issues, comments and reviews.** You can use AI to draft issues, comments and code reviews. Say so briefly (for example "drafted with Claude, checked by me"), and check every fact, file path, line number and link before posting. A review that just restates the diff adds nothing. A good review adds your own analysis.
+Hiding AI use, or writing `None` when it isn't true, is a conduct issue, not a formatting mistake.
 
-Hiding AI use, or claiming `None` when that isn't true, is treated as a conduct issue, not a formatting mistake.
+## Reviews
 
-## You are responsible for your pull request
+Anyone can review a pull request, and AI-assisted reviews are welcome. The reviewer owns the review:
 
-The human who opens a pull request owns it, whatever tools produced it. Before you submit:
+- **Read the diff yourself** and check what the AI tells you before you post it. Drop findings you can't confirm.
+- **Add your own judgement.** A pasted AI summary that restates the diff adds nothing. Say what you checked, what you
+  ran, and what is wrong or right about the change.
+- **Approve only what you have actually checked.** An approval tells the maintainer you looked; don't approve on an
+  AI's say-so.
+- **Say if AI helped** ("reviewed with Claude"), as for comments.
 
-1. **Read the whole diff.** Understand every change and be able to explain it in review. If you can't explain a line, remove it or learn what it does.
-2. **Run the tests locally:** `scripts/ci/test.sh <project>` (for example `scripts/ci/test.sh blt-leaf`). Don't rely on CI to find out whether your change works.
-3. **Check what the AI invented.** Agents can produce APIs, functions, config keys, command flags, packages and links that do not exist. Verify each one against the real code or docs.
-4. **Write the PR description so it is accurate.** It should say what changed and why, and how you tested it. Don't paste in a generic AI summary.
+Maintainers may dismiss reviews that are unchecked AI output.
 
-If you are new to programming or to BLT, use AI to learn rather than to skip the learning. Mentors will ask you about your changes, and "the AI did it" doesn't answer their questions.
+## Low-effort AI contributions
 
-## Quality bar
+Maintainers' and reviewers' time is the project's scarcest resource. When a pull request or issue looks like
+unreviewed AI output (unrelated changes, invented APIs or links, a description that doesn't match the diff, an author
+who can't answer questions about it):
 
-- **Small, focused pull requests.** One issue, one concern. Agents make big diffs easy to produce and hard to review, so split large changes up.
-- **Tests for behaviour changes.** If behaviour changes, a test should show it. AI is good at writing tests, so use it for that.
-- **Follow the project's conventions** and its issue and pull request templates.
-- **No AI noise.** Don't submit:
-  - many trivial PRs (typo sweeps, rewording or reformatting) opened to collect contributions;
-  - docs that are reworded without adding anything, or wordy text with no substance;
-  - code that calls APIs that don't exist, or text that cites links, issues or CVEs that don't exist;
-  - changes nobody asked for, outside the issue's scope.
-
-Maintainers' time is the scarcest resource in the project. They may close, without detailed review, PRs and issues that look like unreviewed or low-effort AI output, and repeated spam can lead to a block.
+- **Any reviewer** may request changes and point the author to this policy, for example "please cut this to the
+  changes the issue needs (see AI_POLICY.md, Keep pull requests scoped)". You don't owe it a line-by-line review.
+- **Maintainers** may ask the author to split or rescope it, or close it without a detailed review. The author is
+  welcome to open a focused version.
+- **Repeated** low-effort or undisclosed AI submissions can lead to a block.
 
 ## Security
 
-BLT is a security project, so we hold AI-assisted work to the same security standard as everything else.
+- **Never paste secrets into third-party AI services:** API keys, tokens, passwords, `.env` files, production data,
+  private vulnerability details or unpublished advisories. Agents read files too, so keep secrets out of their reach.
+  Use a local model for anything sensitive.
+- **Report vulnerabilities privately** through the **Security** tab of the repository on git.owaspblt.org (see
+  [SECURITY.md](https://git.owaspblt.org/BLT/blob/SECURITY.md)). Never in a public issue, pull request, chat or AI conversation.
+- **AI-found vulnerabilities are welcome**, reported privately as above. Confirm the finding first: include a
+  reproducer, state the severity honestly, and remove anything the tool made up (endpoints, versions, stack traces).
+  Reports we can't reproduce will be closed.
+- **Check AI-suggested dependencies.** Models suggest packages that don't exist or are typosquats. Confirm it's the
+  real, maintained package with a compatible licence, and prefer no new dependency.
+- **Review generated code for security bugs** (injection, missing authorization, XSS, unsafe deserialization, secrets
+  in code or logs) as you would anyone's code.
 
-- **Never paste secrets into third-party AI services.** That includes API keys, tokens, passwords, `.env` files, production data, private vulnerability details and unpublished advisories. Agents read files too, so keep secrets out of your working tree or out of the agent's reach. Use a local model if you need help with something sensitive.
-- **Report vulnerabilities privately** through the **Security** tab of the repository on git.owaspblt.org (private security advisories). Never report them in a public issue, pull request, chat or AI conversation.
-- **AI-found vulnerabilities are welcome.** If an AI scanner or agent finds a security issue in BLT, report it privately as above. Before you report, confirm it's real: include a reproducer or proof of concept, state the severity honestly, and remove anything the tool made up (stack traces, endpoints, versions). Reports we can't reproduce will be closed.
-- **Be careful with AI-suggested dependencies.** Models suggest packages that don't exist or that are typosquats of real ones. Before adding a dependency, check that it is the real, maintained package: look at its source repository, publisher, download history and licence. Prefer no new dependency when the standard library or an existing one will do.
-- **Review generated code for security bugs** (injection, missing authorization checks, unsafe deserialization, secrets in code or logs) just as you would review a human's code.
+## Licensing
 
-## Licensing and attribution
-
-Each BLT project has its own licence in its folder. Most are **AGPL-3.0**; a few use another licence (for example MIT or GPL-3.0), so check the `LICENSE` file of the project you're changing.
-
-- Everything you submit must be compatible with that project's licence. AI-generated code is no exception.
-- Don't paste in code under an incompatible licence, even if an AI handed it to you. If AI output looks like a recognisable copy of existing code, find the original, then check its licence and attribute it, or rewrite the code yourself.
-- Credit third-party code, datasets and content as their licences require.
-- Don't put copyrighted, confidential or proprietary material into prompts.
+Each project has its own `LICENSE` in its folder, mostly AGPL-3.0. Everything you submit must be compatible with it,
+AI-generated code included. If AI output looks like a copy of existing code, find the original and check its licence
+and attribution, or write it yourself. Don't put copyrighted, confidential or proprietary material into prompts.
 
 ## Google Summer of Code
 
-GSoC applicants and contributors must also follow the [OWASP GSoC AI and LLM Usage Guidelines](https://community.owasp.org/initiatives/gsoc/gsoc_ai_usage_guidelines). Among other things, they require an **"LLM Usage Considerations"** section in any proposal or report where you used an LLM. If the two documents differ, follow the stricter rule. Talk to your mentor early about how you plan to use AI.
+GSoC applicants and contributors also follow the
+[OWASP GSoC AI and LLM Usage Guidelines](https://community.owasp.org/initiatives/gsoc/gsoc_ai_usage_guidelines),
+including the **"LLM Usage Considerations"** section in proposals and reports. Where the two differ, follow the
+stricter rule, and talk to your mentor early about how you plan to use AI.
 
 ## Questions
 
-If you're unsure whether something is OK, ask in the issue, in a discussion on git.owaspblt.org, or in the OWASP Slack `#project-blt` channel before you submit. This policy will change as the tools do.
+Unsure whether something is OK? Ask on the issue, in a discussion on git.owaspblt.org, or in `#project-blt` on the
+OWASP Slack before you submit. This policy will change as the tools do.
 
-## Sources and credits
-
-This policy builds on ideas from other OWASP projects and the wider open source community:
-
-- [OWASP GSoC: AI and LLM Usage Guidelines](https://community.owasp.org/initiatives/gsoc/gsoc_ai_usage_guidelines)
-- [OWASP Cheat Sheet Series: Use of AI](https://github.com/OWASP/CheatSheetSeries/blob/master/CONTRIBUTING.md#use-of-ai)
-- [OWASP AISVS: AI-assisted contributions](https://github.com/OWASP/AISVS/blob/main/CONTRIBUTING.md#ai-assisted-contributions)
-- Michael Catanzaro, [The Era of Software Quality, or the Era of Ostriches?](https://blogs.gnome.org/mcatanzaro/2026/10/02/the-era-of-software-quality-or-the-era-of-ostriches/) (on accepting AI-found vulnerability reports)
+This policy draws on the [OWASP GSoC guidelines](https://community.owasp.org/initiatives/gsoc/gsoc_ai_usage_guidelines),
+the [OWASP Cheat Sheet Series](https://github.com/OWASP/CheatSheetSeries/blob/master/CONTRIBUTING.md#use-of-ai) and
+[OWASP AISVS](https://github.com/OWASP/AISVS/blob/main/CONTRIBUTING.md#ai-assisted-contributions) contributing
+guides, and Michael Catanzaro's
+[The Era of Software Quality, or the Era of Ostriches?](https://blogs.gnome.org/mcatanzaro/2026/10/02/the-era-of-software-quality-or-the-era-of-ostriches/)
+on AI-found vulnerability reports.
