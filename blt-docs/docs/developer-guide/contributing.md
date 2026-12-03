@@ -52,6 +52,16 @@ For code changes:
 - Avoid changing unrelated files.
 - Keep generated output out of the commit unless the repository explicitly requires it.
 
+## Reviews and approval
+
+The full rules are in [CONTRIBUTING.md](https://git.owaspblt.org/BLT/blob/main/CONTRIBUTING.md#reviews-and-approval). In short:
+
+- A pull request needs at least one approval from someone other than its author, and passing CI. Every listed reviewer does not need to approve. More approvals and careful reviews help a maintainer judge that a change is ready; the maintainer makes that call and merges. There is no fixed review time: maintainers are volunteers and merge when they can.
+- Anyone can review except the author of the pull request. Reviews earn points on the leaderboard.
+- Request changes only for real problems, and say what has to change. When the author pushes a fix, come back and approve or say what is still missing.
+- If the author has fixed what a reviewer asked for and the reviewer has not come back, the maintainer can weigh the fix and dismiss that review.
+- To ask for a re-review, reply on each review thread you addressed, then comment on the pull request mentioning the reviewers. Please be patient; do not repost the request or ping maintainers directly to hurry a merge.
+
 ## Review checklist
 
 - [ ] The change uses a professional, direct tone.

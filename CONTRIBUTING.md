@@ -51,9 +51,27 @@ you can paste into a coding agent to start.
 5. Push to your fork and choose **Contribute: Open pull request** on the forge to open a pull request into `BLT` `main`.
 6. Fill in the pull request form, including the required **AI model** field, and link the issue it addresses (for example `#123`).
 
-Maintainers review on the forge. On your first pull requests a maintainer approves the CI run before it starts
+On your first pull requests a maintainer approves the CI run before it starts
 (regular contributors are trusted and run straight away). CI runs the tests of every folder your push touches, and a merge to `main` deploys
 the changed projects automatically.
+
+## Reviews and approval
+
+- **Approvals help a maintainer decide; they don't merge on their own.** A pull request needs at least one approval
+  from someone other than its author, and passing CI. It doesn't need every listed reviewer to approve. More
+  approvals and careful reviews make it easier to judge that a change is ready, and a maintainer makes that call
+  and merges. There is no fixed review time: maintainers are volunteers and merge when they can.
+- **Anyone can review.** You don't need to be a maintainer or be asked. Read the diff, run the tests if you can, and
+  approve, comment or request changes. You can't review your own pull request. Reviews earn points on the
+  leaderboard, so a careful review is worth your time; see the [AI Policy](https://git.owaspblt.org/BLT/blob/AI_POLICY.md)
+  for reviews drafted with AI.
+- **Change requests are for real problems.** Say what has to change and why. When the author pushes a fix, come back
+  and approve or say what is still missing.
+- **An addressed change request doesn't hold a pull request forever.** If the author has fixed what a reviewer asked
+  for and the reviewer hasn't come back, the maintainer can weigh the fix themselves and dismiss that review.
+- **Asking for a re-review.** After you push the fix, reply on each review thread you addressed, then leave a comment
+  that mentions the reviewers (for example `@reviewer ready for another look`). Please be patient; don't repost
+  the request or ping maintainers directly to hurry a merge.
 
 ## Tests
 

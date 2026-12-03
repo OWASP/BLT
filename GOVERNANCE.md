@@ -25,7 +25,9 @@ OWASP BLT is an [OWASP Foundation](https://owasp.org) project
 
 - Work is discussed in the open: issues, pull requests and discussions on
   [git.owaspblt.org/BLT](https://git.owaspblt.org/BLT), and `#project-blt` on the OWASP Slack.
-- Pull requests are reviewed and merged by maintainers. Every pull request must meet the
+- Anyone except the author can review a pull request; maintainers merge it when they judge it ready, after at
+  least one approval (see [Reviews and approval](https://git.owaspblt.org/BLT/blob/CONTRIBUTING.md#reviews-and-approval)).
+  Every pull request must meet the
   [AI Policy](https://git.owaspblt.org/BLT/blob/AI_POLICY.md), including the required AI model disclosure.
 - Larger changes (a new project, retiring a project, changing licences or infrastructure) should start as an
   issue or discussion so the community can comment before work begins.
