@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "himanshu-pandey"
-    ],
+    "assignees": [],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -44,6 +42,17 @@
             "sig": "D1dN7G55F5pzyV6Rr1dnGV6deFG8QK0WcWhYc4Jfk-oxt3xQjXa5i9wXKh1Vd74TDItzRvfhEaREOBvHAbMCBg",
             "ts": 1796222957850,
             "type": "claim"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1796265002200-gt28do",
+            "sig": "HcLr7RbwEv_CuEvUp3-dtkvrLubE_ui_4Cuw_9njgP71heeYrCa5yIGnz1jBvCDddCYolBd8qLXRRP4FjZG4Aw",
+            "ts": 1796265002200,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -59,6 +68,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: make the ideas table keyboard-sortable and show a \"no results\" message",
-    "updatedAt": 1796222957850,
+    "updatedAt": 1796265002200,
     "votes": 0
 }
