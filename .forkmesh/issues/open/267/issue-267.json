@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "623ZO6mU8qsP55234JwZlPYuI_z4Tp_B4o9Eofne2Fo",
+    "authorName": "sliced-potato",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796318316809,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "623ZO6mU8qsP55234JwZlPYuI_z4Tp_B4o9Eofne2Fo",
+            "authorName": "sliced-potato",
+            "authorVerified": true,
+            "body": "`src/payload_redact.py` and its client mirror `client/lib/ingest/redact.dart` only redact keys that exactly match one of seven lowercase names (`password`, `secret`, `token`, `api_key`, `authorization`, `private_key`, `credential`). Common real-world variants pass through unredacted into the findings API, the client's outgoing payloads, and PDF reports:\n\n- suffix variants: `access_token`, `refresh_token`, `client_secret`, `csrf_token`\n- hyphenated variants: `api-key`, `x-api-key`, `private-key`\n\nThe test suite already documents this: `tests/test_payload_redact.py` carries two `strict=True` xfails for `access_token` and `api-key`.\n\nThe same gap exists in `src/pdf_report.py`'s `_SECRET_KV_RE`, which is built from `REDACT_KEYS` with `\\b` boundaries — so free text like `access_token=eyJ...` in a finding title or fingerprint lands in exported PDFs in plaintext.\n\n**Proposed fix** (happy to PR this): normalize keys (lowercase, `-` → `_`) and redact when the normalized key equals a redact key **or ends with `_\u003ckey\u003e`**. That fixes all the variants above, keeps `token_type`/`broken` style keys unredacted, needs no change to `REDACT_KEYS`, and applies identically in Python and Dart so the two sides stay in parity. The PDF regex gets the equivalent optional-prefix treatment. The two xfails become passing tests.\n\nOut of scope here: redacting `Cookie`/`Set-Cookie` values — different shape of problem, could be a follow-up issue if wanted.",
+            "id": "open-web-1796318316809",
+            "sig": "CwHgPS4oh2fAHrMQJMwIwOhgDE3tiYhdRGYNJ315LEiotXjIRXfTEByvvolu2NbXe1CRmiHHREjK3xOq9OVEDQ",
+            "title": "blt-netguardian: payload redaction misses common secret-key variants (access_token, api-key, client_secret)",
+            "ts": 1796318316809,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 267,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-netguardian: payload redaction misses common secret-key variants (access_token, api-key, client_secret)",
+    "updatedAt": 1796318316809,
+    "votes": 0
+}
