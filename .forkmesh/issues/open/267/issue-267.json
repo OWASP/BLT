@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "sliced-potato"
+    ],
     "author": "623ZO6mU8qsP55234JwZlPYuI_z4Tp_B4o9Eofne2Fo",
     "authorName": "sliced-potato",
     "bountyAddress": "",
@@ -52,6 +54,17 @@
             "sig": "tfZpYqOOktIVesk6EvohXi3z-Kx6EpUbBoHQTZ3oKuIl7AO-6qTGfPxY6qI0w_BKmul5fkyELZ-582bSpdMPBw",
             "ts": 1796319227689,
             "type": "comment"
+        },
+        {
+            "assignee": "sliced-potato",
+            "author": "623ZO6mU8qsP55234JwZlPYuI_z4Tp_B4o9Eofne2Fo",
+            "authorName": "sliced-potato",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796319242762-9icicv",
+            "sig": "_4_TfLEDllsyBLTPhGBzIQrKHyPCSLXIzoYvBMRokYxYP_6SQuotquoNFH_LC_8xi52NvuKqex95xson1jaBCg",
+            "ts": 1796319242762,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -63,6 +76,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: payload redaction misses common secret-key variants (access_token, api-key, client_secret)",
-    "updatedAt": 1796319227689,
+    "updatedAt": 1796319242762,
     "votes": 0
 }
