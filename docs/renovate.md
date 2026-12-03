@@ -13,6 +13,16 @@ monorepo and proposes them as pull requests. This follows the plan agreed in
 | `pip_requirements` | `requirements*.txt` | yes |
 | `pub` | `pubspec.yaml` (Flutter) | listed on the dashboard only |
 | `cargo` | `blt-cli/Cargo.toml` | listed on the dashboard only |
+| `custom.regex` | the wrangler pin in `scripts/*.sh` (`npx --yes wrangler@x.y.z`) | yes, with the wrangler group |
+
+Not covered:
+
+- **GitHub Actions.** The forge runs `.forkmesh/*.yml`, whose steps are all `run:` (the runner drops
+  `uses:` steps), so there are no action versions to pin. No folder ships `.github/workflows` any more.
+- **Bundled output.** `**/dist/**` is ignored. blt-action's runtime `dependencies` (`@actions/core`,
+  `@actions/github`) are compiled into `blt-action/dist/index.js` by ncc, so bumping them alone ships
+  nothing. They are listed on the dashboard; update them by hand together with `npm run build`.
+  Its devDependencies (mocha, nock, ncc, axios) are updated like any other.
 
 The runner has no Flutter or Rust toolchain, so Flutter and Rust updates can't be applied or tested
 there. Update them by hand from the dashboard list. CDN pins in HTML (`cdnjs`, `jsdelivr`,
@@ -21,10 +31,24 @@ there. Update them by hand from the dashboard list. CDN pins in HTML (`cdnjs`, `
 Configuration is in [`renovate.json`](../renovate.json):
 
 - `minimumReleaseAge: 3 days`: a version has to be at least three days old before it is proposed.
-- Groups: all non-major npm updates go in one pull request (`renovate/npm-minor`) and all
-  non-major Python updates in another (`renovate/python-minor`). `wrangler` gets its own group
-  across every Worker (`renovate/wrangler`). Each major update gets its own pull request, one per
-  package.
+- Groups are **per project folder**: each folder's non-major npm and Python updates go in one pull
+  request, `renovate/<folder>-non-major`, titled `deps(<folder>): update non-major dependencies`.
+  CI then tests only that folder, and the folder's maintainers can review it alone. Each major
+  update gets its own pull request per folder (`renovate/<folder>-<package>-<major>.x`).
+  `renovate.json` names the groups (`non-major`, `pytest`, ...); `apply.mjs` puts the folder in front.
+- **wrangler** is the one group across the whole monorepo (`renovate/wrangler`, majors in
+  `renovate/major-wrangler`): every Worker's devDependency and the exact version `scripts/deploy.sh`
+  and `scripts/worker-data/create-kv.sh` run (`npx --yes wrangler@4.165.0`). The deploy used to run
+  `wrangler@4`, so any new 4.x release deployed every Worker unreviewed; now a new wrangler deploys
+  only after its pull request is merged.
+- `prConcurrentLimit: 5`: at most five of the bot's pull requests are open at once. `apply.mjs`
+  reads it (and `labels`) from `renovate.json`, since Renovate itself opens nothing here. Groups get
+  free slots in this order: wrangler, then each folder's non-major group (by folder name), then the rest.
+- `labels: ["dependencies"]` goes on the Dependency Dashboard issue. The forge can't label a pull
+  request from a job yet (the job API labels issues only), so the pull requests carry `deps(<folder>)`
+  in their title instead; search the pull list for `deps(` to find them.
+- Weekly: the workflow's cron (Mondays 03:41 UTC, off-peak) is the schedule; `renovate.json` sets
+  none, so a manual run always sees every update.
 - No automerge. Every pull request waits for a maintainer, as agreed in the discussion. CI does not
   yet tell "tested" apart from "skipped" (missing toolchain, low memory, or no row in
   `scripts/ci/tests.tsv`), so a green check alone is not enough to merge.
@@ -41,8 +65,8 @@ itself. The job therefore runs in two stages ([`scripts/renovate/run.sh`](../scr
    no swap. Per folder the peak is about 550 MB. The on-disk cache is shared, so each registry
    document is downloaded once.
 2. **Apply** ([`scripts/renovate/apply.mjs`](../scripts/renovate/apply.mjs)). For each group, in
-   order (npm, Python, wrangler, then majors):
-   - the edits are made in a scratch worktree: manifest values are changed in place, and
+   slot order (wrangler, each folder's non-major group, then majors):
+   - the edits are made in a scratch worktree: manifest values (and the wrangler pin) are changed in place, and
      `npm install --package-lock-only --ignore-scripts` or `uv lock --upgrade-package
      name==version` regenerates the lockfile with the exact versions Renovate chose. A folder whose
      lockfile can't be regenerated is left out of the group and named on the dashboard;
@@ -58,8 +82,20 @@ itself. The job therefore runs in two stages ([`scripts/renovate/run.sh`](../scr
      changes (newer versions appear).
 3. **Dashboard.** An open issue titled "Dependency Dashboard" (opened by the workflow through the
    job API, label `dependencies`) gets a comment listing the open pull requests, the groups
-   waiting for a slot, closed groups, the Flutter/Rust list and any problems. A comment is only
+   waiting for a slot, closed groups, open pull requests no group proposes any more, the listed-only
+   updates (Flutter, Rust, blt-action's bundled dependencies) and any problems. A comment is only
    posted when this list changed since the last one.
+
+## Moving from the old grouping (December 2026)
+
+Until December 2026 the groups spanned the monorepo: `renovate/npm-minor` (pull #82),
+`renovate/python-minor` (#83), plus `renovate/actions-core-3.x` (#86, an `@actions/core` major
+that ships nothing without a `dist` rebuild). After the change those heads match no group: the
+dashboard lists them under "No longer proposed", and each still holds one of the five slots until
+it is merged or closed. Merging #82 and #83 first means their updates are not proposed again as
+per-folder pull requests; closing them instead has the next run propose them per folder. Close #86
+either way. `renovate/wrangler` (#84) and `renovate/major-wrangler` (#85) keep their heads; #84 gets
+a revision that adds the `scripts/deploy.sh` pin.
 
 ## Setup
 
@@ -69,7 +105,11 @@ itself. The job therefore runs in two stages ([`scripts/renovate/run.sh`](../scr
 - Pull requests from a key that no forge account owns are shown with the claimed name
   `blt-renovate`, and their CI runs wait for a maintainer's approval (Approve on the pull
   request's checks). To have CI start by itself, register the key's public key to a bot account
-  and mark that account as a trusted author.
+  and mark that account as a trusted author. The live key is
+  `-OClLpjVyQ_-ypEAL4fDmaqyvhc6mdeyUg-Y6uR2gsc` (the author of pull #82); from a seed, print it with
+  `BLT_RENOVATE_SEED=... node -e 'import("./scripts/renovate/forge-pulls.mjs").then((m) => console.log(m.makePullSigner(process.env.BLT_RENOVATE_SEED).author))'`.
+- No bot token: the dashboard issue goes through the job API with the run's own `FORKMESH_TOKEN`,
+  and pull requests are signed with the seed. Nothing needs write access to the repository.
 - **`GH_API_TOKEN`** (optional, already used by other workflows) lifts the anonymous GitHub rate
   limit for lookups that go through GitHub.
 

@@ -5,13 +5,15 @@
 //
 // Renovate's `local` platform (scripts/renovate/run.sh) only looks updates up: it cannot push branches
 // or open pull requests on ForkMesh. This script reads its report (reportType=file) and, per update
-// group (renovate.json packageRules, `branchName` in the report):
+// group (renovate.json packageRules, `branchName` in the report), one group per project folder (the top
+// folder of the manifest is put in front of the group, except for CROSS_FOLDER groups):
 // - applies npm, pep621 and pip_requirements updates in a scratch worktree, regenerates
 //   package-lock.json (npm) and uv.lock (uv) for the folders it touched, and commits the result;
 // - opens one pull request per group, signed by the blt-renovate key (forge-pulls.mjs), or sends a
 //   revision when the group's open pull request lists a different set of updates. At most
 //   MAX_OPEN_PULLS of the bot's pull requests are open at once; groups beyond that wait;
-// - Flutter (pub) and Rust (cargo) groups are never applied (no toolchain on the runner).
+// - report-only groups (slug ending in `-report`: Flutter, Rust, blt-action's bundled dependencies)
+//   are never applied, only listed on the dashboard.
 // Every run (except --dry-run) refreshes the Dependency Dashboard issue through the job API, with a
 // comment only when its content changed. Nothing is merged. Rules: docs/renovate.md.
 import { spawnSync } from "node:child_process";
@@ -22,20 +24,28 @@ import { dirname, join } from "node:path";
 import * as forge from "../actions/forge.mjs";
 import { BOT_NAME, FORGE_URL, makePullSigner, readBotPulls, submit } from "./forge-pulls.mjs";
 
-export const MAX_OPEN_PULLS = 5;
+export const MAX_OPEN_PULLS = 5; // renovate.json prConcurrentLimit overrides it
 export const MIN_RELEASE_AGE_DAYS = 3; // also renovate.json minimumReleaseAge
-export const APPLIED_MANAGERS = new Set(["npm", "pep621", "pip_requirements"]);
+// `regex` is renovate.json's customManagers (the wrangler pin in scripts/*.sh).
+export const APPLIED_MANAGERS = new Set(["npm", "pep621", "pip_requirements", "regex"]);
 export const DASHBOARD_TITLE = "Dependency Dashboard";
-export const DASHBOARD_LABELS = ["dependencies"];
+export const DASHBOARD_LABELS = ["dependencies"]; // renovate.json labels overrides it
 const BRANCH_PREFIX = "renovate/";
+// Groups that span the monorepo: wrangler deploys every Worker, so it moves everywhere at once.
+export const CROSS_FOLDER = new Set(["wrangler", "major-wrangler"]);
 const GROUP_TITLES = {
-  "npm-minor": "npm non-major dependencies",
-  "python-minor": "Python non-major dependencies",
+  "non-major": "non-major dependencies",
   wrangler: "wrangler",
   "major-wrangler": "wrangler (major)",
   pytest: "pytest and pytest-asyncio",
 };
-const GROUP_ORDER = ["npm-minor", "python-minor", "wrangler", "major-wrangler"];
+// Slot order: wrangler first (it deploys everything), then each folder's non-major group, then the rest.
+const GROUP_ORDER = ["wrangler", "major-wrangler", "non-major"];
+const REPORT_REASONS = {
+  "pub-report": "no Flutter toolchain on the runner",
+  "cargo-report": "no Rust toolchain on the runner",
+  "dist-report": "bundled into blt-action/dist; rebuild it with `npm run build` in the same change",
+};
 const COMMIT_NAME = BOT_NAME;
 const COMMIT_EMAIL = `${BOT_NAME}@users.noreply.git.owaspblt.org`;
 
@@ -65,6 +75,7 @@ export function readUpdates(report) {
               newVersion: u.newVersion ?? "",
               updateType: u.updateType || "",
               lockOnly: Boolean(u.isLockfileUpdate) || (u.newValue ?? "") === (dep.currentValue ?? ""),
+              replaceString: dep.replaceString ?? "",
               group: u.branchName.slice(BRANCH_PREFIX.length),
             });
           }
@@ -75,33 +86,43 @@ export function readUpdates(report) {
   return updates;
 }
 
-/** Updates by group, groups in the order they get pull request slots. */
+/** The project folder a manifest belongs to: its top-level folder. */
+export const projectFolder = (packageFile) => (String(packageFile).includes("/") ? String(packageFile).split("/")[0] : "");
+
+const isReportOnly = (kind) => kind.endsWith("-report");
+
+/**
+ * Updates by group, groups in the order they get pull request slots. A group is Renovate's group
+ * (`kind`) within one project folder, `renovate/<folder>-<kind>`, except CROSS_FOLDER groups.
+ */
 export function groupUpdates(updates) {
   const groups = new Map();
   for (const u of updates) {
-    if (!groups.has(u.group)) groups.set(u.group, []);
-    groups.get(u.group).push(u);
+    const folder = CROSS_FOLDER.has(u.group) ? "" : projectFolder(u.packageFile);
+    const slug = folder ? `${folder}-${u.group}` : u.group;
+    if (!groups.has(slug)) groups.set(slug, { slug, folder, kind: u.group, updates: [] });
+    groups.get(slug).updates.push(u);
   }
-  const rank = (slug) => (GROUP_ORDER.includes(slug) ? GROUP_ORDER.indexOf(slug) : GROUP_ORDER.length);
-  return [...groups.entries()]
-    .map(([slug, list]) => ({
-      slug,
-      head: BRANCH_PREFIX + slug,
-      updates: list.sort((a, b) => a.packageFile.localeCompare(b.packageFile) || a.depName.localeCompare(b.depName)),
-      applicable: list.every((u) => APPLIED_MANAGERS.has(u.manager)),
+  const rank = (kind) => (GROUP_ORDER.includes(kind) ? GROUP_ORDER.indexOf(kind) : GROUP_ORDER.length);
+  return [...groups.values()]
+    .map((g) => ({
+      ...g,
+      head: BRANCH_PREFIX + g.slug,
+      updates: g.updates.sort((a, b) => a.packageFile.localeCompare(b.packageFile) || a.depName.localeCompare(b.depName)),
+      applicable: !isReportOnly(g.kind) && g.updates.every((u) => APPLIED_MANAGERS.has(u.manager)),
     }))
-    .sort((a, b) => rank(a.slug) - rank(b.slug) || a.slug.localeCompare(b.slug));
+    .sort((a, b) => rank(a.kind) - rank(b.kind) || a.slug.localeCompare(b.slug));
 }
 
 export function groupTitle(group) {
-  if (GROUP_TITLES[group.slug]) return GROUP_TITLES[group.slug];
+  if (GROUP_TITLES[group.kind]) return GROUP_TITLES[group.kind];
   const names = [...new Set(group.updates.map((u) => u.depName))];
   const versions = [...new Set(group.updates.map((u) => u.newVersion))];
   if (names.length === 1) return `${names[0]} to ${versions.length === 1 ? versions[0] : "the next major"}`;
-  return group.slug;
+  return group.kind;
 }
 
-export const pullTitle = (group) => `deps: update ${groupTitle(group)}`;
+export const pullTitle = (group) => `deps${group.folder ? `(${group.folder})` : ""}: update ${groupTitle(group)}`;
 
 /** A stable fingerprint of what a group proposes (not of the patch, which moves with main). */
 export function groupKey(group) {
@@ -199,7 +220,13 @@ export function updateRequirementsTxt(text, update) {
   return changed ? lines.join("\n") : null;
 }
 
-const EDITORS = { npm: updatePackageJson, pep621: updatePyproject, pip_requirements: updateRequirementsTxt };
+/** A customManagers (regex) match with currentValue changed to newValue, or null. */
+export function updateRegexMatch(text, { replaceString, currentValue, newValue }) {
+  if (!replaceString || !currentValue || !replaceString.includes(currentValue) || !text.includes(replaceString)) return null;
+  return text.replace(replaceString, () => replaceString.replace(currentValue, () => newValue));
+}
+
+const EDITORS = { npm: updatePackageJson, pep621: updatePyproject, pip_requirements: updateRequirementsTxt, regex: updateRegexMatch };
 
 function run(cmd, args, { cwd, env = {}, log }) {
   const result = spawnSync(cmd, args, { cwd, encoding: "utf8", env: { ...process.env, ...env }, maxBuffer: 64 * 1024 * 1024 });
@@ -326,9 +353,15 @@ export function plan(groups, pulls, { max = MAX_OPEN_PULLS } = {}) {
   });
 }
 
+/** The bot's open pull requests that no group proposes any more (an older grouping, or updates done by hand). */
+export function strayPulls(groups, pulls) {
+  const heads = new Set(groups.map((g) => g.head));
+  return pulls.filter((p) => p.status === "open" && !heads.has(p.head));
+}
+
 // ---- the dashboard ------------------------------------------------------------------------------
 
-export function dashboardBody(steps, { problems = [], url = FORGE_URL } = {}) {
+export function dashboardBody(steps, { problems = [], stray = [], max = MAX_OPEN_PULLS, url = FORGE_URL } = {}) {
   const pullLink = (n) => `[#${n}](${url}/BLT/pulls/${n})`;
   const list = (u) => `${md(u.depName)} ${change(u)} in ${code(u.packageFile)}`;
   const section = (title, items) => (items.length ? [`## ${title}`, "", ...items, ""] : []);
@@ -338,7 +371,7 @@ export function dashboardBody(steps, { problems = [], url = FORGE_URL } = {}) {
   const declined = steps.filter((s) => s.action === "declined");
   const lines = [
     "This issue lists the dependency updates Renovate found in the weekly run (`.forkmesh/renovate.yml`).",
-    `At most ${MAX_OPEN_PULLS} update pull requests are open at a time; nothing merges on its own. Rules: \`docs/renovate.md\`.`,
+    `At most ${max} update pull requests are open at a time; nothing merges on its own. Rules: \`docs/renovate.md\`.`,
     "",
     ...section("Open pull requests", open.map((s) => `- ${pullLink(s.number)} ${md(pullTitle(s.group))} (${s.group.updates.length} updates)`)),
     ...section(
@@ -350,12 +383,18 @@ export function dashboardBody(steps, { problems = [], url = FORGE_URL } = {}) {
       declined.map((s) => `- ${md(pullTitle(s.group))}`),
     ),
     ...section(
-      "Listed only (no Flutter or Rust toolchain on the runner; update these by hand)",
-      report.flatMap((s) => s.group.updates.map((u) => `- ${list(u)} (${u.updateType})`)),
+      "No longer proposed (merge or close these; each holds a slot)",
+      stray.map((p) => `- ${pullLink(p.number)} \`${md(p.head)}\``),
+    ),
+    ...section(
+      "Listed only (update these by hand)",
+      report.flatMap((s) =>
+        s.group.updates.map((u) => `- ${list(u)} (${u.updateType}; ${REPORT_REASONS[s.group.kind.replace(/^major-/, "")] || "not applied here"})`),
+      ),
     ),
     ...section("Problems", problems.map((p) => `- ${p}`)),
   ];
-  if (!open.length && !waiting.length && !report.length && !declined.length) lines.push("Everything is up to date.", "");
+  if (!open.length && !waiting.length && !report.length && !declined.length && !stray.length) lines.push("Everything is up to date.", "");
   return lines.join("\n").trimEnd();
 }
 
@@ -387,6 +426,19 @@ export function findDashboard(root) {
     found.push({ number: Number(n), lastMarker: markers.at(-1) || "" });
   }
   return found.sort((a, b) => a.number - b.number)[0] || null;
+}
+
+/** prConcurrentLimit and labels from renovate.json, which apply.mjs honours itself (Renovate opens no pulls here). */
+export function readSettings(root) {
+  let config = {};
+  try {
+    config = JSON.parse(readFileSync(join(root, "renovate.json"), "utf8"));
+  } catch {
+    config = {};
+  }
+  const max = Number.isInteger(config.prConcurrentLimit) && config.prConcurrentLimit > 0 ? config.prConcurrentLimit : MAX_OPEN_PULLS;
+  const labels = Array.isArray(config.labels) && config.labels.length ? config.labels.map(String) : DASHBOARD_LABELS;
+  return { max, labels };
 }
 
 // ---- main ---------------------------------------------------------------------------------------
@@ -445,7 +497,10 @@ async function main() {
     ? (await readBotPulls(getJson, signer.author, { url })).filter((p) => p.head.startsWith(BRANCH_PREFIX))
     : [];
   if (signer) console.log(`bot key ${signer.author}: ${pulls.filter((p) => p.status === "open").length} open pull requests`);
-  const steps = plan(groups, pulls);
+  const settings = readSettings(root);
+  const steps = plan(groups, pulls, { max: settings.max });
+  const stray = strayPulls(groups, pulls);
+  for (const p of stray) console.log(`${p.head}: no longer proposed (#${p.number})`);
 
   const work = args.work || mkdtempSync(join(process.env.RUNNER_TEMP || tmpdir(), "blt-renovate-"));
   const uv = process.env.UV_BIN || "";
@@ -488,7 +543,7 @@ async function main() {
     }
   }
 
-  const body = dashboardBody(steps, { problems, url });
+  const body = dashboardBody(steps, { problems, stray, max: settings.max, url });
   const marker = dashboardMarker(body);
   if (args.mode === "dry-run") {
     console.log(`\n--- dashboard ---\n${body}`);
@@ -496,7 +551,7 @@ async function main() {
   }
   const dashboard = findDashboard(root);
   if (!dashboard) {
-    const issue = await forge.createIssue({ title: DASHBOARD_TITLE, body: `${body}\n\n${marker}`, labels: DASHBOARD_LABELS });
+    const issue = await forge.createIssue({ title: DASHBOARD_TITLE, body: `${body}\n\n${marker}`, labels: settings.labels });
     console.log(`opened the dashboard issue #${issue?.number ?? "?"}`);
   } else if (dashboard.lastMarker === marker) {
     console.log(`dashboard #${dashboard.number} is current`);

@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Weekly dependency updates for the BLT monorepo, run by .forkmesh/renovate.yml (docs/renovate.md). Renovate only looks up updates; scripts/renovate/apply.mjs applies them and opens the pull requests.",
+  "description": "Weekly dependency updates for the BLT monorepo, run by .forkmesh/renovate.yml (docs/renovate.md). Renovate only looks up updates; scripts/renovate/apply.mjs applies them and opens the pull requests, one group per project folder (it puts the folder in front of every group below except wrangler).",
   "extends": [
     ":ignoreModulesAndTests",
     "replacements:all",
@@ -10,6 +10,7 @@
     "npm",
     "pep621",
     "pip_requirements",
+    "custom.regex",
     "cargo",
     "pub"
   ],
@@ -17,6 +18,7 @@
     "**/node_modules/**",
     "**/.venv/**",
     "**/vendor/**",
+    "**/dist/**",
     "blt-legacy/**/static/**"
   ],
   "minimumReleaseAge": "3 days",
@@ -25,11 +27,17 @@
   "separateMajorMinor": true,
   "separateMultipleMajor": false,
   "automerge": false,
+  "prConcurrentLimit": 5,
+  "labels": [
+    "dependencies"
+  ],
   "packageRules": [
     {
-      "description": "One pull request for all non-major npm updates",
+      "description": "Each project folder's non-major npm and Python updates in one pull request (apply.mjs makes the branch renovate/<folder>-non-major)",
       "matchManagers": [
-        "npm"
+        "npm",
+        "pep621",
+        "pip_requirements"
       ],
       "matchUpdateTypes": [
         "minor",
@@ -37,25 +45,11 @@
         "pin",
         "digest"
       ],
-      "groupName": "npm non-major",
-      "groupSlug": "npm-minor"
+      "groupName": "non-major dependencies",
+      "groupSlug": "non-major"
     },
     {
-      "description": "One pull request for all non-major Python updates",
-      "matchManagers": [
-        "pep621",
-        "pip_requirements"
-      ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "pin"
-      ],
-      "groupName": "Python non-major",
-      "groupSlug": "python-minor"
-    },
-    {
-      "description": "wrangler across every Worker in one pull request (a major goes in renovate/major-wrangler)",
+      "description": "wrangler across every Worker and the deploy pin in scripts/deploy.sh, in one pull request for the whole monorepo (a major goes in renovate/major-wrangler)",
       "matchPackageNames": [
         "wrangler"
       ],
@@ -86,6 +80,31 @@
         "pytest-asyncio"
       ],
       "allowedVersions": ">=1.0"
+    },
+    {
+      "description": "blt-action ships dist/index.js, built by ncc from these; a bump does nothing until dist is rebuilt (npm run build), so they are listed on the dashboard only",
+      "matchFileNames": [
+        "blt-action/package.json"
+      ],
+      "matchDepTypes": [
+        "dependencies"
+      ],
+      "groupName": "blt-action bundled dependencies (report only)",
+      "groupSlug": "dist-report"
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "The wrangler that deploys every Worker (scripts/deploy.sh) and creates KV namespaces, pinned to an exact version so a new release is reviewed before it can deploy",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^scripts/.+\\.sh$/"
+      ],
+      "matchStrings": [
+        "npx --yes wrangler@(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "wrangler",
+      "datasourceTemplate": "npm"
     }
   ]
 }

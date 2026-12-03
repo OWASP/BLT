@@ -56,8 +56,10 @@ rm -rf "$reports" && mkdir -p "$reports"
 # packument it fetched (vite, wrangler and typescript are 15-40 MB of JSON each) until it ends and
 # peaked near 1 GB; jobs here are capped at 700 MB with no swap. Per folder it stays near 550 MB, and
 # the on-disk cache (RENOVATE_CACHE_DIR) means each registry document is still downloaded once.
+# scripts/*.sh holds the deploy wrangler pin (renovate.json customManagers).
 mapfile -t folders < <(git -C "$ROOT" ls-files \
-  | grep -E '(^|/)(package\.json|pyproject\.toml|[A-Za-z0-9_-]*requirements([-._][A-Za-z0-9_]+)?\.(txt|pip)|Cargo\.toml|pubspec\.ya?ml)$' \
+  | grep -E -e '(^|/)(package\.json|pyproject\.toml|[A-Za-z0-9_-]*requirements([-._][A-Za-z0-9_]+)?\.(txt|pip)|Cargo\.toml|pubspec\.ya?ml)$' \
+    -e '^scripts/.+\.sh$' \
   | grep -v '/node_modules/' | grep / | cut -d/ -f1 | sort -u)
 echo "=== Renovate $RENOVATE_VERSION lookup (renovate.json), ${#folders[@]} folders"
 failed=()

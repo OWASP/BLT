@@ -15,7 +15,8 @@ set -euo pipefail
 
 ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 TABLE="$ROOT/scripts/deploy/projects.tsv"
-WRANGLER="${WRANGLER:-npx --yes wrangler@4}"
+# An exact wrangler: Renovate's wrangler group moves it with every Worker's (renovate.json customManagers).
+WRANGLER="${WRANGLER:-npx --yes wrangler@4.165.0}"
 DRY_RUN=0
 ALL=0
 CHANGED=0
