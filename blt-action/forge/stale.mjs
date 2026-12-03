@@ -1,17 +1,23 @@
-// Releases stale `/assign` claims on BLT forge issues (git.owaspblt.org/BLT). Run daily by
+// Releases stale `/assign` claims on BLT forge issues (git.owaspblt.org/BLT). Run hourly by
 // .forkmesh/blt-action--unassign-stale.yml. This is the forge port of the stale-assignment
 // unassign that BLT-Action (blt-action/src/index.js) and BLT-Pool's 2-hourly GitHub sweep did; BLT-Pool
 // no longer handles /assign at all (issue #38).
 //
-//   node blt-action/forge/stale.mjs              warn, then unassign, through the job API
+//   node blt-action/forge/stale.mjs              close fixed issues; warn, then unassign, through the job API
 //   node blt-action/forge/stale.mjs --dry-run    print what would happen; change nothing
 //
 // A claim is stale when the assignee has been quiet on the issue for STALE_HOURS (the clock starts at
 // the claim and restarts with each verified comment the assignee posts there) and has no open pull
-// request, nor one opened since the claim. After WARN_HOURS, the assignee gets one warning comment;
+// request, nor one opened since the claim (a pull request that says which issues it fixes counts for
+// those only). After WARN_HOURS, the assignee gets one warning comment;
 // the claim is released only once that warning is WARN_GRACE_MS old. Only self-claims are released:
 // `/assign` (claims recorded by the -actions bot or blt-tasks[bot]) and the web "claim" button. An
-// assignment a maintainer made for someone else is left alone.
+// assignment a maintainer made for someone else is left alone. An open pull request that says it
+// fixes the issue ("Fixes #N", by anyone) also keeps the claim.
+//
+// A pull request into main that says it fixes the issue and has been merged closes the issue, as
+// "Fixes #N" does on GitHub; closing it releases the claim (assign.mjs counts open issues only). An
+// issue reopened after that merge, or already closed once for that pull request, is left alone.
 //
 // Pull requests are read anonymously from the forge's `forkmesh/pulls` ledger branch (no ledger yet
 // means no pull requests). If the ledger can't be read, the run stops without changing anything.
@@ -19,6 +25,9 @@ import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import * as forge from "../../scripts/actions/forge.mjs";
 import { PR_HOURS, isBot, ledgerComments, loadIssue, isOpen, accountName, mention } from "./assign.mjs";
+import { FORGE_URL, fetchJson, linkedPulls, mergedFix, readPulls } from "./pulls.mjs";
+
+export { FORGE_URL, FORGE_REPO, PULL_LEDGER, parseFrontMatter, readPulls } from "./pulls.mjs";
 
 export const HOUR_MS = 60 * 60 * 1000;
 export const STALE_HOURS = PR_HOURS;
@@ -26,10 +35,6 @@ export const WARN_HOURS = 18;
 // The run is hourly; a released claim's warning is at least WARN_GRACE_MS old, which allows for a late runner.
 export const WARN_GRACE_MS = 5 * HOUR_MS;
 export const MAX_ACTIONS_PER_RUN = 10;
-export const FORGE_URL = "https://git.owaspblt.org";
-export const FORGE_REPO = "owasp-blt/BLT";
-export const PULL_LEDGER = "forkmesh/pulls";
-const BLOB_BATCH = 50;
 
 const sameName = (a, b) => String(a ?? "").trim().toLowerCase() === String(b ?? "").trim().toLowerCase();
 const toMs = (ts) => {
@@ -39,6 +44,7 @@ const toMs = (ts) => {
 
 export const warningMarker = (name, since) => `<!-- blt-assign-stale-warning:${String(name).toLowerCase()}:${since} -->`;
 export const releaseMarker = (name, since) => `<!-- blt-assign-stale:${String(name).toLowerCase()}:${since} -->`;
+export const fixedMarker = (pull) => `<!-- blt-assign-fixed:${Number(pull)} -->`;
 
 // ---- ledger -------------------------------------------------------------------------------------
 
@@ -83,79 +89,79 @@ export function warnedAt(record, name, since) {
   return at;
 }
 
-// ---- pull requests ------------------------------------------------------------------------------
-
-export function parseFrontMatter(text) {
-  const lines = String(text ?? "").split("\n");
-  if (!lines.length || lines[0].trim() !== "---") return {};
-  const values = {};
-  for (const line of lines.slice(1)) {
-    if (line.trim() === "---") return values;
-    const i = line.indexOf(":");
-    if (i > 0) values[line.slice(0, i).trim()] = line.slice(i + 1).trim();
-  }
-  return {};
-}
-
-function blobText(blob) {
-  if (blob == null) return null;
-  if (typeof blob === "string") return blob;
-  const content = blob.content ?? blob.text ?? "";
-  return blob.encoding === "base64" ? Buffer.from(content, "base64").toString("utf8") : content;
-}
-
 /**
- * Every pull request in the forge ledger as [{number, author, status, opened}]. `getJson(url)` returns
- * {status, data}. A 404 for the ledger means no pull requests yet; any other failure throws.
+ * True when `name` has an open pull request, or opened one at or after `since`, that may be for issue
+ * `number`: one that says which issues it fixes counts only for those.
  */
-export async function readPulls(getJson, { url = FORGE_URL, repo = FORGE_REPO } = {}) {
-  const api = `${url.replace(/\/+$/, "")}/api/repo/${repo}`;
-  const get = async (op, params) => {
-    const query = new URLSearchParams(params).toString();
-    const { status, data } = await getJson(`${api}/${op}?${query}`);
-    if (status === 404) return null;
-    if (status >= 400 || !data || typeof data !== "object") throw new Error(`forge ${op} answered ${status}`);
-    return data;
-  };
-  const tree = await get("tree", [["path", ".forkmesh/pulls"], ["ref", PULL_LEDGER]]);
-  if (!tree) return [];
-  const numbers = (tree.entries || []).filter((e) => e?.type === "tree" && /^\d+$/.test(String(e.name))).map((e) => String(e.name));
-  const pulls = [];
-  for (let i = 0; i < numbers.length; i += BLOB_BATCH) {
-    const chunk = numbers.slice(i, i + BLOB_BATCH);
-    const paths = chunk.map((n) => `.forkmesh/pulls/${n}/pull.md`);
-    const data = await get("blobs", [...paths.map((p) => ["path", p]), ["ref", PULL_LEDGER]]);
-    const blobs = data?.blobs || {};
-    chunk.forEach((n, j) => {
-      const meta = parseFrontMatter(blobText(blobs[paths[j]]));
-      if (!meta.authorName) return;
-      pulls.push({
-        number: Number(n),
-        author: meta.authorName,
-        status: String(meta.status || "open").toLowerCase(),
-        opened: toMs(Number(meta.ts) || Date.parse(meta.ts) || 0),
-      });
-    });
-  }
-  return pulls;
-}
-
-/** True when `name` has an open pull request, or opened one at or after `since`. */
-export function hasPull(pulls, name, since) {
-  return pulls.some((p) => sameName(p.author, name) && (p.status === "open" || p.opened >= since));
+export function hasPull(pulls, name, since, number) {
+  return pulls.some(
+    (p) =>
+      sameName(p.author, name) &&
+      (p.status === "open" || p.opened >= since) &&
+      !(number && p.issues?.length && !p.issues.includes(Number(number))),
+  );
 }
 
 // ---- rules --------------------------------------------------------------------------------------
 
+/** True when the issue was reopened (a status "open" event) after `ts` (ms). */
+export function reopenedSince(record, ts) {
+  return (record.events || []).some((e) => e?.type === "status" && String(e.status) === "open" && toMs(e.ts) > ts);
+}
+
+/** True when the -actions bot already said it closed the issue for pull request `pull`. */
+export function closedFor(record, pull) {
+  const marker = fixedMarker(pull);
+  return ledgerComments(record).some((c) => c.authorVerified === true && isBot(c.authorName) && String(c.body || "").includes(marker));
+}
+
 /**
- * What to do for each assignee of the open issues under `root`: [{number, name, action, reply, since}]
- * where action is "warn" or "unassign". Assignees who are fine produce nothing.
+ * The close for an open issue that a merged pull request says it fixes:
+ * {number, name: "", pull, action: "close", reply}, or null.
+ */
+export function fixedClose(number, issue, pulls, log = () => {}) {
+  const fix = mergedFix(pulls, number);
+  if (!fix) return null;
+  if (closedFor(issue.record, fix.number)) {
+    log(`#${number}: already closed once for #${fix.number}, left open`);
+    return null;
+  }
+  if (reopenedSince(issue.record, fix.merged)) {
+    log(`#${number}: reopened after #${fix.number} was merged, left open`);
+    return null;
+  }
+  const names = (issue.record.assignees || []).map(accountName).filter(Boolean);
+  const released = names.length
+    ? ` ${names.map(mention).join(", ")} ${names.length === 1 ? "your claim is" : "your claims are"} released, so you can take another issue.`
+    : "";
+  return {
+    number,
+    name: "",
+    pull: fix.number,
+    action: "close",
+    reply:
+      `Closing this issue: pull request #${fix.number} says it fixes it and has been merged.${released} ` +
+      `If something is still left to do, reopen the issue. ${fixedMarker(fix.number)}`,
+  };
+}
+
+/**
+ * What to do for the open issues under `root`: [{number, name, action, reply, since}] where action is
+ * "close" (a merged pull request fixes the issue), "warn" or "unassign". Closes come first. Issues and
+ * assignees that are fine produce nothing.
  */
 export function plan({ root, numbers, pulls, now = Date.now(), log = () => {} }) {
+  const closes = [];
   const actions = [];
   for (const number of numbers) {
     const issue = loadIssue(root, number);
     if (!issue || !isOpen(issue)) continue;
+    const close = fixedClose(number, issue, pulls, log);
+    if (close) {
+      closes.push(close);
+      continue;
+    }
+    const reviewing = linkedPulls(pulls, number).filter((p) => p.status === "open").map((p) => `#${p.number}`);
     for (const assignee of issue.record.assignees || []) {
       const name = accountName(assignee);
       const label = `#${number} @${assignee}`;
@@ -172,8 +178,12 @@ export function plan({ root, numbers, pulls, now = Date.now(), log = () => {} })
         log(`${label}: assigned by ${claim.by || "someone else"}, left alone`);
         continue;
       }
-      if (hasPull(pulls, name, claim.ts)) {
+      if (hasPull(pulls, name, claim.ts, number)) {
         log(`${label}: has a pull request, fine`);
+        continue;
+      }
+      if (reviewing.length) {
+        log(`${label}: ${reviewing.join(", ")} says it fixes this issue and is open, fine`);
         continue;
       }
       const since = Math.max(claim.ts, lastActivity(issue.record, name));
@@ -206,7 +216,7 @@ export function plan({ root, numbers, pulls, now = Date.now(), log = () => {} })
       }
     }
   }
-  return actions;
+  return [...closes, ...actions];
 }
 
 export function openIssueNumbers(root) {
@@ -219,34 +229,24 @@ export function openIssueNumbers(root) {
 export async function execute(actions, { client, log = console.log, max = MAX_ACTIONS_PER_RUN }) {
   const done = [];
   for (const a of actions.slice(0, max)) {
-    if (a.action === "unassign") {
+    if (a.action === "unassign" || a.action === "close") {
       try {
-        await client.changeAssignees(a.number, { remove: [a.name] });
+        if (a.action === "close") await client.closeIssue(a.number);
+        else await client.changeAssignees(a.number, { remove: [a.name] });
       } catch (error) {
         if (client.missingEndpoint?.(error)) {
-          log("the job API has no assignees endpoint; stopping (no ledger fallback for stale releases)");
+          log(`the job API has no ${a.action === "close" ? "state" : "assignees"} endpoint; stopping (no ledger fallback)`);
           return done;
         }
         throw error;
       }
     }
     await client.comment(a.number, a.reply);
-    log(`#${a.number} @${a.name}: ${a.action}`);
+    log(a.action === "close" ? `#${a.number}: closed for #${a.pull}` : `#${a.number} @${a.name}: ${a.action}`);
     done.push(a);
   }
   if (actions.length > max) log(`${actions.length - max} more left for the next run`);
   return done;
-}
-
-async function fetchJson(url) {
-  const response = await fetch(url, { headers: { Accept: "application/json" } });
-  let data = null;
-  try {
-    data = await response.json();
-  } catch {
-    data = null;
-  }
-  return { status: response.status, data };
 }
 
 async function main() {
@@ -256,11 +256,11 @@ async function main() {
   console.log(`${pulls.length} pull requests in the forge ledger`);
   const actions = plan({ root, numbers: openIssueNumbers(root), pulls, log: console.log });
   if (!actions.length) {
-    console.log("no stale assignments");
+    console.log("no fixed issues and no stale assignments");
     return;
   }
   if (dryRun) {
-    for (const a of actions) console.log(`would ${a.action} @${a.name} on #${a.number}: ${a.reply}`);
+    for (const a of actions) console.log(`would ${a.action}${a.name ? ` @${a.name}` : ""} on #${a.number}: ${a.reply}`);
     return;
   }
   await execute(actions, { client: forge });

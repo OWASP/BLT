@@ -25,11 +25,14 @@ import { createHash, createPrivateKey, createPublicKey, sign as edSign, generate
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import * as forge from "../../scripts/actions/forge.mjs";
+import { FORGE_URL, fetchJson, inReview, mergedFix, readPulls } from "./pulls.mjs";
 
 export const BOT_NAME = "blt-tasks[bot]";
 export const REPO_KEY = "owasp-blt/blt"; // forkmesh-issue-event-v2 signing key: lower(owner)/lower(repo)
 // BLT-Action blocks a new assignment while the user holds another open issue without an open pull
-// request, i.e. one unfinished issue at a time.
+// request, i.e. one unfinished issue at a time. Here an issue stops counting once the user has an open
+// pull request that says it fixes it ("Fixes #N"), or once a merged pull request fixed it (the hourly
+// stale.mjs run then closes it).
 export const MAX_OPEN_ASSIGNMENTS = 1;
 // Also the stale-claim window of blt-action/forge/stale.mjs.
 export const PR_HOURS = 24;
@@ -114,15 +117,21 @@ export function isOpen(issue) {
   return issue.side === "open" && String(issue.record.status || "open") === "open";
 }
 
-/** Other open issues assigned to `name`, oldest number first. */
-export function openAssignments(root, name, except) {
+/**
+ * Other open issues assigned to `name` that count against the limit, oldest number first. With the
+ * forge's pull requests (pulls.mjs readPulls), an issue in review (`name` has an open pull request
+ * that fixes it) or already fixed by a merged one does not count; `pulls` null counts every one.
+ */
+export function openAssignments(root, name, except, pulls = null) {
   const dir = join(root, ".forkmesh", "issues", "open");
   if (!existsSync(dir)) return [];
   const found = [];
   for (const entry of readdirNumbers(dir)) {
     if (entry === Number(except)) continue;
     const issue = loadIssue(root, entry);
-    if (issue && isOpen(issue) && (issue.record.assignees || []).some((a) => sameName(a, name))) found.push(entry);
+    if (!issue || !isOpen(issue) || !(issue.record.assignees || []).some((a) => sameName(a, name))) continue;
+    if (pulls && (inReview(pulls, entry, name) || mergedFix(pulls, entry))) continue;
+    found.push(entry);
   }
   return found;
 }
@@ -226,13 +235,15 @@ export function decide({ command, name, issue, others = [] }) {
         change: null,
         reply:
           `${who} you can't be assigned to this issue because you are already assigned to ${list}. ` +
-          `Please open a pull request for it, or comment \`/unassign\` there, before taking another issue.`,
+          `Please open a pull request for it that says \`Fixes #${others[0]}\` in its description, or comment ` +
+          `\`/unassign\` there, before taking another issue.`,
       };
     }
     return {
       change: { assignees: [name] },
       reply:
-        `${who} you're assigned to this issue. Please open a pull request for it within ${PR_HOURS} hours. ` +
+        `${who} you're assigned to this issue. Please open a pull request for it within ${PR_HOURS} hours, ` +
+        `with \`Fixes #${Number(issue.record.number) || "N"}\` in its description so it is linked here. ` +
         `Without a pull request or an update from you here for ${PR_HOURS} hours, you'll be unassigned (after a warning). ` +
         `If you stop working on it, comment \`/unassign\` so someone else can pick it up. ` +
         `Want guidance along the way? Comment \`/mentor\` to be matched with a mentor from https://pool.owaspblt.org.`,
@@ -360,7 +371,7 @@ export function collectCommands({ root, event, name, issueOverride }) {
  * Apply every collected command to the ledger files. Returns [{number, key, name, command}] for the
  * commands that still need a reply, and the files it changed.
  */
-export function applyCommands({ root, commands, signer, now = Date.now(), dryRun = false, log = console.log }) {
+export function applyCommands({ root, commands, signer, pulls = null, now = Date.now(), dryRun = false, log = console.log }) {
   const pending = [];
   const run = { refused: new Set(), cooled: new Set() };
   const changed = new Set();
@@ -399,7 +410,7 @@ export function applyCommands({ root, commands, signer, now = Date.now(), dryRun
       continue;
     }
     const decision = guard(
-      decide({ command, name, issue, others: command === "assign" ? openAssignments(root, name, c.number) : [] }),
+      decide({ command, name, issue, others: command === "assign" ? openAssignments(root, name, c.number, pulls) : [] }),
       { command, name, activity: command === "assign" ? userActivity(root, name) : null, now, run },
     );
     entry.preview = decision.reply;
@@ -422,7 +433,7 @@ export const signInReply = (command, key) =>
   `Commands like \`/${command}\` need a signed-in account: sign in on git.owaspblt.org and comment again. ${replyMarker(key)}`;
 
 /** The reply text (with marker) for a pending command, from the ledger as it is now. */
-export function replyFor(root, entry) {
+export function replyFor(root, entry, pulls = null) {
   const marker = replyMarker(entry.key);
   const issue = loadIssue(root, entry.number);
   if (!entry.name) return signInReply(entry.command, entry.key);
@@ -434,7 +445,7 @@ export function replyFor(root, entry) {
     command: entry.command,
     name: entry.name,
     issue,
-    others: entry.command === "assign" ? openAssignments(root, entry.name, entry.number) : [],
+    others: entry.command === "assign" ? openAssignments(root, entry.name, entry.number, pulls) : [],
   });
   // A decision that would still change the ledger was not pushed (e.g. --apply-only): no reply.
   if (decision.change || !decision.reply) return "";
@@ -447,7 +458,7 @@ export function replyFor(root, entry) {
  * return the replies to post as [{number, body}]. Returns null, having changed nothing, when the
  * instance has no assignees endpoint, so the caller can fall back to the signed-ledger commit.
  */
-export async function assignThroughApi({ root, commands, client, now = Date.now(), log = console.log }) {
+export async function assignThroughApi({ root, commands, client, pulls = null, now = Date.now(), log = console.log }) {
   const run = { refused: new Set(), cooled: new Set() };
   const issues = new Map();
   const load = (n) => {
@@ -489,7 +500,7 @@ export async function assignThroughApi({ root, commands, client, now = Date.now(
       replies.push({ number: c.number, body: `${appliedReply(applied, name, issue)} ${replyMarker(key)}` });
       continue;
     }
-    const others = command === "assign" ? openAssignments(root, name, c.number) : [];
+    const others = command === "assign" ? openAssignments(root, name, c.number, pulls) : [];
     const decision = guard(decide({ command, name, issue, others }), {
       command,
       name,
@@ -530,6 +541,21 @@ function arg(name) {
   return i >= 0 ? process.argv[i + 1] : undefined;
 }
 
+/**
+ * The forge's pull requests for the /assign limit, or null (count every open assignment, as before)
+ * when there is no /assign to decide or the ledger can't be read.
+ */
+export async function loadPulls(commands, { getJson = fetchJson, env = process.env, log = console.log } = {}) {
+  if (!commands.some((c) => parseCommand(c.body) === "assign")) return null;
+  const url = env.BLT_FORGE_URL || env.FORKMESH_API_URL || FORGE_URL;
+  try {
+    return await readPulls(getJson, { url });
+  } catch (error) {
+    log(`pull requests unavailable (${error.message}); every open assignment counts`);
+    return null;
+  }
+}
+
 async function main() {
   const root = forge.ROOT;
   const dryRun = process.argv.includes("--dry-run");
@@ -540,8 +566,9 @@ async function main() {
     console.log("no /assign or /unassign command to handle");
     return;
   }
+  const pulls = await loadPulls(commands);
   if (!dryRun && !applyOnly && process.env.BLT_ASSIGN_LEDGER !== "1") {
-    const replies = await assignThroughApi({ root, commands, client: forge });
+    const replies = await assignThroughApi({ root, commands, client: forge, pulls });
     if (replies) {
       for (const reply of replies) {
         await forge.comment(reply.number, reply.body);
@@ -551,10 +578,10 @@ async function main() {
     }
   }
   const signer = loadSigner() || (dryRun ? throwawaySigner() : null);
-  const { pending, changed } = applyCommands({ root, commands, signer, dryRun });
+  const { pending, changed } = applyCommands({ root, commands, signer, pulls, dryRun });
   if (dryRun) {
     for (const entry of pending) {
-      console.log(`would reply on #${entry.number}: ${entry.preview ?? replyFor(root, entry)}`);
+      console.log(`would reply on #${entry.number}: ${entry.preview ?? replyFor(root, entry, pulls)}`);
     }
     return;
   }
@@ -569,7 +596,7 @@ async function main() {
     });
   }
   for (const entry of pending) {
-    const body = replyFor(root, entry);
+    const body = replyFor(root, entry, pulls);
     if (!body) continue;
     await forge.comment(entry.number, body);
     console.log(`replied on #${entry.number}`);

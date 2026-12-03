@@ -5,7 +5,10 @@ name: "blt-action: release stale /assign claims"
 # request ledger (anonymous GETs), then, through the job API:
 # - warns an assignee who claimed an issue (by /assign or the web claim) and has had no pull
 #   request and no comment on it for 18 hours;
-# - unassigns them at 24 hours, once the warning is at least 5 hours old, and says so.
+# - unassigns them at 24 hours, once the warning is at least 5 hours old, and says so;
+# - closes an open issue that a merged pull request into main says it fixes ("Fixes #N"), which
+#   releases its claims (an issue reopened after that merge stays open).
+# A pull request that says which issues it fixes protects claims on those issues only.
 # Assignments a maintainer made for someone else are never released. Nothing is committed.
 # Rules: docs/workflows.md ("Stale claims"). Preview with: node blt-action/forge/stale.mjs --dry-run
 on:

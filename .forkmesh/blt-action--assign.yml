@@ -4,7 +4,9 @@ name: "blt-action: /assign and /unassign"
 # blt-action/forge/assign.mjs acts only on a verified author (the event's comment.user.verified, set
 # when the forge bound the comment to the signed-in account; anything else gets a "sign in" reply),
 # changes the assignment through the job API (POST issues/<n>/assignees, which notifies the assignee)
-# and replies through the job API with "@user ...". On an instance without that endpoint it falls back
+# and replies through the job API with "@user ...". The one-open-issue limit skips issues the commenter
+# has an open "Fixes #N" pull request for, or that a merged one fixed (read anonymously from the forge's
+# forkmesh/pulls ledger). On an instance without that endpoint it falls back
 # to a signed `assignees` ledger event pushed with scripts/actions/commit-back.sh --rebuild.
 # Rules, wording and setup: docs/workflows.md ("/assign and /unassign").
 #

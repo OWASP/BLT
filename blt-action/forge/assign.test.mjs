@@ -83,7 +83,7 @@ test("account names, bots and command keys", () => {
 test("assign: commenter only, refused when taken, closed or over the limit", () => {
   let d = A.decide({ command: "assign", name: "alice", issue: issue(record(1)) });
   assert.deepEqual(d.change, { assignees: ["alice"] });
-  assert.match(d.reply, /^@alice you're assigned to this issue\. Please open a pull request for it within 24 hours\./);
+  assert.match(d.reply, /^@alice you're assigned to this issue\. Please open a pull request for it within 24 hours, with `Fixes #1` in its description/);
 
   d = A.decide({ command: "assign", name: "alice", issue: issue(record(1, { assignees: ["Alice"] })) });
   assert.equal(d.change, null);
@@ -95,7 +95,7 @@ test("assign: commenter only, refused when taken, closed or over the limit", () 
 
   d = A.decide({ command: "assign", name: "alice", issue: issue(record(1)), others: [5] });
   assert.equal(d.change, null);
-  assert.match(d.reply, /already assigned to #5/);
+  assert.match(d.reply, /already assigned to #5\. Please open a pull request for it that says `Fixes #5`/);
 
   d = A.decide({ command: "assign", name: "alice", issue: issue(record(1, { status: "closed" }), "closed") });
   assert.equal(d.change, null);
@@ -193,6 +193,38 @@ test("the open-assignment limit counts other open issues only", () => {
   ]);
   assert.deepEqual(A.openAssignments(root, "alice", 1), [2]);
   assert.deepEqual(A.openAssignments(root, "alice", 2), []);
+});
+
+test("the limit skips an issue the user's open pull request fixes, or a merged one already fixed", () => {
+  const root = ledger([
+    [2, record(2, { assignees: ["alice"] })],
+    [4, record(4, { assignees: ["alice"] })],
+    [6, record(6, { assignees: ["alice"] })],
+  ]);
+  const pulls = [
+    { number: 10, author: "Alice", status: "open", issues: [2], merged: 0, base: "main" },
+    { number: 11, author: "bob", status: "merged", issues: [4], merged: 5, base: "main" },
+    { number: 12, author: "bob", status: "open", issues: [6], merged: 0, base: "main" },
+    { number: 13, author: "alice", status: "closed", issues: [6], merged: 0, base: "main" },
+  ];
+  assert.deepEqual(A.openAssignments(root, "alice", 1, pulls), [6], "bob's open fix and alice's closed one don't free #6");
+  assert.deepEqual(A.openAssignments(root, "alice", 1, []), [2, 4, 6]);
+  assert.deepEqual(A.openAssignments(root, "alice", 1), [2, 4, 6], "no pull ledger: every open assignment counts");
+});
+
+test("loadPulls reads the ledger only for /assign, and an unreadable ledger counts every assignment", async () => {
+  const urls = [];
+  const getJson = async (url) => {
+    urls.push(url);
+    return { status: 404, data: null };
+  };
+  const env = { FORKMESH_API_URL: "https://forge.test" };
+  assert.equal(await A.loadPulls([{ body: "/unassign" }], { getJson, env, log: quiet }), null);
+  assert.deepEqual(urls, []);
+  assert.deepEqual(await A.loadPulls([{ body: "/assign" }], { getJson, env, log: quiet }), []);
+  assert.match(urls[0], /^https:\/\/forge\.test\/api\/repo\/owasp-blt\/BLT\/tree\?/);
+  const broken = async () => ({ status: 502, data: null });
+  assert.equal(await A.loadPulls([{ body: "/assign" }], { getJson: broken, env, log: quiet }), null);
 });
 
 test("collectCommands reads issue_comment payloads and skips other actions", () => {
@@ -296,7 +328,7 @@ test("workflow run on an instance without the assignees endpoint: pushes the sig
   const seed = join(dir, "seedrepo");
   mkdirSync(seed);
   git(seed, "init", "-q", "-b", "main");
-  for (const f of ["blt-action/forge/assign.mjs", "scripts/actions/forge.mjs", "scripts/actions/commit-back.sh"]) {
+  for (const f of ["blt-action/forge/assign.mjs", "blt-action/forge/pulls.mjs", "scripts/actions/forge.mjs", "scripts/actions/commit-back.sh"]) {
     mkdirSync(dirname(join(seed, f)), { recursive: true });
     copyFileSync(join(REPO, f), join(seed, f));
   }
@@ -326,6 +358,10 @@ test("workflow run on an instance without the assignees endpoint: pushes the sig
     let data = "";
     req.on("data", (c) => (data += c));
     req.on("end", () => {
+      if (req.method === "GET") {
+        res.writeHead(404, { "Content-Type": "application/json" }).end('{"error":"not_found"}');
+        return;
+      }
       posts.push({ url: req.url, auth: req.headers.authorization, body: JSON.parse(data || "null") });
       if (req.url.endsWith("/assignees")) {
         res.writeHead(404, { "Content-Type": "application/json" }).end('{"error":"not_found"}');
@@ -461,11 +497,11 @@ test("applyCommands: several refused /assign in one run get a single reply", () 
   assert.ok(replies[0].includes("#1"));
 });
 
-test("workflow run through the job API: assigns there, pushes nothing, refuses an unverified author", async () => {
+test("workflow run through the job API: assigns there, pushes nothing, refuses an unverified author, and lets a claim in review not count", async () => {
   const dir = mkdtempSync(join(tmpdir(), "assign-api-"));
   const work = join(dir, "work");
   mkdirSync(work);
-  for (const f of ["blt-action/forge/assign.mjs", "scripts/actions/forge.mjs", "scripts/actions/commit-back.sh"]) {
+  for (const f of ["blt-action/forge/assign.mjs", "blt-action/forge/pulls.mjs", "scripts/actions/forge.mjs", "scripts/actions/commit-back.sh"]) {
     mkdirSync(dirname(join(work, f)), { recursive: true });
     copyFileSync(join(REPO, f), join(work, f));
   }
@@ -474,11 +510,26 @@ test("workflow run through the job API: assigns there, pushes nothing, refuses a
   const file = join(issueDir, "issue-27.json");
   writeFileSync(file, `${JSON.stringify(record(27), null, 4)}\n`);
   const before = readFileSync(file, "utf8");
+  // vanshika2720 already holds #26, and her open pull request #9 says "Fixes #26".
+  mkdirSync(join(work, ".forkmesh/issues/open/26"), { recursive: true });
+  writeFileSync(join(work, ".forkmesh/issues/open/26/issue-26.json"), `${JSON.stringify(record(26, { assignees: ["vanshika2720"] }), null, 4)}\n`);
+  let pullLedger = false;
+  const pullFile = "---\nnumber: 9\ntitle: blt-cli: selectors\nbase: main\nstatus: open\nts: 1792786085\nauthorName: vanshika2720\n---\n\nFixes #26\n";
   const posts = [];
+  const gets = [];
   const server = createServer((req, res) => {
     let data = "";
     req.on("data", (c) => (data += c));
     req.on("end", () => {
+      if (req.method === "GET") {
+        const u = new URL(req.url, "http://x");
+        gets.push(u.pathname);
+        if (!pullLedger) return res.writeHead(404, { "Content-Type": "application/json" }).end('{"error":"not_found"}');
+        const answer = u.pathname.endsWith("/tree")
+          ? { entries: [{ name: "9", type: "tree" }] }
+          : { blobs: { ".forkmesh/pulls/9/pull.md": pullFile } };
+        return res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify(answer));
+      }
       const body = JSON.parse(data || "null");
       posts.push({ url: req.url, auth: req.headers.authorization, body });
       const answer = req.url.endsWith("/assignees") ? { ok: true, assignees: body.add, changed: true } : { ok: true };
@@ -509,12 +560,20 @@ test("workflow run through the job API: assigns there, pushes nothing, refuses a
     assert.equal(r.code, 0, r.out);
     assert.deepEqual(posts.map((p) => p.url), ["/api/actions/job/issues/27/comments"]);
     assert.match(posts[0].body.body, /need a signed-in account/);
+    // No pull ledger: #26 counts, so /assign on #27 is refused.
     r = await run({ login: "vanshika2720", verified: true });
     assert.equal(r.code, 0, r.out);
-    assert.deepEqual(posts.slice(1).map((p) => p.url), ["/api/actions/job/issues/27/assignees", "/api/actions/job/issues/27/comments"]);
-    assert.deepEqual(posts[1].body, { add: ["vanshika2720"], remove: [] });
+    assert.deepEqual(posts.slice(1).map((p) => p.url), ["/api/actions/job/issues/27/comments"]);
+    assert.match(posts[1].body.body, /^@vanshika2720 you can't be assigned to this issue because you are already assigned to #26\./);
+    assert.ok(gets.some((g) => g.endsWith("/tree")), "the pull ledger was asked for");
+    // Her pull request #9 says "Fixes #26" and is open: #26 is in review and no longer counts.
+    pullLedger = true;
+    r = await run({ login: "vanshika2720", verified: true });
+    assert.equal(r.code, 0, r.out);
+    assert.deepEqual(posts.slice(2).map((p) => p.url), ["/api/actions/job/issues/27/assignees", "/api/actions/job/issues/27/comments"]);
+    assert.deepEqual(posts[2].body, { add: ["vanshika2720"], remove: [] });
     assert.ok(posts.every((p) => p.auth === "Bearer job-token"));
-    assert.match(posts[2].body.body, /^@vanshika2720 you're assigned to this issue\./);
+    assert.match(posts[3].body.body, /^@vanshika2720 you're assigned to this issue\./);
     assert.equal(readFileSync(file, "utf8"), before);
   } finally {
     server.close();
