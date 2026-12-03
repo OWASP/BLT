@@ -19,6 +19,17 @@
             "title": "blt-netguardian: payload redaction misses common secret-key variants (access_token, api-key, client_secret)",
             "ts": 1796318316809,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "623ZO6mU8qsP55234JwZlPYuI_z4Tp_B4o9Eofne2Fo",
+            "authorName": "sliced-potato",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1796318645838",
+            "sig": "yE2wHNvdBR_PoljgYKd7Zs8EYoJzG-GSdqy5TCFb4dlDsVj44FpkQJeKjHA_fm8TgNOwNKW_3g0OisnU2pADCg",
+            "ts": 1796318645838,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: payload redaction misses common secret-key variants (access_token, api-key, client_secret)",
-    "updatedAt": 1796318316809,
+    "updatedAt": 1796318645838,
     "votes": 0
 }
