@@ -97,6 +97,33 @@ async def test_create_bug_rejects_forbidden_fields(monkeypatch):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("field,value", [("score", 10000), ("cve_id", "CVE-2026-0001"), ("cve_score", "9.8")])
+async def test_create_bug_rejects_staff_only_fields(monkeypatch, field, value):
+    """A reporter can't pre-set the score (leaderboard points) or CVE fields at creation."""
+    fake_db = FakeDB()
+
+    async def _fake_get_db_safe(_env):
+        return fake_db
+
+    monkeypatch.setattr(bugs_handler, "get_db_safe", _fake_get_db_safe)
+
+    request_body = json.dumps({"url": "https://example.com/vuln", "description": "test", field: value})
+
+    response = await bugs_handler.handle_bugs(
+        request=MockRequest(request_body),
+        env=MockEnv(),
+        path_params={},
+        query_params={},
+        path="/bugs",
+    )
+
+    assert getattr(response, "status", None) == 400
+    payload = json.loads(response.body)
+    assert field in payload["message"]
+    assert fake_db.insert_params is None
+
+
+@pytest.mark.asyncio
 async def test_create_bug_uses_allowlist_and_server_defaults(monkeypatch):
     fake_db = FakeDB()
 
@@ -109,7 +136,6 @@ async def test_create_bug_uses_allowlist_and_server_defaults(monkeypatch):
         {
             "url": "https://example.com/vuln",
             "description": "test",
-            "score": 10,
             "domain": 3,
         }
     )
@@ -142,7 +168,7 @@ async def test_create_bug_uses_allowlist_and_server_defaults(monkeypatch):
     # Server-managed defaults are enforced, regardless of user input.
     assert inserted_data.get("views") == 0
     assert inserted_data.get("verified") == 0
-    assert inserted_data.get("score") == 10  # allowlisted
+    assert "score" not in inserted_data  # staff-only; set by triage
     assert inserted_data.get("status") == "open"
     assert inserted_data.get("is_hidden") == 0
     assert inserted_data.get("rewarded") == 0

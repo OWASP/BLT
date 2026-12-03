@@ -326,24 +326,21 @@ Create a new bug report.
 
 **Optional Fields:**
 - `markdown_description` - Detailed markdown description
+- `title` - Short title
+- `severity` - Severity
+- `bug_type` - Bug type
+- `steps_to_reproduce` - Steps to reproduce
 - `label` - Bug label/category
-- `views` - View count
-- `verified` - Verification status (boolean)
-- `score` - Score/severity (integer)
-- `status` - Status (default: "open")
 - `user_agent` - User agent string
 - `ocr` - OCR text
 - `screenshot` - Screenshot URL
 - `github_url` - Related GitHub issue URL
-- `is_hidden` - Hidden status (boolean)
-- `rewarded` - Reward amount (integer, default: 0)
-- `reporter_ip_address` - Reporter IP
-- `cve_id` - CVE identifier
-- `cve_score` - CVE score
 - `hunt` - Hunt ID
 - `domain` - Domain ID
-- `user` - User ID
-- `closed_by` - User ID who closed
+
+Any other field is rejected with a 400. The server sets `verified`, `status`, `views`,
+`rewarded`, `is_hidden`, the reporter and the reporter IP itself; `score`, `cve_id` and
+`cve_score` are set by staff later through `PATCH /bugs/{id}`.
 
 **Example Request:**
 ```bash
@@ -353,11 +350,7 @@ curl -X POST "http://localhost:8787/bugs" \
     "url": "https://example.com/vulnerable-page",
     "description": "XSS vulnerability in comment field",
     "markdown_description": "# XSS Vulnerability\n\nFound reflected XSS...",
-    "status": "open",
-    "verified": true,
-    "score": 75,
-    "domain": 1,
-    "user": 42
+    "domain": 1
   }'
 ```
 
@@ -371,8 +364,8 @@ curl -X POST "http://localhost:8787/bugs" \
     "url": "https://example.com/vulnerable-page",
     "description": "XSS vulnerability in comment field",
     "status": "open",
-    "verified": 1,
-    "score": 75,
+    "verified": 0,
+    "score": 0,
     "domain": 1,
     "user": 42,
     "created": "2026-02-18 09:15:00",

@@ -259,18 +259,17 @@ async def handle_bugs(
         
 
         # Positive allowlist: only copy keys clients are allowed to write.
+        # score, cve_id and cve_score are staff-set triage fields (score feeds the
+        # leaderboards), so a reporter can't set them here either; see _PRIVILEGED_FIELDS.
         client_writable_fields = {
             "url",
             "description",
             "markdown_description",
             "label",
-            "score",
             "user_agent",
             "ocr",
             "screenshot",
             "github_url",
-            "cve_id",
-            "cve_score",
             "hunt",
             "domain",
             "title",
@@ -364,8 +363,6 @@ async def handle_bugs(
                 insert_fields["markdown_description"] = sanitized_body["markdown_description"]
             if "label" in sanitized_body and sanitized_body["label"] is not None:
                 insert_fields["label"] = sanitized_body["label"]
-            if "score" in sanitized_body and sanitized_body["score"] is not None:
-                insert_fields["score"] = sanitized_body["score"]
             if "user_agent" in sanitized_body and sanitized_body["user_agent"] is not None:
                 insert_fields["user_agent"] = sanitized_body["user_agent"]
             if "ocr" in sanitized_body and sanitized_body["ocr"] is not None:
@@ -376,10 +373,6 @@ async def handle_bugs(
                 insert_fields["github_url"] = sanitized_body["github_url"]
             if reporter_ip is not None:
                 insert_fields["reporter_ip_address"] = reporter_ip
-            if "cve_id" in sanitized_body and sanitized_body["cve_id"] is not None:
-                insert_fields["cve_id"] = sanitized_body["cve_id"]
-            if "cve_score" in sanitized_body and sanitized_body["cve_score"] is not None:
-                insert_fields["cve_score"] = sanitized_body["cve_score"]
             if "hunt" in sanitized_body and sanitized_body["hunt"] is not None:
                 insert_fields["hunt"] = sanitized_body["hunt"]
             if "domain" in sanitized_body and sanitized_body["domain"] is not None:
