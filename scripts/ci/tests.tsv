@@ -1,5 +1,5 @@
 # project	toolchain	command (bash, run inside the project folder; Python commands run in a fresh virtualenv)
-blt-action	node	npm_install && npm test
+blt-action	node	npm_install && npm test && npm run build
 blt-api	python	pip install -e '.[dev]' && python -m pytest -q
 blt-blog	node	npm ci && npm test && npm run build
 blt-byte	python	pip install -e . --group dev && python -m pytest tests/ -q
