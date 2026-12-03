@@ -30,6 +30,17 @@
             "sig": "yE2wHNvdBR_PoljgYKd7Zs8EYoJzG-GSdqy5TCFb4dlDsVj44FpkQJeKjHA_fm8TgNOwNKW_3g0OisnU2pADCg",
             "ts": 1796318645838,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@sliced-potato you can't be assigned to this issue because you are already assigned to #72, #75. Please open a pull request for it, or comment `/unassign` there, before taking another issue. \u003c!-- blt-assign-refused:sliced-potato --\u003e \u003c!-- blt-assign:f4d7ce9743ea25c4cafa --\u003e",
+            "id": "actions-1796318665829--QR838Ow",
+            "sig": "PRc6RyYIL9u4MukJZvzrhc2cHIGPg05MmVDSSlg4OXDCFlMP2TUGfQtmPpXbtjHbKH1AkQxPiupKv4L_22MfDw",
+            "ts": 1796318665829,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: payload redaction misses common secret-key variants (access_token, api-key, client_secret)",
-    "updatedAt": 1796318645838,
+    "updatedAt": 1796318665829,
     "votes": 0
 }
