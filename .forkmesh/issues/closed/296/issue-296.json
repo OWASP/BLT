@@ -30,6 +30,16 @@
             "triage": "not-actionable",
             "ts": 1796402001393,
             "type": "comment"
+        },
+        {
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796402380987-g879fm",
+            "sig": "LJDqmR7-F4jCSs8c7sLz3mODeQcyrmkSLFphDuptY8LpfRWariHZb2o5SfqhbPuOni3AmSkjkezQwCypEb7gAA",
+            "status": "closed",
+            "ts": 1796402380987,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -39,8 +49,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "Test: checking the issue triage bot (will be closed)",
-    "updatedAt": 1796402001393,
+    "updatedAt": 1796402380987,
     "votes": 0
 }
