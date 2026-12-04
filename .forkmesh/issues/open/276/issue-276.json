@@ -1,0 +1,38 @@
+{
+    "assignees": [],
+    "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+    "authorName": "donnieblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796349435206,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Sign in, sign up and the password check call `authenticate/` and `auth/*` on the old site; `AuthApiClient.signup` and `AuthState` now just show \"not available yet\".\n\n- `POST /auth/signin` → keep the JWT (secure storage), send it as `Authorization: Bearer …` where blt-api asks for it\n- `POST /auth/signup`, then explain the email verification step (`GET /auth/verify-email` is the link in the email)\n- Remove the \"not available yet\" notices for these two\n- Logout: blt-api has no logout route; drop the token locally\n- Out of scope: password reset/change and account deletion (the password reset issue), OAuth\n\nRelated blt-api work: https://git.owaspblt.org/BLT/issues/255.\n\n---\nFrom Parag's gap list in #project-blt (2026-11-11). Check the open pull requests first so two people don't do the same screen. The old Django API (`next.owaspblt.org/api/v1/`) is offline; use https://api.owaspblt.org (route list at `/routes`, explorer at `/dashboard`) with the public key already in `general_endpoints.dart`. Run `flutter analyze` and `flutter test` before opening the pull request.",
+            "id": "open-web-1796349435206",
+            "sig": "mfbvPIIjGX__SIolRNpFMb8g_cluMjKJu9Z069AOpx2GRLywJs0RW4j-YV3epMZwvHTyQVZuBLqZ3FibpB-zAw",
+            "title": "blt-flutter: sign in and sign up through blt-api",
+            "ts": 1796349435206,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-flutter",
+        "enhancement"
+    ],
+    "milestone": "",
+    "number": 276,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: sign in and sign up through blt-api",
+    "updatedAt": 1796349435206,
+    "votes": 0
+}
