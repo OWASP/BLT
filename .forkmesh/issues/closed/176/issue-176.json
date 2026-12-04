@@ -54,6 +54,17 @@
             "status": "closed",
             "ts": 1796356407940,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #29 says it fixes it and has been merged. @navodit your claim is released, so you can take another issue. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:29 --\u003e",
+            "id": "actions-1796356408038-4qp-KZHd",
+            "sig": "E4P3aLWgcZ-Q1xn_MRWCJRIiZh8PBzqVpoSNbrzIBLiWxdDxYrlIyA8uC2n6nhWqzDV4IcuJBsCfRBmqHumYCw",
+            "ts": 1796356408038,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -69,6 +80,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-rewards: return a 404 from the Worker instead of None for unknown paths",
-    "updatedAt": 1796356407940,
+    "updatedAt": 1796356408038,
     "votes": 0
 }
