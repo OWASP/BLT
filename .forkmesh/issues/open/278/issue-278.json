@@ -32,6 +32,16 @@
             "sig": "bGS2vz-ndP0NtiCLHN_q2wUyZws981fw2-7E5nAyBghWSDarVy84w2W0JJWoTtwDJ0beVcJ30R5N0VrzegeWCA",
             "ts": 1796411984204,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aaudhkumar opened pull request #293 for this issue.",
+            "id": "forkbot-pull-293-issue-278",
+            "sig": "",
+            "ts": 1796417773117,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -46,6 +56,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: hide the chatbot until it has a backend",
-    "updatedAt": 1796411984204,
+    "updatedAt": 1796417773117,
     "votes": 0
 }
