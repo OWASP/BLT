@@ -52,6 +52,17 @@
             "status": "closed",
             "ts": 1796356409111,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #42 says it fixes it and has been merged. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:42 --\u003e",
+            "id": "actions-1796356409198-fKuVe0Ke",
+            "sig": "BW07vCDRgAXIVTgFgb3JNHkJdGmeXDfQK0p-QbYScUwDhNJEn_30Dd2twgyKjYDb2S7ap6O88PDODBsRkPfSCQ",
+            "ts": 1796356409198,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -67,6 +78,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-owasp-projects: add lang, navigation and fetch error/empty states to index.html and projects.html",
-    "updatedAt": 1796356409111,
+    "updatedAt": 1796356409198,
     "votes": 0
 }
