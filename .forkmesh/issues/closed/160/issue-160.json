@@ -45,6 +45,16 @@
             "sig": "-9tnNhyyXGVNsryaOUSvaE0KA7OwY97XORfyv8REQmmmLlwzGB0TDB5vZmqeJoaKuhFY1wm-gFvVBed4RDV_Cg",
             "ts": 1793345477438,
             "type": "claim"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796356405818-WTb71cef",
+            "sig": "6t2lURAAdlSTjhj27qm0K2HS49I-lIAbS8LtvqWXLHDsH8fqcWIaDA6zQWyESDkc_jU_Cc-1E3mT3pUetb2fDQ",
+            "status": "closed",
+            "ts": 1796356405818,
+            "type": "status"
         }
     ],
     "labels": [
@@ -59,8 +69,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-pages: remove dead config keys and the unused @fontsource dependency",
-    "updatedAt": 1793345477438,
+    "updatedAt": 1796356405818,
     "votes": 0
 }
