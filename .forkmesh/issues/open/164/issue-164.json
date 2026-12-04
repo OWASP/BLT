@@ -45,6 +45,17 @@
             "sig": "ClYNqThotNNmC4oJqGYzhEQA0_HsCsTn7U9RC6T65StlgtpT7j1wYKrTeuI-JOgNSOx6dz9zxHny6Gz965qABQ",
             "ts": 1794492112293,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "Linked pull request #164",
+            "id": "comment-web-1796393853671",
+            "sig": "JZ90vItoLVmg--fU_cphoi4wEXP-XxU55RQbBqB4fHcs91mSrgH1pZakbCo4w3QVMQfK4lWjCG942skeMJrIBA",
+            "ts": 1796393853671,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -61,6 +72,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ossh: label the Community search and filter and announce analysis errors",
-    "updatedAt": 1794492112293,
+    "updatedAt": 1796393853671,
     "votes": 0
 }
