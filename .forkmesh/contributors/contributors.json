@@ -10,9 +10,9 @@
    "source": "instance",
    "github": "DonnieBLT",
    "gitlab": null,
-   "commits": 3732,
+   "commits": 3733,
    "first": "2023-04-08",
-   "last": "2026-10-18",
+   "last": "2026-12-04",
    "projects": [
     "BLT",
     "BLT-Lettuce",
@@ -1666,6 +1666,27 @@
    "avatar_checked": "2026-11-19"
   },
   {
+   "slug": "hrinkar01",
+   "name": "hrinkar01",
+   "login": "hrinkar01",
+   "profile": "https://git.owaspblt.org/@hrinkar01",
+   "source": "instance",
+   "github": "hrinkar01",
+   "gitlab": null,
+   "commits": 10,
+   "first": "2026-10-22",
+   "last": "2026-11-21",
+   "projects": [
+    "BLT-Dash",
+    "BLT-API",
+    "BLT-Docs",
+    "BLT-Legacy"
+   ],
+   "avatar": ".forkmesh/contributors/hrinkar01.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-11-30"
+  },
+  {
    "slug": "razzasid",
    "name": "Raza Siddique",
    "login": "razzasid",
@@ -1700,27 +1721,6 @@
    "avatar": ".forkmesh/contributors/himanshu-639.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-19"
-  },
-  {
-   "slug": "hrinkar01",
-   "name": "hrinkar01",
-   "login": "hrinkar01",
-   "profile": "https://git.owaspblt.org/@hrinkar01",
-   "source": "instance",
-   "github": "hrinkar01",
-   "gitlab": null,
-   "commits": 9,
-   "first": "2026-10-22",
-   "last": "2026-11-21",
-   "projects": [
-    "BLT-Dash",
-    "BLT-API",
-    "BLT-Docs",
-    "BLT-Legacy"
-   ],
-   "avatar": ".forkmesh/contributors/hrinkar01.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-11-30"
   },
   {
    "slug": "dante291",
@@ -2674,6 +2674,27 @@
    "avatar_checked": "2026-11-19"
   },
   {
+   "slug": "navodit-sahai",
+   "name": "Navodit-Sahai",
+   "login": "Navodit-Sahai",
+   "profile": "https://github.com/Navodit-Sahai",
+   "source": "github",
+   "github": "Navodit-Sahai",
+   "gitlab": null,
+   "commits": 3,
+   "first": "2026-10-25",
+   "last": "2026-11-02",
+   "projects": [
+    "BLT",
+    "BLT-Cron",
+    "BLT-Newsletter",
+    "BLT-Rewards"
+   ],
+   "avatar": ".forkmesh/contributors/navodit-sahai.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-11-25"
+  },
+  {
    "slug": "sagnik3788",
    "name": "Sagnik Das",
    "login": "sagnik3788",
@@ -2908,6 +2929,25 @@
    "avatar": ".forkmesh/contributors/charlieamadeus.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-21"
+  },
+  {
+   "slug": "git-gemini",
+   "name": "Gemini",
+   "login": null,
+   "profile": "",
+   "source": "git",
+   "github": null,
+   "gitlab": null,
+   "commits": 2,
+   "first": "2026-11-01",
+   "last": "2026-11-14",
+   "projects": [
+    "BLT-Dash",
+    "BLT-GSOC"
+   ],
+   "avatar": ".forkmesh/contributors/git-gemini.png",
+   "avatar_kind": "identicon",
+   "avatar_checked": null
   },
   {
    "slug": "gurleen-kansray",
@@ -3160,26 +3200,6 @@
    "avatar": ".forkmesh/contributors/nytrixis.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-20"
-  },
-  {
-   "slug": "navodit-sahai",
-   "name": "Navodit-Sahai",
-   "login": "Navodit-Sahai",
-   "profile": "https://github.com/Navodit-Sahai",
-   "source": "github",
-   "github": "Navodit-Sahai",
-   "gitlab": null,
-   "commits": 2,
-   "first": "2026-10-25",
-   "last": "2026-10-28",
-   "projects": [
-    "BLT",
-    "BLT-Cron",
-    "BLT-Rewards"
-   ],
-   "avatar": ".forkmesh/contributors/navodit-sahai.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-11-25"
   },
   {
    "slug": "nileshpahari",
@@ -4070,24 +4090,6 @@
    "avatar": ".forkmesh/contributors/gauravloj.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-20"
-  },
-  {
-   "slug": "git-gemini",
-   "name": "Gemini",
-   "login": null,
-   "profile": "",
-   "source": "git",
-   "github": null,
-   "gitlab": null,
-   "commits": 1,
-   "first": "2026-11-01",
-   "last": "2026-11-01",
-   "projects": [
-    "BLT-GSOC"
-   ],
-   "avatar": ".forkmesh/contributors/git-gemini.png",
-   "avatar_kind": "identicon",
-   "avatar_checked": null
   },
   {
    "slug": "giftidris4-spec",
