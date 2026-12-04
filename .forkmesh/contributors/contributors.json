@@ -2227,6 +2227,25 @@
    "avatar_checked": "2026-11-19"
   },
   {
+   "slug": "arnavghai07",
+   "name": "Arnav",
+   "login": "arnavghai07",
+   "profile": "https://github.com/arnavghai07",
+   "source": "github",
+   "github": "arnavghai07",
+   "gitlab": null,
+   "commits": 4,
+   "first": "2026-10-25",
+   "last": "2026-11-28",
+   "projects": [
+    "BLT-Leaf",
+    "BLT-Legacy"
+   ],
+   "avatar": ".forkmesh/contributors/arnavghai07.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-11-25"
+  },
+  {
    "slug": "git-evan-v-turner",
    "name": "Evan V. Turner",
    "login": null,
@@ -2505,24 +2524,6 @@
    "avatar": ".forkmesh/contributors/aimaanayaz.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-19"
-  },
-  {
-   "slug": "arnavghai07",
-   "name": "Arnav",
-   "login": "arnavghai07",
-   "profile": "https://github.com/arnavghai07",
-   "source": "github",
-   "github": "arnavghai07",
-   "gitlab": null,
-   "commits": 3,
-   "first": "2026-10-25",
-   "last": "2026-10-29",
-   "projects": [
-    "BLT-Leaf"
-   ],
-   "avatar": ".forkmesh/contributors/arnavghai07.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-11-25"
   },
   {
    "slug": "chaimaekit",
