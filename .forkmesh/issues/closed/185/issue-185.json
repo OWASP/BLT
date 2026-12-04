@@ -76,6 +76,16 @@
             "sig": "WFL7MIOiN6A7bImw-aAZXLddM_gCDdqycVof6U0fy71nVGAquv0o99_9l-62A959WIlK_HKipnxp2TVxU4X4Cw",
             "ts": 1792987708564,
             "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796356408568-8JVwFxpB",
+            "sig": "dJR-eTkAAY9kRY8TlLCg2eUVSHxnyjuFFFp60wxUvil0vdb6v98ht5X9WXJSoF9Xh47zHizugX6Ybgzcn5OLAg",
+            "status": "closed",
+            "ts": 1796356408568,
+            "type": "status"
         }
     ],
     "labels": [
@@ -90,8 +100,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-docs: stop publishing the internal superpowers/ plan and fix GitLab-era metadata",
-    "updatedAt": 1792987708564,
+    "updatedAt": 1796356408568,
     "votes": 0
 }
