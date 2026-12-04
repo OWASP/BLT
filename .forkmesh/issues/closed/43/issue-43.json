@@ -112,6 +112,16 @@
             "sig": "LoPzTBhHP5KqMa9N4Pdfm_9OH9bYUxyzeKOhYs8ceVXvxM6V1TowGikUQBg4zwHeDU8RxetKFDRAmUmO8v-QCQ",
             "ts": 1793183619433,
             "type": "claim"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796352798446-DJ3Cn1TB",
+            "sig": "Z4bV66rQPXdtP4CGyLa0wqPyO8X2qrV7T8qYjRKxYCtaK1u3WbgB01lJLDI3epseSYmGRvElfZZPPVx6txSmBQ",
+            "status": "closed",
+            "ts": 1796352798446,
+            "type": "status"
         }
     ],
     "labels": [
@@ -126,8 +136,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-core: add accessible names to the icon-only buttons in the site header",
-    "updatedAt": 1793183619433,
+    "updatedAt": 1796352798446,
     "votes": 0
 }
