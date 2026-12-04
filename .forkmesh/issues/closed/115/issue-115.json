@@ -65,6 +65,16 @@
             "sig": "S70asRANhHotA1E1ER7xRDPRMY71AZZdqbG-LlT2JKA_FwaBPRueXfeya0tFEQdjRY2P-cIgIZfDi1jlu_DnAw",
             "ts": 1795260665248,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796421495238-1aon9ab",
+            "sig": "qhpXnnK5GxZyzgIsc5_zlyr_KmJsu40T-J4Q2okP6zZQ7tVqUoIn7DJXcUKgidEAkYZfC31ymCpe3SZiRS7mBg",
+            "status": "closed",
+            "ts": 1796421495238,
+            "type": "status"
         }
     ],
     "labels": [
@@ -79,8 +89,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-byte: give the chat textarea an accessible label",
-    "updatedAt": 1795260665248,
+    "updatedAt": 1796421495238,
     "votes": 0
 }
