@@ -10,8 +10,8 @@
     "test:e2e:local": "bundle exec jekyll build && PLAYWRIGHT_SITE_DIR=_site playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "1.62.0",
-    "acorn": "8.16.0",
+    "@playwright/test": "1.65.1",
+    "acorn": "8.19.0",
     "jest": "29.7.0",
     "jest-environment-jsdom": "29.7.0"
   },
