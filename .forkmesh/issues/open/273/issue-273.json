@@ -1,0 +1,38 @@
+{
+    "assignees": [],
+    "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+    "authorName": "donnieblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796349433516,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "`util/endpoints/user_endpoints.dart` uses `profile/` and `userissues/` on the old API.\n\n- `GET /users/{id}/profile` and `GET /users/{id}/bugs`\n- Followers/following counts: `/users/{id}/followers`, `/following`\n- Showing *your own* profile needs sign-in (the sign-in issue); this issue covers viewing any user by id.\n\n---\nFrom Parag's gap list in #project-blt (2026-11-11). Check the open pull requests first so two people don't do the same screen. The old Django API (`next.owaspblt.org/api/v1/`) is offline; use https://api.owaspblt.org (route list at `/routes`, explorer at `/dashboard`) with the public key already in `general_endpoints.dart`. Run `flutter analyze` and `flutter test` before opening the pull request.",
+            "id": "open-web-1796349433516",
+            "sig": "k1IxYSy0PM2-IliP7CW3E0COrgQJpc0DOdN4ygphYkDd9Kfqf4HZVYkTzL0pg46Ehmt2X-JXz9NHKf4e5e5DBw",
+            "title": "blt-flutter: show public profiles and a user's bugs from blt-api",
+            "ts": 1796349433516,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-flutter",
+        "enhancement"
+    ],
+    "milestone": "",
+    "number": 273,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: show public profiles and a user's bugs from blt-api",
+    "updatedAt": 1796349433516,
+    "votes": 0
+}
