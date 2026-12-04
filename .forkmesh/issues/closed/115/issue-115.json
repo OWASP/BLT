@@ -75,6 +75,17 @@
             "status": "closed",
             "ts": 1796421495238,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #128.",
+            "id": "comment-web-1796421496135",
+            "sig": "nsBWsweJiIGJHtglpopYqLmlMRESK7emIPBr9giMFV_8Yv1hmA4Bm4HtEUl6AKcr8NmDlxiqVOPe48naxq0EDw",
+            "ts": 1796421496135,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -91,6 +102,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-byte: give the chat textarea an accessible label",
-    "updatedAt": 1796421495238,
+    "updatedAt": 1796421496135,
     "votes": 0
 }
