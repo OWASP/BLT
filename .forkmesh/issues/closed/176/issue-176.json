@@ -44,6 +44,16 @@
             "sig": "cSZdBOpMS4o69WGv-AfaITsa9xSO9D5QWnZoRXdBfG4eQctKavjkEDg_cWN4BtykDznY-UW6iUmIw8Wq3ZmuCA",
             "ts": 1792950026352,
             "type": "claim"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796356407940-wXV5ERzi",
+            "sig": "uy8UAkqQfscC-z0ZCIi6V8mMdHLUJVtUMc7C49FhVFmaJ5rv9T3bW_FwMWsmYn4ZDNweipfYxrZbB4jS9u1_AQ",
+            "status": "closed",
+            "ts": 1796356407940,
+            "type": "status"
         }
     ],
     "labels": [
@@ -57,8 +67,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-rewards: return a 404 from the Worker instead of None for unknown paths",
-    "updatedAt": 1792950026352,
+    "updatedAt": 1796356407940,
     "votes": 0
 }
