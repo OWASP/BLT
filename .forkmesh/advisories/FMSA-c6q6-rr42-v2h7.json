@@ -1,0 +1,92 @@
+{
+  "events": [
+    {
+      "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+      "authorName": "donnieblt",
+      "contentHash": "44fb036abfc1ac3d10598053866156a5b555f534181529fa746c369a22564bca",
+      "osv": {
+        "affected": [
+          {
+            "database_specific": {
+              "patched": "main @ cfad42c788",
+              "path": "blt-legacy/website",
+              "vulnerable": "main"
+            },
+            "ranges": [
+              {
+                "events": [
+                  {
+                    "introduced": "0"
+                  },
+                  {
+                    "fixed": "cfad42c78881f719a5ad2c4e1fa2c365b4d427f5"
+                  }
+                ],
+                "repo": "https://git.owaspblt.org/owasp-blt/BLT",
+                "type": "GIT"
+              }
+            ]
+          }
+        ],
+        "credits": [
+          {
+            "contact": [
+              "https://git.owaspblt.org/arnavghai19"
+            ],
+            "name": "arnavghai19",
+            "type": "REMEDIATION_DEVELOPER"
+          }
+        ],
+        "database_specific": {
+          "cwe_ids": [
+            "CWE-862"
+          ],
+          "repository": "owasp-blt/BLT",
+          "severity": "MODERATE",
+          "source": "https://git.owaspblt.org/owasp-blt/BLT/security/advisories/FMSA-c6q6-rr42-v2h7"
+        },
+        "details": "## Summary\n\nThe queue view processes POST requests before enforcing the intended queue authorization check. As a result, an authenticated user who is not authorized to manage the queue may be able to perform queue mutations.\n\n## Affected component\n\n`blt-legacy/website/views/queue.py`\n\n## Security impact\n\nAn authenticated user without the configured queue-management permission may be able to invoke queue mutation actions, including creating, editing, deleting, or launching queue entries.\n\nThis breaks the intended access-control boundary for queue management.\n\n## Technical details\n\nThe authorization check was originally performed after POST request processing. This allowed mutation handlers to execute before the view checked whether the user was authorized.\n\nThe fix moves the authorization check ahead of POST processing, while retaining access for the configured queue user and superusers.\n\n## Validation\n\nRegression tests were added to cover unauthorized mutation attempts, anonymous access, and authorized-user access.\n\nThe regression test suite passed locally.\n\n## Suggested remediation\n\nEnforce authorization before processing any state-changing request in the queue view. Ensure all mutation paths are covered by regression tests.",
+        "id": "FMSA-c6q6-rr42-v2h7",
+        "modified": "2026-12-04T17:01:19Z",
+        "published": "2026-12-04T17:01:19Z",
+        "references": [
+          {
+            "type": "ADVISORY",
+            "url": "https://git.owaspblt.org/owasp-blt/BLT/security/advisories/FMSA-c6q6-rr42-v2h7"
+          },
+          {
+            "type": "WEB",
+            "url": "https://git.owaspblt.org/BLT/src/branch/main/blt-legacy/website/views/queue.py"
+          },
+          {
+            "type": "FIX",
+            "url": "https://git.owaspblt.org/owasp-blt/BLT/pull/191"
+          },
+          {
+            "type": "FIX",
+            "url": "https://git.owaspblt.org/owasp-blt/BLT/commits/cfad42c78881f719a5ad2c4e1fa2c365b4d427f5"
+          },
+          {
+            "type": "PACKAGE",
+            "url": "https://git.owaspblt.org/owasp-blt/BLT"
+          }
+        ],
+        "schema_version": "1.6.0",
+        "severity": [
+          {
+            "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L",
+            "type": "CVSS_V3"
+          }
+        ],
+        "summary": "Unauthorized users can modify OWASP BLT queue entries through queue POST actions"
+      },
+      "repoKey": "owasp-blt/blt",
+      "sig": "d77k9AlnhM69vaQUdaMFF-eG2nB-1qDCOK6rj-KC8A_9NlGmckNiVOpz17Jz3bf5RwcT81RvCv0FOv0gy-fVCQ",
+      "ts": 1796403679199,
+      "type": "publish"
+    }
+  ],
+  "format": "forkmesh-advisory-v1",
+  "id": "FMSA-c6q6-rr42-v2h7",
+  "repository": "owasp-blt/BLT"
+}
