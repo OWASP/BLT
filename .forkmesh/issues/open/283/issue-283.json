@@ -1,0 +1,38 @@
+{
+    "assignees": [],
+    "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+    "authorName": "donnieblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796349527870,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Tracking list. Each needs blt-api work first; open a separate issue (paired with a blt-api issue) before starting one.\n\n- [ ] Comments on issues (add, delete): no blt-api table yet\n- [ ] Edit, resolve, delete, bookmark your own issue (`PATCH`/`DELETE /bugs/{id}` exist; bookmark doesn't)\n- [ ] Notifications; follow users and domains\n- [ ] Badges and points history on the profile\n- [ ] OAuth sign-in (GitHub / Google), profile edit, API keys (`/auth/api-keys` exists)\n- [ ] Create a bug hunt; org management (domains, managers, prizes, sponsors)\n- [ ] Sizzle sync with blt-sizzle check-ins and time logs\n- [ ] Teams, challenges, kudos, team leaderboards\n- [ ] Activity feed; global search (users, orgs, domains)\n- [ ] Repos: detail, activity, GitHub issues (`/repos`, `/repos/{id}` exist)\n- [ ] Messaging and discussion rooms\n- [ ] Screenshot upload for bug reports\n\n## Open issues\n\nClient-side rewiring (no blt-api changes needed):\n- [ ] https://git.owaspblt.org/BLT/issues/270 blt-flutter: load the leaderboards from blt-api\n- [ ] https://git.owaspblt.org/BLT/issues/271 blt-flutter: load bug hunts from blt-api\n- [ ] https://git.owaspblt.org/BLT/issues/272 blt-flutter: load companies from blt-api's /organizations\n- [ ] https://git.owaspblt.org/BLT/issues/273 blt-flutter: show public profiles and a user's bugs from blt-api\n- [ ] https://git.owaspblt.org/BLT/issues/274 blt-flutter: load projects and contributors from blt-api\n- [ ] https://git.owaspblt.org/BLT/issues/275 blt-flutter: open an issue by id from blt-api\n- [ ] https://git.owaspblt.org/BLT/issues/276 blt-flutter: sign in and sign up through blt-api\n- [ ] https://git.owaspblt.org/BLT/issues/277 blt-flutter: send the whole bug report, not just url and description\n- [ ] https://git.owaspblt.org/BLT/issues/278 blt-flutter: hide the chatbot until it has a backend\n- [ ] https://git.owaspblt.org/BLT/issues/282 blt-flutter: stop showing dead buttons on Start hunt, Company dashboard and Sizzle\n- [ ] https://git.owaspblt.org/BLT/issues/279 blt-flutter: remove the old Django API leftovers\n\nNeeds blt-api routes first:\n- [ ] https://git.owaspblt.org/BLT/issues/280 blt-api + blt-flutter: like and flag bugs\n- [ ] https://git.owaspblt.org/BLT/issues/281 blt-api + blt-flutter: password reset, password change, delete account\n\nAlready open: https://git.owaspblt.org/BLT/issues/127 (old links), https://git.owaspblt.org/BLT/issues/128 (leaderboard error handling, PR https://git.owaspblt.org/BLT/pull/232), https://git.owaspblt.org/BLT/issues/129 (validators tests), https://git.owaspblt.org/BLT/issues/202 (gold standard).\n\nFrom Parag's gap list in #project-blt (2026-11-11).",
+            "id": "open-web-1796349527870",
+            "sig": "kpZrMKgOIs-ArUviyDGlJbwI0WZ-XXbFkjBiYvfQqinb_WX13yF-WB8DzDhqz8SZwSBuPcLPeTlfQIwI1PztCA",
+            "title": "blt-flutter: website features the app doesn't have yet (tracking)",
+            "ts": 1796349527870,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-flutter",
+        "enhancement"
+    ],
+    "milestone": "",
+    "number": 283,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: website features the app doesn't have yet (tracking)",
+    "updatedAt": 1796349527870,
+    "votes": 0
+}
