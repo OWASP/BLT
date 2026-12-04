@@ -23,7 +23,9 @@ Usage::
 
 import json
 import os
+import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 _HACKATHONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "blt-hackathons")
@@ -103,7 +105,8 @@ def issues(cl, cache=None):
 
 
 def pulls(cl):
-    """Pull request front matter (title, status, ts, authorName, mergedAt, ...) with ``number``."""
+    """Pull request front matter (title, status, ts, authorName, mergedAt, ...) with ``number``
+    and the description as ``body``."""
     tree = cl.tree(".forkmesh/pulls", fs.PULL_LEDGER)
     if not tree:
         return []
@@ -112,10 +115,62 @@ def pulls(cl):
     texts = cl.blobs([f".forkmesh/pulls/{n}/pull.md" for n in numbers], commit)
     found = []
     for number in numbers:
-        meta, _ = fs.parse_front_matter(texts.get(f".forkmesh/pulls/{number}/pull.md") or "")
+        meta, text = fs.parse_front_matter(texts.get(f".forkmesh/pulls/{number}/pull.md") or "")
         if meta and meta.get("status", "").lower() != "deleted":
-            found.append({**meta, "number": int(number)})
+            found.append({**meta, "number": int(number), "body": text or ""})
     return found
+
+
+CONVERSATION_KINDS = ("comment", "line-comment", "review")
+
+
+def pull_conversations(cl, numbers, workers=8):
+    """{number: comments + line comments + reviews, less deleted comments} for the given pulls.
+
+    The kind is in each event file's name (``0004-comment.md``), so one tree read per pull is
+    enough; the reads run in parallel. A pull whose folder can't be read is left out.
+    """
+    commit = str((cl.tree(".forkmesh/pulls", fs.PULL_LEDGER) or {}).get("commit") or fs.PULL_LEDGER)
+
+    def count(number):
+        kinds = [m.group(1) for e in (cl.tree(f".forkmesh/pulls/{number}", commit) or {}).get("entries") or []
+                 for m in [re.match(r"^\d+-([a-z-]+)\.md$", str(e.get("name") or ""))] if m]
+        return max(0, sum(k in CONVERSATION_KINDS for k in kinds) - kinds.count("comment-delete"))
+
+    found = {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for number, result in zip(numbers, pool.map(lambda n: _try(count, n), numbers)):
+            if result is not None:
+                found[number] = result
+    return found
+
+
+def _try(fn, *args):
+    try:
+        return fn(*args)
+    except Exception:  # one unreadable pull shouldn't cost the rest
+        return None
+
+
+_ISSUE_REF = re.compile(
+    r"(?i)\b(?:fix(?:e[sd])?|close[sd]?|resolve[sd]?|refs?|addresse?s?|related to|part of|for)\b"
+    r"\s*:?\s*(?:issue\s*)?(?:#|https?://\S+?/issues/)(\d+)")
+
+
+def issue_refs(text, known=None):
+    """Issue numbers a pull description points at ("Fixes #26", "Closes .../issues/26"), in order,
+    kept to ``known`` (a set of issue numbers) when given."""
+    found = []
+    for match in _ISSUE_REF.finditer(text or ""):
+        number = int(match.group(1))
+        if number not in found and (known is None or number in known):
+            found.append(number)
+    return found
+
+
+def issue_numbers(cl):
+    """Every issue number on main (folder names only, no records read)."""
+    return {int(n) for n in _issue_paths(cl)}
 
 
 def labels(issue):

@@ -6,7 +6,8 @@ Sections are delimited by <!-- NAME-START --> / <!-- NAME-END --> markers:
   PROJECTS      one row per project folder: name, description, live site
   CONTRIBUTORS  everyone with a commit in any project, by commit count (see contributors.py; it also
                 writes .forkmesh/contributors/: avatars, contributors.json and a lookup cache)
-  WAITING-PRS   open pull requests on git.owaspblt.org, new contributors first (people with no
+  WAITING-PRS   open pull requests on git.owaspblt.org with their comment + review count and the
+                issues they fix, new contributors first (people with no
                 commit in any project and no merged pull request); kept as it is when the forge
                 can't be read (--offline skips it)
   DEPLOY        one row per Cloudflare deploy, from scripts/deploy/projects.tsv
@@ -193,11 +194,19 @@ def waiting_section(people):
     sys.path.insert(0, os.path.join(ROOT, "scripts", "forkmesh"))
     import ledger
 
+    client = ledger.client(seconds=180)
     try:
-        pulls = ledger.pulls(ledger.client(seconds=60))
+        pulls = ledger.pulls(client)
     except Exception as error:  # network or ledger trouble: keep the previous section
         print(f"waiting pull requests: {error}", file=sys.stderr)
         return None
+    open_numbers = [p["number"] for p in pulls if str(p.get("status") or "open").lower() == "open"]
+    try:  # extras: without them the table still lists every pull request
+        talk = ledger.pull_conversations(client, open_numbers)
+        issues = ledger.issue_numbers(client)
+    except Exception as error:
+        print(f"waiting pull requests (conversations, issues): {error}", file=sys.stderr)
+        talk, issues = {}, set()
     known = {str(v).lower() for p in people for v in (p.get("login"), p.get("name"), p.get("github")) if v}
     merged = {str(p.get("authorName") or "").lower() for p in pulls if str(p.get("status")).lower() == "merged"}
     authors = {}
@@ -214,22 +223,30 @@ def waiting_section(people):
     def is_new(name):
         return name.lower() not in known and name.lower() not in merged
 
+    def pull_line(p):
+        line = (f"[#{p['number']}]({ledger.DEFAULT_URL}/BLT/pull/{p['number']}) "
+                + html.escape(shorten(str(p.get("title") or "").replace("|", "/"), 90)))
+        if p["number"] in talk:
+            line += f" 💬 {talk[p['number']]}"
+        refs = ledger.issue_refs(p.get("body"), issues)
+        if refs:
+            line += " · 🔗 " + ", ".join(f"[issue #{n}]({ledger.issue_url(n)})" for n in refs[:3])
+        return line
+
     order = sorted(authors, key=lambda a: (not is_new(a), -len(authors[a]), a.lower()))
     rows = ["| Contributor | Waiting | Pull requests |", "|---|---|---|"]
     for name in order:
         prs = sorted(authors[name], key=lambda p: int(p.get("number") or 0))
         who = f"[{name}]({ledger.profile_url(name)})" + (" 🌱 **new contributor**" if is_new(name) else "")
-        links = "<br>".join(
-            f"[#{p['number']}]({ledger.DEFAULT_URL}/BLT/pull/{p['number']}) "
-            + html.escape(shorten(str(p.get("title") or "").replace("|", "/"), 90))
-            for p in prs)
+        links = "<br>".join(pull_line(p) for p in prs)
         rows.append(f"| {who} | {len(prs)} | {links} |")
     total = sum(len(v) for v in authors.values())
     new = [a for a in order if is_new(a)]
     return (
         f"## ⏳ Pull Requests Waiting for Review ({total} open, {len(new)} new contributor{'s' if len(new) != 1 else ''})\n\n"
         f"*Last updated: {now()} — open pull requests on [git.owaspblt.org](https://git.owaspblt.org/BLT/pulls),"
-        " people making their first BLT contribution first. Reviews help them most.*\n\n" + "\n".join(rows)
+        " people making their first BLT contribution first. Reviews help them most."
+        " 💬 comments and reviews so far, 🔗 the issue it fixes.*\n\n" + "\n".join(rows)
     )
 
 
