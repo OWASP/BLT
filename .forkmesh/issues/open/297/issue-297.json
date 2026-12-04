@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+    "authorName": "aaudhkumar",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796417418892,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "## Context\n\nOn current stable Flutter (reproduced on 3.50.1), `blt-flutter` does not compile, so `flutter test` fails on load and `flutter analyze` reports 286 issues. There are two independent causes:\n\n1. **`package:flutter_gen` no longer exists.** Flutter removed the synthetic l10n package ([breaking change](https://docs.flutter.dev/to/flutter-gen-deprecation), deprecated in 3.32). Localizations are now generated into the source tree (`lib/l10n/app_localizations*.dart`), but 6 files still import the old path:\n   - `lib/src/app.dart:11`\n   - `lib/src/pages/pages_import.dart:34`\n   - `lib/src/pages/home/home_imports.dart:38`\n   - `lib/src/pages/issues/issues_import.dart:6`\n   - `lib/src/pages/leaderboards/leaderboards_imports.dart:10`\n   - `lib/src/pages/drawer/drawer_imports.dart:16`\n2. **`font_awesome_flutter` 10.x can't compile.** Flutter 3.44 made `IconData` a `final` class ([breaking change](https://docs.flutter.dev/release/breaking-changes/icondata-class-marked-final)), and 10.x extends it. Version 11 fixes this, but its icons are `FaIconData`, which `Icon()` no longer accepts. So the 6 `Icon(FontAwesomeIcons.…)` calls must become `FaIcon(…)`:\n   - `lib/src/pages/drawer/about.dart:268, 313, 354`\n   - `lib/src/pages/drawer/social.dart:89, 134, 175`\n\nThe forge CI skips Flutter projects (no toolchain on the runner, `.forkmesh/ci.yml`), so this only shows up when someone runs the app or the tests locally. Every contributor on Flutter 3.44 or newer hits it. The Renovate dashboard (#229) lists the `font_awesome_flutter` 11 bump but not the code changes it needs.\n\n## What to do\n\n1. Replace `package:flutter_gen/gen_l10n/app_localizations.dart` with `package:blt/l10n/app_localizations.dart` in the 6 files above.\n2. Bump `font_awesome_flutter` to `^11.0.0` in `pubspec.yaml`.\n3. Change the 6 `Icon(FontAwesomeIcons.…)` calls to `FaIcon(FontAwesomeIcons.…)` (the `color:` argument stays the same).\n4. Decide whether to commit the generated `lib/l10n/app_localizations*.dart` files or add them to `.gitignore` (`flutter pub get` regenerates them because `generate: true` is set).\n5. Declare a real minimum Flutter version. Today no doc names one: `CONTRIBUTING.md` just links to the Flutter install page (so contributors get the latest stable), `pubspec.yaml` only has Dart `sdk: \"\u003e=3.0.0 \u003c4.0.0\"`, `.github/instructions/.instructions.md:44` mislabels that Dart range as the Flutter SDK, and `.metadata` records Flutter 3.7.3 (Dart 2.19), which doesn't even satisfy the pubspec. `font_awesome_flutter` 11 needs Dart \u003e= 3.9, so the floor becomes Flutter 3.35:\n   - `pubspec.yaml`: under `environment`, set `sdk: \"\u003e=3.9.0 \u003c4.0.0\"` and add `flutter: \"\u003e=3.35.0\"`.\n   - `CONTRIBUTING.md`: next to the install link, add \"Requires Flutter 3.35 or newer (stable)\".\n   - `.github/instructions/.instructions.md:44`: change to \"Flutter \u003e= 3.35 (Dart \u003e= 3.9)\".\n\n## Acceptance criteria\n\n- [ ] No `package:flutter_gen` imports remain\n- [ ] `flutter analyze` reports 0 errors\n- [ ] `flutter test` passes\n- [ ] The X, Slack and GitHub icons still render on the About and Social pages\n- [ ] `pubspec.yaml` declares `flutter: \"\u003e=3.35.0\"`, and `CONTRIBUTING.md` names the same minimum",
+            "id": "open-web-1796417418892",
+            "sig": "dRBZ-9HVfN_OSprMp4Xvs0fXoOGv6iROP_Wrk8pvYu2iPUdj0wFy-pry8ruIh3H6my4y8Y-wS0C3jzzNTcPZAQ",
+            "title": "blt-flutter: make flutter test compile on current Flutter (flutter_gen imports and font_awesome_flutter)",
+            "ts": 1796417418892,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 297,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: make flutter test compile on current Flutter (flutter_gen imports and font_awesome_flutter)",
+    "updatedAt": 1796417418892,
+    "votes": 0
+}
