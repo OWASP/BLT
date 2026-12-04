@@ -183,6 +183,17 @@
             "status": "closed",
             "ts": 1796420262825,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #5.",
+            "id": "comment-web-1796420264056",
+            "sig": "lBBaLjVdGyGguoOT6fm-FtyO9oSQu8e1KiSwcPHm4tbGPoxF2RadTzAZT_XRpBKxZLKIcQJylgY4H6IBxDIZDw",
+            "ts": 1796420264056,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -197,6 +208,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-newsletter: fix: mobile responsiveness",
-    "updatedAt": 1796420262825,
+    "updatedAt": 1796420264056,
     "votes": 0
 }
