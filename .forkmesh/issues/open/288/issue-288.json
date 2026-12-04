@@ -19,6 +19,17 @@
             "title": "blt-netguardian: payload redaction misses camelCase secret keys (accessToken, clientSecret, apiKey)",
             "ts": 1796370960273,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "raised pr #292",
+            "id": "comment-web-1796409860554",
+            "sig": "SjXOTAzSYnY7-i6gJFriZ8ecFGiM1w_J76_humQRSd8GEz9hDGDnA4H5tNtN9JIXpubpC6oWDM457v9xpcfeBA",
+            "ts": 1796409860554,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: payload redaction misses camelCase secret keys (accessToken, clientSecret, apiKey)",
-    "updatedAt": 1796370960273,
+    "updatedAt": 1796409860554,
     "votes": 0
 }
