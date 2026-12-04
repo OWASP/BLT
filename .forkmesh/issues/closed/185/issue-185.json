@@ -86,6 +86,17 @@
             "status": "closed",
             "ts": 1796356408568,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #22 says it fixes it and has been merged. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:22 --\u003e",
+            "id": "actions-1796356408682-KPvT6q68",
+            "sig": "fxD95kfdmLouMhxYGVWyMbpEWTkD-MIIouTQsFP5yRivOhCydO3WuiUiKyUEV2u08vlxbITonpYz9tGndV0JDw",
+            "ts": 1796356408682,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -102,6 +113,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-docs: stop publishing the internal superpowers/ plan and fix GitLab-era metadata",
-    "updatedAt": 1796356408568,
+    "updatedAt": 1796356408682,
     "votes": 0
 }
