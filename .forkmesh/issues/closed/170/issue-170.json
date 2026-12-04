@@ -96,6 +96,17 @@
             "status": "closed",
             "ts": 1796356407156,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #66 says it fixes it and has been merged. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:66 --\u003e",
+            "id": "actions-1796356407325-cInYgvhz",
+            "sig": "KBx-l3_UX1Ap3QTprAJyQQP3OYnabMzsPkPsZf43pi4oEN80YCLGJs1hgD3mMVSNMlT9VqSw-lGqQxZxtu46Cw",
+            "ts": 1796356407325,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -111,6 +122,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-dash: make /dash serve the dashboard instead of the \"Please configure assets\" placeholder",
-    "updatedAt": 1796356407156,
+    "updatedAt": 1796356407325,
     "votes": 0
 }
