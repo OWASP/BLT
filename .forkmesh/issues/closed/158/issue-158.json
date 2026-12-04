@@ -87,6 +87,17 @@
             "status": "closed",
             "ts": 1796356404718,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #30 says it fixes it and has been merged. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:30 --\u003e",
+            "id": "actions-1796356404978-vew8K5jW",
+            "sig": "bQqorjlRTpzH4u28rhn2kAdRBK8fieoCBI7u8mKp4VH2j65Vq4F1eU4cX6uR65jygmsR6fDizemFXK5zhWBEBw",
+            "ts": 1796356404978,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -102,6 +113,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-panini: add unit tests for update_slack_apps.py merge and parse helpers",
-    "updatedAt": 1796356404718,
+    "updatedAt": 1796356404978,
     "votes": 0
 }
