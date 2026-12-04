@@ -1702,6 +1702,27 @@
    "avatar_checked": "2026-11-19"
   },
   {
+   "slug": "hrinkar01",
+   "name": "hrinkar01",
+   "login": "hrinkar01",
+   "profile": "https://git.owaspblt.org/@hrinkar01",
+   "source": "instance",
+   "github": "hrinkar01",
+   "gitlab": null,
+   "commits": 9,
+   "first": "2026-10-22",
+   "last": "2026-11-21",
+   "projects": [
+    "BLT-Dash",
+    "BLT-API",
+    "BLT-Docs",
+    "BLT-Legacy"
+   ],
+   "avatar": ".forkmesh/contributors/hrinkar01.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-11-30"
+  },
+  {
    "slug": "dante291",
    "name": "Parag Gupta",
    "login": "Dante291",
@@ -1736,27 +1757,6 @@
    "avatar": ".forkmesh/contributors/atharva-gawas.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-19"
-  },
-  {
-   "slug": "hrinkar01",
-   "name": "hrinkar01",
-   "login": "hrinkar01",
-   "profile": "https://git.owaspblt.org/@hrinkar01",
-   "source": "instance",
-   "github": "hrinkar01",
-   "gitlab": null,
-   "commits": 8,
-   "first": "2026-10-22",
-   "last": "2026-11-21",
-   "projects": [
-    "BLT-Dash",
-    "BLT-Docs",
-    "BLT-Legacy",
-    "BLT-API"
-   ],
-   "avatar": ".forkmesh/contributors/hrinkar01.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-11-30"
   },
   {
    "slug": "saurabhyadav0",
