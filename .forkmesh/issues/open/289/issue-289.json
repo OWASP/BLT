@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
+    "authorName": "bksncknpphmcgy8",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796371598089,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
+            "authorName": "bksncknpphmcgy8",
+            "authorVerified": true,
+            "body": "**What happens:** in `blt-lettuce/src/worker.py`, `get_current_user` reads a `session_id` cookie and looks it up in `sessions` joined to `users`. No session can ever exist:\n\n- No migration creates `sessions`, `users` or `user_workspaces`. `migrations/001_initial.sql` says \"user/auth tables were intentionally removed\", but the code that uses them is still there.\n- `db_create_session` and `db_get_or_create_user` are never called. The `/callback` handler connects the workspace but creates no user or session.\n\n**Effect:** the lookup fails and is caught, so `get_current_user` returns `None`. `/dashboard` always redirects to `/workspace/add`, and 16 checks that require a user always answer 401, including `POST /api/workspace/manual-add` and the `/api/ws/...` join-messages, repos and manifest routes.\n\n**How I checked:** applied the migrations to SQLite (queries on the three tables fail with `no such table`) and searched for callers of the two functions. I did not test against the deployed Worker; if production D1 still has the old tables, the missing session creation still applies.\n\n**Decision needed:** if removing sign-in was intentional, remove the dead dashboard, routes and `db_*` helpers; if not, restore the tables with a migration and create a session in `/callback`. Happy to do either once a maintainer says which.\n\n_Drafted with Claude Code (Claude Sonnet 5.5); facts checked against main 5fdfa54._",
+            "id": "open-web-1796371598089",
+            "sig": "1WRcHudDpXN7klXmztxfaIq832rZAm-OG4OrFlAdr0uSwx2f7XOh4mmu1B_VTuGy7G-JSZd-7OHH8hrukHfzAg",
+            "title": "blt-lettuce: no one can be signed in, so /dashboard and the workspace management API are unreachable",
+            "ts": 1796371598089,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 289,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-lettuce: no one can be signed in, so /dashboard and the workspace management API are unreachable",
+    "updatedAt": 1796371598089,
+    "votes": 0
+}
