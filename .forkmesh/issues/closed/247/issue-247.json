@@ -64,6 +64,16 @@
             "sig": "A9sN6B8-VPRlAijcQld-TtPxuJ5rGDP4hjDTWnTkHJ7eDymlRAuuETxtI8lrB40vZkvnaTiT6uCvQLUVgSOXBw",
             "ts": 1795008426574,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796420656743-x73yxf",
+            "sig": "aaBTcLLTKUtDEfjS4ROL7Q5MO4LIAs97Yji1SaFgSBDNmzsHibdY7YDwThuIMC1OqzARSoA9oi4tHcM6PQgAAg",
+            "status": "closed",
+            "ts": 1796420656743,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -73,8 +83,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-dash: attach standard security headers (X-Frame-Options, CSP, nosniff) and CORS to asset responses",
-    "updatedAt": 1795008426574,
+    "updatedAt": 1796420656743,
     "votes": 0
 }
