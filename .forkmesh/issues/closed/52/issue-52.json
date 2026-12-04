@@ -99,6 +99,17 @@
             "status": "closed",
             "ts": 1796352799316,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #11 says it fixes it and has been merged. @navodit your claim is released, so you can take another issue. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:11 --\u003e",
+            "id": "actions-1796352799406-Yg6tNImZ",
+            "sig": "18BJed1ng9dKYiEZy0MUXc8w6Y3Qw3pCdqeF15odYYIzEwOHhyOGRARjF9tp_Vy1abnJ6aTGz4SqdLQWgvoXAg",
+            "ts": 1796352799406,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -115,6 +126,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-cron: parseCron rejects day-of-week ranges ending in 7 (e.g. \"1-7\")",
-    "updatedAt": 1796352799316,
+    "updatedAt": 1796352799406,
     "votes": 0
 }
