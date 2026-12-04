@@ -2247,6 +2247,19 @@ async def require_org_admin(request, env, org_slug):
     return user_id, org, None
 
 
+async def _get_approved_member_role(env, org_id, user_id):
+    """Return the normalized role for an approved organization member, or None."""
+    row_proxy = await env.sizzle_db.prepare("""
+        SELECT role FROM user_organizations
+        WHERE org_id = ? AND user_id = ? AND status = 'approved'
+        LIMIT 1
+    """).bind(org_id, user_id).first()
+    row = row_proxy.to_py() if hasattr(row_proxy, "to_py") else row_proxy
+    if not isinstance(row, dict):
+        return None
+    return str(row.get("role") or "").strip().lower() or None
+
+
 def org_row_to_api(row):
     return {
         "id": row.get("id"),
@@ -2442,6 +2455,32 @@ async def handle_deny_org_member(request, env, org_name, target_user_id):
         return json_error("Member could not be rejected", 500)
 
 
+async def _authorize_role_change(env, org_id, caller_id, target_user_id, new_role):
+    """Validate caller, target, and last-owner invariants for a role update."""
+    caller_role = await _get_approved_member_role(env, org_id, caller_id)
+    if caller_role not in {'owner', 'admin'}:
+        return json_error("Admin access required", 403)
+
+    target_role = await _get_approved_member_role(env, org_id, target_user_id)
+    if target_role is None:
+        return json_error("Approved member not found", 404)
+
+    # Prevent non-owners from granting 'owner' or modifying an existing owner's role.
+    if caller_role != 'owner' and (new_role == 'owner' or target_role == 'owner'):
+        return json_error("Only organization owners can manage owner roles", 403)
+
+    if target_role == 'owner' and new_role != 'owner':
+        owners_proxy = await env.sizzle_db.prepare("""
+            SELECT COUNT(*) AS owner_count FROM user_organizations
+            WHERE org_id = ? AND status = 'approved' AND role = 'owner'
+        """).bind(org_id).first()
+        owners = owners_proxy.to_py() if hasattr(owners_proxy, 'to_py') else (owners_proxy or {})
+        if int(owners.get('owner_count') or 0) <= 1:
+            return json_error("Cannot remove the last owner", 400)
+
+    return None
+
+
 async def handle_update_org_member_role(request, env, org_name, target_user_id):
     try:
         admin_id, org, error = await require_org_admin(request, env, org_name)
@@ -2453,24 +2492,52 @@ async def handle_update_org_member_role(request, env, org_name, target_user_id):
         role = str(data.get('role') or '').strip().lower()
         if role not in {'owner', 'admin', 'member'}:
             return json_error("Invalid role", 400)
-        if role != 'owner':
-            owners_proxy = await env.sizzle_db.prepare("""
-                SELECT COUNT(*) AS owner_count FROM user_organizations
-                WHERE org_id = ? AND status = 'approved' AND role = 'owner'
-            """).bind(org.get('id')).first()
-            owners = owners_proxy.to_py() if hasattr(owners_proxy, 'to_py') else (owners_proxy or {})
-            target_proxy = await env.sizzle_db.prepare("""
-                SELECT role FROM user_organizations WHERE org_id = ? AND user_id = ?
-            """).bind(org.get('id'), target_user_id).first()
-            target = target_proxy.to_py() if hasattr(target_proxy, 'to_py') else target_proxy
-            if isinstance(target, dict) and target.get('role') == 'owner' and int(owners.get('owner_count') or 0) <= 1:
-                return json_error("Cannot remove the last owner", 400)
+
+        org_id = org.get('id')
+        auth_error = await _authorize_role_change(env, org_id, admin_id, target_user_id, role)
+        if auth_error:
+            return auth_error
+
+        # Enforce caller, target non-owner, and last-owner invariants atomically at update time
+        # so concurrent role changes cannot bypass pre-flight checks (TOCTOU).
         result = await env.sizzle_db.prepare("""
-            UPDATE user_organizations SET role = ?
-            WHERE user_id = ? AND org_id = ? AND status = 'approved'
-        """).bind(role, target_user_id, org.get('id')).run()
+            UPDATE user_organizations
+            SET role = ?
+            WHERE user_id = ?
+              AND org_id = ?
+              AND status = 'approved'
+              AND EXISTS (
+                  SELECT 1
+                  FROM user_organizations AS caller
+                  WHERE caller.user_id = ?
+                    AND caller.org_id = ?
+                    AND caller.status = 'approved'
+                    AND (
+                        caller.role = 'owner'
+                        OR (
+                            caller.role = 'admin'
+                            AND ? != 'owner'
+                            AND user_organizations.role != 'owner'
+                        )
+                    )
+              )
+              AND (
+                  user_organizations.role != 'owner'
+                  OR ? = 'owner'
+                  OR (
+                      SELECT COUNT(*)
+                      FROM user_organizations AS owners
+                      WHERE owners.org_id = ?
+                        AND owners.status = 'approved'
+                        AND owners.role = 'owner'
+                  ) > 1
+              )
+        """).bind(role, target_user_id, org_id, admin_id, org_id, role, role, org_id).run()
         if d1_changes(result) == 0:
-            return json_error("Approved member not found", 404)
+            conflict_error = await _authorize_role_change(env, org_id, admin_id, target_user_id, role)
+            if conflict_error:
+                return conflict_error
+            return json_error("Role update conflicted with a concurrent change", 409)
         return json_response({"success": True, "role": role})
     except Exception as e:
         logger.error("Error updating org member role: %s", e, exc_info=True)
