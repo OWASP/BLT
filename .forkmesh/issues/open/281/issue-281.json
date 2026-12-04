@@ -1,0 +1,39 @@
+{
+    "assignees": [],
+    "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+    "authorName": "donnieblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796349440626,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "blt-api builds a reset email but has no route for it. The app's Forgot password, Change password and Delete account screens call the old site.\n\n- blt-api: request reset (email), confirm reset (token + new password), change password (signed in), delete account (signed in, re-enter password); rate-limit the email ones; tests\n- blt-flutter: wire `forgot.dart`, `change_password.dart`, and the delete action in `auth_api.dart`\n\n---\nFrom Parag's gap list in #project-blt (2026-11-11). Check the open pull requests first so two people don't do the same screen. The old Django API (`next.owaspblt.org/api/v1/`) is offline; use https://api.owaspblt.org (route list at `/routes`, explorer at `/dashboard`) with the public key already in `general_endpoints.dart`. Run `flutter analyze` and `flutter test` before opening the pull request.",
+            "id": "open-web-1796349440626",
+            "sig": "GTnlpc-P739XgnSWCWXMbG3zmOVf4EKd_aZLNEaMcpPkTa2ky9afJfrcg-UV14KnXZ7_e9qZOadsGGXE2B4RCQ",
+            "title": "blt-api + blt-flutter: password reset, password change, delete account",
+            "ts": 1796349440626,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-api",
+        "blt-flutter",
+        "enhancement"
+    ],
+    "milestone": "",
+    "number": 281,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api + blt-flutter: password reset, password change, delete account",
+    "updatedAt": 1796349440626,
+    "votes": 0
+}
