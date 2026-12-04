@@ -89,6 +89,16 @@
             "sig": "08GpWSwDP5om4_xQEXg8DSTqEAC_d3KI0fbEWO-Gr2lYWcBeHy77mGI33MvG9pvw5xqCwpAytfRex7N93bK_Cg",
             "ts": 1792735784848,
             "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796352799316-qcA63t0o",
+            "sig": "K_ilsWiSI6lomUO4Q-NUDvNWcc2nKZwl0gv9qiz1CgmENtGbgQcmsZLkoPWk6ga_OBAjeYSdBy-G0T06Ejx-Ag",
+            "status": "closed",
+            "ts": 1796352799316,
+            "type": "status"
         }
     ],
     "labels": [
@@ -103,8 +113,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-cron: parseCron rejects day-of-week ranges ending in 7 (e.g. \"1-7\")",
-    "updatedAt": 1792735784848,
+    "updatedAt": 1796352799316,
     "votes": 0
 }
