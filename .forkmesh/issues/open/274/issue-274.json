@@ -1,0 +1,39 @@
+{
+    "assignees": [],
+    "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+    "authorName": "donnieblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796349434000,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "`util/api/project_apis.dart` (`projects/`) and `GeneralApiClient.getContributors()` (`contributors/`) use the old API. The contributors list on the About screen is commented out (`pages/drawer/about.dart:167`).\n\n- `GET /projects`, `/projects/{id}`, `/projects/{id}/contributors`, `GET /contributors`\n- Bring the About screen's contributor list back once it loads.\n\n---\nFrom Parag's gap list in #project-blt (2026-11-11). Check the open pull requests first so two people don't do the same screen. The old Django API (`next.owaspblt.org/api/v1/`) is offline; use https://api.owaspblt.org (route list at `/routes`, explorer at `/dashboard`) with the public key already in `general_endpoints.dart`. Run `flutter analyze` and `flutter test` before opening the pull request.",
+            "id": "open-web-1796349434000",
+            "sig": "_O8ygDonHAV1ot29wHKd1dX4XDIaxR_D47ptDEwwGc2k64J_mff9fRJrKLEyty_M7eV-RNSp5joQm3oVuqTMDw",
+            "title": "blt-flutter: load projects and contributors from blt-api",
+            "ts": 1796349434000,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-flutter",
+        "enhancement",
+        "good first issue"
+    ],
+    "milestone": "",
+    "number": 274,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: load projects and contributors from blt-api",
+    "updatedAt": 1796349434000,
+    "votes": 0
+}
