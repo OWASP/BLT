@@ -80,17 +80,6 @@
         "pytest-asyncio"
       ],
       "allowedVersions": ">=1.0"
-    },
-    {
-      "description": "blt-action ships dist/index.js, built by ncc from these; a bump does nothing until dist is rebuilt (npm run build), so they are listed on the dashboard only",
-      "matchFileNames": [
-        "blt-action/package.json"
-      ],
-      "matchDepTypes": [
-        "dependencies"
-      ],
-      "groupName": "blt-action bundled dependencies (report only)",
-      "groupSlug": "dist-report"
     }
   ],
   "customManagers": [

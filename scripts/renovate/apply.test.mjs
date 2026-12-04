@@ -130,14 +130,14 @@ test("regex pins: only the matched text changes", () => {
   assert.equal(A.updateRegexMatch("a $& b wrangler@1.0.0", { replaceString: "wrangler@1.0.0", currentValue: "1.0.0", newValue: "$&" }), "a $& b wrangler@$&");
 });
 
-test("blt-action's bundled dependencies are listed with the reason, never applied", () => {
-  const core = { ...A.readUpdates(report)[0], depName: "@actions/core", packageFile: "blt-action/package.json", group: "major-dist-report", updateType: "major" };
-  const [group] = A.groupUpdates([core]);
-  assert.equal(group.head, "renovate/blt-action-major-dist-report");
+test("report-only groups are listed with the reason, majors included, never applied", () => {
+  const intl = { ...A.readUpdates(report)[2], group: "major-pub-report", updateType: "major" };
+  const [group] = A.groupUpdates([intl]);
+  assert.equal(group.head, "renovate/app-major-pub-report");
   assert.equal(group.applicable, false);
   const steps = A.plan([group], []);
   assert.equal(steps[0].action, "report");
-  assert.match(A.dashboardBody(steps), /@actions\/core .*major; bundled into blt-action\/dist/);
+  assert.match(A.dashboardBody(steps), /intl .*major; no Flutter toolchain on the runner/);
 });
 
 test("open pull requests of groups no longer proposed are listed on the dashboard", () => {

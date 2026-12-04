@@ -12,7 +12,7 @@
 // - opens one pull request per group, signed by the blt-renovate key (forge-pulls.mjs), or sends a
 //   revision when the group's open pull request lists a different set of updates. At most
 //   MAX_OPEN_PULLS of the bot's pull requests are open at once; groups beyond that wait;
-// - report-only groups (slug ending in `-report`: Flutter, Rust, blt-action's bundled dependencies)
+// - report-only groups (slug ending in `-report`: Flutter and Rust)
 //   are never applied, only listed on the dashboard.
 // Every run (except --dry-run) refreshes the Dependency Dashboard issue through the job API, with a
 // comment only when its content changed. Nothing is merged. Rules: docs/renovate.md.
@@ -44,7 +44,6 @@ const GROUP_ORDER = ["wrangler", "major-wrangler", "non-major"];
 const REPORT_REASONS = {
   "pub-report": "no Flutter toolchain on the runner",
   "cargo-report": "no Rust toolchain on the runner",
-  "dist-report": "bundled into blt-action/dist; rebuild it with `npm run build` in the same change",
 };
 const COMMIT_NAME = BOT_NAME;
 const COMMIT_EMAIL = `${BOT_NAME}@users.noreply.git.owaspblt.org`;

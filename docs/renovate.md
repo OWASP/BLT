@@ -19,10 +19,8 @@ Not covered:
 
 - **GitHub Actions.** The forge runs `.forkmesh/*.yml`, whose steps are all `run:` (the runner drops
   `uses:` steps), so there are no action versions to pin. No folder ships `.github/workflows` any more.
-- **Bundled output.** `**/dist/**` is ignored. blt-action's runtime `dependencies` (`@actions/core`,
-  `@actions/github`) are compiled into `blt-action/dist/index.js` by ncc, so bumping them alone ships
-  nothing. They are listed on the dashboard; update them by hand together with `npm run build`.
-  Its devDependencies (mocha, nock, ncc, axios) are updated like any other.
+- **Build output.** `**/dist/**` is ignored. blt-action's ncc bundle is no longer committed; CI
+  builds it (`npm run build`), so its dependencies are updated like any other.
 
 The runner has no Flutter or Rust toolchain, so Flutter and Rust updates can't be applied or tested
 there. Update them by hand from the dashboard list. CDN pins in HTML (`cdnjs`, `jsdelivr`,
@@ -83,19 +81,20 @@ itself. The job therefore runs in two stages ([`scripts/renovate/run.sh`](../scr
 3. **Dashboard.** An open issue titled "Dependency Dashboard" (opened by the workflow through the
    job API, label `dependencies`) gets a comment listing the open pull requests, the groups
    waiting for a slot, closed groups, open pull requests no group proposes any more, the listed-only
-   updates (Flutter, Rust, blt-action's bundled dependencies) and any problems. A comment is only
+   updates (Flutter, Rust) and any problems. A comment is only
    posted when this list changed since the last one.
 
 ## Moving from the old grouping (December 2026)
 
 Until December 2026 the groups spanned the monorepo: `renovate/npm-minor` (pull #82),
-`renovate/python-minor` (#83), plus `renovate/actions-core-3.x` (#86, an `@actions/core` major
-that ships nothing without a `dist` rebuild). After the change those heads match no group: the
-dashboard lists them under "No longer proposed", and each still holds one of the five slots until
-it is merged or closed. Merging #82 and #83 first means their updates are not proposed again as
-per-folder pull requests; closing them instead has the next run propose them per folder. Close #86
-either way. `renovate/wrangler` (#84) and `renovate/major-wrangler` (#85) keep their heads; #84 gets
-a revision that adds the `scripts/deploy.sh` pin.
+`renovate/python-minor` (#83) and `renovate/actions-core-3.x` (#86, an `@actions/core` major). After
+the change those heads match no group: the dashboard lists them under "No longer proposed", and each
+still holds one of the five slots until it is merged or closed. Merging #82 and #83 first means
+their updates are not proposed again as per-folder pull requests; closing them instead has the next
+run propose them per folder. #86 keeps matching nothing (majors are now per folder:
+`renovate/blt-action-actions-core-3.x`), so close it; the next run proposes it again under the new
+head. `renovate/wrangler` (#84) and `renovate/major-wrangler` (#85) keep their heads; #84 gets a
+revision that adds the `scripts/deploy.sh` pin.
 
 ## Setup
 
