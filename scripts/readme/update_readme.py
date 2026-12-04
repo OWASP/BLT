@@ -7,7 +7,7 @@ Sections are delimited by <!-- NAME-START --> / <!-- NAME-END --> markers:
   CONTRIBUTORS  everyone with a commit in any project, by commit count (see contributors.py; it also
                 writes .forkmesh/contributors/: avatars, contributors.json and a lookup cache)
   WAITING-PRS   open pull requests on git.owaspblt.org with their comment + review count and the
-                issues they fix, new contributors first (people with no
+                issues they fix (icons in scripts/readme/icons/), new contributors first (people with no
                 commit in any project and no merged pull request); kept as it is when the forge
                 can't be read (--offline skips it)
   DEPLOY        one row per Cloudflare deploy, from scripts/deploy/projects.tsv
@@ -223,14 +223,17 @@ def waiting_section(people):
     def is_new(name):
         return name.lower() not in known and name.lower() not in merged
 
+    def icon(name, alt):
+        return f'<img src="scripts/readme/icons/{name}.svg" width="14" height="14" alt="{alt}">'
+
     def pull_line(p):
         line = (f"[#{p['number']}]({ledger.DEFAULT_URL}/BLT/pull/{p['number']}) "
                 + html.escape(shorten(str(p.get("title") or "").replace("|", "/"), 90)))
         if p["number"] in talk:
-            line += f" 💬 {talk[p['number']]}"
-        refs = ledger.issue_refs(p.get("body"), issues)
-        if refs:
-            line += " · 🔗 " + ", ".join(f"[issue #{n}]({ledger.issue_url(n)})" for n in refs[:3])
+            n = talk[p["number"]]
+            line += f" &nbsp;{icon('comment' if n else 'comment-none', f"{n} comment{'s' if n != 1 else ''} and review{'s' if n != 1 else ''}")} **{n}**"
+        for n in ledger.issue_refs(p.get("body"), issues)[:3]:
+            line += f" &nbsp;[{icon('issue', 'Fixes issue')} #{n}]({ledger.issue_url(n)})"
         return line
 
     order = sorted(authors, key=lambda a: (not is_new(a), -len(authors[a]), a.lower()))
@@ -246,7 +249,7 @@ def waiting_section(people):
         f"## ⏳ Pull Requests Waiting for Review ({total} open, {len(new)} new contributor{'s' if len(new) != 1 else ''})\n\n"
         f"*Last updated: {now()} — open pull requests on [git.owaspblt.org](https://git.owaspblt.org/BLT/pulls),"
         " people making their first BLT contribution first. Reviews help them most."
-        " 💬 comments and reviews so far, 🔗 the issue it fixes.*\n\n" + "\n".join(rows)
+        f" {icon('comment', 'Comments')} comments and reviews so far, {icon('issue', 'Issue')} the issue it fixes.*\n\n" + "\n".join(rows)
     )
 
 
