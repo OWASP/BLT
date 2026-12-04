@@ -19,6 +19,17 @@
             "title": "blt-flutter: make flutter test compile on current Flutter (flutter_gen imports and font_awesome_flutter)",
             "ts": 1796417418892,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of compilation failures with concrete steps to fix imports, dependency version, and minimum Flutter version; actionable for contributors.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-297-1796417448791",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796417448791,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: make flutter test compile on current Flutter (flutter_gen imports and font_awesome_flutter)",
-    "updatedAt": 1796417418892,
+    "updatedAt": 1796417448791,
     "votes": 0
 }
