@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "aaudhkumar"
-    ],
+    "assignees": [],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -56,6 +54,17 @@
             "sig": "hxy318p5DkGWbI-TCL-_U5zPeyZijRzTcH1GxTaDQv83Sk5RS9mvQYWt5A86Ld7dkHaapONmpPo_76DsBdQtDw",
             "ts": 1796360006468,
             "type": "comment"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1796378015504-nwaePzb-",
+            "sig": "QqQudAfGUp6wzIMl8439OxgqVnANIomQa5s8yIAh-MxEirW7f3D-yAQIpYe5z2jbKW0fJEY3S3UUYevTqdaGBA",
+            "ts": 1796378015504,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -72,6 +81,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-newsletter: announce form status and error messages to screen readers",
-    "updatedAt": 1796360006468,
+    "updatedAt": 1796378015504,
     "votes": 0
 }
