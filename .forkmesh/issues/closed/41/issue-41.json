@@ -88,6 +88,16 @@
             "sig": "nFHaIs3AfKCQeood4Y2x_Iq6gUXX3KKBa47O-f6oZfJ4kTzX7REmdq0fsjvH9CbXhgGpmGzdy98L7-GURvqNDw",
             "ts": 1794129872661,
             "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796352798045-uLA0R1-R",
+            "sig": "08lpogQlQXEN7T2nw_xoExs-IqgOkId2JmtgwO-PcbvSNi2lkUVWvaRaJsUZLXvhL4JTgxYozyv_l8uUZbNXAw",
+            "status": "closed",
+            "ts": 1796352798045,
+            "type": "status"
         }
     ],
     "labels": [
@@ -101,8 +111,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-core: drop the unused `cffi\u003c2` pin and upgrade cryptography, aiohttp and pillow",
-    "updatedAt": 1794129872661,
+    "updatedAt": 1796352798045,
     "votes": 0
 }
