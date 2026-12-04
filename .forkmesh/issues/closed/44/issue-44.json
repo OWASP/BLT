@@ -134,6 +134,16 @@
             "sig": "BRhumnxumaFMoHk2Z9nXjELn7-dR86azPrw_4W2692ghiTDpOesk96nRY-99ZvQklFpUIDkWxJQAmqPYcISMDA",
             "ts": 1793724639728,
             "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796352799060-FJhiak8S",
+            "sig": "6BuDLEQ4_RbIC0ycEzRe6J_WkcBKJUZKgFhrXjDwHw6G-p1sILcN73SbnSzdWSq0HAJLLzIpJ8MmOpVcxZ1cCg",
+            "status": "closed",
+            "ts": 1796352799060,
+            "type": "status"
         }
     ],
     "labels": [
@@ -148,8 +158,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-core: add tests for the /api/ossh/catalog/ endpoint",
-    "updatedAt": 1793724639728,
+    "updatedAt": 1796352799060,
     "votes": 0
 }
