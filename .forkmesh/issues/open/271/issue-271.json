@@ -1,0 +1,39 @@
+{
+    "assignees": [],
+    "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+    "authorName": "donnieblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796349432111,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "`util/api/bug_hunt_api.dart` calls `hunt/?activeHunt=true` etc. on the old API.\n\n- `GET /hunts/active`, `/hunts/previous`, `/hunts/upcoming`, `/hunts/{id}` for the description page\n- Hunt logos are built from `apiBaseUrl + \"media/\"` (`components/bug_hunt_list_tile.dart:38`, `pages/bug_hunt_desc_page.dart:68,182`); use the URL blt-api returns.\n- Search (`hunt/?search=`) has no blt-api equivalent: drop it, or filter client-side.\n\n---\nFrom Parag's gap list in #project-blt (2026-11-11). Check the open pull requests first so two people don't do the same screen. The old Django API (`next.owaspblt.org/api/v1/`) is offline; use https://api.owaspblt.org (route list at `/routes`, explorer at `/dashboard`) with the public key already in `general_endpoints.dart`. Run `flutter analyze` and `flutter test` before opening the pull request.",
+            "id": "open-web-1796349432111",
+            "sig": "tbkeWUbj9FrBrLyAFFNVqloejm3hRBOyXMMQeTXdE0kCsiFq8ghP6oFnadNbl1rpceyDOY_gfSHHVxaCs5A9Dg",
+            "title": "blt-flutter: load bug hunts from blt-api",
+            "ts": 1796349432111,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-flutter",
+        "enhancement",
+        "good first issue"
+    ],
+    "milestone": "",
+    "number": 271,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: load bug hunts from blt-api",
+    "updatedAt": 1796349432111,
+    "votes": 0
+}
