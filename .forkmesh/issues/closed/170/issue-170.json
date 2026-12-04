@@ -86,6 +86,16 @@
             "sig": "dlPLqlJWStXtsoDUj65oV35r8wZEJH5C9OvbRfKIZx93ChPY7i_iBhATt6R_hrPrRBSY_pigSdqWUaU5oMlSCg",
             "ts": 1794116214072,
             "type": "claim"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796356407156-me8HHoKH",
+            "sig": "5lWJPjGBP12RcVv-4GdHtMhIcUV6UZJ4gzLvaejNFCR4kNwVVw1y7gmynzCH8I9cVEm0DGUNZdpV6-Fmp1FmCA",
+            "status": "closed",
+            "ts": 1796356407156,
+            "type": "status"
         }
     ],
     "labels": [
@@ -99,8 +109,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-dash: make /dash serve the dashboard instead of the \"Please configure assets\" placeholder",
-    "updatedAt": 1794116214072,
+    "updatedAt": 1796356407156,
     "votes": 0
 }
