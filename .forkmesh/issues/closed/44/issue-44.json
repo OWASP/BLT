@@ -144,6 +144,17 @@
             "status": "closed",
             "ts": 1796352799060,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #6 says it fixes it and has been merged. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:6 --\u003e",
+            "id": "actions-1796352799145-0_5zXIZ2",
+            "sig": "c57uSS99zIXTC7N6YL1hE1-NJwJ8exyBBGtBcn3c_GVddVzwzwtcjGWyz3d97r99bw8q_WYkuv2DHYgPkpAXCw",
+            "ts": 1796352799145,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -160,6 +171,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-core: add tests for the /api/ossh/catalog/ endpoint",
-    "updatedAt": 1796352799060,
+    "updatedAt": 1796352799145,
     "votes": 0
 }
