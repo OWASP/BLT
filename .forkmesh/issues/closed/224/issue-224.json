@@ -84,6 +84,17 @@
             "status": "closed",
             "ts": 1796356409637,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #46 says it fixes it and has been merged. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:46 --\u003e",
+            "id": "actions-1796356409758-HoLItmT8",
+            "sig": "86JyBExqw9q8t6v-Ks1zMixyGBeVBaTEQ1umygeM0V3rxp4FoGv-6vVxi_5T_h_H-irWZvZ8v7RBMlcKOC4mBw",
+            "ts": 1796356409758,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -97,6 +108,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "Windows: BLT-Leaf data display tests cannot spawn npx.cmd",
-    "updatedAt": 1796356409637,
+    "updatedAt": 1796356409758,
     "votes": 0
 }
