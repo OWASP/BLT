@@ -87,6 +87,17 @@
             "status": "closed",
             "ts": 1796421173155,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #136.",
+            "id": "comment-web-1796421174229",
+            "sig": "u0sHcTFsLTCUffiNPUoqtYE5pbAEQbiJlwdHh2mPH-FYe54Cc9Zrf7QIkQLAoK6TNGCI7xs-oJw_kkHjFy9xDw",
+            "ts": 1796421174229,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -102,6 +113,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-toasty: give the dashboard's icon-only and toggle buttons accessible names and state",
-    "updatedAt": 1796421173155,
+    "updatedAt": 1796421174229,
     "votes": 0
 }
