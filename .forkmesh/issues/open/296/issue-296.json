@@ -19,6 +19,17 @@
             "title": "Test: checking the issue triage bot (will be closed)",
             "ts": 1796401405334,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **not actionable**.\n\nThis is a test placeholder issue confirming the triage bot; it is not a real bug or feature request and will be closed.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-296-1796402001393",
+            "sig": "",
+            "triage": "not-actionable",
+            "ts": 1796402001393,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "Test: checking the issue triage bot (will be closed)",
-    "updatedAt": 1796401405334,
+    "updatedAt": 1796402001393,
     "votes": 0
 }
