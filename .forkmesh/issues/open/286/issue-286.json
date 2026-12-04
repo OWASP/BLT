@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
+    "authorName": "bksncknpphmcgy8",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796356949170,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
+            "authorName": "bksncknpphmcgy8",
+            "authorVerified": true,
+            "body": "`course_content_management` in `blt-legacy/website/views/education.py` renders `education/content_management.html`, which is not in the repository. A course instructor opening `/education/course-content-management/\u003cid\u003e/` gets HTTP 500 `TemplateDoesNotExist`.\n\nNo fix proposed here: the page needs to be written (or the route removed, since blt-legacy is being retired). That is a maintainer call.\n\n_Drafted with Claude Code (Claude Sonnet 5.5); reproduced with a test request before filing._",
+            "id": "open-web-1796356949170",
+            "sig": "KhU47Ok7PikjP0K1v9NIXvoErEZXaE52VEIUJtoenHanjxQmc67Pti7RdTYdvtJ9gH2SJgkjzExUKtjcMovhCA",
+            "title": "blt-legacy: course content management page returns 500 (education/content_management.html missing)",
+            "ts": 1796356949170,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 286,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-legacy: course content management page returns 500 (education/content_management.html missing)",
+    "updatedAt": 1796356949170,
+    "votes": 0
+}
