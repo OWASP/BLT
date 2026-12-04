@@ -90,6 +90,17 @@
             "status": "closed",
             "ts": 1796352797202,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #18 says it fixes it and has been merged. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:18 --\u003e",
+            "id": "actions-1796352797315-4ot37XLX",
+            "sig": "ZyRw3H-YBj3zkCLAAnB2uyTxdzrTwPgaZQOAsyScvYZpAfetvshJFfpZlQLJQsRHzxRij2gj4ni6n7yfo3GNCg",
+            "ts": 1796352797315,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -103,6 +114,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-mcp: Improve Vision AI prompt for structured, clean output",
-    "updatedAt": 1796352797202,
+    "updatedAt": 1796352797315,
     "votes": 0
 }
