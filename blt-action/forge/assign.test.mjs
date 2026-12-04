@@ -97,6 +97,11 @@ test("assign: commenter only, refused when taken, closed or over the limit", () 
   assert.equal(d.change, null);
   assert.match(d.reply, /already assigned to #5\. Please open a pull request for it that says `Fixes #5`/);
 
+  d = A.decide({ command: "assign", name: "alice", issue: issue(record(1)), fixing: [{ number: 119, author: "hrinkar01" }] });
+  assert.equal(d.change, null);
+  assert.match(d.reply, /^@alice pull request #119 by hrinkar01 already says it fixes this issue and is open for review/);
+  assert.deepEqual(notified(d.reply), ["alice"], "the pull request's author is not pinged");
+
   d = A.decide({ command: "assign", name: "alice", issue: issue(record(1, { status: "closed" }), "closed") });
   assert.equal(d.change, null);
   assert.match(d.reply, /closed/);
@@ -210,6 +215,23 @@ test("the limit skips an issue the user's open pull request fixes, or a merged o
   assert.deepEqual(A.openAssignments(root, "alice", 1, pulls), [6], "bob's open fix and alice's closed one don't free #6");
   assert.deepEqual(A.openAssignments(root, "alice", 1, []), [2, 4, 6]);
   assert.deepEqual(A.openAssignments(root, "alice", 1), [2, 4, 6], "no pull ledger: every open assignment counts");
+});
+
+test("/assign is refused while someone else's open pull request fixes the issue (#196)", () => {
+  const root = ledger([[196, record(196, { comments: [["c1", "himanshu-pandey", "/assign"]] })]]);
+  const commands = A.collectCommands({ root, issueOverride: 196 });
+  const pulls = [
+    { number: 119, author: "hrinkar01", status: "open", issues: [196], merged: 0, base: "main" },
+    { number: 161, author: "himanshu-pandey", status: "open", issues: [196], merged: 0, base: "main" },
+  ];
+  const { changed, pending } = A.applyCommands({ root, commands, signer, pulls, now: 1000, dryRun: true, log: quiet });
+  assert.equal(changed.length, 0);
+  assert.match(pending[0].preview, /pull request #119 by hrinkar01 already says it fixes this issue/);
+
+  const free = A.assignContext(root, "assign", "himanshu-pandey", 196, [{ ...pulls[0], status: "closed" }, pulls[1]]);
+  assert.deepEqual(free.fixing, [], "a closed fix, or the commenter's own, does not block");
+  assert.deepEqual(A.assignContext(root, "assign", "himanshu-pandey", 196).fixing, [], "no pull ledger: no block");
+  assert.deepEqual(A.assignContext(root, "unassign", "hrinkar01", 196, pulls), { others: [], fixing: [] });
 });
 
 test("loadPulls reads the ledger only for /assign, and an unreadable ledger counts every assignment", async () => {

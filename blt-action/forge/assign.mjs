@@ -25,7 +25,7 @@ import { createHash, createPrivateKey, createPublicKey, sign as edSign, generate
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import * as forge from "../../scripts/actions/forge.mjs";
-import { FORGE_URL, fetchJson, inReview, mergedFix, readPulls } from "./pulls.mjs";
+import { FORGE_URL, fetchJson, inReview, mergedFix, othersFixing, readPulls } from "./pulls.mjs";
 
 export const BOT_NAME = "blt-tasks[bot]";
 export const REPO_KEY = "owasp-blt/blt"; // forkmesh-issue-event-v2 signing key: lower(owner)/lower(repo)
@@ -136,6 +136,12 @@ export function openAssignments(root, name, except, pulls = null) {
   return found;
 }
 
+/** decide()'s `others` and `fixing` for a command (empty unless it is /assign; no `fixing` without the pull ledger). */
+export function assignContext(root, command, name, number, pulls = null) {
+  if (command !== "assign") return { others: [], fixing: [] };
+  return { others: openAssignments(root, name, number, pulls), fixing: pulls ? othersFixing(pulls, number, name) : [] };
+}
+
 function readdirNumbers(dir) {
   return readdirSync(dir).filter((n) => /^\d+$/.test(n)).map(Number).sort((a, b) => a - b);
 }
@@ -215,10 +221,11 @@ export const replied = (record, key) =>
 // ---- rules ---------------------------------------------------------------------------------------
 
 /**
- * Decide one command against the current ledger.
+ * Decide one command against the current ledger. `others` are the commenter's other open issues that
+ * count against the limit; `fixing` the open pull requests by someone else that say they fix this issue.
  * Returns {change: null | {assignees: [...]}, reply: "<text without marker>"}; reply "" means stay silent.
  */
-export function decide({ command, name, issue, others = [] }) {
+export function decide({ command, name, issue, others = [], fixing = [] }) {
   const who = mention(name);
   const assignees = (issue.record.assignees || []).map(String);
   const mine = assignees.some((a) => sameName(a, name));
@@ -228,6 +235,17 @@ export function decide({ command, name, issue, others = [] }) {
     if (assignees.length) {
       const list = assignees.map((a) => (accountName(a) ? mention(accountName(a)) : a)).join(", ");
       return { change: null, reply: `${who} this issue is already assigned to ${list}. Please pick another issue.` };
+    }
+    if (fixing.length) {
+      // No @mention of the pull request's author: the refusal is for the commenter. (#196: himanshu-pandey
+      // claimed it while hrinkar01's #119 was in review, and both did the work.)
+      const list = fixing.map((p) => `#${p.number} by ${accountName(p.author) || p.author}`).join(", ");
+      return {
+        change: null,
+        reply:
+          `${who} pull request ${list} already says it fixes this issue and is open for review, so it can't be ` +
+          `assigned. Please review that pull request or pick another issue.`,
+      };
     }
     if (others.length >= MAX_OPEN_ASSIGNMENTS) {
       const list = others.map((n) => `#${n}`).join(", ");
@@ -410,7 +428,7 @@ export function applyCommands({ root, commands, signer, pulls = null, now = Date
       continue;
     }
     const decision = guard(
-      decide({ command, name, issue, others: command === "assign" ? openAssignments(root, name, c.number, pulls) : [] }),
+      decide({ command, name, issue, ...assignContext(root, command, name, c.number, pulls) }),
       { command, name, activity: command === "assign" ? userActivity(root, name) : null, now, run },
     );
     entry.preview = decision.reply;
@@ -445,7 +463,7 @@ export function replyFor(root, entry, pulls = null) {
     command: entry.command,
     name: entry.name,
     issue,
-    others: entry.command === "assign" ? openAssignments(root, entry.name, entry.number, pulls) : [],
+    ...assignContext(root, entry.command, entry.name, entry.number, pulls),
   });
   // A decision that would still change the ledger was not pushed (e.g. --apply-only): no reply.
   if (decision.change || !decision.reply) return "";
@@ -500,8 +518,7 @@ export async function assignThroughApi({ root, commands, client, pulls = null, n
       replies.push({ number: c.number, body: `${appliedReply(applied, name, issue)} ${replyMarker(key)}` });
       continue;
     }
-    const others = command === "assign" ? openAssignments(root, name, c.number, pulls) : [];
-    const decision = guard(decide({ command, name, issue, others }), {
+    const decision = guard(decide({ command, name, issue, ...assignContext(root, command, name, c.number, pulls) }), {
       command,
       name,
       activity: command === "assign" ? userActivity(root, name) : null,

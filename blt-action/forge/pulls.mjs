@@ -131,6 +131,10 @@ export const linkedPulls = (pulls, number) => (pulls || []).filter((p) => (p.iss
 export const inReview = (pulls, number, name) =>
   linkedPulls(pulls, number).some((p) => p.status === "open" && sameName(p.author, name));
 
+/** Open pull requests by someone other than `name` that say they close issue `number`. */
+export const othersFixing = (pulls, number, name) =>
+  linkedPulls(pulls, number).filter((p) => p.status === "open" && !sameName(p.author, name));
+
 /** The newest merged pull request into main that closes issue `number`, or null. */
 export function mergedFix(pulls, number) {
   const merged = linkedPulls(pulls, number).filter((p) => p.status === "merged" && (!p.base || p.base === "main"));

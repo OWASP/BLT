@@ -119,12 +119,17 @@ test("comments that don't count: unverified, and a fake warning from a person", 
   assert.deepEqual(run(root, T0 + 21 * H), ["warn #5 @alice"], "the unverified comment and mallory's marker are ignored");
 });
 
-test("an open pull request, or one opened since the claim, keeps the claim", () => {
+test("an open pull request keeps the claim; a closed or merged one only restarts the clock", () => {
   const rec = record(5, { assignees: ["alice"], events: [claim("alice", "owasp-blt-actions", T0)] });
   const root = ledger([[5, rec]]);
   const now = T0 + 30 * H;
   assert.deepEqual(run(root, now, [{ number: 1, author: "Alice", status: "open", opened: T0 - 30 * H }]), []);
-  assert.deepEqual(run(root, now, [{ number: 2, author: "alice", status: "merged", opened: T0 + H }]), []);
+  assert.deepEqual(run(root, T0 + 18 * H, [{ number: 2, author: "alice", status: "merged", opened: T0 + H, merged: T0 + 2 * H }]), []);
+  assert.deepEqual(
+    run(root, T0 + 20 * H, [{ number: 2, author: "alice", status: "merged", opened: T0 + H, merged: T0 + 2 * H }]),
+    ["warn #5 @alice"],
+    "18 hours after the merge",
+  );
   assert.deepEqual(run(root, now, [{ number: 3, author: "alice", status: "closed", opened: T0 - H }]), ["warn #5 @alice"]);
   assert.deepEqual(run(root, now, [{ number: 4, author: "bob", status: "open", opened: T0 + H }]), ["warn #5 @alice"]);
   // A pull request that says which issues it fixes keeps only those claims.
@@ -135,6 +140,19 @@ test("an open pull request, or one opened since the claim, keeps the claim", () 
     ["warn #5 @alice"],
     "vanshika2720's merged fix for #6 kept her other claims forever",
   );
+});
+
+test("a closed pull request no longer holds a claim forever (#225, fable98's closed #56)", () => {
+  const rec = record(225, { assignees: ["fable98"], events: [claim("fable98", "fable98", T0)] });
+  const root = ledger([[225, rec]]);
+  const closed = [{ number: 56, author: "fable98", status: "closed", opened: T0 + H, merged: 0, base: "main", issues: [225] }];
+  assert.deepEqual(run(root, T0 + 18 * H, closed), []);
+  assert.deepEqual(run(root, T0 + 30 * 24 * H, closed), ["warn #225 @fable98"]);
+  const reopened = [{ ...closed[0], number: 57, status: "open" }];
+  assert.deepEqual(run(root, T0 + 30 * 24 * H, reopened), [], "a new open pull request keeps it");
+  // An unlinked open pull request (no "Fixes #N") still keeps it: the bot can't tell which issue it is for.
+  const unlinked = [{ number: 58, author: "fable98", status: "open", opened: T0 - 100 * H, merged: 0, base: "main", issues: [] }];
+  assert.deepEqual(run(root, T0 + 30 * 24 * H, unlinked), []);
 });
 
 test("only self-claims are released: a maintainer's assignment is left alone", () => {

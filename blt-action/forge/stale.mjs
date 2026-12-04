@@ -7,9 +7,10 @@
 //   node blt-action/forge/stale.mjs --dry-run    print what would happen; change nothing
 //
 // A claim is stale when the assignee has been quiet on the issue for STALE_HOURS (the clock starts at
-// the claim and restarts with each verified comment the assignee posts there) and has no open pull
-// request, nor one opened since the claim (a pull request that says which issues it fixes counts for
-// those only). After WARN_HOURS, the assignee gets one warning comment;
+// the claim and restarts with each verified comment the assignee posts there, and with each pull request
+// of theirs that may be for it) and has no open pull request (a pull request that says which issues it
+// fixes counts for those only). A closed or merged pull request only restarts the clock: it no longer
+// keeps the claim forever. After WARN_HOURS, the assignee gets one warning comment;
 // the claim is released only once that warning is WARN_GRACE_MS old. Only self-claims are released:
 // `/assign` (claims recorded by the -actions bot or blt-tasks[bot]) and the web "claim" button. An
 // assignment a maintainer made for someone else is left alone. An open pull request that says it
@@ -89,17 +90,25 @@ export function warnedAt(record, name, since) {
   return at;
 }
 
+/** True when pull request `p` may be for issue `number`: one that says which issues it fixes counts for those only. */
+const mayFix = (p, number) => !(number && p.issues?.length && !p.issues.includes(Number(number)));
+
+/** True when `name` has an open pull request that may be for issue `number`. */
+export function hasPull(pulls, name, number) {
+  return pulls.some((p) => sameName(p.author, name) && p.status === "open" && mayFix(p, number));
+}
+
 /**
- * True when `name` has an open pull request, or opened one at or after `since`, that may be for issue
- * `number`: one that says which issues it fixes counts only for those.
+ * Newest time (ms) `name` opened, updated or merged a pull request that may be for issue `number`, 0 if
+ * none. A closed or merged pull request restarts the claim's clock without keeping it for good (fable98's
+ * closed #56 held #225 for a month).
  */
-export function hasPull(pulls, name, since, number) {
-  return pulls.some(
-    (p) =>
-      sameName(p.author, name) &&
-      (p.status === "open" || p.opened >= since) &&
-      !(number && p.issues?.length && !p.issues.includes(Number(number))),
-  );
+export function lastPull(pulls, name, number) {
+  let last = 0;
+  for (const p of pulls) {
+    if (sameName(p.author, name) && mayFix(p, number)) last = Math.max(last, p.opened || 0, p.merged || 0);
+  }
+  return last;
 }
 
 // ---- rules --------------------------------------------------------------------------------------
@@ -178,15 +187,15 @@ export function plan({ root, numbers, pulls, now = Date.now(), log = () => {} })
         log(`${label}: assigned by ${claim.by || "someone else"}, left alone`);
         continue;
       }
-      if (hasPull(pulls, name, claim.ts, number)) {
-        log(`${label}: has a pull request, fine`);
+      if (hasPull(pulls, name, number)) {
+        log(`${label}: has an open pull request, fine`);
         continue;
       }
       if (reviewing.length) {
         log(`${label}: ${reviewing.join(", ")} says it fixes this issue and is open, fine`);
         continue;
       }
-      const since = Math.max(claim.ts, lastActivity(issue.record, name));
+      const since = Math.max(claim.ts, lastActivity(issue.record, name), lastPull(pulls, name, number));
       const idle = now - since;
       if (idle < WARN_HOURS * HOUR_MS) continue;
       const warned = warnedAt(issue.record, name, since);

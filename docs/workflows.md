@@ -65,7 +65,9 @@ In the table, CF means `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, which
 comment that starts with `/assign` or `/unassign` (not in a quote or code block) acts on the commenter
 only:
 
-- `/assign` is refused when the issue is closed, when someone else is assigned, or when the commenter
+- `/assign` is refused when the issue is closed, when someone else is assigned, when someone else's
+  open pull request already says it fixes the issue (the issue can look unassigned while that pull
+  request is in review), or when the commenter
   already holds another open issue that is not in review (BLT-Action allowed one issue without an open
   pull request). An issue is in review when the commenter has an open pull request that says it fixes
   it: "Fixes #N", "Closes #N" or "Resolves #N" (also `fixed`, `closes:`, `resolves issue #N`) in the
@@ -152,10 +154,11 @@ gone. Its stale-assignment release is ported here as `blt-action/forge/stale.mjs
   `blt-tasks[bot]`) or with the web claim button by the assignee. An assignment a maintainer made for
   someone else is left alone, as is an assignee with no claim event in the ledger.
 - The clock starts at the newest claim and restarts with each verified comment the assignee posts on
-  the issue. Bot comments (including the warning) do not restart it.
-- An assignee who has an open pull request, or opened any pull request after the claim, keeps the
-  issue, except that a pull request saying which issues it fixes ("Fixes #N") counts for those issues
-  only. Any open pull request that says it fixes the issue, whoever opened it, also keeps every claim on
+  the issue, and with each pull request of theirs that may be for it (opened, updated or merged). Bot
+  comments (including the warning) do not restart it.
+- An assignee who has an open pull request keeps the issue, except that a pull request saying which
+  issues it fixes ("Fixes #N") counts for those issues only; an open one without "Fixes #N" counts for
+  all their claims. A closed or merged pull request only restarts the clock: it does not keep the claim. Any open pull request that says it fixes the issue, whoever opened it, also keeps every claim on
   it. Pull requests are read anonymously from the `forkmesh/pulls` ledger branch; when it cannot be
   read the run stops and changes nothing.
 - An open issue that a merged pull request into `main` says it fixes is closed through the job API
