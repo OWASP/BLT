@@ -74,6 +74,16 @@
             "sig": "DA8pZ_oDC7t5QXJ8-pW6kxyuZ_krz_7F4ZGCXJ92m2id4VKw3sA6D6Ba6rOVVfvkkpa-2UzWG1HgevJlzXhiCw",
             "ts": 1794025420133,
             "type": "labels"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796356409637-3bqF_CCR",
+            "sig": "5Ti-PHFNKdyxtXNVL-kMPSOFIHsRD1uWMxs7QHq8-1fTVe48h8Umblbxuiq_c-XeMMcEqwVMfbUSxcom4ZJADg",
+            "status": "closed",
+            "ts": 1796356409637,
+            "type": "status"
         }
     ],
     "labels": [
@@ -85,8 +95,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "Windows: BLT-Leaf data display tests cannot spawn npx.cmd",
-    "updatedAt": 1794025420133,
+    "updatedAt": 1796356409637,
     "votes": 0
 }
