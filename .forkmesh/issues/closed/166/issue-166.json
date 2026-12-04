@@ -66,6 +66,16 @@
             "sig": "bni--CRq3HcNjVZQ9dO3jtcJbeNbn1sv2BxC-9JjFA76Fqho0N1nmREWeA-HIv_8GB78U7oSNny-lBSDbqqyBA",
             "ts": 1793023920776,
             "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796356406495-jso2ucBc",
+            "sig": "0I61lanv1VotVfcvUgBagKc9V4JyM0J7eI0fxMsZD01Wdz2ZBI9ZhveeB1gF6qrDqaVXxqhOJCVurl4ENUS2CQ",
+            "status": "closed",
+            "ts": 1796356406495,
+            "type": "status"
         }
     ],
     "labels": [
@@ -79,8 +89,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-cve: add unit tests for validate_cves.py and build_index.py",
-    "updatedAt": 1793023920776,
+    "updatedAt": 1796356406495,
     "votes": 0
 }
