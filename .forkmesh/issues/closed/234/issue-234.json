@@ -30,6 +30,16 @@
             "sig": "hgRpu-yvCR6_dJ7U-Dl0PoRH-5TAwEK3k-O8q3fI9RLhB8v0vX1pSeaU5RUzcraXSaOlESuVPZg3fdDi7IpaDw",
             "ts": 1796421043119,
             "type": "comment"
+        },
+        {
+            "author": "YmOUKyuQr26DV8WaxYTH3qgwVDvnF2jiVYjA2OSWsUU",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796421043592-ddxkx6aafpvb",
+            "sig": "BMHdOms7bNzVh9KHJi9rDXE17PnHuIlLKJx3sUGnawQ72Kyhv-mF02DwGV3tKQcAahYpT7mNYRmeWpftANW4DA",
+            "status": "closed",
+            "ts": 1796421043592,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -39,8 +49,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-legacy: social queue view crashes on ?page=abc — PageNotAnInteger/EmptyPage not imported",
-    "updatedAt": 1796421043119,
+    "updatedAt": 1796421043592,
     "votes": 0
 }
