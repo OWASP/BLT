@@ -218,6 +218,16 @@
             "sig": "Y6D7LoS9FwSurNGd-uf04bqDvG1gE2dpY8VWEW3oDq-fK1c_Mq5GSS6a3tdQcEiss_LfJmwBXZ7ko_G9zI-jCw",
             "ts": 1796222655818,
             "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796352799997-Dk9ibo9-",
+            "sig": "wX519GG7XlDQtCLlFpJuUVMYsbQ0rhBJM6vI0RaaV8DUhplBaAeiezVCrzks5feAg6MnuqpZuf_kaNuCGc6oCg",
+            "status": "closed",
+            "ts": 1796352799997,
+            "type": "status"
         }
     ],
     "labels": [
@@ -232,8 +242,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-netguardian: add unit tests for payload_redact.py",
-    "updatedAt": 1796222655818,
+    "updatedAt": 1796352799997,
     "votes": 0
 }
