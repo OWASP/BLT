@@ -24,7 +24,7 @@
     "owasp-blt"
   ],
   "author": "OWASP BLT",
-  "license": "Apache-2.0",
+  "license": "AGPL-3.0",
   "devDependencies": {
     "wrangler": "^3.0.0"
   }

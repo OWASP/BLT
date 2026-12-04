@@ -19,7 +19,7 @@
         "cloudflare-workers",
         "webrtc"
     ],
-    "license": "MIT",
+    "license": "AGPL-3.0",
     "devDependencies": {
         "prettier": "^3.2.5",
         "peer": "^1.0.2",

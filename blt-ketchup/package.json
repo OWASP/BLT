@@ -15,7 +15,7 @@
     },
     "keywords": ["pentest", "security", "owasp", "blt", "cvss"],
     "author": "OWASP BLT",
-    "license": "MIT",
+    "license": "AGPL-3.0",
     "bugs": {
       "url": "https://git.owaspblt.org/BLT/issues"
     },

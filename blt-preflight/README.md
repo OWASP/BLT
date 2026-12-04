@@ -7,7 +7,7 @@
 
 > A pre-contribution advisory system that helps contributors understand security expectations before opening pull requests.
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![OWASP Project](https://img.shields.io/badge/OWASP-Project-orange.svg)](https://owasp.org/www-project-bug-logging-tool/)
 
 ## Overview
@@ -324,7 +324,7 @@ For security concerns or to report vulnerabilities:
 
 ## License
 
-This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the GNU AGPL-3.0 - see the [LICENSE](LICENSE) file for details.
 
 ## Acknowledgments
 
