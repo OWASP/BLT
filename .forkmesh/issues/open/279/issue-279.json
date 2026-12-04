@@ -1,0 +1,38 @@
+{
+    "assignees": [],
+    "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+    "authorName": "donnieblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796349439116,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Do this last, after the other client-side blt-flutter issues (listed in the tracking issue). Remove `apiBaseUrl`, `baseUrl`, `duplicateURL`, `contributors`, `oldApiAvailable`, `migration_notice.dart` and the old endpoint classes once nothing uses them. Replace the placeholder Sentry DSN in `main.dart:11` (`https://example-234234324.com/...`) with a config value or remove Sentry.\n\n---\nFrom Parag's gap list in #project-blt (2026-11-11). Check the open pull requests first so two people don't do the same screen. The old Django API (`next.owaspblt.org/api/v1/`) is offline; use https://api.owaspblt.org (route list at `/routes`, explorer at `/dashboard`) with the public key already in `general_endpoints.dart`. Run `flutter analyze` and `flutter test` before opening the pull request.",
+            "id": "open-web-1796349439116",
+            "sig": "D9W7GjKU4gWWsgi0yLgBrnzQnTEe-BvXzLSKfLWWHtYFk1WtGgKNRknkGHwnBnTo1BnzWa7nMPBFdSqHHQK0Bw",
+            "title": "blt-flutter: remove the old Django API leftovers",
+            "ts": 1796349439116,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-flutter",
+        "enhancement"
+    ],
+    "milestone": "",
+    "number": 279,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: remove the old Django API leftovers",
+    "updatedAt": 1796349439116,
+    "votes": 0
+}
