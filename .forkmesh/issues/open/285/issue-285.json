@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
+    "authorName": "bksncknpphmcgy8",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796356908925,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
+            "authorName": "bksncknpphmcgy8",
+            "authorVerified": true,
+            "body": "`blt-toasty/src/mcp_export.py` passes `event_id` and `missing_fields` positionally to `AuditIncompleteError`, which accepts them only as keywords. Both raise sites throw `TypeError: AuditIncompleteError.__init__() takes 2 positional arguments but 4 were given`, so the endpoint answers 500 instead of 503 with `Retry-After` and the missing fields.\n\n**Suggested fix:** pass both as keyword arguments.\n\n_Drafted with Claude Code (Claude Sonnet 5.5); reproduced with failing tests before filing._",
+            "id": "open-web-1796356908925",
+            "sig": "SifoNW_ggPTbaW3yT_5BQwoslfcRcqa0wL0cRSgf3SvWyHpd28eGFunBpGT2YPDkNeRzwU4tltK5DFRXA8jPAg",
+            "title": "blt-toasty: MCP export returns 500 instead of 503 for an incomplete triage",
+            "ts": 1796356908925,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 285,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-toasty: MCP export returns 500 instead of 503 for an incomplete triage",
+    "updatedAt": 1796356908925,
+    "votes": 0
+}
