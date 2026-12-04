@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -53,6 +55,17 @@
             "sig": "Gfnn9d-kbTkqvCzdcW2kkDa8dl5vxDSouCxPUJqY5FdNSbaTaA6CN3JDfSPETahYJBdCrHcTnkTrKJoGZznuBw",
             "ts": 1796109117764,
             "type": "comment"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796371449682-1nvxvmm",
+            "sig": "P7sAI6eTyJspR_bblXN4jlDDnfEsLK50hQ7FNrSEuyA-NC6JpBQhCic5gFxdHm_PvrRcQPOdaC_3t328XD7eCw",
+            "ts": 1796371449682,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -68,6 +81,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-preflight: fix substring false positives in the workers/api file classifier and add tests",
-    "updatedAt": 1796109117764,
+    "updatedAt": 1796371449682,
     "votes": 0
 }
