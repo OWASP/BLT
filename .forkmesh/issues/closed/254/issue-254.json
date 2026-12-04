@@ -62,6 +62,17 @@
             "status": "closed",
             "ts": 1796347231286,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #157.",
+            "id": "comment-web-1796347233577",
+            "sig": "O_Fyu9ENz5NRj-oDUO8P_lof-cFw7Gns3FUI_mwUQwRhEqSIp1ZQmrKxx7DXLKoU8bvDS0tb24ec-xOUiTphCg",
+            "ts": 1796347233577,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -73,6 +84,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-api: restrict privileged fields on PATCH /bugs/{id} to staff",
-    "updatedAt": 1796347231286,
+    "updatedAt": 1796347233577,
     "votes": 0
 }
