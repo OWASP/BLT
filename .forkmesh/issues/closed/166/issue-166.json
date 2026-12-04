@@ -76,6 +76,17 @@
             "status": "closed",
             "ts": 1796356406495,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #32 says it fixes it and has been merged. @ojaswa your claim is released, so you can take another issue. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:32 --\u003e",
+            "id": "actions-1796356406681-gi4eHo8W",
+            "sig": "U2ns3mdjU-MYcgi1-Zf4XZ-KZ3OPCHbmluo4pugNOZuJ4K_4cpN86ShUZNQcNj4__CkqI3ihcA2uBMQlqMMXDw",
+            "ts": 1796356406681,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -91,6 +102,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-cve: add unit tests for validate_cves.py and build_index.py",
-    "updatedAt": 1796356406495,
+    "updatedAt": 1796356406681,
     "votes": 0
 }
