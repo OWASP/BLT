@@ -42,6 +42,16 @@
             "sig": "JK0w5UGP9xH_yJICnBot7w9ninE-XKqTO-Aar7Uj3hm5lm9ZWRqH1PiE74kTSMyBfY_VUA7bq0I8ne6TauhJCQ",
             "ts": 1796043378371,
             "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796356409111-rdp9jQKE",
+            "sig": "gj0A4bl_r6Ccd7SeTC5APpye00z5V-nKQpZRr4iZexamk5WtWIw8yoOHHUytbjtukevWuel-I8o_2xVJOUiHBA",
+            "status": "closed",
+            "ts": 1796356409111,
+            "type": "status"
         }
     ],
     "labels": [
@@ -55,8 +65,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-owasp-projects: add lang, navigation and fetch error/empty states to index.html and projects.html",
-    "updatedAt": 1796043378371,
+    "updatedAt": 1796356409111,
     "votes": 0
 }
