@@ -19,6 +19,17 @@
             "title": "blt-legacy: queue launch crashes building the tweet URL — urlencode not imported",
             "ts": 1794233154909,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "YmOUKyuQr26DV8WaxYTH3qgwVDvnF2jiVYjA2OSWsUU",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Fixed on main in https://git.owaspblt.org/BLT/commit/3dcac4b141872650f0fe1a49ad9b3e42ecbfef10: queue.py now imports urlencode, and a test covers the first launch. Closing.",
+            "id": "comment-web-1796421041766-u04uyp6bgwbt",
+            "sig": "lRKOm2i65j4xZg7vD6VhJu7qZx8fEjIKxe_xpPq9ixfkdJS5kh0noGJcr0JyaayYHO3H5G3gZyU2sEe-R46IAw",
+            "ts": 1796421041766,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-legacy: queue launch crashes building the tweet URL — urlencode not imported",
-    "updatedAt": 1794233154909,
+    "updatedAt": 1796421041766,
     "votes": 0
 }
