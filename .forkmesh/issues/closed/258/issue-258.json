@@ -86,6 +86,16 @@
             "status": "closed",
             "ts": 1796419104081,
             "type": "status"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796419115076-1yvc35v",
+            "sig": "CN5ci8PjdY7_viqo6_U3-b0iN4Nt1W6lbcXvUKa6b5eqQtiL7ksF8WdpSupjk0X2pbGlkrpOnr09axo2ULY1BQ",
+            "status": "closed",
+            "ts": 1796419115076,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -97,6 +107,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-legacy: queue access-denial redirects use an invalid URL name",
-    "updatedAt": 1796419104081,
+    "updatedAt": 1796419115076,
     "votes": 0
 }
