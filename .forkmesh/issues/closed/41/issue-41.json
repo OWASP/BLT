@@ -98,6 +98,17 @@
             "status": "closed",
             "ts": 1796352798045,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #47 says it fixes it and has been merged. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:47 --\u003e",
+            "id": "actions-1796352798205-ulh1ZrIC",
+            "sig": "TeGl7lvoAU1j21m00MZo0ozqBmWOS2GaoMBmTH5mfr7dMch584ek3gILh2zcB3UWc6GyoTLB5wUlnKgcdBdPCQ",
+            "ts": 1796352798205,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -113,6 +124,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-core: drop the unused `cffi\u003c2` pin and upgrade cryptography, aiohttp and pillow",
-    "updatedAt": 1796352798045,
+    "updatedAt": 1796352798205,
     "votes": 0
 }
