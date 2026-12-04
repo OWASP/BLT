@@ -128,7 +128,8 @@ the BLT GitLab group is closed.
 
 Secrets (Actions): `CLOUDFLARE_API_TOKEN` (Workers KV Storage: Edit) and `CLOUDFLARE_ACCOUNT_ID`;
 optional `GH_API_TOKEN` (GitHub hackathons), `GITLAB_TOKEN` (third-party GitLab hackathons),
-`SLACK_TOKEN_OWASP` and `SLACK_TOKEN_BLT` (Slack activity, below).
+`SLACK_BOT_TOKEN_OWASP` / `SLACK_BOT_TOKEN_BLT` or `SLACK_TOKEN_OWASP` / `SLACK_TOKEN_BLT` (Slack
+activity, below).
 
 The JSON files under `public/hackathon-data/` are only the fallback. A hackathon's final data stays
 in KV after it ends; copy it into git by hand if you want a snapshot there.
@@ -141,8 +142,23 @@ stubbed fetch and curl).
 
 A hackathon with `trackSlack: true` shows how many messages each participant posted in the OWASP and
 BLT Slack workspaces during the event (a "Slack messages" card with a total, and a Slack count next
-to each contributor). `slackUsersFile` maps participants to Slack, because nothing else links a
-git.owaspblt.org account to a Slack account:
+to each contributor). Each workspace is counted one of two ways, depending on its secret:
+
+- **Bot token** (`SLACK_BOT_TOKEN_OWASP`, `SLACK_BOT_TOKEN_BLT`; scopes `users:read`,
+  `channels:read`, `channels:history`, which the OWASP BLT app already has, so no reinstall):
+  messages in the public channels the bot has joined (`slack_channels.py`). Participants are
+  matched automatically: a git.owaspblt.org username matches the one Slack member whose username
+  or display name is the same once lowercased and stripped of punctuation (not the real name). No match, or
+  more than one, means no Slack count. Each run lists the directory only while someone is unmatched
+  (a person with no match is retried weekly), the bot's channels daily, and reads each channel from
+  where it stopped, re-reading the last 14 days so late thread replies count; at most 150 calls a
+  run, 1.3 s apart (`SLACK_BOT_MAX_CALLS`, `SLACK_BOT_CALL_INTERVAL`). Joins, leaves and bot posts
+  do not count. `channelReads` in the stats shows the last run's calls, channels and any error.
+- **User token** (`SLACK_TOKEN_OWASP`, `SLACK_TOKEN_BLT`; scope `search:read`): Slack's search,
+  as below, for the people listed in `slackUsersFile` only. A bot token wins when both are set.
+
+`slackUsersFile` sets someone's Slack account when the automatic match misses or picks the wrong
+person (and is the only list the search mode uses); `-` leaves a person out:
 
 ```yaml
 # hackathon-participants/<slug>-slack.yml; keys are git.owaspblt.org usernames
@@ -150,9 +166,10 @@ slack:
   alice: alice.dev                    # the same handle in both workspaces
   bob: {owasp: bob.smith, blt: bob}   # different handles
   carol: {owasp: U012ABCDEF}          # a Slack member id; only the OWASP workspace
+  dave: "-"                           # not counted
 ```
 
-Participants add themselves with a pull request to that file. The counts use Slack's
+Participants change their entry with a pull request to that file. Search mode uses Slack's
 `search.messages` (`from:` plus the event's dates, as the GSoC progress tracker did) with the
 user tokens `SLACK_TOKEN_OWASP` and `SLACK_TOKEN_BLT` (scope `search:read`). Slack allows about
 20 searches a minute, so calls are 3.2 s apart, at most 40 per run (`SLACK_MAX_CALLS`), and each

@@ -965,7 +965,11 @@ def add_slack_activity(hackathon_config, data, state):
         end_dt = datetime.fromisoformat(hackathon_config["endTime"].replace("Z", "+00:00"))
         mapping = slack_activity.load_mapping(hackathon_config.get("slackUsersFile"))
         section = state.setdefault("slack", {}).setdefault(slug, {})
-        block = slack_activity.refresh(slug, mapping, start_dt, end_dt, section, deadline=DEADLINE)
+        stats = data.get("stats") or {}
+        participants = {p.get("username") for board in ("leaderboard", "reviewLeaderboard")
+                        for p in stats.get(board) or []}
+        block = slack_activity.refresh(slug, mapping, start_dt, end_dt, section, deadline=DEADLINE,
+                                       participants=participants)
     except Exception as exc:
         logger.error("Slack activity for %s failed: %s", slug, exc)
         block = {"enabled": False, "reason": "Slack activity could not be read"}

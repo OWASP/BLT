@@ -329,6 +329,138 @@ class SlackTests(unittest.TestCase):
         self.assertNotIn("slackMessages", stats["leaderboard"][1])
 
 
+def slack_ts(iso_time):
+    return "%.6f" % (MS(iso_time) / 1000)
+
+
+class FakeSlack:
+    """users.list, users.conversations, conversations.history and .replies for a bot token."""
+
+    def __init__(self, members, channels, history, replies=None, page=2, fail_after=None):
+        self.members, self.channels, self.history = members, channels, history
+        self.replies = replies or {}
+        self.page = page
+        self.fail_after = fail_after
+        self.calls = []
+
+    def paged(self, items, params, key):
+        start = int(params.get("cursor", ["0"])[0])
+        chunk = items[start:start + self.page]
+        more = start + self.page < len(items)
+        return {"ok": True, key: chunk, "response_metadata": {"next_cursor": str(start + self.page) if more else ""}}
+
+    def __call__(self, request, timeout=None):
+        url = urlparse(request.full_url)
+        method, params = url.path.rsplit("/", 1)[1], parse_qs(url.query)
+        self.calls.append(method)
+        assert request.headers.get("Authorization") == "Bearer xoxb-test"
+        if self.fail_after is not None and len(self.calls) > self.fail_after:
+            raise HTTPError(request.full_url, 429, "slow down", {"Retry-After": "60"}, None)
+        if method == "users.list":
+            body = self.paged(self.members, params, "members")
+        elif method == "users.conversations":
+            body = self.paged([{"id": c} for c in self.channels], params, "channels")
+        else:
+            low, high = float(params["oldest"][0]), float(params["latest"][0])
+            source = (self.history.get(params["channel"][0], []) if method == "conversations.history"
+                      else self.replies.get(params["ts"][0], []))
+            body = self.paged([m for m in source if low <= float(m["ts"]) <= high], params, "messages")
+        return Response(json.dumps(body).encode())
+
+
+def member(member_id, name, display="", real="", **extra):
+    return {"id": member_id, "name": name, "real_name": real,
+            "profile": {"display_name": display, "real_name": real}, **extra}
+
+
+class SlackBotTests(unittest.TestCase):
+    """A bot token: participants matched automatically, counted from the bot's channels."""
+
+    env = {"SLACK_BOT_TOKEN_OWASP": "xoxb-test"}
+
+    def slack(self, **kwargs):
+        members = [
+            member("U1", "hrinkar", display="Hrinkar-01"),        # matches hrinkar01
+            member("U2", "navodit.s", display="Navodit"),         # matches navodit
+            member("U8", "someone", real="Hrinkar01"),             # real names are not matched
+            member("U3", "sam"), member("U4", "sam_"),            # "sam" is ambiguous
+            member("U5", "bob.smith"),                            # matched through the mapping file
+            member("U6", "ghostbot", is_bot=True),
+            member("U7", "carol"),                                # carol opted out
+        ]
+        parent = slack_ts("2026-11-05T10:00:00Z")
+        history = {"C1": [
+            {"ts": parent, "user": "U1", "text": "hi", "reply_count": 2, "latest_reply": slack_ts("2026-11-05T11:00:00Z")},
+            {"ts": slack_ts("2026-11-05T10:30:00Z"), "user": "U1", "subtype": "channel_join"},
+            {"ts": slack_ts("2026-11-05T10:40:00Z"), "user": "U2", "subtype": "thread_broadcast"},
+            {"ts": slack_ts("2026-11-06T09:00:00Z"), "user": "U5", "subtype": "file_share"},
+            {"ts": slack_ts("2026-11-06T09:30:00Z"), "user": "U9", "bot_id": "B1", "text": "bot"},
+            {"ts": slack_ts("2026-10-20T09:00:00Z"), "user": "U1", "text": "before the event"},
+            {"ts": slack_ts("2026-11-06T12:00:00Z"), "user": "U7", "text": "carol"},
+        ], "C2": [{"ts": slack_ts("2026-11-07T08:00:00Z"), "user": "U2", "text": "other channel"}]}
+        replies = {parent: [
+            {"ts": parent, "user": "U1", "text": "hi"},
+            {"ts": slack_ts("2026-11-05T10:40:00Z"), "user": "U2", "subtype": "thread_broadcast"},
+            {"ts": slack_ts("2026-11-05T11:00:00Z"), "user": "U5", "text": "reply"},
+        ]}
+        return FakeSlack(members, ["C1", "C2"], history, replies, **kwargs)
+
+    def run_refresh(self, state, opener, now, env=None, mapping=None):
+        mapping = {"bob": {"owasp": "bob.smith", "blt": None}, "carol": {"owasp": "-", "blt": "-"}} \
+            if mapping is None else mapping
+        return slack_activity.refresh("x", mapping, START, END, state, env=env or self.env, now=now,
+                                      opener=opener, sleep=lambda s: None,
+                                      participants={"hrinkar01", "Navodit", "sam", "carol", "nobody"})
+
+    def test_auto_match_and_counts(self):
+        state, opener = {}, self.slack()
+        block = self.run_refresh(state, opener, datetime(2026, 11, 10, tzinfo=timezone.utc))
+        self.assertTrue(block["enabled"])
+        self.assertEqual(block["servers"], ["owasp"])
+        rows = {p["username"]: p["owasp"] for p in block["participants"]}
+        # hrinkar01: top-level message; navodit: broadcast reply (once) + other channel;
+        # bob: file share + thread reply. sam is ambiguous, carol opted out, nobody has no match.
+        self.assertEqual(rows, {"hrinkar01": 1, "navodit": 2, "bob": 2})
+        self.assertEqual(block["totalMessages"], 5)
+        self.assertEqual(block["channelReads"]["owasp"]["channels"], 2)
+        self.assertNotIn("search.messages", opener.calls)
+        self.assertEqual(state["bot"]["owasp"]["ids"]["sam"], "")
+
+    def test_rereads_do_not_double_count_and_pick_up_new_messages(self):
+        state, opener = {}, self.slack()
+        now = datetime(2026, 11, 10, tzinfo=timezone.utc)
+        self.run_refresh(state, opener, now)
+        opener.history["C2"].append({"ts": slack_ts("2026-11-10T12:00:00Z"), "user": "U2", "text": "new"})
+        opener.calls.clear()
+        block = self.run_refresh(state, opener, now + timedelta(hours=14))
+        self.assertNotIn("users.list", opener.calls)            # everyone is matched already
+        self.assertNotIn("users.conversations", opener.calls)   # channels are listed daily
+        self.assertEqual({p["username"]: p["owasp"] for p in block["participants"]}["navodit"], 3)
+        self.assertEqual(block["totalMessages"], 6)
+
+    def test_call_cap_resumes_and_rate_limit_keeps_counts(self):
+        env = {**self.env, "SLACK_BOT_MAX_CALLS": "4"}
+        state, opener = {}, self.slack()
+        now = datetime(2026, 11, 10, tzinfo=timezone.utc)
+        first = self.run_refresh(state, opener, now, env=env)  # 4 directory pages only
+        self.assertTrue(state["bot"]["owasp"]["directory"]["cursor"] or state["bot"]["owasp"]["ids"])
+        self.assertEqual(first["totalMessages"], 0)
+        for _ in range(20):  # a step too big for one run is halved until it fits
+            block = self.run_refresh(state, opener, now, env=env)
+        self.assertEqual(block["totalMessages"], 5)
+        limited = self.slack(fail_after=0)
+        later = self.run_refresh(state, limited, now + timedelta(days=2))
+        self.assertEqual(later["totalMessages"], 5)
+        self.assertEqual(later["channelReads"]["owasp"]["error"], "ratelimited")
+
+    def test_attach_marks_leaderboard(self):
+        block = self.run_refresh({}, self.slack(), datetime(2026, 11, 10, tzinfo=timezone.utc))
+        stats = {"leaderboard": [{"username": "hrinkar01"}, {"username": "nobody"}]}
+        slack_activity.attach(stats, block)
+        self.assertEqual(stats["leaderboard"][0]["slackMessages"], 1)
+        self.assertNotIn("slackMessages", stats["leaderboard"][1])
+
+
 class ConfigTests(unittest.TestCase):
     def test_project_folders_match_routing_table(self):
         root = HERE.parents[1]

@@ -35,6 +35,8 @@ jobs:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}  # only for third-party GitLab hackathons
           SLACK_TOKEN_OWASP: ${{ secrets.SLACK_TOKEN_OWASP }}  # optional: Slack counts (trackSlack)
           SLACK_TOKEN_BLT: ${{ secrets.SLACK_TOKEN_BLT }}
+          SLACK_BOT_TOKEN_OWASP: ${{ secrets.SLACK_BOT_TOKEN_OWASP }}  # or a bot token: public channels it joined
+          SLACK_BOT_TOKEN_BLT: ${{ secrets.SLACK_BOT_TOKEN_BLT }}
           FETCH_BUDGET_SECONDS: "900"
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

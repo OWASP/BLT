@@ -1,10 +1,11 @@
 # GSoC 2027 Warmup: Slack accounts of participants (used because the hackathon sets trackSlack).
 #
-# The hackathon page shows how many messages each participant listed here posted in the OWASP
-# and BLT Slack workspaces between the start and end of the event. People who are not listed
-# still count for pull requests, issues and reviews; they just have no Slack count.
+# The hackathon page shows how many messages each participant posted in the OWASP and BLT
+# Slack workspaces between the start and end of the event. Participants are matched to Slack
+# automatically when their Slack username or display name is their git.owaspblt.org username;
+# you only need a line here if yours differs, or "-" to leave yourself out.
 #
-# To add yourself, open a pull request on git.owaspblt.org that adds one line under `slack:`.
+# To set yours, open a pull request on git.owaspblt.org that adds one line under `slack:`.
 # The key is your git.owaspblt.org username (the author name on your pull requests); the value
 # is your Slack handle, the same in both workspaces, or a map when they differ. A Slack member
 # id (Profile > ... > Copy member ID, e.g. U012ABCDEF) also works and survives handle changes.
