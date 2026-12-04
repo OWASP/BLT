@@ -1,0 +1,39 @@
+{
+    "assignees": [],
+    "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+    "authorName": "donnieblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796349435527,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "`IssueApiClient.postIssue` sends `url`, `description`, `label` and `user_agent`. `POST /bugs` also accepts `markdown_description`, `domain`, `hunt`, `cve_id`, `cve_score`, `github_url`.\n\n- Send the markdown text as `markdown_description`\n- Send `hunt` when reporting from a bug hunt page, `domain` when known\n- The label picker calls `tags` on the old API (`util/api/tags_api.dart`); blt-api has no global tags route. Use a fixed label list (same as the website's) for now.\n- Screenshots: blt-api takes `screenshot` as a string and has no upload route yet. Leave the \"screenshots not sent\" message; note it in the PR.\n\n---\nFrom Parag's gap list in #project-blt (2026-11-11). Check the open pull requests first so two people don't do the same screen. The old Django API (`next.owaspblt.org/api/v1/`) is offline; use https://api.owaspblt.org (route list at `/routes`, explorer at `/dashboard`) with the public key already in `general_endpoints.dart`. Run `flutter analyze` and `flutter test` before opening the pull request.",
+            "id": "open-web-1796349435527",
+            "sig": "MxyVridnhfmUFCMX8pGN1lYwOezBPWe_4gjSBi8KJFMh-9NbNIMTErmXrQN79b0nXdec5_XFmAEdwTpjlVkRBg",
+            "title": "blt-flutter: send the whole bug report, not just url and description",
+            "ts": 1796349435527,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-flutter",
+        "enhancement",
+        "good first issue"
+    ],
+    "milestone": "",
+    "number": 277,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: send the whole bug report, not just url and description",
+    "updatedAt": 1796349435527,
+    "votes": 0
+}
