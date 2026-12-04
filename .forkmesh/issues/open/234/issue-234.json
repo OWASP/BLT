@@ -19,6 +19,17 @@
             "title": "blt-legacy: social queue view crashes on ?page=abc — PageNotAnInteger/EmptyPage not imported",
             "ts": 1794233091952,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "YmOUKyuQr26DV8WaxYTH3qgwVDvnF2jiVYjA2OSWsUU",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Fixed on main in https://git.owaspblt.org/BLT/commit/3dcac4b141872650f0fe1a49ad9b3e42ecbfef10: social.py now imports EmptyPage and PageNotAnInteger, and a test covers ?page=abc. Closing.",
+            "id": "comment-web-1796421043119-0jfe9pbjakjl",
+            "sig": "hgRpu-yvCR6_dJ7U-Dl0PoRH-5TAwEK3k-O8q3fI9RLhB8v0vX1pSeaU5RUzcraXSaOlESuVPZg3fdDi7IpaDw",
+            "ts": 1796421043119,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-legacy: social queue view crashes on ?page=abc — PageNotAnInteger/EmptyPage not imported",
-    "updatedAt": 1794233091952,
+    "updatedAt": 1796421043119,
     "votes": 0
 }
