@@ -3,8 +3,9 @@
 ForkMesh keeps collaboration records in git, and its public read API serves them:
 
 - pull requests: the ``forkmesh/pulls`` ledger branch, ``.forkmesh/pulls/<n>/pull.md`` (front
-  matter: title, status open/closed/merged/deleted, ts, authorName, mergedAt, derive, creation and
-  merge oids), ``changes.patch`` / ``commits.mbox`` for patch-backed pulls, and one
+  matter: title, status open/closed/merged/deleted, ts (seconds on most pulls, ms on some),
+  authorName, mergedAt (ms), derive, head, creation and merge oids), ``changes.patch`` /
+  ``commits.mbox`` for patch-backed pulls (newer pulls keep revisions instead), and one
   ``NNNN-<type>.md`` file per event (``review`` with state approved/changes_requested/commented,
   ``comment``, ``line-comment``, ...). A pull the aggregate ledger has not caught up with is listed
   under ``pullRefs`` in the tree answer and read from its own ``forkmesh/pull/<n>`` commit.
@@ -12,7 +13,7 @@ ForkMesh keeps collaboration records in git, and its public read API serves them
 
 Reads used (all ``GET {url}/api/repo/<owner>/<repo>/...``, anonymous):
 ``tree?path=&ref=`` (listing with each entry's git oid), ``blobs?path=..&ref=`` (up to 50 files per
-call) and ``compare?base=&head=`` (mbox with the diff, for branch-backed pulls).
+call) and ``compare?base=&head=`` (mbox with the diff, for pulls without a patch file).
 
 Incremental: the cache keeps each pull and issue folder's git tree oid. A run lists the folders
 (three requests) and re-reads only those whose oid changed, so a steady-state refresh is a handful
@@ -21,8 +22,9 @@ with the folders that are still stale.
 
 Per-project attribution (the monorepo has one folder per project):
 1. a pull belongs to every top-level folder its changes touch (``changes.patch``, ``commits.mbox``
-   or the compare diff); ``.forkmesh/<folder>--<name>.yml`` workflows count for ``<folder>``;
-2. with no readable diff, a ``<folder>:`` or ``[<folder>]`` title prefix;
+   or the compare diff of its merge, head or creation oids); ``.forkmesh/<folder>--<name>.yml``
+   workflows count for ``<folder>``;
+2. with no readable diff, a ``<folder>:``, ``[<folder>]`` or ``fix(<folder>):`` title prefix;
 3. an issue belongs to the folders named by its labels (``blt-leaf`` or ``project:blt-leaf``),
    else to its title prefix.
 Items that match none of a hackathon's folders do not count for it (unless its paths are ``*``).
@@ -43,7 +45,8 @@ logger = logging.getLogger(__name__)
 DEFAULT_URL = "https://git.owaspblt.org"
 PULL_LEDGER = "forkmesh/pulls"
 BLOB_BATCH = 50
-CACHE_VERSION = 1
+CACHE_VERSION = 2  # 2: ts in seconds, compare for every pull without a patch
+SECONDS_BEFORE = 10 ** 11  # epoch values below this are seconds (ms would be before 1973)
 REVIEW_TYPES = {"review", "comment", "line-comment", "thread-comment"}
 SHARED = "(shared)"
 
@@ -71,12 +74,15 @@ class Deadline:
 
 
 def ms_to_iso(value):
+    """ISO time from epoch ms or seconds (the ledger writes most ``ts`` values in seconds)."""
     try:
         ms = int(value)
     except (TypeError, ValueError):
         return None
     if ms <= 0:
         return None
+    if ms < SECONDS_BEFORE:
+        ms *= 1000
     return datetime.fromtimestamp(ms / 1000, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
@@ -119,12 +125,13 @@ def path_project(path):
     return parts[0].lower()
 
 
-TITLE_PREFIX = re.compile(r"^\s*(?:\[([A-Za-z0-9_.-]+)\]|([A-Za-z0-9_.-]+)\s*:)")
+# "blt-leaf: x", "[blt-leaf] x" or a conventional "fix(blt-leaf): x"
+TITLE_PREFIX = re.compile(r"^\s*(?:\[([A-Za-z0-9_.-]+)\]|[A-Za-z]+\(([A-Za-z0-9_.-]+)\)!?\s*:|([A-Za-z0-9_.-]+)\s*:)")
 
 
 def title_project(title):
     match = TITLE_PREFIX.match(title or "")
-    return (match.group(1) or match.group(2)).lower() if match else ""
+    return next(g for g in match.groups() if g).lower() if match else ""
 
 
 def label_projects(labels):
@@ -255,11 +262,17 @@ def read_pull(client, web, number, ref):
     if status == "deleted":
         return {"deleted": True}
     paths = diff_paths((files.get(f"{folder}/changes.patch") or "") + (files.get(f"{folder}/commits.mbox") or ""))
-    if not paths and meta.get("derive") == "branch":
-        base = meta.get("mergeBase") or meta.get("creationBaseOid")
-        head = meta.get("mergeHead") or meta.get("creationHeadOid")
+    if not paths:
+        # Branch-backed pulls, and pulls the forge keeps as revisions, have no patch file.
+        base = meta.get("mergeBase") or meta.get("headBaseOid") or meta.get("creationBaseOid")
+        head = meta.get("mergeHead") or meta.get("headOid") or meta.get("creationHeadOid")
         if base and head:
-            compared = client.compare(base, head) or {}
+            try:
+                compared = client.compare(base, head) or {}
+            except HTTPError as exc:
+                if exc.code != 413:  # too large to compare: fall back to the title
+                    raise
+                compared = {}
             paths = diff_paths(compared.get("commits") or compared.get("patch") or "")
     url = f"{web}/pulls/{number}"
     author = user_entry(client.url, meta.get("authorName"), meta.get("author", ""))
@@ -274,7 +287,7 @@ def read_pull(client, web, number, ref):
             updated = max(updated, int(event.get("ts") or 0))
         except ValueError:
             pass
-        if kind not in REVIEW_TYPES:
+        if kind not in REVIEW_TYPES or not event.get("authorName"):
             continue
         state = event.get("state", "").lower() if kind == "review" else ""
         reviews.append({
@@ -294,6 +307,7 @@ def read_pull(client, web, number, ref):
         "updated_at": ms_to_iso(updated),
         "html_url": url,
         "user": author,
+        "automated": not meta.get("authorName"),  # forge bots (Renovate's actions key) carry no name
         "pathProjects": sorted({path_project(p) for p in paths}),
         "titleProject": title_project(meta.get("title")),
         "reviews": reviews,
@@ -440,12 +454,12 @@ def hackathon_inputs(cache, folders, start_dt, end_dt, web):
     prs, reviews, issues = [], [], []
     for entry in (cache.get("pulls") or {}).values():
         record = entry.get("record") or {}
-        if record.get("deleted") or not record.get("created_at"):
+        if record.get("deleted") or record.get("automated") or not record.get("created_at"):
             continue
         projects = attributed(record.get("pathProjects"), record.get("titleProject"), folders)
         if not projects or not in_window(start_dt, end_dt, record["created_at"], record.get("merged_at")):
             continue
-        pr = {k: v for k, v in record.items() if k not in ("reviews", "pathProjects", "titleProject")}
+        pr = {k: v for k, v in record.items() if k not in ("reviews", "pathProjects", "titleProject", "automated")}
         pr.update({"repository": projects[0], "repositories": projects})
         prs.append(pr)
         for review in record.get("reviews") or []:

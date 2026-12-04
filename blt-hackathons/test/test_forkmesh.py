@@ -136,6 +136,10 @@ class AttributionTests(unittest.TestCase):
         self.assertEqual(fm.title_project("blt-leaf: fix"), "blt-leaf")
         self.assertEqual(fm.title_project("[BLT-Leaf] fix"), "blt-leaf")
         self.assertEqual(fm.title_project("Fix: thing"), "fix")
+        self.assertEqual(fm.title_project("fix(blt-leaf): launch Wrangler"), "blt-leaf")
+        self.assertEqual(fm.title_project("feat(BLT-CLI)!: break"), "blt-cli")
+        self.assertEqual(fm.ms_to_iso("1793306365"), "2026-10-29T20:39:25Z")  # seconds
+        self.assertEqual(fm.ms_to_iso("1794073733241"), "2026-11-07T17:48:53Z")  # ms
         self.assertEqual(fm.label_projects(["project:blt-jobs", {"name": "Bug"}]), ["blt-jobs", "bug"])
         folders = {"blt-leaf", "blt-jobs"}
         self.assertEqual(fm.attributed(["blt-leaf", fm.SHARED], "", folders), ["blt-leaf"])
@@ -205,6 +209,30 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(len(cache["pulls"]), 5)
         # Pulls read in the first run are not read again.
         self.assertEqual(fake.calls.count("blobs"), (5 - done) + 1)  # remaining pulls + issues
+
+    def test_revision_pull_in_seconds_uses_compare_and_counts_reviews(self):
+        # Pulls the forge keeps as revisions: ts in seconds, no patch file, no derive.
+        fake = FakeForkMesh()
+        secs = lambda iso: MS(iso) // 1000  # noqa: E731
+        fake.files["forkmesh/pulls"][".forkmesh/pulls/46/pull.md"] = (
+            "---\nschema: forkmesh-pull-v1\nnumber: '46'\ntitle: Launch Wrangler correctly\nstatus: merged\n"
+            f"ts: {secs('2026-11-05T10:00:00Z')}\nauthorName: alice\nmergeBase: aaa\nmergeHead: bbb\n"
+            f"mergedAt: {MS('2026-11-07T12:00:00Z')}\n---\n\nbody\n")
+        fake.files["forkmesh/pulls"][".forkmesh/pulls/46/0002-review.md"] = (
+            f"---\ntype: review\nauthorName: bob\nts: {secs('2026-11-06T09:00:00Z')}\nstate: approved\n---\n\nok\n")
+        cache, _ = fm.sync_repository(client(fake), None, WEB, ["blt-leaf"])
+        pull = cache["pulls"]["46"]["record"]
+        self.assertEqual(pull["created_at"], "2026-11-05T10:00:00Z")
+        self.assertEqual(pull["pathProjects"], ["blt-leaf"])  # via compare
+        self.assertEqual(pull["reviews"][0]["submitted_at"], "2026-11-06T09:00:00Z")
+        # A forge bot pull (no author name, like Renovate's) does not count.
+        fake.files["forkmesh/pulls"][".forkmesh/pulls/82/pull.md"] = pull_md(
+            82, "blt-leaf: update npm", "merged", extra="mergedAt: %d\n" % MS("2026-11-07T12:00:00Z")).replace("authorName: alice\n", "")
+        cache, _ = fm.sync_repository(client(fake), cache, WEB, ["blt-leaf"])
+        self.assertTrue(cache["pulls"]["82"]["record"]["automated"])
+        prs, reviews, *_ = fm.hackathon_inputs(cache, ["blt-leaf"], START, END, WEB)
+        self.assertEqual([p["number"] for p in prs], [46])
+        self.assertEqual([r["user"]["login"] for r in reviews], ["bob"])
 
     def test_missing_ledger_means_no_pulls(self):
         fake = FakeForkMesh()
