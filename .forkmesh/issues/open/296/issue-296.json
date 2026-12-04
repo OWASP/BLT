@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+    "authorName": "donnieblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796401405334,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "This is a short test to confirm the new ForkBot issue triage runs with the forge's Workers AI settings. It is not a real bug report and will be closed once ForkBot posts its verdict. No action needed.",
+            "id": "open-web-1796401405334",
+            "sig": "0ngRosulRJUsNC2rO7EgNAc4b_6HNEImzQ0uKUpnzCfSxJY13ML8rQGQmO8HtPMQxA08pmT61fx1Bb38zBVxAA",
+            "title": "Test: checking the issue triage bot (will be closed)",
+            "ts": 1796401405334,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 296,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "Test: checking the issue triage bot (will be closed)",
+    "updatedAt": 1796401405334,
+    "votes": 0
+}
