@@ -173,6 +173,16 @@
             "sig": "vMRzU6wNmHeU9URcSUZ6KnUi7Ym3OO-rNSkMiMpVol6jzhI1zxbjtt7BQZnObuHz3AhFKKxetzKwKw6A0wFECg",
             "ts": 1793042530470,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796420262825-8ec4id",
+            "sig": "6OqxLQscGJruceOkPB-VltbOghp4sNm6OQJOK3ABmdxM5HbsIqAzAVqbfWfn3zLcMGnrsBtE3qq1ew0PDs-3Bw",
+            "status": "closed",
+            "ts": 1796420262825,
+            "type": "status"
         }
     ],
     "labels": [
@@ -185,8 +195,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-newsletter: fix: mobile responsiveness",
-    "updatedAt": 1793042530470,
+    "updatedAt": 1796420262825,
     "votes": 0
 }
