@@ -9,6 +9,9 @@ from django.utils import timezone
 
 from website.models import Queue
 
+MUTATING_ROUTES = ("queue_create", "queue_launch_page")
+ITEM_ROUTES = ("queue_edit", "queue_delete", "queue_launch")
+
 
 class QueueAuthorizationTests(TestCase):
     """
@@ -158,10 +161,14 @@ class QueueAuthorizationTests(TestCase):
         self.pending_item.refresh_from_db()
         self.assertEqual(self.pending_item.message, "Edited official post")
 
-        # Launch (re-launch of an already launched item updates the timestamp).
-        # The first-launch path is not exercised here because it currently
-        # fails on a missing `urlencode` import, which is tracked separately
-        # (issue #236).
+        # First launch marks the item launched and sends the user to the X intent.
+        response = self.client.post(self.url, {"action": "launch", "queue_id": self.pending_item.id})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response["Location"], "https://x.com/intent/tweet?text=Edited+official+post")
+        self.pending_item.refresh_from_db()
+        self.assertTrue(self.pending_item.launched)
+
+        # Re-launch of an already launched item updates the timestamp.
         response = self.client.post(self.url, {"action": "launch", "queue_id": self.launched_item.id})
         self.assertRedirects(response, self.url, fetch_redirect_response=False)
         self.launched_item.refresh_from_db()
@@ -183,3 +190,60 @@ class QueueAuthorizationTests(TestCase):
         with patch.dict(os.environ, {}, clear=False):
             os.environ.pop("Q_ID", None)
             self._assert_authorized_operations(self.superuser)
+
+    # ----- every queue route shares the same check -----
+
+    def test_ordinary_user_denied_on_every_queue_route(self):
+        self.client.force_login(self.ordinary_user)
+        before = self._snapshot()
+
+        urls = [reverse(name) for name in MUTATING_ROUTES]
+        urls += [reverse(name, args=[self.pending_item.id]) for name in ITEM_ROUTES]
+        for url in urls:
+            for action in ("create", "edit", "delete", "launch"):
+                with self.subTest(url=url, action=action):
+                    response = self.client.post(
+                        url, {"action": action, "queue_id": self.pending_item.id, "message": "Visit evil.example"}
+                    )
+                    self._assert_denied(response)
+
+        self.assertEqual(self._snapshot(), before)
+
+    def test_ordinary_user_cannot_update_txid(self):
+        self.client.force_login(self.ordinary_user)
+        url = reverse("queue_update_txid", args=[self.launched_item.id])
+
+        response = self.client.post(url, {"txid": "evil", "url": "https://evil.example"})
+
+        self.assertEqual(response.status_code, 401)
+        self.launched_item.refresh_from_db()
+        self.assertIsNone(self.launched_item.txid)
+        self.assertIsNone(self.launched_item.url)
+
+    def test_anonymous_cannot_update_txid(self):
+        url = reverse("queue_update_txid", args=[self.launched_item.id])
+
+        response = self.client.post(url, {"txid": "evil"})
+
+        self.assertEqual(response.status_code, 401)
+
+    def test_q_id_user_can_update_txid(self):
+        self.client.force_login(self.q_user)
+        url = reverse("queue_update_txid", args=[self.launched_item.id])
+
+        response = self.client.post(url, {"txid": "123", "url": "https://x.com/owasp_blt/status/123"})
+
+        self.assertEqual(response.status_code, 200)
+        self.launched_item.refresh_from_db()
+        self.assertEqual(self.launched_item.txid, "123")
+        self.assertEqual(self.launched_item.url, "https://x.com/owasp_blt/status/123")
+
+
+class SocialFeedTests(TestCase):
+    def test_invalid_page_falls_back_to_first_page(self):
+        Queue.objects.create(message="Launched post", launched=True, launched_at=timezone.now())
+
+        response = self.client.get(reverse("social"), {"page": "not-a-number"})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["page_obj"].number, 1)

@@ -1,5 +1,6 @@
 import logging
 import os
+from urllib.parse import urlencode
 
 from django.contrib import messages
 from django.http import HttpResponse
@@ -11,7 +12,14 @@ from website.models import Queue
 logger = logging.getLogger(__name__)
 
 
-def queue_list(request):
+def can_manage_queue(user):
+    """Only the configured Q_ID user or a superuser may view or modify the queue."""
+    authorized_user_id = os.environ.get("Q_ID")
+    is_launch_authorized = bool(authorized_user_id) and str(user.id) == authorized_user_id
+    return user.is_authenticated and (is_launch_authorized or user.is_superuser)
+
+
+def queue_list(request, queue_id=None):
     """
     Display a list of all queue items and handle all queue operations.
     This is a consolidated view that handles create, edit, delete, and launch operations.
@@ -21,16 +29,8 @@ def queue_list(request):
         messages.error(request, "You must be logged in to access this page")
         return redirect("home")
 
-    # Only the configured Q_ID user or a superuser may view or modify the queue.
-    # This must run before any POST handling so unauthorized users cannot mutate it.
-    authorized_user_id = os.environ.get("Q_ID")
-    is_auth = authorized_user_id and request.user.is_authenticated
-    is_launch_authorized = is_auth and str(request.user.id) == authorized_user_id
-
-    # Allow superusers to access the page
-    is_superuser = request.user.is_superuser
-
-    if not (is_launch_authorized or is_superuser):
+    # This must run before any POST handling so unauthorized users cannot mutate the queue.
+    if not can_manage_queue(request.user):
         messages.error(request, "You are not authorized to access this page")
         return redirect("home")
 
@@ -61,7 +61,7 @@ def queue_list(request):
 
         # Edit existing queue item
         elif action == "edit":
-            queue_id = request.POST.get("queue_id")
+            queue_id = request.POST.get("queue_id", queue_id)
             queue_item = get_object_or_404(Queue, id=queue_id)
 
             message = request.POST.get("message", "")
@@ -85,7 +85,7 @@ def queue_list(request):
 
         # Delete queue item
         elif action == "delete":
-            queue_id = request.POST.get("queue_id")
+            queue_id = request.POST.get("queue_id", queue_id)
             queue_item = get_object_or_404(Queue, id=queue_id)
             queue_item.delete()
 
@@ -94,7 +94,7 @@ def queue_list(request):
 
         # Launch queue item
         elif action == "launch":
-            queue_id = request.POST.get("queue_id")
+            queue_id = request.POST.get("queue_id", queue_id)
             queue_item = get_object_or_404(Queue, id=queue_id)
 
             # Get current time
@@ -138,7 +138,7 @@ def queue_list(request):
         "queue_items": queue_items,
         "pending_items": pending_items,
         "launched_items": launched_items,
-        "is_launch_authorized": is_launch_authorized or is_superuser,  # Allow superusers to launch
+        "is_launch_authorized": True,  # only queue managers get this far
     }
 
     return render(request, "queue/list.html", context)
@@ -151,13 +151,7 @@ def update_txid(request, queue_id):
     if not request.user.is_authenticated:
         return HttpResponse("Unauthorized", status=401)
 
-    # Check if user is authorized for launch control
-    authorized_user_id = os.environ.get("Q_ID")
-    is_auth = authorized_user_id and request.user.is_authenticated
-    is_launch_authorized = is_auth and str(request.user.id) == authorized_user_id
-    is_superuser = request.user.is_superuser
-
-    if not (is_launch_authorized or is_superuser):
+    if not can_manage_queue(request.user):
         return HttpResponse("Unauthorized", status=401)
 
     if request.method == "POST":
