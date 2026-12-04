@@ -92,6 +92,17 @@
             "status": "closed",
             "ts": 1796352796569,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #16 says it fixes it and has been merged. @vanshika2720 your claim is released, so you can take another issue. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:16 --\u003e",
+            "id": "actions-1796352796750-dQeNmEEP",
+            "sig": "yXHymNwthZ8mC_4VnDZ-GWEbK9Oo0RBxcZ7eJ7xP9AN0pluvM7_sNObhu_kyOGrTRtXCv0Xez32a58Ga5jUHBw",
+            "ts": 1796352796750,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -105,6 +116,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-cli: Replace free-text Severity and Bug Type fields with cycle-able selectors",
-    "updatedAt": 1796352796569,
+    "updatedAt": 1796352796750,
     "votes": 0
 }
