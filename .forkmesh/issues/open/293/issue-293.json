@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "ujdOKxrhXKiXbLf0qztEwA-tknuRxTD8Ydh8okJZWCw",
+    "authorName": "kaifblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796375245696,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "ujdOKxrhXKiXbLf0qztEwA-tknuRxTD8Ydh8okJZWCw",
+            "authorName": "kaifblt",
+            "authorVerified": true,
+            "body": "## Context\n\nBLT-Legacy has no page under Repositories on docs.owaspblt.org. Almost the whole User Guide describes this Django app, but nothing in the docs says what it is, that it is being retired, or where new work should go instead. It is also the folder with the most open issues, so contributors keep landing in it without that context. The retirement status is only in `blt-legacy/README.md`, and the map of old routes to their new homes is only in `blt-next/workers/main.py`.\n\n## What to do\n\n1. Add `blt-docs/docs/repositories/blt-legacy.md`, following the repository page template in `blt-docs/docs/developer-guide/writing-docs.md`.\n2. Write it from the code in `blt-legacy/`: what the app is, how `blt/` and `website/` are laid out, which newer project takes over each area, what kind of work still belongs in this folder, and how its tests run.\n3. Add the page to the Repositories navigation in `blt-docs/mkdocs.yml`.\n\n## Acceptance criteria\n\n- [ ] The page exists and is linked from the Repositories navigation\n- [ ] `mkdocs build --strict` passes in `blt-docs/`\n- [ ] The retirement status on the page matches `blt-legacy/README.md` and the project map\n\n## How to test locally\n\n```bash\ncd blt-docs \u0026\u0026 uvx --with-requirements requirements.txt mkdocs build --strict\n```\n\nDrafted with Claude, checked by me.",
+            "id": "open-web-1796375245696",
+            "sig": "Qxyw-RrKaCqTX9u2wodlPoj_ttt8QwT6VqID14OJj-VNwaGg8TrN-pV2s0KCnd4H9-Lbkbgfv9PlX2ntNrNaBw",
+            "title": "blt-docs: add a repository page for BLT-Legacy",
+            "ts": 1796375245696,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 293,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-docs: add a repository page for BLT-Legacy",
+    "updatedAt": 1796375245696,
+    "votes": 0
+}
