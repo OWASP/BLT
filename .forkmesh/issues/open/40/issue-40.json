@@ -54,6 +54,17 @@
             "sig": "4ae0tulDllzt95boYHgSefD2Umn8BsP_UJMsqa5VPO3NTttn7IAnRyp5T8YtbVY7V7UR8E3KCsMO_GYMfxy-BQ",
             "ts": 1794025420131,
             "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@khush173 there's been no pull request or comment from you here for 18 hours. If you're still working on this issue, please comment with an update or open a pull request; otherwise you'll be unassigned in about 6 hours so someone else can pick it up. \u003c!-- blt-assign-stale-warning:khush173:1792574073000 --\u003e",
+            "id": "actions-1796356410153-H11K_mxq",
+            "sig": "MwVuU0wc1Ro7k05ioBJPZ0i1Lne1s0w5oRxgTKhKm585AsvAJ20jbxOhezrmYRXWOQmi3GB7RU1h68GGoZjQBw",
+            "ts": 1796356410153,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -67,6 +78,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next : Automatically shifts to light mode when clicks on login/signup",
-    "updatedAt": 1794025420131,
+    "updatedAt": 1796356410153,
     "votes": 0
 }
