@@ -80,6 +80,16 @@
             "sig": "goPiC4AWTfaoSoTomrNsaI4xKMyRttUBAyvmcMkcgzAFEMLstffSnxbVGapwwvlb8s-mkRfdUrm7hmT-aYIgCA",
             "ts": 1792791633657,
             "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796352797202-5hmiAYjw",
+            "sig": "VYscF0GWxhrGrLWV0da75z4AP7QiJfpUQoIgnw529eQ71onSFefKxnZLyGA6XNEyYUovPwHETUS_fPr8oOA9Cw",
+            "status": "closed",
+            "ts": 1796352797202,
+            "type": "status"
         }
     ],
     "labels": [
@@ -91,8 +101,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-mcp: Improve Vision AI prompt for structured, clean output",
-    "updatedAt": 1792791633657,
+    "updatedAt": 1796352797202,
     "votes": 0
 }
