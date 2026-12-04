@@ -74,6 +74,17 @@
             "status": "closed",
             "ts": 1796420656743,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #122.",
+            "id": "comment-web-1796420657183",
+            "sig": "pg6E2tWnJjWZcKXv4-2j5FYaY1pY-QN5Srq6puPezvHjgzBh__uQdD_rUvWfCZh94aScY6lGsGqQHb5HL-qUDA",
+            "ts": 1796420657183,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -85,6 +96,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-dash: attach standard security headers (X-Frame-Options, CSP, nosniff) and CORS to asset responses",
-    "updatedAt": 1796420656743,
+    "updatedAt": 1796420657183,
     "votes": 0
 }
