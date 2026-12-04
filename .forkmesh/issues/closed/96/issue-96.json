@@ -53,6 +53,17 @@
             "status": "closed",
             "ts": 1796352800358,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #57 says it fixes it and has been merged. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:57 --\u003e",
+            "id": "actions-1796352800438-nKGLO0TM",
+            "sig": "j86HqjmJbQt_DxqDM7cTRsHhkcwtYHiZqWRgr-5Y2J2CPCXdDU5C_ybMxdRo1w4HADweiT3gGNV5FbQw7f0sAA",
+            "ts": 1796352800438,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -69,6 +80,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-gsoc: delete the unused js/gsoc_pr_report.js copy and the stale scripts/build_static.sh",
-    "updatedAt": 1796352800358,
+    "updatedAt": 1796352800438,
     "votes": 0
 }
