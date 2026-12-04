@@ -189,6 +189,7 @@ def funding_links_from_yaml(content):
             links.append(link)
     return links
 
+
 def parse_funding_file(funding_url):
     """(funding_details, funding_links): the raw values joined, as before, and the links."""
     response = http("GET", funding_url)

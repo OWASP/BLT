@@ -1,4 +1,3 @@
-
 """Regression tests: the funding page escapes project names and FUNDING.yml values (controlled by
 third-party repo owners) and only links http(s) URLs."""
 
@@ -166,7 +165,6 @@ class ParseFundingFileTest(unittest.TestCase):
         self.assertTrue(mock_print.called)
         self.assertIn("Skipping", mock_print.call_args.args[0])
 
-
     @patch("builtins.print")
     @patch.object(scraper, "http")
     def test_non_mapping_yaml_is_skipped(self, mock_http, mock_print):
@@ -181,16 +179,8 @@ class ParseFundingFileTest(unittest.TestCase):
         self.assertIn("non-mapping", mock_print.call_args.args[0])
 
     @patch("builtins.print")
-    @patch.object(
-        scraper.yaml,
-        "safe_load",
-        side_effect=RecursionError("deeply nested YAML"),
-        create=True,
-    )
     @patch.object(scraper, "http")
-    def test_deeply_nested_yaml_is_skipped(
-        self, mock_http, mock_safe_load, mock_print
-    ):
+    def test_deeply_nested_yaml_is_skipped(self, mock_http, mock_print):
         mock_http.return_value = Mock(
             status_code=200,
             text="[" * 1100 + "0" + "]" * 1100,
@@ -322,8 +312,6 @@ class ParseFundingFileTest(unittest.TestCase):
         self.assertEqual(details, "octocat")
         self.assertEqual(len(links), 1)
         self.assertEqual(links[0]["handle"], "octocat")
-
-
 
 class RateLimitTest(unittest.TestCase):
     class Response:
