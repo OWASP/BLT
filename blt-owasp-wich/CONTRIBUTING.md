@@ -49,7 +49,7 @@ This project follows the [OWASP Code of Conduct](https://owasp.org/www-policy/op
 
 ```bash
 # Clone your fork (or upstream)
-git clone https://git.owaspblt.org/YOUR_USERNAME/BLT.git
+git clone <your-fork-clone-url> BLT
 cd BLT/blt-owasp-wich
 
 # Install dependencies

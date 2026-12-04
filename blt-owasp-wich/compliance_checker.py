@@ -774,7 +774,7 @@ def main():
     import os
     from dotenv import load_dotenv
 
-    load_dotenv()
+    load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.env'))
     
     parser = argparse.ArgumentParser(
         description='OWASP Project Compliance Checker - Check repositories against OWASP standards'
