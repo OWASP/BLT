@@ -76,6 +76,16 @@
             "sig": "_Zbe155Fn3BUJg8e-pHd1XBXEidACDRmmw-KxisugJ1028TuBLFg1EfXEntr0VlQKgUV_GHw4EVP3VhgX9QZCA",
             "ts": 1795882307384,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796419104081-dd1z55",
+            "sig": "gaBs9iANAbRmgHNR2sXm9dODTDFT2PdOl0Q84ixdrW-27aFhXWT6G-o3aOzJfz6W610Znncsg500Vea5GD3JBQ",
+            "status": "closed",
+            "ts": 1796419104081,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -85,8 +95,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-legacy: queue access-denial redirects use an invalid URL name",
-    "updatedAt": 1795882307384,
+    "updatedAt": 1796419104081,
     "votes": 0
 }
