@@ -43,6 +43,16 @@
             "sig": "W3gAIqjfSa9TVbZMkD_RgvgXnQSF64LZpIoGrAgSzWz5QVNQKNlUncCrvUZb1rLhZLX6v30cofpDwMtc9ui7BQ",
             "ts": 1796418035118,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aaudhkumar opened pull request #294 for this issue.",
+            "id": "forkbot-pull-294-issue-297",
+            "sig": "",
+            "ts": 1796421330269,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: make flutter test compile on current Flutter (flutter_gen imports and font_awesome_flutter)",
-    "updatedAt": 1796418035118,
+    "updatedAt": 1796421330269,
     "votes": 0
 }
