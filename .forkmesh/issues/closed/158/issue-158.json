@@ -77,6 +77,16 @@
             "sig": "Q6dUFvvbhb0uy4ZYv-jFWxUd5zmqR-6L3xt1dSkVC2UKTqIMPTlC9B2xf563WUlvvFGD694-i4f43SBtisrhDg",
             "ts": 1794825300222,
             "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796356404718-FRZid-Qa",
+            "sig": "-4wjrBwy1nrNo0NQPInpafFJk_LaQzKMyxISLFihqWUt4zoO_ifZ3yiclyYeSevSnsLu_6MQPlZkxvlFHSPMAQ",
+            "status": "closed",
+            "ts": 1796356404718,
+            "type": "status"
         }
     ],
     "labels": [
@@ -90,8 +100,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-panini: add unit tests for update_slack_apps.py merge and parse helpers",
-    "updatedAt": 1794825300222,
+    "updatedAt": 1796356404718,
     "votes": 0
 }
