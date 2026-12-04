@@ -122,6 +122,17 @@
             "status": "closed",
             "ts": 1796352798446,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #36 says it fixes it and has been merged. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:36 --\u003e",
+            "id": "actions-1796352798699-qP7MZumK",
+            "sig": "AwBZeA-W4U1TEUBpV3qzwrUPp2_Z4DBnN0eNbf_F19zqr1a5fJ9b5h19_u_TwdbQ3RCTyehYj2pbiG3FIgJECg",
+            "ts": 1796352798699,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -138,6 +149,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-core: add accessible names to the icon-only buttons in the site header",
-    "updatedAt": 1796352798446,
+    "updatedAt": 1796352798699,
     "votes": 0
 }
