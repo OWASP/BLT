@@ -21,6 +21,8 @@ Not covered:
   `uses:` steps), so there are no action versions to pin. No folder ships `.github/workflows` any more.
 - **Build output.** `**/dist/**` is ignored. blt-action's ncc bundle is no longer committed; CI
   builds it (`npm run build`), so its dependencies are updated like any other.
+- **blt-legacy.** It is being retired, so `renovate.json` ignores `blt-legacy/**` and `run.sh`
+  leaves it out of the per-folder loop.
 
 The runner has no Flutter or Rust toolchain, so Flutter and Rust updates can't be applied or tested
 there. Update them by hand from the dashboard list. CDN pins in HTML (`cdnjs`, `jsdelivr`,

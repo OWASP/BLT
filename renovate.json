@@ -19,7 +19,7 @@
     "**/.venv/**",
     "**/vendor/**",
     "**/dist/**",
-    "blt-legacy/**/static/**"
+    "blt-legacy/**"
   ],
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",

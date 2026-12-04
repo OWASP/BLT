@@ -60,7 +60,8 @@ rm -rf "$reports" && mkdir -p "$reports"
 mapfile -t folders < <(git -C "$ROOT" ls-files \
   | grep -E -e '(^|/)(package\.json|pyproject\.toml|[A-Za-z0-9_-]*requirements([-._][A-Za-z0-9_]+)?\.(txt|pip)|Cargo\.toml|pubspec\.ya?ml)$' \
     -e '^scripts/.+\.sh$' \
-  | grep -v '/node_modules/' | grep / | cut -d/ -f1 | sort -u)
+  | grep -v '/node_modules/' | grep / | cut -d/ -f1 | sort -u \
+  | grep -vx 'blt-legacy')  # being retired; renovate.json ignores it too, so skip its Renovate process
 echo "=== Renovate $RENOVATE_VERSION lookup (renovate.json), ${#folders[@]} folders"
 failed=()
 # The job installs Renovate with --ignore-scripts, so the optional re2 addon is never built and every
