@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "623ZO6mU8qsP55234JwZlPYuI_z4Tp_B4o9Eofne2Fo",
+    "authorName": "sliced-potato",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796370960273,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "623ZO6mU8qsP55234JwZlPYuI_z4Tp_B4o9Eofne2Fo",
+            "authorName": "sliced-potato",
+            "authorVerified": true,
+            "body": "Follow-up to #267 / PR #271, suggested by kaifblt in review.\n\n#271 normalizes keys by lowercasing and mapping `-` to `_`, then matches a\nredact key exactly or as a trailing `_` segment. camelCase variants bypass\nthat: `accessToken` lowercases to `accesstoken`, which neither equals nor\nends with `_token`, so it passes through unredacted. Same for\n`clientSecret`, `apiKey`, `refreshToken`, `csrfToken`.\n\nAffected surfaces (same three as #271, which must stay in parity):\n\n- `blt-netguardian/src/payload_redact.py` — worker dict redaction\n- `blt-netguardian/client/lib/ingest/redact.dart` — client pre-send redaction\n- `blt-netguardian/src/pdf_report.py` — `_SECRET_KV_RE` free-text regex\n\nProposed fix: split camelCase boundaries into `_` before the existing\nnormalization, so `accessToken` → `access_token` → caught by the suffix\nrule. The PDF regex needs a case-transition-aware prefix branch rather than\nleaning on `(?i)` — otherwise all-lowercase lookalikes like `mytoken` would\nstart matching in free text while the dict rule still passes them through,\nbreaking parity. Guards: `tokenType` → `token_type` stays unredacted,\nmatching #271's lookalike behavior.",
+            "id": "open-web-1796370960273",
+            "sig": "ZEMliLPJYP_jICz1QDNAKCsH0exZhIrDiNezY8Ic9hH_RgSvwfXA1vq7TMe0k2V1Ja7bBFDr_3BuL_GQkd63BA",
+            "title": "blt-netguardian: payload redaction misses camelCase secret keys (accessToken, clientSecret, apiKey)",
+            "ts": 1796370960273,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 288,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-netguardian: payload redaction misses camelCase secret keys (accessToken, clientSecret, apiKey)",
+    "updatedAt": 1796370960273,
+    "votes": 0
+}
