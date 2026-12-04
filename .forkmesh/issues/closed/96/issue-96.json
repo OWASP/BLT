@@ -43,6 +43,16 @@
             "sig": "hm4LIOnaPiZmfqs1By7hyurh5_ePrWBGw4SVDKUnsP6gqD3_zVua84EnYrkAXQkU1_CCg3M3_0ixqrHwPu42Bg",
             "ts": 1793555396927,
             "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796352800358-DlZZ6DRA",
+            "sig": "1GvPqQnsDpU7oNtswh037PR-JdOYJR5nX5to-8-yR_uOfa30oBBQn6MRqUhjLCqxsaqqHcYL7-eHy6MY5ey1DA",
+            "status": "closed",
+            "ts": 1796352800358,
+            "type": "status"
         }
     ],
     "labels": [
@@ -57,8 +67,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-gsoc: delete the unused js/gsoc_pr_report.js copy and the stale scripts/build_static.sh",
-    "updatedAt": 1793555396927,
+    "updatedAt": 1796352800358,
     "votes": 0
 }
