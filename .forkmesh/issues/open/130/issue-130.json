@@ -65,6 +65,17 @@
             "sig": "QqQudAfGUp6wzIMl8439OxgqVnANIomQa5s8yIAh-MxEirW7f3D-yAQIpYe5z2jbKW0fJEY3S3UUYevTqdaGBA",
             "ts": 1796378015504,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@aaudhkumar you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:aaudhkumar:1795850195461 --\u003e",
+            "id": "actions-1796378015603-jokzAMu3",
+            "sig": "-UiGOfzDOUksG9PYZ1rfueptG57JdBVCeLsroaUyjsb-Sy_rLn2EkYfsiFZoNzxuKQ6x2r05tsUwswh_XHrCAg",
+            "ts": 1796378015603,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -81,6 +92,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-newsletter: announce form status and error messages to screen readers",
-    "updatedAt": 1796378015504,
+    "updatedAt": 1796378015603,
     "votes": 0
 }
