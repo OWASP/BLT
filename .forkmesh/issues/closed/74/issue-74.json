@@ -228,6 +228,17 @@
             "status": "closed",
             "ts": 1796352799997,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #20 says it fixes it and has been merged. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:20 --\u003e",
+            "id": "actions-1796352800105-_IiQpbjA",
+            "sig": "3J5H0va3tlvEm2-eB5lQKVlh0PlZ5tG9PE40cQTMnj1MaEJxzjTOiZGSx81d5JY9kUvh7yx5Ah9-3CnsBOSsDw",
+            "ts": 1796352800105,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -244,6 +255,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-netguardian: add unit tests for payload_redact.py",
-    "updatedAt": 1796352799997,
+    "updatedAt": 1796352800105,
     "votes": 0
 }
