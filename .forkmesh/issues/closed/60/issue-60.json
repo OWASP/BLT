@@ -174,6 +174,17 @@
             "status": "closed",
             "ts": 1796352799661,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #21 says it fixes it and has been merged. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:21 --\u003e",
+            "id": "actions-1796352799757-kJ0PlFhh",
+            "sig": "W8Iq50Mv4gd1eS2eyTxSEzI42kRf52UGxrO2Sdy1ey0rP3CSg96xXa6k3opW7O1JJG1uZlBKwRA41G1wIA9FAw",
+            "ts": 1796352799757,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -189,6 +200,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-vanish: add pytest unit tests for the Python Worker and run them in CI",
-    "updatedAt": 1796352799661,
+    "updatedAt": 1796352799757,
     "votes": 0
 }
