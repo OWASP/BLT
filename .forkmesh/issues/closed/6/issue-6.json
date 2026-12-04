@@ -82,6 +82,16 @@
             "sig": "jbHfLkWf74IfprOKry7E9Jch4OeMNjkHT8cwt0sV_071u274hg4hExx-REZb4kFVb6ecCepyn58NVlqXS-tQDA",
             "ts": 1792774804188,
             "type": "claim"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796352796569-NCN2hPm-",
+            "sig": "WqAMYP7RcI3syuuPqcyXH-Xkfwj9WZfM6eviRyKGgGb_pJ7TwEOTH4GATIbkE1DpYXIygkHydxCE4Lw53ccaAA",
+            "status": "closed",
+            "ts": 1796352796569,
+            "type": "status"
         }
     ],
     "labels": [
@@ -93,8 +103,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-cli: Replace free-text Severity and Bug Type fields with cycle-able selectors",
-    "updatedAt": 1792774804188,
+    "updatedAt": 1796352796569,
     "votes": 0
 }
