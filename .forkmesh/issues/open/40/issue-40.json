@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "khush173"
-    ],
+    "assignees": [],
     "author": "khvPCMyOyVupN4XgVA35Kb_L2gWJn-SZhzmfDyRk_GI",
     "authorName": "khush173",
     "bountyAddress": "",
@@ -65,6 +63,17 @@
             "sig": "MwVuU0wc1Ro7k05ioBJPZ0i1Lne1s0w5oRxgTKhKm585AsvAJ20jbxOhezrmYRXWOQmi3GB7RU1h68GGoZjQBw",
             "ts": 1796356410153,
             "type": "comment"
+        },
+        {
+            "assignee": "khush173",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1796378009856-ztoxD3Lc",
+            "sig": "iKsnP9Fa9gzwjZ4mBZ1HOrOPwW9mWFzFVWxhjDQLYRzXoAoOcY4OqloNfwD_rj_dnGYa9tDMNRiv_dXVelCBCQ",
+            "ts": 1796378009856,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -78,6 +87,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next : Automatically shifts to light mode when clicks on login/signup",
-    "updatedAt": 1796356410153,
+    "updatedAt": 1796378009856,
     "votes": 0
 }
