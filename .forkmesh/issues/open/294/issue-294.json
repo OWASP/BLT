@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "ujdOKxrhXKiXbLf0qztEwA-tknuRxTD8Ydh8okJZWCw",
+    "authorName": "kaifblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796376329811,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "ujdOKxrhXKiXbLf0qztEwA-tknuRxTD8Ydh8okJZWCw",
+            "authorName": "kaifblt",
+            "authorVerified": true,
+            "body": "## Context\nTwo rows in the \"Verified public services\" table in `blt-docs/docs/getting-started/projects.md` no longer match the code.\n\n- **BLT Toasty** is listed as \"AI code review application.\" The Worker in `blt-toasty/src/` is a triage and responsible-disclosure assistant for vulnerability reports: it takes GitLab webhooks (`POST /webhook/gitlab`), redacts PII and secrets, summarises with an LLM and detects duplicates. Its README title says the same. The only code-review route, `POST /api/review` in `blt-toasty/src/worker.py`, returns a fixed placeholder (\"Code review placeholder - integration with AI services pending\").\n- **BLT NetGuardian** is listed as \"Autonomous security scanning service.\" The Worker in `blt-netguardian/` takes signed findings (`POST /api/ingest`), runs a shared domain crawl queue (`/api/domains*`), does org triage and converts findings into BLT issues through BLT-API. Scanning is done by researchers' clients; the Worker itself only header-checks hosts the operator lists in `NG_SELF_SCAN_TARGETS`. The README calls the old `/api/tasks/*` surfaces legacy and says not to demo them as autonomous scanning.\n\n## What to do\nChange only the \"Deployment role\" cell of those two rows so each says what the service does today. Keep the one-line style of the table.\n\n## Acceptance criteria\n- The BLT Toasty row describes a triage and responsible-disclosure assistant, not code review.\n- The BLT NetGuardian row describes findings ingest, the domain crawl queue and triage, not autonomous scanning.\n- No other line in `projects.md` changes.\n- `mkdocs build --strict` in `blt-docs/` still passes.\n\nDrafted with Claude, checked by me.",
+            "id": "open-web-1796376329811",
+            "sig": "AImpOXlm9UAj9ui4ZILhL7zhgyAMIkLwbKe9elDZg6d-nWo-nFlc86iAhqFAvXnHBdVNreu-yvq_5VNW75pFBg",
+            "title": "blt-docs: fix the BLT-Toasty and BLT-NetGuardian descriptions in the project map",
+            "ts": 1796376329811,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 294,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-docs: fix the BLT-Toasty and BLT-NetGuardian descriptions in the project map",
+    "updatedAt": 1796376329811,
+    "votes": 0
+}
