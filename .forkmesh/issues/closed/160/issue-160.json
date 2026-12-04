@@ -55,6 +55,17 @@
             "status": "closed",
             "ts": 1796356405818,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #50 says it fixes it and has been merged. @hiralmodi your claim is released, so you can take another issue. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:50 --\u003e",
+            "id": "actions-1796356405970-6EZZDXSa",
+            "sig": "SpBkWibTy2MvHC_wRa40CjgwBI5Zc_NF71VZ6R7zv-8KZFqquKzBBuoCbP7L7Lxy8G0P4JsweCYhJmRMmd7gBA",
+            "ts": 1796356405970,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -71,6 +82,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-pages: remove dead config keys and the unused @fontsource dependency",
-    "updatedAt": 1796356405818,
+    "updatedAt": 1796356405970,
     "votes": 0
 }
