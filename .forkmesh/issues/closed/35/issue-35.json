@@ -169,6 +169,16 @@
             "sig": "cMpGAv9XXlQs3p67FZ2mA4PEMzIjrf60cglor0QRV6JTVGdW-WMROgj7F7St0TTRuPou8UESe3XmO4T2Any8CA",
             "ts": 1793808277179,
             "type": "claim"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796352797564-rMgS9mOA",
+            "sig": "4VRYG-2tYZJo4hW97EDYIgegrCVPk51wd65jnotMfwDU4b7FEE8iym4DYbaKcP-4Yjjk6e_nayBc7gqFRa-5AA",
+            "status": "closed",
+            "ts": 1796352797564,
+            "type": "status"
         }
     ],
     "labels": [
@@ -181,8 +191,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-toasty: Build Slack Notification Bot",
-    "updatedAt": 1793808277179,
+    "updatedAt": 1796352797564,
     "votes": 0
 }
