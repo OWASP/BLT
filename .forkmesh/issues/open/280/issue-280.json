@@ -1,0 +1,39 @@
+{
+    "assignees": [],
+    "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+    "authorName": "donnieblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796349440156,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "blt-api has the tables (`user_bug_upvotes`, `user_bug_flags`) but no routes; the app's like/flag buttons call `issue/like/` and `issue/flag/` on the old API.\n\n- blt-api: `POST`/`DELETE /bugs/{id}/upvote` and `/flag` (signed-in user, one per user), counts in `GET /bugs/{id}`, tests\n- blt-flutter: wire the buttons (needs the sign-in issue)\n\nCan be two pull requests: the API first.\n\n---\nFrom Parag's gap list in #project-blt (2026-11-11). Check the open pull requests first so two people don't do the same screen. The old Django API (`next.owaspblt.org/api/v1/`) is offline; use https://api.owaspblt.org (route list at `/routes`, explorer at `/dashboard`) with the public key already in `general_endpoints.dart`. Run `flutter analyze` and `flutter test` before opening the pull request.",
+            "id": "open-web-1796349440156",
+            "sig": "MyFolUS991D_hFzVio5B63FhNdWiy3bozxjs_DqXDmDm0mpsT9cPw639uFCao1nSuhCyA_ATt2r85lwGN3hAAg",
+            "title": "blt-api + blt-flutter: like and flag bugs",
+            "ts": 1796349440156,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-api",
+        "blt-flutter",
+        "enhancement"
+    ],
+    "milestone": "",
+    "number": 280,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api + blt-flutter: like and flag bugs",
+    "updatedAt": 1796349440156,
+    "votes": 0
+}
