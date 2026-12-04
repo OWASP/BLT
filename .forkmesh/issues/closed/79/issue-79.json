@@ -77,6 +77,16 @@
             "sig": "vXGt1eOlzKgun-KbAFZCebo2Nl8z9UZckGonF4S3IhxqBWZiuznaefKEmLZSWPXRgCJInl_GkdfAX601BpNCAQ",
             "ts": 1795539678099,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796421173155-1pmwjjh",
+            "sig": "R8pbgXVR4Ywuvy9cSQSqZPG2cULDUk-V4AxVQSQhia7VqhdNna19ESncsnJB-aTXXhq0G50T9l4RG8P7B-N3CQ",
+            "status": "closed",
+            "ts": 1796421173155,
+            "type": "status"
         }
     ],
     "labels": [
@@ -90,8 +100,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-toasty: give the dashboard's icon-only and toggle buttons accessible names and state",
-    "updatedAt": 1795539678099,
+    "updatedAt": 1796421173155,
     "votes": 0
 }
