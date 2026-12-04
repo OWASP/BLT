@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "lahama-blt"
-    ],
+    "assignees": [],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -99,6 +97,17 @@
             "sig": "N5FbxxKwQqzbJHedj8M0xXp-trGBQMcXUty0lIQ9J0drRiQkri6JFj-2SYNC33PXmLIvXDYjh4seRpFpk4JVBw",
             "ts": 1796356410615,
             "type": "comment"
+        },
+        {
+            "assignee": "lahama-blt",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1796378013956-X3OTkK55",
+            "sig": "PQ0BFItDXB8NSnTlkeT7EqQtKeTVNTHKo6N5IQ4DpN4R_25eMhqtO6FvWENA91ZyhTdLzOikGqY0XtSEr91ICA",
+            "ts": 1796378013956,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -114,6 +123,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-vanish: manage focus in the broker details dialog and label the password field",
-    "updatedAt": 1796356410615,
+    "updatedAt": 1796378013956,
     "votes": 0
 }
