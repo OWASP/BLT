@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
+    "authorName": "bksncknpphmcgy8",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796356990004,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
+            "authorName": "bksncknpphmcgy8",
+            "authorVerified": true,
+            "body": "`blt-hackerhouse/backend/scripts/migrate.py` and `seed.py` import `get_database` (`seed.py` also `Database`) from `src.storage`, which no longer provides them, so both fail on import.\n\n**Reproduce** from `blt-hackerhouse/backend`:\n```\nPYTHONPATH=.:src APP_ENV=development uv run --project .. python -m scripts.migrate\n```\n(or `scripts.seed`) → `ImportError: cannot import name ... from 'src.storage'`\n\nThe README already uses `wrangler d1 migrations apply`, so `migrate.py` may simply be removable; `seed.py` would need a rewrite or removal. Maintainer call.\n\n_Drafted with Claude Code (Claude Sonnet 5.5); reproduced before filing._",
+            "id": "open-web-1796356990004",
+            "sig": "uqkGOu92eZ-8X3lXyxfDS2RWhHwD5PD2MNLoNnuUEvNyCyAxB19zDmuhJY4TZWaNysQ-MPgRH9vmnct7ErqsAA",
+            "title": "blt-hackerhouse: scripts/migrate.py and scripts/seed.py fail with ImportError",
+            "ts": 1796356990004,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 287,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-hackerhouse: scripts/migrate.py and scripts/seed.py fail with ImportError",
+    "updatedAt": 1796356990004,
+    "votes": 0
+}
