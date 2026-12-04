@@ -1,0 +1,39 @@
+{
+    "assignees": [],
+    "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+    "authorName": "donnieblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796349434585,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "The issue list already uses `GET /bugs`. Opening a single issue (deep link, or from a profile or company list) should use `GET /bugs/{id}` so the detail page shows the full record (markdown description, screenshot, domain, status) instead of only what the list row carried.\n\n---\nFrom Parag's gap list in #project-blt (2026-11-11). Check the open pull requests first so two people don't do the same screen. The old Django API (`next.owaspblt.org/api/v1/`) is offline; use https://api.owaspblt.org (route list at `/routes`, explorer at `/dashboard`) with the public key already in `general_endpoints.dart`. Run `flutter analyze` and `flutter test` before opening the pull request.",
+            "id": "open-web-1796349434585",
+            "sig": "82wQGVo5ZykdVjTgtRKVtFtU6XI2AJjjAFApcitKHKtHlog7E-wLRwg-cqAD1c8zV5eHVXYQl7L1o6zSOg-LAQ",
+            "title": "blt-flutter: open an issue by id from blt-api",
+            "ts": 1796349434585,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-flutter",
+        "enhancement",
+        "good first issue"
+    ],
+    "milestone": "",
+    "number": 275,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: open an issue by id from blt-api",
+    "updatedAt": 1796349434585,
+    "votes": 0
+}
