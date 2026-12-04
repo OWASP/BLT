@@ -1,6 +1,7 @@
 {
     "assignees": [
-        "fable98"
+        "fable98",
+        "kirito"
     ],
     "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
     "authorName": "granger",
@@ -65,6 +66,17 @@
             "sig": "UjLxCQiwzLcg0x-OLlwhxhdDYtVLl2WyUFDdYi9KQg7fIiwjX-G1t5rX04lUxCp_TlhgfAT084HmqF54S3K2AA",
             "ts": 1796360007045,
             "type": "comment"
+        },
+        {
+            "assignee": "kirito",
+            "author": "uFH9ZKvYF9lVmSHRgI3Tx55PQ06O4UJHjVXmx1tvh-c",
+            "authorName": "kirito",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796369117814-1dnduwx",
+            "sig": "o1yrZabvtidDhh9aB27iVytEq1SXeBW5yf9fgXUvdGyLK5I9JSY8siiXA1t8ZyM2F5NraKJCxEbxIkOIYOi3CQ",
+            "ts": 1796369117814,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -78,6 +90,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[UI] Empty-state icons in Leaderboard cards are misaligned and pushed against the left border",
-    "updatedAt": 1796360007045,
+    "updatedAt": 1796369117814,
     "votes": 0
 }
