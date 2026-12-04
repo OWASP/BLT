@@ -52,6 +52,16 @@
             "sig": "pYlM1XGA3PVFx8QJkkD3UKkla7IKxlatxwOLtDBnXYVI7NY4UdxG_EtV3_58oD9TjAQfsu7AYNKIbjTPJoVCDQ",
             "ts": 1795558651697,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796347231286-fbiht2",
+            "sig": "nLytKPjqi1YwxgACA4xjM6eCNfXke0bX8WruyxGQlv0dvDr0gl1Wg4Ap-wh60qVpThFQbCHLYqIToyn1lCMDCw",
+            "status": "closed",
+            "ts": 1796347231286,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -61,8 +71,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-api: restrict privileged fields on PATCH /bugs/{id} to staff",
-    "updatedAt": 1795558651697,
+    "updatedAt": 1796347231286,
     "votes": 0
 }
