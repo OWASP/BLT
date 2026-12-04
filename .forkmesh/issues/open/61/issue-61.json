@@ -108,6 +108,17 @@
             "sig": "PQ0BFItDXB8NSnTlkeT7EqQtKeTVNTHKo6N5IQ4DpN4R_25eMhqtO6FvWENA91ZyhTdLzOikGqY0XtSEr91ICA",
             "ts": 1796378013956,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@lahama-blt you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:lahama-blt:1793929775495 --\u003e",
+            "id": "actions-1796378014067-pp9BYbYd",
+            "sig": "DGkhHUHPpZ8pP7jfHA2BNRucuEaPRHIjC4gQjK9O3L0vgvbZ6OVr6GAcvs1VZzphhobRJPY8lQ4H5s9EhlneBQ",
+            "ts": 1796378014067,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -123,6 +134,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-vanish: manage focus in the broker details dialog and label the password field",
-    "updatedAt": 1796378013956,
+    "updatedAt": 1796378014067,
     "votes": 0
 }
