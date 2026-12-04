@@ -164,6 +164,16 @@
             "sig": "GFiGgXnnphxCgaGrw5WxAVAhvhrWC4GlLfdemFXDH9byeXATtntQGYGSSflhlYKxztMxpVNfwCmBxlEWRm1JAQ",
             "ts": 1794825247182,
             "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796352799661-5eALI4cP",
+            "sig": "-7Y-YqBPk5t2lKgnTd_etCSQrTkn4adWSqalk0U8ck9hxKlZgjxBr3LoNBbOIRwBnIlTbBrbrym-ZVSezOX_Bw",
+            "status": "closed",
+            "ts": 1796352799661,
+            "type": "status"
         }
     ],
     "labels": [
@@ -177,8 +187,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-vanish: add pytest unit tests for the Python Worker and run them in CI",
-    "updatedAt": 1794825247182,
+    "updatedAt": 1796352799661,
     "votes": 0
 }
