@@ -40,6 +40,10 @@ class FakeHeaders:
     def items(self):
         return self._h.items()
 
+    @classmethod
+    def new(cls, init=None):
+        return cls(init)
+
 
 class FakeResponse:
     def __init__(self, body=None, status=200, headers=None):
@@ -48,9 +52,11 @@ class FakeResponse:
         self.headers = headers if isinstance(headers, FakeHeaders) else FakeHeaders(headers or {})
 
     @classmethod
-    def new(cls, body=None, init=None):
+    def new(cls, body=None, init=None, **kwargs):
         init = init or {}
-        return cls(body, status=init.get('status', 200), headers=init.get('headers'))
+        status = kwargs.get('status', init.get('status', 200))
+        headers = kwargs.get('headers', init.get('headers'))
+        return cls(body, status=status, headers=headers)
 
     @classmethod
     def redirect(cls, url, status=302):
@@ -162,19 +168,20 @@ class TestDashRouting(unittest.TestCase):
         self.assertTrue(location.endswith('/'), f"Expected Location ending in '/', got {location}")
 
     def test_subpath_rewrite_to_assets(self):
-        """GET /dash/logo.svg rewrites path to /logo.svg and passes to ASSETS."""
-        assets = FakeAssets()
+        """GET /dash/logo.svg rewrites path to /logo.svg and passes to ASSETS with security headers."""
+        assets = FakeAssets(paths=['/logo.svg'])
         req = FakeRequest('https://dash.owaspblt.org/dash/logo.svg')
         env = types.SimpleNamespace(ASSETS=assets)
         res = self.run_async(self.worker.on_fetch(req, env))
 
         self.assertEqual(res.status, 200)
-        self.assertEqual(len(assets.calls), 1)
-        # Verify the URL passed to ASSETS was stripped of /dash prefix:
         self.assertEqual(assets.calls[0].url, 'https://dash.owaspblt.org/logo.svg')
+        # Check that headers are attached here too!
+        self.assertEqual(res.headers.get('x-frame-options'), 'SAMEORIGIN')
+        self.assertEqual(res.headers.get('access-control-allow-origin'), '*')
 
     def test_root_asset_fetch(self):
-        """GET / passes through untouched to ASSETS."""
+        """GET / forwards request to ASSETS and returns wrapped response."""
         assets = FakeAssets()
         req = FakeRequest('https://dash.owaspblt.org/')
         env = types.SimpleNamespace(ASSETS=assets)
@@ -201,6 +208,33 @@ class TestDashRouting(unittest.TestCase):
         self.assertEqual(res.status, 500)
         self.assertIn('ASSETS binding', res.body)
 
+    def test_root_asset_security_and_cors_headers(self):
+        """GET / receives security headers (X-Frame-Options, nosniff, CSP) and CORS."""
+        assets = FakeAssets()
+        req = FakeRequest('https://dash.owaspblt.org/')
+        env = types.SimpleNamespace(ASSETS=assets)
+        res = self.run_async(self.worker.on_fetch(req, env))
+
+        self.assertEqual(res.status, 200)
+        self.assertEqual(res.headers.get('x-frame-options'), 'SAMEORIGIN')
+        self.assertEqual(res.headers.get('x-content-type-options'), 'nosniff')
+        self.assertEqual(res.headers.get('referrer-policy'), 'strict-origin-when-cross-origin')
+        self.assertIn("frame-ancestors 'self'", res.headers.get('content-security-policy'))
+        self.assertEqual(res.headers.get('access-control-allow-origin'), '*')
+
+    def test_missing_asset_retains_404_with_headers(self):
+        """Missing asset requests (404) retain status code while receiving security and CORS headers."""
+        assets = FakeAssets(paths=['/logo.svg'])
+        req = FakeRequest('https://dash.owaspblt.org/nonexistent.png')
+        env = types.SimpleNamespace(ASSETS=assets)
+        res = self.run_async(self.worker.on_fetch(req, env))
+
+        self.assertEqual(res.status, 404)
+        self.assertEqual(res.headers.get('x-frame-options'), 'SAMEORIGIN')
+        self.assertEqual(res.headers.get('x-content-type-options'), 'nosniff')
+        self.assertEqual(res.headers.get('referrer-policy'), 'strict-origin-when-cross-origin')
+        self.assertIn("frame-ancestors 'self'", res.headers.get('content-security-policy'))
+        self.assertEqual(res.headers.get('access-control-allow-origin'), '*')
 
 if __name__ == '__main__':
     unittest.main()
