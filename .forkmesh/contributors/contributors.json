@@ -2858,6 +2858,25 @@
    "avatar_checked": "2026-11-19"
   },
   {
+   "slug": "aaudhkumar",
+   "name": "Aaudh Kumar",
+   "login": "aaudhkumar",
+   "profile": "https://github.com/aaudhkumar",
+   "source": "github",
+   "github": "aaudhkumar",
+   "gitlab": null,
+   "commits": 2,
+   "first": "2026-11-14",
+   "last": "2026-11-17",
+   "projects": [
+    "BLT-Byte",
+    "BLT-Toasty"
+   ],
+   "avatar": ".forkmesh/contributors/aaudhkumar.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-12-04"
+  },
+  {
    "slug": "abhayguptas",
    "name": "Abhay Kumar Gupta",
    "login": "abhayguptas",
