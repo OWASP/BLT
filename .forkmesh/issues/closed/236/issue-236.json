@@ -30,6 +30,16 @@
             "sig": "lRKOm2i65j4xZg7vD6VhJu7qZx8fEjIKxe_xpPq9ixfkdJS5kh0noGJcr0JyaayYHO3H5G3gZyU2sEe-R46IAw",
             "ts": 1796421041766,
             "type": "comment"
+        },
+        {
+            "author": "YmOUKyuQr26DV8WaxYTH3qgwVDvnF2jiVYjA2OSWsUU",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796421042650-niowifzolj0l",
+            "sig": "qEUjlL0e7uo7y9cEYn6nxelkYxWLR71HbzRL3TGGsODCAjryq7qeoSlyltP60SG9oZrfi8E0lOMOyRNPyWcqDw",
+            "status": "closed",
+            "ts": 1796421042650,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -39,8 +49,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-legacy: queue launch crashes building the tweet URL — urlencode not imported",
-    "updatedAt": 1796421041766,
+    "updatedAt": 1796421042650,
     "votes": 0
 }
