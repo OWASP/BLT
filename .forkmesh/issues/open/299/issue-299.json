@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1796444665445,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@el-psy-congro opened pull request #296 for this issue.",
+            "id": "forkbot-pull-296-issue-299",
+            "sig": "",
+            "ts": 1796444708455,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +51,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] `decode_jwt` does not validate JWT header `alg` or dict payload",
-    "updatedAt": 1796444665445,
+    "updatedAt": 1796444708455,
     "votes": 0
 }
