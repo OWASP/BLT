@@ -4,7 +4,7 @@ String? validateEmail(String? value) {
   if (value == null || value.isEmpty) {
     return "Your email is required";
   } else if (!regex.hasMatch(value)) {
-    return "Please provide a valid emal address";
+    return "Please provide a valid email address";
   }
   return null;
 }
@@ -15,7 +15,7 @@ String? validatePassword(String? value) {
   if (value == null || value.isEmpty) {
     return "Your Password is required";
   } else if (!regex.hasMatch(value)) {
-    return "Please provide a valid Password!\n1. Password length should be in range (8, 20)\n2. Password must contain atleast a LowerCase Letter\n3.Password must contain atleast a UpperCase Leter\n4.Password must contain atleast a numerical digit\n5.Password must contain atleast a special character \n(\$, @, #, %)";
+    return "Please provide a valid Password!\n1. Password length should be in range (8, 20)\n2. Password must contain at least a LowerCase Letter\n3. Password must contain at least a UpperCase Letter\n4. Password must contain at least a numerical digit\n5. Password must contain at least a special character \n(\$, @, #, %, !, *, ?, &)";
   }
   return null;
 }
