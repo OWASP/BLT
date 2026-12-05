@@ -124,6 +124,16 @@
             "sig": "Chro0MNyeByr590Uc38IBuzxnn1iThLKRTZbqYnJvGz-usoaFF2G9L8FKUxJggNY5u8_4oIuRLiYdAUoiYAqAg",
             "ts": 1794386148340,
             "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796509352913-17vtvdv",
+            "sig": "Be_V8aiJR1b95g9bFKjOEJBXHXQiHQ1cuLD73AfEqyGkpNe0pPyEN4qTZj2n-4zBjOGv7QDJYxsQmO5dnhPzDg",
+            "status": "closed",
+            "ts": 1796509352913,
+            "type": "status"
         }
     ],
     "labels": [
@@ -140,8 +150,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-dash: fix the `cd` path after `git clone` in the blt-dash, blt-rewards and blt-gitcaster READMEs",
-    "updatedAt": 1794386148340,
+    "updatedAt": 1796509352913,
     "votes": 0
 }
