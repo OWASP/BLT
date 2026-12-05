@@ -19,6 +19,17 @@
             "title": "[blt-sizzle] Public Health footer link points to unauthenticated /api/debug/db endpoint",
             "ts": 1796461358771,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear security issue: public health link exposes internal debug endpoint with sensitive data. Provide a minimal health‑check endpoint and remove the link to the debug API.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-303-1796461413680",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796461413680,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-sizzle] Public Health footer link points to unauthenticated /api/debug/db endpoint",
-    "updatedAt": 1796461358771,
+    "updatedAt": 1796461413680,
     "votes": 0
 }
