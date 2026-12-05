@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "el-psy-congro"
+    ],
     "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
     "authorName": "el-psy-congro",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "[blt-profiles] `add-profile.test.mjs` fails on Windows when template has CRLF line endings",
             "ts": 1796444401106,
             "type": "open"
+        },
+        {
+            "assignee": "el-psy-congro",
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796444417550-arimv6",
+            "sig": "lRkqg7UvjWP3imuPztaTTvuGN8vOZGqqM4amAAxt90CeoxQHYH9AIGAuz07vsp4DUw9GB6hyib2UJ8_hONfFDw",
+            "ts": 1796444417550,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-profiles] `add-profile.test.mjs` fails on Windows when template has CRLF line endings",
-    "updatedAt": 1796444401106,
+    "updatedAt": 1796444417550,
     "votes": 0
 }
