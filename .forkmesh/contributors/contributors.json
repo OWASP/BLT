@@ -2141,26 +2141,6 @@
    "avatar_checked": "2026-11-19"
   },
   {
-   "slug": "aaudhkumar",
-   "name": "Aaudh Kumar",
-   "login": "aaudhkumar",
-   "profile": "https://github.com/aaudhkumar",
-   "source": "github",
-   "github": "aaudhkumar",
-   "gitlab": null,
-   "commits": 5,
-   "first": "2026-11-14",
-   "last": "2026-11-25",
-   "projects": [
-    "BLT-SafeCloak",
-    "BLT-Byte",
-    "BLT-Toasty"
-   ],
-   "avatar": ".forkmesh/contributors/aaudhkumar.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-12-04"
-  },
-  {
    "slug": "hurrrsh",
    "name": "Harsh Natuskar",
    "login": "hurrrsh",
@@ -2517,6 +2497,25 @@
    "avatar_checked": "2026-11-19"
   },
   {
+   "slug": "salava-marquina",
+   "name": "Salava-marquina",
+   "login": "Salava-marquina",
+   "profile": "https://github.com/Salava-marquina",
+   "source": "github",
+   "github": "Salava-marquina",
+   "gitlab": null,
+   "commits": 4,
+   "first": "2026-10-25",
+   "last": "2026-11-07",
+   "projects": [
+    "BLT-NetGuardian",
+    "BLT-Design-Contest"
+   ],
+   "avatar": ".forkmesh/contributors/salava-marquina.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-12-03"
+  },
+  {
    "slug": "skyvanguard",
    "name": "skyvanguard",
    "login": "skyvanguard",
@@ -2779,24 +2778,6 @@
    "avatar": ".forkmesh/contributors/sagnik3788.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-19"
-  },
-  {
-   "slug": "salava-marquina",
-   "name": "Salava-marquina",
-   "login": "Salava-marquina",
-   "profile": "https://github.com/Salava-marquina",
-   "source": "github",
-   "github": "Salava-marquina",
-   "gitlab": null,
-   "commits": 3,
-   "first": "2026-10-25",
-   "last": "2026-11-03",
-   "projects": [
-    "BLT-NetGuardian"
-   ],
-   "avatar": ".forkmesh/contributors/salava-marquina.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-12-03"
   },
   {
    "slug": "git-santosh-bazuin",
