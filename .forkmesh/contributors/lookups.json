@@ -610,6 +610,11 @@
    "id": 101625652,
    "login": "cicada0007"
   },
+  "cjyhjy": {
+   "checked": "2026-12-05",
+   "id": 175118861,
+   "login": "cjyhjy"
+  },
   "cloudfaye": {
    "checked": "2026-11-18",
    "id": 104499501,
@@ -1889,6 +1894,10 @@
    "exists": false
   },
   "cicada0007": {
+   "checked": "2026-12-05",
+   "exists": false
+  },
+  "cjyhjy": {
    "checked": "2026-12-05",
    "exists": false
   },
