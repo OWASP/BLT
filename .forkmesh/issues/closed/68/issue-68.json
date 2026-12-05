@@ -75,6 +75,17 @@
             "status": "closed",
             "ts": 1796501475249,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #134.",
+            "id": "comment-web-1796501475862",
+            "sig": "ij8KJMROkLztgx7DrTJBPPMJUsTivumq_9exAwyAZSlAGk83Xj_JgLn1rqg88pdWumCBpQaTjCHRJfTOUBwlBw",
+            "ts": 1796501475862,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -91,6 +102,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-mayo: make `blt-mayo report` fail cleanly on a missing file or invalid JSON",
-    "updatedAt": 1796501475249,
+    "updatedAt": 1796501475862,
     "votes": 0
 }
