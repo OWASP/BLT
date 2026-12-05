@@ -29,6 +29,17 @@
             "status": "closed",
             "ts": 1796510240498,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #98.",
+            "id": "comment-web-1796510240939",
+            "sig": "6-CqXX9BPiMGps-qSSWqEYzm5eXgfrbz4uE9yeYKnAIRMOZPGBjwM5AfW4c4R3ndBqXbbaCIB-lcyHKa2mvPDg",
+            "ts": 1796510240939,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -40,6 +51,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-legacy: GitHub issue view dispatch crashes — SocialToken not imported",
-    "updatedAt": 1796510240498,
+    "updatedAt": 1796510240939,
     "votes": 0
 }
