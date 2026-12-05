@@ -58,19 +58,3 @@ are supported; fixes are not backported.
 To send an encrypted vulnerability report to *another* organization's security team, use
 [BLT-Zero](https://zero.owaspblt.org): the report is encrypted in your browser and delivered to the
 organization's inbox. See [blt-zero](https://git.owaspblt.org/BLT/tree/blt-zero).
-
-## Past advisories and acknowledgments
-
-We thank the researchers who have reported vulnerabilities in BLT and helped make it safer.
-
-| CVE | Severity | Summary | Reported by |
-|-----|----------|---------|-------------|
-| [CVE-2026-40316](https://www.cve.org/CVERecord?id=CVE-2026-40316) | High (CVSS 8.8) | Remote code execution in the CI/CD pipeline via unsafe use of the `pull_request_target` workflow trigger | **Savio ([S3DFX-CYBER](https://github.com/S3DFX-CYBER))** |
-
-This vulnerability was found and responsibly disclosed in the BLT repository before the project moved to
-[git.owaspblt.org](https://git.owaspblt.org). It applies to the BLT project as covered by this policy, and
-the advisory remains the reference for it after the move. Thank you to Savio for the report and for following
-the disclosure process.
-
-If you report a valid vulnerability and want to be credited, tell us the name or handle to use (see
-[What to include](#what-to-include)) and we'll add you here.
