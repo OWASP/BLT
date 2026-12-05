@@ -56,6 +56,16 @@
             "sig": "rMyqbKe512nW19elW8YwWWo_t-E3XSSKZFwe22HfQIPqpSa3eL47v4iDj9fsdnw_KLBxxZIjssbDKMiF_QJhAg",
             "ts": 1795873354976,
             "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796498879968-p3mnn1",
+            "sig": "Uq4NDd008tOD980K6PQMlx0HS3RIe8lGMLc3p5_mf4CM5me2f7i3jwTpZXL6QVSAh3_y2D2vHTHRMdHMRbejBQ",
+            "status": "closed",
+            "ts": 1796498879968,
+            "type": "status"
         }
     ],
     "labels": [
@@ -70,8 +80,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-ossh: point the Community page's \"Create profile\" button at git.owaspblt.org",
-    "updatedAt": 1795873354976,
+    "updatedAt": 1796498879968,
     "votes": 0
 }
