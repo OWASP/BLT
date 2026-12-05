@@ -75,6 +75,16 @@
             "sig": "mCs2DGmiZTCK-JuZ9zLH74YF24XHpPSzpY_Tle6159zYVheg27iAF7QzMO2rzxfQa74Zp6d1Zvi4CX0nPxCHAw",
             "ts": 1796474025221,
             "type": "comment"
+        },
+        {
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "id": "delete-web-1796474136045-1szrsc",
+            "sig": "GNo1WUBCEzPR-eD7XosyaMknyKTiEwSm6xze1oT8TwxzPtESwMQ-7kVkJivr6j80n7qSClZYK07ky9oGgGv9Dg",
+            "target": "comment-web-1796473997001",
+            "ts": 1796474136045,
+            "type": "delete"
         }
     ],
     "labels": [
@@ -90,6 +100,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: add unit tests for the hunts handler",
-    "updatedAt": 1796474025221,
+    "updatedAt": 1796474136045,
     "votes": 0
 }
