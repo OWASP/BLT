@@ -19,6 +19,16 @@
             "title": "blt-legacy: project.py crashes (AttributeError) when a GitHub repo's license is null",
             "ts": 1794548324078,
             "type": "open"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796495117571-q83m3b",
+            "sig": "-Sw61GbqGrOLFcaX_8nTsTrlZhyxesn77-kYxy61h6-S8155PQpd6Dw8gynglU93tLIH5-ZvwyLJvVA-jqxABg",
+            "status": "closed",
+            "ts": 1796495117571,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -28,8 +38,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-legacy: project.py crashes (AttributeError) when a GitHub repo's license is null",
-    "updatedAt": 1794548324078,
+    "updatedAt": 1796495117571,
     "votes": 0
 }
