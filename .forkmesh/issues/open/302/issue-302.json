@@ -32,6 +32,17 @@
             "sig": "mVhkwL_vONg6u--z3U_Me_k1Zyl9DvihLWJworcagj056egNnYlS3ht90djBdT-KKlDQp_UuHKQRiar2eHPVAQ",
             "ts": 1796446180014,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of missing CORS headers and exception leakage with concrete fix suggestions; ready for implementation.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-302-1796446196723",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796446196723,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] `handle_users` omits CORS headers on success responses and leaks raw exception details",
-    "updatedAt": 1796446180014,
+    "updatedAt": 1796446196723,
     "votes": 0
 }
