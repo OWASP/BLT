@@ -227,7 +227,7 @@ def fetch_repos(org: str, token: str = None) -> List[Dict]:
         req = urllib.request.Request(url, headers=headers)
         
         try:
-            with urllib.request.urlopen(req) as response:
+            with urllib.request.urlopen(req, timeout=30) as response:
                 data = json.loads(response.read().decode())
                 
                 if not data:
@@ -244,7 +244,11 @@ def fetch_repos(org: str, token: str = None) -> List[Dict]:
             print(f"Error fetching repositories: {e}", file=sys.stderr)
             print(f"Response: {e.read().decode()}", file=sys.stderr)
             sys.exit(1)
-    
+        except (urllib.error.URLError, TimeoutError) as e:
+            # HTTPError is a URLError, so it must stay above. A read that stalls raises a bare TimeoutError.
+            print(f"Error fetching repositories: could not reach {url} ({getattr(e, 'reason', e)})", file=sys.stderr)
+            sys.exit(1)
+
     return repos
 
 # Titles of issues that ask whether a repo is maintained: Bumper's own reminders (old and current
