@@ -97,6 +97,17 @@
             "status": "closed",
             "ts": 1796498401856,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #124.",
+            "id": "comment-web-1796498402941",
+            "sig": "gtHWMNC0m3Xoh3AAhBKoibcTd40_4nLbfHhkET21A7qiA6lLJss-3f3jF6LBr92a6cLEScD7XAgprfc4OE30AQ",
+            "ts": 1796498402941,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -113,6 +124,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-byte: stop the system prompt advertising MCP tools and scan checks that don't exist",
-    "updatedAt": 1796498401856,
+    "updatedAt": 1796498402941,
     "votes": 0
 }
