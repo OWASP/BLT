@@ -77,6 +77,16 @@
             "sig": "locCGgNsfKi3rEB5kP0yKUAK6ZM4NnafaRf1PF9Q74RRnrhTSxSrQ0jhnyWgpxkyCXo1NeTmTchfgdfDHiIRCQ",
             "ts": 1794187071667,
             "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796510196419-zrmxoh",
+            "sig": "RmlguZd03Z_GbR_rJs6YdHE2yMEv3FOohNaHenXXXRylLmKAoZfMwQyckfasOtdef3P4jQQAQGMFNH2ItAfOAA",
+            "status": "closed",
+            "ts": 1796510196419,
+            "type": "status"
         }
     ],
     "labels": [
@@ -90,8 +100,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-owasp-wich: add a Python test suite and CI row; reset the score between checks",
-    "updatedAt": 1794187071667,
+    "updatedAt": 1796510196419,
     "votes": 0
 }
