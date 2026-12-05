@@ -87,6 +87,17 @@
             "status": "closed",
             "ts": 1796510196419,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #87.",
+            "id": "comment-web-1796510197948",
+            "sig": "Wjz6CivUpYZkw_eEfeQyLuaguMXQ27fnb_w3j7lXWLwuk5c38skhfznnL_Kj7M7M-d7wjVb-kn4CbYw6R6zTAg",
+            "ts": 1796510197948,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -102,6 +113,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-owasp-wich: add a Python test suite and CI row; reset the score between checks",
-    "updatedAt": 1796510196419,
+    "updatedAt": 1796510197948,
     "votes": 0
 }
