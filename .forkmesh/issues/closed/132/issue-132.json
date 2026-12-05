@@ -52,6 +52,17 @@
             "status": "closed",
             "ts": 1796478289993,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #121.",
+            "id": "comment-web-1796478301707",
+            "sig": "deGMtjs5HpQRTQU6zQgkzoAqe032CPvruGUmhURncbKjldQnJ8Ts88L8VwWY1fxu4T3Y8mIhIJLlYGnd8KkJCg",
+            "ts": 1796478301707,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -67,6 +78,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-newsletter: stop the dashboard's Import, Export and Suppress buttons showing fake success toasts",
-    "updatedAt": 1796478289993,
+    "updatedAt": 1796478301707,
     "votes": 0
 }
