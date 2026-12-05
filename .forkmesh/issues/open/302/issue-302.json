@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "el-psy-congro"
+    ],
     "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
     "authorName": "el-psy-congro",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "[blt-api] `handle_users` omits CORS headers on success responses and leaks raw exception details",
             "ts": 1796446164455,
             "type": "open"
+        },
+        {
+            "assignee": "el-psy-congro",
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796446180014-1uhh5tn",
+            "sig": "mVhkwL_vONg6u--z3U_Me_k1Zyl9DvihLWJworcagj056egNnYlS3ht90djBdT-KKlDQp_UuHKQRiar2eHPVAQ",
+            "ts": 1796446180014,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] `handle_users` omits CORS headers on success responses and leaks raw exception details",
-    "updatedAt": 1796446164455,
+    "updatedAt": 1796446180014,
     "votes": 0
 }
