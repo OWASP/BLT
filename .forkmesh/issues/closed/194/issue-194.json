@@ -44,6 +44,16 @@
             "sig": "_luO2o7fWn82z27VCjn_cTPhf9xnvnFFRlf8ROm0kevBMNcVK4EbOTvd9oO4OZcxToPuOlLafrAUcLiTX3c1Bw",
             "ts": 1796059310641,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796495334106-1azxk1c",
+            "sig": "dTzW6dWYY7Rw5syUxh8kW_WzGjGT_vm0FNEHCeffqdpPquSN1GDt54AVMdrRZiEDDQJuFMo3z8Lp9MjjhFwWBQ",
+            "status": "closed",
+            "ts": 1796495334106,
+            "type": "status"
         }
     ],
     "labels": [
@@ -57,8 +67,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-cron: reach the gold standard (bronze today, 5 steps)",
-    "updatedAt": 1796059310641,
+    "updatedAt": 1796495334106,
     "votes": 0
 }
