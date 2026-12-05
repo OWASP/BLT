@@ -117,9 +117,9 @@
    "source": "github",
    "github": "mdkaifansari04",
    "gitlab": "mdkaifansari04",
-   "commits": 434,
+   "commits": 435,
    "first": "2025-10-01",
-   "last": "2026-10-21",
+   "last": "2026-12-04",
    "projects": [
     "BLT-API",
     "BLT",
@@ -136,8 +136,8 @@
     "BLT-Jobs",
     "BLT-OSSH",
     "BLT-Sammich",
-    "BLT-Ideas",
     "BLT-Docs",
+    "BLT-Ideas",
     "BLT-Extension",
     "BLT-GSOC",
     "BLT-Lettuce",
@@ -1550,6 +1550,31 @@
    "avatar_checked": "2026-11-19"
   },
   {
+   "slug": "preetam-77",
+   "name": "preetan bannenavar",
+   "login": "Preetam-77",
+   "profile": "https://github.com/Preetam-77",
+   "source": "github",
+   "github": "Preetam-77",
+   "gitlab": null,
+   "commits": 13,
+   "first": "2025-12-13",
+   "last": "2026-11-27",
+   "projects": [
+    "BLT",
+    "BLT-Panini",
+    "BLT-Action",
+    "BLT-CLI",
+    "BLT-Next",
+    "BLT-OWASP-Projects",
+    "BLT-SafeCloak",
+    "BLT-Vanish"
+   ],
+   "avatar": ".forkmesh/contributors/preetam-77.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-11-19"
+  },
+  {
    "slug": "codexanu",
    "name": "Anuj Maurya",
    "login": "codeXanu",
@@ -1568,28 +1593,27 @@
    "avatar_checked": "2026-11-19"
   },
   {
-   "slug": "preetam-77",
-   "name": "preetan bannenavar",
-   "login": "Preetam-77",
-   "profile": "https://github.com/Preetam-77",
-   "source": "github",
-   "github": "Preetam-77",
+   "slug": "hrinkar01",
+   "name": "hrinkar01",
+   "login": "hrinkar01",
+   "profile": "https://git.owaspblt.org/@hrinkar01",
+   "source": "instance",
+   "github": "hrinkar01",
    "gitlab": null,
    "commits": 12,
-   "first": "2025-12-13",
-   "last": "2026-10-26",
+   "first": "2026-10-22",
+   "last": "2026-11-30",
    "projects": [
-    "BLT",
-    "BLT-Panini",
-    "BLT-Action",
-    "BLT-CLI",
-    "BLT-Next",
-    "BLT-SafeCloak",
-    "BLT-Vanish"
+    "BLT-Dash",
+    "BLT-API",
+    "BLT-Docs",
+    "BLT-Legacy",
+    "BLT-Cron",
+    "BLT-Lettuce"
    ],
-   "avatar": ".forkmesh/contributors/preetam-77.png",
+   "avatar": ".forkmesh/contributors/hrinkar01.png",
    "avatar_kind": "downloaded",
-   "avatar_checked": "2026-11-19"
+   "avatar_checked": "2026-11-30"
   },
   {
    "slug": "sparsh1212",
@@ -1664,27 +1688,6 @@
    "avatar": ".forkmesh/contributors/ankit-singh-dot.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-19"
-  },
-  {
-   "slug": "hrinkar01",
-   "name": "hrinkar01",
-   "login": "hrinkar01",
-   "profile": "https://git.owaspblt.org/@hrinkar01",
-   "source": "instance",
-   "github": "hrinkar01",
-   "gitlab": null,
-   "commits": 10,
-   "first": "2026-10-22",
-   "last": "2026-11-21",
-   "projects": [
-    "BLT-Dash",
-    "BLT-API",
-    "BLT-Docs",
-    "BLT-Legacy"
-   ],
-   "avatar": ".forkmesh/contributors/hrinkar01.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-11-30"
   },
   {
    "slug": "razzasid",
