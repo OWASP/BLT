@@ -98,6 +98,17 @@
             "sig": "z81Fw9JvL-b0UywfP9XrMom8LraDJhE5S2kVYrg0iqyO3Up3x74i6M1XbtKxtLnZyF-Xbnk4O0GRYuKrEJgTCA",
             "ts": 1796378016434,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@kirito there's been no pull request or comment from you here for 18 hours. If you're still working on this issue, please comment with an update or open a pull request; otherwise you'll be unassigned in about 6 hours so someone else can pick it up. \u003c!-- blt-assign-stale-warning:kirito:1796369117814 --\u003e",
+            "id": "actions-1796435603260-G7N3C8sp",
+            "sig": "12r_BJMh9xomPeuafvcrxtC32FsR7qNEc1K0S9PsVxSuvAwINcfV_qi1Ebs5Tp8IR8S-XPQYeUmS2TozAemFBA",
+            "ts": 1796435603260,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -111,6 +122,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[UI] Empty-state icons in Leaderboard cards are misaligned and pushed against the left border",
-    "updatedAt": 1796378016434,
+    "updatedAt": 1796435603260,
     "votes": 0
 }
