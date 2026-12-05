@@ -55,6 +55,17 @@
             "status": "closed",
             "ts": 1796501280917,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #80.",
+            "id": "comment-web-1796501282189",
+            "sig": "v_fDcWdlZtFjR34dHoyprinZbchONWKNbnqK-xwLYXzO0EdOkrNyhHBeO7e-YerbiuOaiOKnM_jhk8K_I1gHDA",
+            "ts": 1796501282189,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -71,6 +82,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-design-contest: strip `[X]` checkboxes from descriptions and test extract_description edge cases",
-    "updatedAt": 1796501280917,
+    "updatedAt": 1796501282189,
     "votes": 0
 }
