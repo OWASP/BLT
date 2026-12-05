@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+    "authorName": "el-psy-congro",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796446011360,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "body": "## Description\nIn `blt-api/src/handlers/organizations.py`, the detail and subroute handlers (`/organizations/{id}`, `/managers`, `/tags`, `/integrations`, `/stats`) return `Response.json(...)` directly without `cors_headers()`, whereas `blt-api/src/main.py` only adds CORS headers on `OPTIONS` preflight requests.\n\n## Proposed Fix\nSwitch those `Response.json(...)` calls in `blt-api/src/handlers/organizations.py` to `json_response(...)` and add unit tests in `blt-api/tests/test_organizations.py`.",
+            "id": "open-web-1796446011360",
+            "sig": "SBKpeQVvjoD876xHktUnu9cmkfJLL0zwsX0-FyG5vHTs9NIMNnNVFFvPI_fCgcPmgUkowkpt6QqLxLWouZ2TBw",
+            "title": "[blt-api] `handle_organizations` omits CORS headers on 200 responses",
+            "ts": 1796446011360,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 300,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "[blt-api] `handle_organizations` omits CORS headers on 200 responses",
+    "updatedAt": 1796446011360,
+    "votes": 0
+}
