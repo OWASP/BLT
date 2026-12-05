@@ -32,6 +32,17 @@
             "sig": "lRkqg7UvjWP3imuPztaTTvuGN8vOZGqqM4amAAxt90CeoxQHYH9AIGAuz07vsp4DUw9GB6hyib2UJ8_hONfFDw",
             "ts": 1796444417550,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of a test failure on Windows and a concrete fix; contributors can implement the line‑ending normalization.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-298-1796444462300",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796444462300,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-profiles] `add-profile.test.mjs` fails on Windows when template has CRLF line endings",
-    "updatedAt": 1796444417550,
+    "updatedAt": 1796444462300,
     "votes": 0
 }
