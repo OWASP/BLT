@@ -65,6 +65,16 @@
             "sig": "NpAwJALOr59Vu1_kMC7oG-oiYstISniyPJoOCqQvGJdnnBC1zEErhWzRQGc7MORXQoO9MW906dGDK13j94R5Dg",
             "ts": 1795627260800,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796497332971-1my4qv2",
+            "sig": "2VUJ8hT2oUQ72tT9WArOKiO32hbADcNym6P8WDK4u84SM8pGF7ljY2gLSNXhhS6tahmrpcPtMyKrc6WQE3X0Dg",
+            "status": "closed",
+            "ts": 1796497332971,
+            "type": "status"
         }
     ],
     "labels": [
@@ -79,8 +89,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-safecloak: stop Notes \"Summarize\" from dropping the last unpunctuated sentence",
-    "updatedAt": 1795627260800,
+    "updatedAt": 1796497332971,
     "votes": 0
 }
