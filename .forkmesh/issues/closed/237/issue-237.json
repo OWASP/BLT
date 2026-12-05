@@ -19,6 +19,16 @@
             "title": "blt-legacy: daily reminder email send crashes — EmailMultiAlternatives not imported",
             "ts": 1794233184385,
             "type": "open"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796510849215-10871eq",
+            "sig": "yANUzeYcgtR9jJIGCV3Hc7Ioq8wE_AnHnHXQVIfKndNc6poSkqNmjvMV24nbLFR3vWtYkNs1uXqlOsKTGea0Aw",
+            "status": "closed",
+            "ts": 1796510849215,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -28,8 +38,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-legacy: daily reminder email send crashes — EmailMultiAlternatives not imported",
-    "updatedAt": 1794233184385,
+    "updatedAt": 1796510849215,
     "votes": 0
 }
