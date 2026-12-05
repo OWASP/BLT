@@ -19,6 +19,16 @@
             "title": "blt-owasp-bumper: tests fail when the checkout path contains spaces or Unicode",
             "ts": 1795638359888,
             "type": "open"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796496847769-y8qmuq",
+            "sig": "wuz5E7sL57Pu3TpUpDxBjxGkm6LCTutnZWyLE6fDdpL8HDSR-TBKpyyGr9NQeAYsZdsIjmACbRXAnApoJD-1BQ",
+            "status": "closed",
+            "ts": 1796496847769,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -28,8 +38,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-owasp-bumper: tests fail when the checkout path contains spaces or Unicode",
-    "updatedAt": 1795638359888,
+    "updatedAt": 1796496847769,
     "votes": 0
 }
