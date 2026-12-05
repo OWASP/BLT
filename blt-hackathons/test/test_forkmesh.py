@@ -453,6 +453,13 @@ class SlackBotTests(unittest.TestCase):
         self.assertEqual(later["totalMessages"], 5)
         self.assertEqual(later["channelReads"]["owasp"]["error"], "ratelimited")
 
+    def test_directory_pages_are_paced_for_tier_2(self):
+        waits = []
+        slack_activity.refresh("x", {}, START, END, {}, env=self.env, now=datetime(2026, 11, 10, tzinfo=timezone.utc),
+                               opener=self.slack(), sleep=waits.append, participants={"hrinkar01"})
+        self.assertEqual(waits[:2], [3.2, 3.2])  # users.list pages after the first
+        self.assertIn(1.3, waits)                # channel reads keep the default spacing
+
     def test_attach_marks_leaderboard(self):
         block = self.run_refresh({}, self.slack(), datetime(2026, 11, 10, tzinfo=timezone.utc))
         stats = {"leaderboard": [{"username": "hrinkar01"}, {"username": "nobody"}]}

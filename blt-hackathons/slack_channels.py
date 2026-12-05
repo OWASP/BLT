@@ -44,6 +44,8 @@ CHANNELS_EVERY = timedelta(hours=24)
 UNMATCHED_RETRY = timedelta(days=7)
 COUNTED_SUBTYPES = {"", "thread_broadcast", "file_share", "me_message"}
 MEMBER_ID = re.compile(r"^[UW][A-Z0-9]{6,}$")
+# Slack's per-method tiers: users.list is Tier 2 (about 20 a minute); the rest are Tier 3 (50).
+METHOD_INTERVAL = {"users.list": 3.2}
 
 
 class SlackRateLimited(Exception):
@@ -89,10 +91,11 @@ class Calls:
         self.made = 0
 
     def get(self, method, params):
-        if self.made >= self.max_calls or (self.deadline and self.deadline.remaining() < self.interval + 5):
+        interval = max(self.interval, METHOD_INTERVAL.get(method, 0))
+        if self.made >= self.max_calls or (self.deadline and self.deadline.remaining() < interval + 5):
             raise OutOfBudget()
         if self.made:
-            self.sleep(self.interval)
+            self.sleep(interval)
         self.made += 1
         request = Request(f"{API}/{method}?{urlencode(params)}", headers={
             "Authorization": f"Bearer {self.token}",

@@ -152,7 +152,8 @@ to each contributor). Each workspace is counted one of two ways, depending on it
   more than one, means no Slack count. Each run lists the directory only while someone is unmatched
   (a person with no match is retried weekly), the bot's channels daily, and reads each channel from
   where it stopped, re-reading the last 14 days so late thread replies count; at most 150 calls a
-  run, 1.3 s apart (`SLACK_BOT_MAX_CALLS`, `SLACK_BOT_CALL_INTERVAL`). Joins, leaves and bot posts
+  run, 1.3 s apart (`SLACK_BOT_MAX_CALLS`, `SLACK_BOT_CALL_INTERVAL`; `users.list` is Slack's
+  Tier 2, so its pages are 3.2 s apart). Joins, leaves and bot posts
   do not count. `channelReads` in the stats shows the last run's calls, channels and any error.
 - **User token** (`SLACK_TOKEN_OWASP`, `SLACK_TOKEN_BLT`; scope `search:read`): Slack's search,
   as below, for the people listed in `slackUsersFile` only. A bot token wins when both are set.
