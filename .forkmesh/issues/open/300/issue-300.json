@@ -54,6 +54,16 @@
             "sig": "gQBSYwcrvoRDQAN3tndAHBhHFfW7uWuvfc9SiPtRB2yewR2_Ug9N4A70wB5RTFD7ftlLAGTdVyd1Ek3kFFcKAg",
             "ts": 1796446507013,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@el-psy-congro opened pull request #299 for this issue.",
+            "id": "forkbot-pull-299-issue-300",
+            "sig": "",
+            "ts": 1796446878353,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -65,6 +75,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] `handle_organizations` omits CORS headers on 200 responses",
-    "updatedAt": 1796446507013,
+    "updatedAt": 1796446878353,
     "votes": 0
 }
