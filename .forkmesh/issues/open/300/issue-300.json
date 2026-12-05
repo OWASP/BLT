@@ -19,6 +19,17 @@
             "title": "[blt-api] `handle_organizations` omits CORS headers on 200 responses",
             "ts": 1796446011360,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of missing CORS headers in specific handlers with a concrete fix proposal; contributors can implement the change and add tests.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-300-1796446058096",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796446058096,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] `handle_organizations` omits CORS headers on 200 responses",
-    "updatedAt": 1796446011360,
+    "updatedAt": 1796446058096,
     "votes": 0
 }
