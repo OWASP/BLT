@@ -19,6 +19,16 @@
             "title": "blt-legacy: GitHub issue view dispatch crashes — SocialToken not imported",
             "ts": 1794233250093,
             "type": "open"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796510240498-10z2xe5",
+            "sig": "8_4gLBa_gb7h-Cd6MDrh0t_qPLAbfvsoE7jRhBw64XjnzI8auBca5_uPkBQjwjY6qV4rUeG3wuqe8oR0Fhi8Bg",
+            "status": "closed",
+            "ts": 1796510240498,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -28,8 +38,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-legacy: GitHub issue view dispatch crashes — SocialToken not imported",
-    "updatedAt": 1794233250093,
+    "updatedAt": 1796510240498,
     "votes": 0
 }
