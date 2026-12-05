@@ -74,6 +74,17 @@
             "status": "closed",
             "ts": 1796497506258,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #115.",
+            "id": "comment-web-1796497507566",
+            "sig": "aeIuz3Wb0TIPIUVdANguVsdJZCysQ-HVQYomzmqwSI6L4NbIG96c3UdFC1gGEuEkM801hffoaIiQxLNCxCa1Bg",
+            "ts": 1796497507566,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -89,6 +100,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-dash: respect prefers-reduced-motion and stop rewriting the tab title every second",
-    "updatedAt": 1796497506258,
+    "updatedAt": 1796497507566,
     "votes": 0
 }
