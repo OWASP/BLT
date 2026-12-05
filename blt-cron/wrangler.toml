@@ -51,3 +51,7 @@ service = "blt-sammich"
 [[services]]
 binding = "OWASP_PROJECTS"
 service = "blt-owasp-projects"
+
+[[routes]]
+pattern = "cron.owaspblt.org"
+custom_domain = true
