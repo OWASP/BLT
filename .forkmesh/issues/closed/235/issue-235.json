@@ -29,6 +29,17 @@
             "status": "closed",
             "ts": 1796513454338,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #95.",
+            "id": "comment-web-1796513455326",
+            "sig": "66aaVnhhQezWWMfMvNNVd51aBVtJ2lFSND98e6bMsxX2CEbKPbkRu_jE7l5q-tue-nclEjQIvqA4UJSvSoRABw",
+            "ts": 1796513455326,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -40,6 +51,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-legacy: company team view crashes — UserProfile undefined in the except clause",
-    "updatedAt": 1796513454338,
+    "updatedAt": 1796513455326,
     "votes": 0
 }
