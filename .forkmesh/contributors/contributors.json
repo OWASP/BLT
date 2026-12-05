@@ -1762,6 +1762,26 @@
    "avatar_checked": "2026-11-19"
   },
   {
+   "slug": "him-cyber",
+   "name": "Himaneesh Mishra",
+   "login": "him-cyber",
+   "profile": "https://github.com/him-cyber",
+   "source": "github",
+   "github": "him-cyber",
+   "gitlab": null,
+   "commits": 8,
+   "first": "2026-10-28",
+   "last": "2026-11-13",
+   "projects": [
+    "BLT-OSSH",
+    "BLT-OWASP-Projects",
+    "BLT"
+   ],
+   "avatar": ".forkmesh/contributors/him-cyber.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-12-03"
+  },
+  {
    "slug": "saurabhyadav0",
    "name": "saurabhyadav0",
    "login": "Saurabhyadav0",
@@ -1949,6 +1969,27 @@
    "avatar_checked": "2026-11-19"
   },
   {
+   "slug": "aaudhkumar",
+   "name": "Aaudh Kumar",
+   "login": "aaudhkumar",
+   "profile": "https://github.com/aaudhkumar",
+   "source": "github",
+   "github": "aaudhkumar",
+   "gitlab": null,
+   "commits": 6,
+   "first": "2026-11-14",
+   "last": "2026-11-25",
+   "projects": [
+    "BLT-SafeCloak",
+    "BLT-Byte",
+    "BLT-OWASP-Bumper",
+    "BLT-Toasty"
+   ],
+   "avatar": ".forkmesh/contributors/aaudhkumar.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-12-04"
+  },
+  {
    "slug": "tonystark-19",
    "name": "Aditya chandel",
    "login": "TonyStark-19",
@@ -2001,6 +2042,27 @@
    "avatar": ".forkmesh/contributors/dhruv7539.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-19"
+  },
+  {
+   "slug": "namk-hub",
+   "name": "Namrata",
+   "login": "Namk-hub",
+   "profile": "https://github.com/Namk-hub",
+   "source": "github",
+   "github": "Namk-hub",
+   "gitlab": null,
+   "commits": 6,
+   "first": "2026-10-26",
+   "last": "2026-11-14",
+   "projects": [
+    "BLT-Monitor",
+    "BLT-Byte",
+    "BLT-Hackathons",
+    "BLT-Legacy"
+   ],
+   "avatar": ".forkmesh/contributors/namk-hub.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-12-03"
   },
   {
    "slug": "nishat30",
@@ -2172,26 +2234,6 @@
    "avatar": ".forkmesh/contributors/mattsilverio.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-19"
-  },
-  {
-   "slug": "namk-hub",
-   "name": "Namrata",
-   "login": "Namk-hub",
-   "profile": "https://github.com/Namk-hub",
-   "source": "github",
-   "github": "Namk-hub",
-   "gitlab": null,
-   "commits": 5,
-   "first": "2026-10-26",
-   "last": "2026-11-11",
-   "projects": [
-    "BLT-Monitor",
-    "BLT-Hackathons",
-    "BLT-Legacy"
-   ],
-   "avatar": ".forkmesh/contributors/namk-hub.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-12-03"
   },
   {
    "slug": "samyak003",
@@ -3027,24 +3069,6 @@
    "avatar": ".forkmesh/contributors/harsh3dev.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-19"
-  },
-  {
-   "slug": "him-cyber",
-   "name": "Himaneesh Mishra",
-   "login": "him-cyber",
-   "profile": "https://github.com/him-cyber",
-   "source": "github",
-   "github": "him-cyber",
-   "gitlab": null,
-   "commits": 2,
-   "first": "2026-10-28",
-   "last": "2026-10-28",
-   "projects": [
-    "BLT-OWASP-Projects"
-   ],
-   "avatar": ".forkmesh/contributors/him-cyber.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-12-03"
   },
   {
    "slug": "14-himanshu",
