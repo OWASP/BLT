@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "aaudhkumar"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -32,6 +34,17 @@
             "sig": "R-ON_1fY10PO4RBnw9ujxycGA1Qys6pjcQSfpguYpjIVeKkRdUaUY3_iTl8JArM4QnaLat0oA6D-upT82BvvDg",
             "ts": 1792547523390,
             "type": "labels"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796503118545-1iazgkb",
+            "sig": "PMp6pI2q7vq4kOmaKhMPHH_5goTe_GhXYwLI7Kr2cn-GC4oAddBPkaGikV1OClpJkpKXEW3w9TVgwBpPVvaRBA",
+            "ts": 1796503118545,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -48,6 +61,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cron: complete the README jobs table and remove the unused GSOC service binding",
-    "updatedAt": 1792547523390,
+    "updatedAt": 1796503118545,
     "votes": 0
 }
