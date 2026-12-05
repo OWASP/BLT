@@ -141,6 +141,17 @@
             "status": "closed",
             "ts": 1796478709930,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #114.",
+            "id": "comment-web-1796478712586",
+            "sig": "9OweMAXJ2qJRP3cArOWZPXYUlVOw8R4vKVcQRqt5XucGjj_n6t5kbqbQ0lEuOQCw8pAJR3sIeF8BowJzm3TOCA",
+            "ts": 1796478712586,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -152,6 +163,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-hackathons unit test failing after blt-blog was added",
-    "updatedAt": 1796478709930,
+    "updatedAt": 1796478712586,
     "votes": 0
 }
