@@ -87,6 +87,16 @@
             "sig": "cG0S_5N0IkRilCqO9uStreS2Kj-HpecFnzTDmFwBf4MMpWfbzWyW7HDt_EpBYQ3LQOJsGvQrbs460Pvvjb1OCg",
             "ts": 1794642627556,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796498401856-8vhe4r",
+            "sig": "9alAACUmfAgYW41YSRri5kKPqrTuZ1onHBOURNIuDF1vnpYLhNkalFT_5GsOIMaX6VLtHe9wCJJF62OnUy5CDw",
+            "status": "closed",
+            "ts": 1796498401856,
+            "type": "status"
         }
     ],
     "labels": [
@@ -101,8 +111,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-byte: stop the system prompt advertising MCP tools and scan checks that don't exist",
-    "updatedAt": 1794642627556,
+    "updatedAt": 1796498401856,
     "votes": 0
 }
