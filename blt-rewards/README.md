@@ -16,7 +16,7 @@ BACON is a cutting-edge blockchain-based token system designed to incentivize en
 This is a Cloudflare Worker-based application with the following structure:
 
 ```
-BLT-Rewards/
+blt-rewards/
 ├── .env.example         # Environment variables template
 ├── LICENSE              # License file
 ├── package.json         # Node.js dependencies
@@ -70,7 +70,7 @@ This project uses **Cloudflare Workers with Python runtime** for dynamic API end
 1. Clone the repository:
 ```bash
 git clone https://git.owaspblt.org/BLT.git
-cd BLT-Rewards
+cd BLT/blt-rewards
 ```
 
 2. Install dependencies:

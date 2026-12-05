@@ -145,7 +145,7 @@ To run locally:
 ```bash
 # Clone the repository
 git clone https://git.owaspblt.org/BLT.git
-cd Github_Sportscaster
+cd BLT/blt-gitcaster
 
 # Serve the public folder (any HTTP server works)
 python3 -m http.server 8080 --directory public
