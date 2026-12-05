@@ -134,6 +134,17 @@
             "status": "closed",
             "ts": 1796509352913,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #71.",
+            "id": "comment-web-1796509353682",
+            "sig": "MJ-62d8oTwJiXell8nGyPTLcjeNlLUJHD-t_lIpt3vBc2bE9vYAccHbjETSdpQlkCuenVnjwvk0MeE_P2LBbAw",
+            "ts": 1796509353682,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -152,6 +163,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-dash: fix the `cd` path after `git clone` in the blt-dash, blt-rewards and blt-gitcaster READMEs",
-    "updatedAt": 1796509352913,
+    "updatedAt": 1796509353682,
     "votes": 0
 }
