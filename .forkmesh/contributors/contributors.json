@@ -10,9 +10,9 @@
    "source": "instance",
    "github": "DonnieBLT",
    "gitlab": null,
-   "commits": 3733,
+   "commits": 3735,
    "first": "2023-04-08",
-   "last": "2026-12-04",
+   "last": "2026-12-05",
    "projects": [
     "BLT",
     "BLT-Lettuce",
@@ -241,6 +241,32 @@
    "avatar_checked": "2026-11-18"
   },
   {
+   "slug": "s3dfx-cyber",
+   "name": "Savio Dsouza",
+   "login": "s3dfx-cyber",
+   "profile": "https://git.owaspblt.org/@s3dfx-cyber",
+   "source": "instance",
+   "github": "S3DFX-CYBER",
+   "gitlab": "saviodsouza8a",
+   "commits": 166,
+   "first": "2025-12-30",
+   "last": "2026-11-26",
+   "projects": [
+    "BLT",
+    "BLT-Preflight",
+    "BLT-Leaf",
+    "BLT-Jobs",
+    "BLT-Ideas",
+    "BLT-Pages",
+    "BLT-GSOC",
+    "BLT-Hackathons",
+    "BLT-Pool"
+   ],
+   "avatar": ".forkmesh/contributors/s3dfx-cyber.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-11-26"
+  },
+  {
    "slug": "jayant2908",
    "name": "Jayant Malvi",
    "login": "Jayant2908",
@@ -265,32 +291,6 @@
    "avatar": ".forkmesh/contributors/jayant2908.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-18"
-  },
-  {
-   "slug": "s3dfx-cyber",
-   "name": "Savio Dsouza",
-   "login": "s3dfx-cyber",
-   "profile": "https://git.owaspblt.org/@s3dfx-cyber",
-   "source": "instance",
-   "github": "S3DFX-CYBER",
-   "gitlab": "saviodsouza8a",
-   "commits": 164,
-   "first": "2025-12-30",
-   "last": "2026-10-20",
-   "projects": [
-    "BLT",
-    "BLT-Preflight",
-    "BLT-Leaf",
-    "BLT-Jobs",
-    "BLT-Ideas",
-    "BLT-Pages",
-    "BLT-GSOC",
-    "BLT-Hackathons",
-    "BLT-Pool"
-   ],
-   "avatar": ".forkmesh/contributors/s3dfx-cyber.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-11-26"
   },
   {
    "slug": "sarthak5598",
@@ -2113,6 +2113,26 @@
    "avatar_checked": "2026-11-19"
   },
   {
+   "slug": "hiralmodi14",
+   "name": "hiralmodi14",
+   "login": "hiralmodi14",
+   "profile": "https://github.com/hiralmodi14",
+   "source": "github",
+   "github": "hiralmodi14",
+   "gitlab": null,
+   "commits": 5,
+   "first": "2026-10-26",
+   "last": "2026-11-13",
+   "projects": [
+    "BLT-Pages",
+    "BLT-Newsletter",
+    "coderabbit"
+   ],
+   "avatar": ".forkmesh/contributors/hiralmodi14.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-11-27"
+  },
+  {
    "slug": "mattsilverio",
    "name": "Matheus Phillipo",
    "login": "MattSilverio",
@@ -2129,6 +2149,26 @@
    "avatar": ".forkmesh/contributors/mattsilverio.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-19"
+  },
+  {
+   "slug": "namk-hub",
+   "name": "Namrata",
+   "login": "Namk-hub",
+   "profile": "https://github.com/Namk-hub",
+   "source": "github",
+   "github": "Namk-hub",
+   "gitlab": null,
+   "commits": 5,
+   "first": "2026-10-26",
+   "last": "2026-11-11",
+   "projects": [
+    "BLT-Monitor",
+    "BLT-Hackathons",
+    "BLT-Legacy"
+   ],
+   "avatar": ".forkmesh/contributors/namk-hub.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-12-03"
   },
   {
    "slug": "samyak003",
@@ -2282,25 +2322,6 @@
    "avatar_checked": "2026-11-19"
   },
   {
-   "slug": "hiralmodi14",
-   "name": "hiralmodi14",
-   "login": "hiralmodi14",
-   "profile": "https://github.com/hiralmodi14",
-   "source": "github",
-   "github": "hiralmodi14",
-   "gitlab": null,
-   "commits": 4,
-   "first": "2026-10-26",
-   "last": "2026-10-31",
-   "projects": [
-    "BLT-Pages",
-    "coderabbit"
-   ],
-   "avatar": ".forkmesh/contributors/hiralmodi14.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-11-27"
-  },
-  {
    "slug": "kej-r03",
    "name": "Kej-r03",
    "login": "Kej-r03",
@@ -2353,25 +2374,6 @@
    "avatar": ".forkmesh/contributors/0xmanthan.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-19"
-  },
-  {
-   "slug": "namk-hub",
-   "name": "Namrata",
-   "login": "Namk-hub",
-   "profile": "https://github.com/Namk-hub",
-   "source": "github",
-   "github": "Namk-hub",
-   "gitlab": null,
-   "commits": 4,
-   "first": "2026-10-26",
-   "last": "2026-11-02",
-   "projects": [
-    "BLT-Monitor",
-    "BLT-Legacy"
-   ],
-   "avatar": ".forkmesh/contributors/namk-hub.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-12-03"
   },
   {
    "slug": "nikhil25803",
