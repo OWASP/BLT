@@ -3583,24 +3583,6 @@
    "avatar_checked": "2026-11-20"
   },
   {
-   "slug": "aaudhkumar",
-   "name": "Aaudh Kumar",
-   "login": "aaudhkumar",
-   "profile": "https://github.com/aaudhkumar",
-   "source": "github",
-   "github": "aaudhkumar",
-   "gitlab": null,
-   "commits": 1,
-   "first": "2026-11-17",
-   "last": "2026-11-17",
-   "projects": [
-    "BLT-Toasty"
-   ],
-   "avatar": ".forkmesh/contributors/aaudhkumar.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-12-04"
-  },
-  {
    "slug": "nasredeenabdulhaleem",
    "name": "Abdulhaleem Nasredeen Hamza",
    "login": "nasredeenabdulhaleem",
