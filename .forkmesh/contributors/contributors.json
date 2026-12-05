@@ -1598,6 +1598,27 @@
    "avatar_checked": "2026-11-19"
   },
   {
+   "slug": "saurabhyadav0",
+   "name": "saurabhyadav0",
+   "login": "Saurabhyadav0",
+   "profile": "https://github.com/Saurabhyadav0",
+   "source": "github",
+   "github": "Saurabhyadav0",
+   "gitlab": null,
+   "commits": 13,
+   "first": "2026-10-20",
+   "last": "2026-11-17",
+   "projects": [
+    "BLT-Legacy",
+    "BLT-Toasty",
+    "BLT-CLI",
+    "BLT"
+   ],
+   "avatar": ".forkmesh/contributors/saurabhyadav0.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-11-21"
+  },
+  {
    "slug": "codexanu",
    "name": "Anuj Maurya",
    "login": "codeXanu",
@@ -1823,26 +1844,6 @@
     "BLT-Pages"
    ],
    "avatar": ".forkmesh/contributors/nishat30.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-11-21"
-  },
-  {
-   "slug": "saurabhyadav0",
-   "name": "saurabhyadav0",
-   "login": "Saurabhyadav0",
-   "profile": "https://github.com/Saurabhyadav0",
-   "source": "github",
-   "github": "Saurabhyadav0",
-   "gitlab": null,
-   "commits": 8,
-   "first": "2026-10-20",
-   "last": "2026-10-20",
-   "projects": [
-    "BLT-Toasty",
-    "BLT-CLI",
-    "BLT"
-   ],
-   "avatar": ".forkmesh/contributors/saurabhyadav0.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-21"
   },
@@ -2142,6 +2143,29 @@
    "avatar": ".forkmesh/contributors/shreyashbrn.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-19"
+  },
+  {
+   "slug": "git-gemini-3-8-flash",
+   "name": "Gemini 3.8 Flash",
+   "login": null,
+   "profile": "",
+   "source": "git",
+   "github": null,
+   "gitlab": null,
+   "commits": 5,
+   "first": "2026-11-01",
+   "last": "2026-11-14",
+   "projects": [
+    "BLT-Dash",
+    "BLT-OWASP-Wich",
+    "BLT",
+    "BLT-GSOC",
+    "BLT-Gitcaster",
+    "BLT-Rewards"
+   ],
+   "avatar": ".forkmesh/contributors/git-gemini-3-8-flash.png",
+   "avatar_kind": "identicon",
+   "avatar_checked": null
   },
   {
    "slug": "hurrrsh",
@@ -2686,6 +2710,28 @@
    "avatar": ".forkmesh/contributors/elysia1104.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-19"
+  },
+  {
+   "slug": "emmanuelmj",
+   "name": "emmanuelmj",
+   "login": "emmanuelmj",
+   "profile": "https://git.owaspblt.org/@emmanuelmj",
+   "source": "instance",
+   "github": "emmanuelmj",
+   "gitlab": null,
+   "commits": 3,
+   "first": "2026-11-05",
+   "last": "2026-11-11",
+   "projects": [
+    "BLT-OWASP-Wich",
+    "BLT",
+    "BLT-Dash",
+    "BLT-Gitcaster",
+    "BLT-Rewards"
+   ],
+   "avatar": ".forkmesh/contributors/emmanuelmj.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-12-05"
   },
   {
    "slug": "gayathri2006-cmd",
