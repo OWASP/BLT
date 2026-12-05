@@ -44,6 +44,16 @@
             "sig": "_e3yctbZ9GwqL_tinxE8xk7UTK9vfJ3csMKkvRVklF2b_QnfTb73KEZayAAWQuwNac1H2_GS0pYlYrs620qABQ",
             "ts": 1795791998117,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796495912378-1iubilo",
+            "sig": "QTBtRHlLW3g_-Nt6DDViJEJvtvwAuGnWd8sm0YrJ-ZCGZrLEargbqB1gws-fOedt_KeAXw0_PwC1RzbuF_eTCw",
+            "status": "closed",
+            "ts": 1796495912378,
+            "type": "status"
         }
     ],
     "labels": [
@@ -57,8 +67,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-lettuce: remove legacy dead files (local_settings.py, root terms.html, commented-out test, .env.sample junk)",
-    "updatedAt": 1795791998117,
+    "updatedAt": 1796495912378,
     "votes": 0
 }
