@@ -29,6 +29,17 @@
             "status": "closed",
             "ts": 1796496847769,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #172.",
+            "id": "comment-web-1796496848486",
+            "sig": "L00wyS5QHK97yE9dqtRW9NeWI-2hx6TEUEMDAjGRsveX5hb5WYZTBY2KHqMBaZmWddtOF5SOzehNb2E0S63HBg",
+            "ts": 1796496848486,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -40,6 +51,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-owasp-bumper: tests fail when the checkout path contains spaces or Unicode",
-    "updatedAt": 1796496847769,
+    "updatedAt": 1796496848486,
     "votes": 0
 }
