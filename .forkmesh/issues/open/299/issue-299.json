@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+    "authorName": "el-psy-congro",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796444615802,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "body": "## Description\n`decode_jwt` in `blt-api/src/libs/jwt_utils.py` never decodes or validates the JWT header (`header.get(\"alg\") == \"HS256\"`), so tokens with `alg: \"none\"` or unsupported algorithms are accepted when `verify=False`. It also does not verify `isinstance(payload, dict)` before `'exp' in payload` or returning `payload` to callers that call `.get(...)`.\n\n## Proposed Fix\nDecode and validate `isinstance(header, dict) and header.get(\"alg\") == \"HS256\"` and `isinstance(payload, dict)` in `decode_jwt`, and add unit tests in `blt-api/tests/test_jwt_utils.py`.",
+            "id": "open-web-1796444615802",
+            "sig": "kW0wCCg_Fxpgzj6s5dbMC91iGQPr6Iv0Oe_HyDo_WR375-cl6tcehkVZkwrrX1jtKhh2BaqxGTMMyph72153DA",
+            "title": "[blt-api] `decode_jwt` does not validate JWT header `alg` or dict payload",
+            "ts": 1796444615802,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 299,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "[blt-api] `decode_jwt` does not validate JWT header `alg` or dict payload",
+    "updatedAt": 1796444615802,
+    "votes": 0
+}
