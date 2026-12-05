@@ -64,6 +64,16 @@
             "sig": "mlzOg7UAbpfHq4t-bIu1KVRAoS2Jw_hRznEAX5N-aYnJfPIMO5Wn7byWPD2o6JG7_4m8rysZcB8ufBi6_Zj1Dg",
             "ts": 1794515234758,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796497506258-lnckfy",
+            "sig": "QViYZSX896cYCvbqaJ2KztxZjRwziXwxblKc1Ei1DMD4p0oBp1HokLCtvO0AjAqCRgVoRl1InfTiuhGyQMXAAQ",
+            "status": "closed",
+            "ts": 1796497506258,
+            "type": "status"
         }
     ],
     "labels": [
@@ -77,8 +87,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-dash: respect prefers-reduced-motion and stop rewriting the tab title every second",
-    "updatedAt": 1794515234758,
+    "updatedAt": 1796497506258,
     "votes": 0
 }
