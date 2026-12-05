@@ -43,6 +43,16 @@
             "triage": "accepted",
             "ts": 1796446196723,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@el-psy-congro opened pull request #298 for this issue.",
+            "id": "forkbot-pull-298-issue-302",
+            "sig": "",
+            "ts": 1796446202760,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] `handle_users` omits CORS headers on success responses and leaks raw exception details",
-    "updatedAt": 1796446196723,
+    "updatedAt": 1796446202760,
     "votes": 0
 }
