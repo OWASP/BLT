@@ -42,6 +42,16 @@
             "sig": "ld1jnfFAD8aAhdEkjn8XVyS1cicE_dUCeDpxDhcPVn0dsux3XdXb-zaHRk0V06nkVN8BcWW5Mkdb2KWcxnjmDg",
             "ts": 1794584953121,
             "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796478289993-1opab86",
+            "sig": "Zp_XnOpC6tUwwHS2sI6rTTVqgPf8Y-J4njJTWr6RUVRn0iM1F94E0gIRYwu7jN5pHVPWwAie3VjzcUDwS7ckCA",
+            "status": "closed",
+            "ts": 1796478289993,
+            "type": "status"
         }
     ],
     "labels": [
@@ -55,8 +65,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-newsletter: stop the dashboard's Import, Export and Suppress buttons showing fake success toasts",
-    "updatedAt": 1794584953121,
+    "updatedAt": 1796478289993,
     "votes": 0
 }
