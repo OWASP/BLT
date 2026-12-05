@@ -167,12 +167,25 @@
           <p class="text-gray-600 dark:text-gray-300 mb-6 max-w-2xl mx-auto">
             Create your developer profile and let the community know what you're passionate about. Connect with other developers, find mentors, and discover collaboration opportunities.
           </p>
+          <p class="mb-3 text-sm text-gray-600 dark:text-gray-300">
+            On the forge, use the title <code>[PROFILE] Your Name</code> and fill in the description outline below. The profile job will add the label.
+          </p>
+          <details class="mb-4 text-left text-sm text-gray-600 dark:text-gray-300">
+            <summary class="cursor-pointer text-center font-semibold">Description outline to copy</summary>
+            <textarea readonly aria-label="Profile issue description outline" rows="9" class="mt-2 w-full rounded-lg border border-gray-300 bg-white p-3 font-mono text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white">### GitHub Username
+
+### Display Name
+
+### Bio
+
+### Skills &amp; Technologies</textarea>
+          </details>
           <button
             id="create-profile-btn"
             class="inline-flex items-center gap-3 px-8 py-4 bg-red-600 text-white text-lg font-bold rounded-xl shadow-lg hover:bg-red-700 transition transform hover:scale-105"
           >
             <i class="fas fa-user-plus"></i>
-            Create Your Profile
+            Open BLT Issue Form
           </button>
         </div>
       </div>
@@ -281,9 +294,6 @@
   </footer>
 
   <script>
-    const REPO_OWNER = 'OWASP-BLT';
-    const REPO_NAME = 'BLT-OSSH';
-    
     let allProfiles = [];
     let displayedProfiles = [];
     const profilesPerPage = 12;
@@ -291,9 +301,9 @@
 
     // Dark mode: js/theme-init.js applies the saved theme; the OWASP BLT top bar toggles it.
 
-    // Create profile button
+    // ForkMesh does not read issue title, body or label query parameters.
     document.getElementById('create-profile-btn').addEventListener('click', () => {
-      window.open(`https://github.com/${REPO_OWNER}/${REPO_NAME}/issues/new?template=user_profile.yml`, '_blank');
+      window.open('https://git.owaspblt.org/BLT/issues/new', '_blank', 'noopener');
     });
 
     // Load profiles on page load
