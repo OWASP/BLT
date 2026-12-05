@@ -64,6 +64,17 @@
             "sig": "Mzi5vodL44l87Rwkuu_rTIpOzkBn2crZl6YvUCgQ3bbDh30CmVpyY6rrav2m2DVcHZtXwMHV1unMi8FsvZ5AAw",
             "ts": 1796473997001,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@cherrybowcharm pull request #152 by himanshu-pandey already says it fixes this issue and is open for review, so it can't be assigned. Please review that pull request or pick another issue. \u003c!-- blt-assign-refused:cherrybowcharm --\u003e \u003c!-- blt-assign:973e9be4604b85391d8b --\u003e",
+            "id": "actions-1796474025221-VeSXDLmd",
+            "sig": "mCs2DGmiZTCK-JuZ9zLH74YF24XHpPSzpY_Tle6159zYVheg27iAF7QzMO2rzxfQa74Zp6d1Zvi4CX0nPxCHAw",
+            "ts": 1796474025221,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -79,6 +90,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: add unit tests for the hunts handler",
-    "updatedAt": 1796473997001,
+    "updatedAt": 1796474025221,
     "votes": 0
 }
