@@ -63,6 +63,16 @@
             "sig": "0jlA57wCReIwBWitG2-Y9HsF76eNmCfxIic8E4uaMeAKNmiqfh-25FuLXUlKRSjFDDJC8rzVHS-uPjFxQYj2Bw",
             "ts": 1794645055691,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796513593119-1n9dmr4",
+            "sig": "NZxepkF0A_OEXMDkICANdmlF0zciSLLUj2kgoeHmINffPKU2-mPpFhs61SC4GHw21lb5-i2RLt-6jyJk4qW2DA",
+            "status": "closed",
+            "ts": 1796513593119,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -72,8 +82,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-sizzle: /api/orgs/\u003corg\u003e/settings (POST) and /api/orgs/\u003corg\u003e (DELETE) crash — handlers never defined",
-    "updatedAt": 1794645055691,
+    "updatedAt": 1796513593119,
     "votes": 0
 }
