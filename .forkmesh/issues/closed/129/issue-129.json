@@ -54,6 +54,17 @@
             "status": "closed",
             "ts": 1796508462844,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #133.",
+            "id": "comment-web-1796508463689",
+            "sig": "2T0HlxzwzL4j1OTe_wdj-6VCS83lWewo2qUUPmxuueH18ZKCLEtH1x13Jf1JyNCI9_shSekXxfYkIAtB8eBMDQ",
+            "ts": 1796508463689,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -69,6 +80,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-flutter: add tests for validators.dart and fix the typos in its messages",
-    "updatedAt": 1796508462844,
+    "updatedAt": 1796508463689,
     "votes": 0
 }
