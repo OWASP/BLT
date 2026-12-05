@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "cocco"
+    ],
     "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
     "authorName": "bksncknpphmcgy8",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-lettuce: no one can be signed in, so /dashboard and the workspace management API are unreachable",
             "ts": 1796371598089,
             "type": "open"
+        },
+        {
+            "assignee": "cocco",
+            "author": "3D3Iyfu71rKgPSrqeFrQMJff3oaEH6msEwsUuBEaVuc",
+            "authorName": "cocco",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796465248757-33o3w2",
+            "sig": "ADTc1oB35uVy_pI0OwlD8eb4eY3tGeD40S9N0vYt0skkyQdMW0IS1lfZvS1PpfH9aRkFvdPem7OH7y7zMHapAw",
+            "ts": 1796465248757,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: no one can be signed in, so /dashboard and the workspace management API are unreachable",
-    "updatedAt": 1796371598089,
+    "updatedAt": 1796465248757,
     "votes": 0
 }
