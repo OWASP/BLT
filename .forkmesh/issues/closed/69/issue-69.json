@@ -65,6 +65,16 @@
             "sig": "9cdbZ6tK40bIsYRK0evd5EvIK0ibYOeZC9yGpvy6A4FvH-_T_o6gnelYE4d9xR3NV3x-GllfQ64fB7sLAk5mBg",
             "ts": 1795260791948,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796509018254-1emm7em",
+            "sig": "S4QZLED59eSNDxjsaabJ81_K19GWk0u7MLDhqo5RhfpVTar0Zrcw_t-_1gRKflc_REPJ4t9WrujCCFkZXi0zCQ",
+            "status": "closed",
+            "ts": 1796509018254,
+            "type": "status"
         }
     ],
     "labels": [
@@ -79,8 +89,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-preflight: rename tests/tests_cli.py so pytest collects it",
-    "updatedAt": 1795260791948,
+    "updatedAt": 1796509018254,
     "votes": 0
 }
