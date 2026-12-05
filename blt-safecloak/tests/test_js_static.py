@@ -3,11 +3,11 @@ Static analysis tests for the JavaScript modules in public/js/.
 
 These tests read the source files directly and assert that the expected
 function definitions, exports, and constants are present, without requiring
-a browser or Node.js runtime.
+a browser. Some notes.js tests also run the file under Node.js.
 
 Coverage:
   - crypto.js   – all public API members are exported
-  - notes.js    – internal AI functions defined, public API exported
+  - notes.js    – AI functions defined, public API exported
   - consent.js  – record/verify/export functions defined, public API exported
   - ui.js       – global utility functions defined
   - theme.js    – ThemeManager API exported
@@ -15,7 +15,12 @@ Coverage:
   - video-lobby.js   – key functions and constants present
 """
 
+import json
+import shutil
+import subprocess
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).parent.parent
 JS_DIR = ROOT / 'public' / 'js'
@@ -155,6 +160,52 @@ def test_notes_js_exports_public_api():
     js = _read('notes.js')
     for name in ['init', 'createNote', 'deleteNote', 'exportNote', 'exportAllNotes']:
         assert name in js, f'notes.js does not export: {name}'
+
+
+def _eval_notes_js(expression: str):
+    """Evaluate a JS expression after loading notes.js under Node.js with a stub document."""
+    if shutil.which('node') is None:
+        pytest.skip('node not installed')
+    script = (f'globalThis.document = {{ addEventListener() {{}} }};\n{_read("notes.js")}\n'
+              f'process.stdout.write(JSON.stringify({expression}));')
+    result = subprocess.run(['node', '-e', script],
+                            capture_output=True,
+                            encoding='utf-8',
+                            timeout=30)
+    assert result.returncode == 0, f'notes.js failed under Node.js:\n{result.stderr}'
+    return json.loads(result.stdout)
+
+
+def _summarize(text: str) -> str:
+    return _eval_notes_js(f'NotesApp.summarize({json.dumps(text)})')
+
+
+@pytest.mark.parametrize('name',
+                         ['summarize', 'extractKeyPoints', 'extractActionItems', 'wordFrequency'])
+def test_notes_js_exports_text_helpers(name):
+    assert _eval_notes_js(f'typeof NotesApp.{name}') == 'function'
+
+
+@pytest.mark.parametrize('text,expected', [
+    ('Meeting notes. We agreed to encrypt everything before launch',
+     'Meeting notes. We agreed to encrypt everything before launch'),
+    ('First one. Second one. Third one', 'First one. Second one. Third one'),
+    ('Just one line', 'Just one line'),
+    ('One. Two.', 'One. Two.'),
+    ('One. Two!  \n', 'One. Two!'),
+    ('.5 percent growth expected', '.5 percent growth expected'),
+])
+def test_notes_js_summarize_keeps_every_sentence(text, expected):
+    assert _summarize(text) == f'📝 Summary:\n{expected}'
+
+
+def test_notes_js_summarize_whitespace_only_input():
+    assert _summarize('  \n') == '(no content to summarize)'
+
+
+def test_notes_js_summarize_splits_dots_inside_tokens():
+    """Known limit: a dot inside a token ends a sentence. Change this on purpose."""
+    assert 'v1. 2. 3 before launch' in _summarize('Update to v1.2.3 before launch')
 
 
 def test_notes_js_uses_crypto_save_encrypted():
