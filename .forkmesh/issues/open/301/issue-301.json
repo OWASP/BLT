@@ -32,6 +32,16 @@
             "sig": "KmuNiFHqPwHQpSSTGUbTAe9cqCtNAMyYptvROEx4Ouw-WMZ5sx6NEKWizvC98Nf8U1i9zKlWqYRayXc0_lsjAA",
             "ts": 1796446077903,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@el-psy-congro opened pull request #297 for this issue.",
+            "id": "forkbot-pull-297-issue-301",
+            "sig": "",
+            "ts": 1796446128448,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +53,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] `handle_stats` leaks raw exception details in 500 error responses",
-    "updatedAt": 1796446077903,
+    "updatedAt": 1796446128448,
     "votes": 0
 }
