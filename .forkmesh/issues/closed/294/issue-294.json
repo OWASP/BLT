@@ -29,6 +29,17 @@
             "status": "closed",
             "ts": 1796495404486,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #283.",
+            "id": "comment-web-1796495410053",
+            "sig": "VKMsPdUy0l1X510eGItppoeQfq3d1DgAsDs44oG6pB062M370lFFhAUGyaubm1PXT2q1KOtLS1yx_YvMG8IWBw",
+            "ts": 1796495410053,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -40,6 +51,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-docs: fix the BLT-Toasty and BLT-NetGuardian descriptions in the project map",
-    "updatedAt": 1796495404486,
+    "updatedAt": 1796495410053,
     "votes": 0
 }
