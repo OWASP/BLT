@@ -19,6 +19,16 @@
             "title": "blt-legacy: distribute_bacon returns 500 after a successful distribution (NoReverseMatch contribution_detail)",
             "ts": 1796325149367,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@el-psy-congro opened pull request #295 for this issue.",
+            "id": "forkbot-pull-295-issue-268",
+            "sig": "",
+            "ts": 1796444476859,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +40,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-legacy: distribute_bacon returns 500 after a successful distribution (NoReverseMatch contribution_detail)",
-    "updatedAt": 1796325149367,
+    "updatedAt": 1796444476859,
     "votes": 0
 }
