@@ -43,6 +43,16 @@
             "sig": "o_A5XlTpOSU4w4gP5nS4CluyYdGrB5Vm2kkEVLQHKL5qo-s2hGmvCCVpZo5iVpJRuGHVRSu8ZXggozrdJsjoCA",
             "ts": 1794545895743,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796510241233-djf2qe",
+            "sig": "zRcPK_UZ6VBTXxZeHo_pxjeUpbT-zS3DK2Bg3a-egwFqbEcdm_ZMgZfRehs3Vmi0SS4-yhQfq0uEagGDNj8lBA",
+            "status": "closed",
+            "ts": 1796510241233,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -52,8 +62,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-legacy: AI issue helper crashes — OpenAI not imported",
-    "updatedAt": 1794545895743,
+    "updatedAt": 1796510241233,
     "votes": 0
 }
