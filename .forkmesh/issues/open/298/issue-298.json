@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+    "authorName": "el-psy-congro",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796444401106,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "body": "## Description\nIn `blt-profiles/test/add-profile.test.mjs`, `TEMPLATE` is read with `readFileSync(..., \"utf8\")` without normalizing `\\r\\n` to `\\n`. On Windows (`core.autocrlf=true`), `filled()`'s `.replace()` calls fail to match `\\n\\n` headings, causing 2 tests (`buildProfile cleans links and keeps counters of an existing profile` and `processIssue refuses another account's profile and unconfirmed issues`) to fail.\n\n## Proposed Fix\nNormalize `\\r\\n?` to `\\n` when loading `TEMPLATE` in `blt-profiles/test/add-profile.test.mjs`.",
+            "id": "open-web-1796444401106",
+            "sig": "BHCLgVM7j7cqFWTZkUPOhe_aOm2-CAFxit9YByYbkkHWiABS0PH-zhvJjl8S16WS2Cm53y78fDIYN3vs194UDw",
+            "title": "[blt-profiles] `add-profile.test.mjs` fails on Windows when template has CRLF line endings",
+            "ts": 1796444401106,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 298,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "[blt-profiles] `add-profile.test.mjs` fails on Windows when template has CRLF line endings",
+    "updatedAt": 1796444401106,
+    "votes": 0
+}
