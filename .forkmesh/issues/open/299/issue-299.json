@@ -19,6 +19,17 @@
             "title": "[blt-api] `decode_jwt` does not validate JWT header `alg` or dict payload",
             "ts": 1796444615802,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of a security bug in `decode_jwt` with specific file locations and a concrete fix; contributors can act on it.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-299-1796444665445",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796444665445,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] `decode_jwt` does not validate JWT header `alg` or dict payload",
-    "updatedAt": 1796444615802,
+    "updatedAt": 1796444665445,
     "votes": 0
 }
