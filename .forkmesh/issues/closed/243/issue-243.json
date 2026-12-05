@@ -131,6 +131,16 @@
             "sig": "emYN8r0R-e8lfsRsGN_fWd5umQYXEKhK6EV78W28kMbi0snuFEppOZ3ztWLrbOmqumVqXwcDO-cUpGjt1haxAg",
             "ts": 1794635964926,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796478709930-726znl",
+            "sig": "bIEBJn12Q6A8FuZNhnrfRyOUt7RtOntwDbmZ1vJXQskGGklJ_ThAUDiC2sKif66FNmbRsnM8TuxZ1G_V3zDIDg",
+            "status": "closed",
+            "ts": 1796478709930,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -140,8 +150,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-hackathons unit test failing after blt-blog was added",
-    "updatedAt": 1794635964926,
+    "updatedAt": 1796478709930,
     "votes": 0
 }
