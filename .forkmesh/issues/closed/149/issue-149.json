@@ -42,6 +42,16 @@
             "sig": "KPg0RfkQuZvMnWNNJta01llYanrYy5hS1VWeoS6vJGpETz5F5PqwQSeLLSCpV7NTRg5BDch9iXM7cDCaOuisCw",
             "ts": 1795811683201,
             "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796495693695-11t7mo2",
+            "sig": "i3-NstiLMfG7Wv81ryoEAPLVmI1BpAq1WTyt9hONnl82gCirBqnS7K-vsRLdvmutycWpIaxOiL7S6MzCApniBQ",
+            "status": "closed",
+            "ts": 1796495693695,
+            "type": "status"
         }
     ],
     "labels": [
@@ -55,8 +65,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-owasp-projects: upgrade jQuery and DataTables and use one version on all three pages",
-    "updatedAt": 1795811683201,
+    "updatedAt": 1796495693695,
     "votes": 0
 }
