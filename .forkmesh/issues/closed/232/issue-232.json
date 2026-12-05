@@ -73,6 +73,17 @@
             "status": "closed",
             "ts": 1796513593119,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #90.",
+            "id": "comment-web-1796513594596",
+            "sig": "UxNQ7VrqlE6T5PEWz9an9S2TO35_889-IU5P6p4IxfUDxqAufe2DcElOpiXaSdQ6h_zAmDU_z_n-pqCjNGADBA",
+            "ts": 1796513594596,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -84,6 +95,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-sizzle: /api/orgs/\u003corg\u003e/settings (POST) and /api/orgs/\u003corg\u003e (DELETE) crash — handlers never defined",
-    "updatedAt": 1796513593119,
+    "updatedAt": 1796513594596,
     "votes": 0
 }
