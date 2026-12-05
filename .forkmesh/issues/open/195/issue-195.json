@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "aaudhkumar"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -32,6 +34,17 @@
             "sig": "SvDAoQeJ6kSlcUVEP6LVJbzCSpqCIGNjtMQ2C3Sg1MBCPA08lw9WQp7hyKoP1WRptRiUE12bMWeb1zGMsaE9DA",
             "ts": 1792782010856,
             "type": "labels"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796505703407-k6j0vb",
+            "sig": "Nvur2DcczcyS86tG2Swohgba93eHwFSZws2xmd4itN8RqYtI6qz8eF4tVxLFWxV9tJFq6yQUNf0yo5pq4NpUBg",
+            "ts": 1796505703407,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -48,6 +61,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cve: reach the gold standard (bronze today, 1 step)",
-    "updatedAt": 1792782010856,
+    "updatedAt": 1796505703407,
     "votes": 0
 }
