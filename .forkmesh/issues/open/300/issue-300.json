@@ -43,6 +43,17 @@
             "sig": "e2C4sDTONXjZPr56Zl02zbKzTYSX_E1qMsaBSF1fzL-UPE5YQC7tmLSs5i0V1j7wMBsVwpKXWA7GbAA1vmgEBQ",
             "ts": 1796446402538,
             "type": "claim"
+        },
+        {
+            "assignee": "el-psy-congro",
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796446507013-fdg3g3",
+            "sig": "gQBSYwcrvoRDQAN3tndAHBhHFfW7uWuvfc9SiPtRB2yewR2_Ug9N4A70wB5RTFD7ftlLAGTdVyd1Ek3kFFcKAg",
+            "ts": 1796446507013,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -54,6 +65,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] `handle_organizations` omits CORS headers on 200 responses",
-    "updatedAt": 1796446402538,
+    "updatedAt": 1796446507013,
     "votes": 0
 }
