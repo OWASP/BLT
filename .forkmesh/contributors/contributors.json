@@ -1859,6 +1859,28 @@
    "avatar_checked": "2026-11-19"
   },
   {
+   "slug": "aaudhkumar",
+   "name": "Aaudh Kumar",
+   "login": "aaudhkumar",
+   "profile": "https://github.com/aaudhkumar",
+   "source": "github",
+   "github": "aaudhkumar",
+   "gitlab": null,
+   "commits": 7,
+   "first": "2026-11-14",
+   "last": "2026-11-25",
+   "projects": [
+    "BLT-SafeCloak",
+    "BLT-Byte",
+    "BLT-Mayo",
+    "BLT-OWASP-Bumper",
+    "BLT-Toasty"
+   ],
+   "avatar": ".forkmesh/contributors/aaudhkumar.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-12-04"
+  },
+  {
    "slug": "kr-2003",
    "name": "Abhinav Kumar",
    "login": "kr-2003",
@@ -1967,27 +1989,6 @@
    "avatar": ".forkmesh/contributors/yajush-afk.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-11-19"
-  },
-  {
-   "slug": "aaudhkumar",
-   "name": "Aaudh Kumar",
-   "login": "aaudhkumar",
-   "profile": "https://github.com/aaudhkumar",
-   "source": "github",
-   "github": "aaudhkumar",
-   "gitlab": null,
-   "commits": 6,
-   "first": "2026-11-14",
-   "last": "2026-11-25",
-   "projects": [
-    "BLT-SafeCloak",
-    "BLT-Byte",
-    "BLT-OWASP-Bumper",
-    "BLT-Toasty"
-   ],
-   "avatar": ".forkmesh/contributors/aaudhkumar.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-12-04"
   },
   {
    "slug": "tonystark-19",
