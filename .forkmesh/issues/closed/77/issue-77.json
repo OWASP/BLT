@@ -75,6 +75,17 @@
             "status": "closed",
             "ts": 1796497332971,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #170.",
+            "id": "comment-web-1796497334285",
+            "sig": "nLfTF-3VqkWggbaw6OJ2UIaUJANlC4rFrQTfAEK5mEQnX8rblyYH1KWqGgvkHRZ129qyiv3JDjznlpD0tSbYCA",
+            "ts": 1796497334285,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -91,6 +102,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-safecloak: stop Notes \"Summarize\" from dropping the last unpunctuated sentence",
-    "updatedAt": 1796497332971,
+    "updatedAt": 1796497334285,
     "votes": 0
 }
