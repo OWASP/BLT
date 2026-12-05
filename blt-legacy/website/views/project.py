@@ -734,7 +734,7 @@ def create_project(request):
                     last_updated=parse_datetime(repo_data.get("updated_at")),
                     watchers=repo_data.get("watchers_count", 0),
                     primary_language=repo_data.get("language"),
-                    license=repo_data.get("license", {}).get("name"),
+                    license=(repo_data.get("license") or {}).get("name"),
                     last_commit_date=parse_datetime(repo_data.get("pushed_at")),
                     network_count=repo_data.get("network_count", 0),
                     subscribers_count=repo_data.get("subscribers_count", 0),
@@ -1854,7 +1854,7 @@ class RepoDetailView(DetailView):
                 # Update repository technical details
                 repo.primary_language = repo_data.get("language")
                 repo.size = repo_data.get("size", 0)
-                repo.license = repo_data.get("license", {}).get("name")
+                repo.license = (repo_data.get("license") or {}).get("name")
 
                 # Get latest release info
                 releases_url = f"{api_url}/releases/latest"
