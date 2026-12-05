@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "kirito"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -76,6 +78,17 @@
             "sig": "-UiGOfzDOUksG9PYZ1rfueptG57JdBVCeLsroaUyjsb-Sy_rLn2EkYfsiFZoNzxuKQ6x2r05tsUwswh_XHrCAg",
             "ts": 1796378015603,
             "type": "comment"
+        },
+        {
+            "assignee": "kirito",
+            "author": "uFH9ZKvYF9lVmSHRgI3Tx55PQ06O4UJHjVXmx1tvh-c",
+            "authorName": "kirito",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796450767350-rl28lu",
+            "sig": "v58DxsA-liVoztKJynXzDqLD6vbBrGDfOzq-oXPDw238f3Dq22xP85xyUVpcZNO1Ge64c4_Z59bZU4cZjHDCAQ",
+            "ts": 1796450767350,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -92,6 +105,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-newsletter: announce form status and error messages to screen readers",
-    "updatedAt": 1796378015603,
+    "updatedAt": 1796450767350,
     "votes": 0
 }
