@@ -65,6 +65,16 @@
             "sig": "MxL5ta7-XiAKOs7TBPSMW8QCb6_xEHs9a86dcxuWySF1M7V-cLDp0xcRH2vmcbImQAeW1RXOYBFBoxLFqIxmCg",
             "ts": 1794858294396,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796501475249-tku9qn",
+            "sig": "53-YmzM6BZeX3KjDJeX3D56jRx19YOaxFuCg6KWZB1op5ESnY_XzY-kO817EWN3arRyerVpiFEr5dZu19UL9DQ",
+            "status": "closed",
+            "ts": 1796501475249,
+            "type": "status"
         }
     ],
     "labels": [
@@ -79,8 +89,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-mayo: make `blt-mayo report` fail cleanly on a missing file or invalid JSON",
-    "updatedAt": 1794858294396,
+    "updatedAt": 1796501475249,
     "votes": 0
 }
