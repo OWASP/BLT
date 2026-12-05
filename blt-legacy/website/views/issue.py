@@ -17,6 +17,7 @@ import requests
 import six
 from allauth.account.models import EmailAddress
 from allauth.account.signals import user_logged_in
+from allauth.socialaccount.models import SocialToken
 from better_profanity import profanity
 from bleach import clean
 from django.conf import settings
@@ -58,6 +59,7 @@ from django.views import View
 from django.views.decorators.http import require_http_methods, require_POST
 from django.views.generic import DetailView, ListView, TemplateView
 from django.views.generic.edit import CreateView
+from openai import OpenAI
 from PIL import Image, ImageDraw, ImageFont
 from rest_framework.authtoken.models import Token
 from rest_framework.permissions import AllowAny
@@ -2708,9 +2710,14 @@ class GithubIssueView(TemplateView):
         repository = repository_url.replace("https://github.com/", "").replace(".git", "")
         labels = request.POST.get("labels")
         labels_list = [label.strip() for label in labels.split(",")] if labels else []
-        try:
-            access_token = SocialToken.objects.get(account__user=request.user, account__provider="github")
-        except SocialToken.DoesNotExist:
+        # A user can have more than one linked GitHub account/token, so .get() would raise
+        # MultipleObjectsReturned; take the most recently created token instead.
+        access_token = (
+            SocialToken.objects.filter(account__user=request.user, account__provider="github")
+            .order_by("-id")
+            .first()
+        )
+        if access_token is None:
             logger.warning("Access token not found")
             return redirect("github_login")
 
