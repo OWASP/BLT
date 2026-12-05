@@ -66,6 +66,17 @@
             "status": "closed",
             "ts": 1796498879968,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #107.",
+            "id": "comment-web-1796498883698",
+            "sig": "H7r2-k-XvGYgcT6mXceeGIaFD7z90nG92Q8AJFcPmesdSYvkkjDXYdmuJoWMpHb7-uTtsU1y5PPrtQY3St6RDw",
+            "ts": 1796498883698,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -82,6 +93,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-ossh: point the Community page's \"Create profile\" button at git.owaspblt.org",
-    "updatedAt": 1796498879968,
+    "updatedAt": 1796498883698,
     "votes": 0
 }
