@@ -40,3 +40,4 @@ export '../models/bug_hunt_model.dart';
 export 'package:blt/src/constants/monthname_constants.dart';
 export 'package:blt/src/models/contributors_model.dart';
 export 'package:blt/src/models/project_model.dart';
+export 'package:blt/src/util/migration_notice.dart';

@@ -40,3 +40,4 @@ export 'package:blt/src/providers/companies/company_list_provider.dart';
 export 'package:blt/src/providers/providers_imports.dart';
 export 'package:flutter/material.dart';
 export 'package:blt/src/providers/dark_mode_provider.dart';
+export 'package:blt/src/util/migration_notice.dart';

@@ -47,7 +47,9 @@ class _CompanyDashBoardPageState extends ConsumerState<CompanyDashBoardPage> {
     final Size size = MediaQuery.of(context).size;
     return Scaffold(
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          showNotAvailableYet(context, 'Adding a company');
+        },
         backgroundColor: companyColor,
         child: Icon(
           Icons.add,
@@ -66,7 +68,9 @@ class _CompanyDashBoardPageState extends ConsumerState<CompanyDashBoardPage> {
         title: Text("BLT"),
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              showNotAvailableYet(context, 'Editing company details');
+            },
             icon: Icon(
               Icons.edit,
             ),

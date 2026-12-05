@@ -236,8 +236,8 @@ class _BugHuntDescriptionPageState extends State<BugHuntDescriptionPage>
                   ),
                   TextButton(
                     onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text("Coming Soon !!")));
+                      showNotAvailableYet(
+                          context, 'Participating in a bug hunt');
                     },
                     child: Text(
                       "Participate",

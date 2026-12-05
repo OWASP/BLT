@@ -299,7 +299,9 @@ class _HuntFormState extends State<HuntForm> {
                       : BLTColors.primary,
                 ),
               ),
-              onPressed: () {},
+              onPressed: () {
+                showNotAvailableYet(context, 'Starting a bug hunt');
+              },
             ),
           ),
           SizedBox(
