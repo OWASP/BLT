@@ -19,6 +19,16 @@
             "title": "blt-docs: fix the BLT-Toasty and BLT-NetGuardian descriptions in the project map",
             "ts": 1796376329811,
             "type": "open"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796495404486-1cio98l",
+            "sig": "tzFXgBvAHJxjMISQcO80l7ryMOucvoG_8zCE0escS4lo3F_1XDvZ49MA77-bx4UaEnEQG-28z63YpDIqUcb6DA",
+            "status": "closed",
+            "ts": 1796495404486,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -28,8 +38,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-docs: fix the BLT-Toasty and BLT-NetGuardian descriptions in the project map",
-    "updatedAt": 1796376329811,
+    "updatedAt": 1796495404486,
     "votes": 0
 }
