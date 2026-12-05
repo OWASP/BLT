@@ -45,6 +45,16 @@
             "sig": "445aIrZ9-K-YPrPf58KsZMQkqogAccMF-LqZoNjrT4iyUFLWOM27UIH_LFWc1rfzXOWqj4PCRD_MxZ_it-M5Bw",
             "ts": 1794025537863,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796501280917-4on486",
+            "sig": "LqXUpXARIleq_V8Gj5U_dyUM2uFCePFfECGVOnhHMC1mBSy2ZtXydeiGCqtlkVrbFPIrLHzeOQn390BUMQpZBw",
+            "status": "closed",
+            "ts": 1796501280917,
+            "type": "status"
         }
     ],
     "labels": [
@@ -59,8 +69,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-design-contest: strip `[X]` checkboxes from descriptions and test extract_description edge cases",
-    "updatedAt": 1794025537863,
+    "updatedAt": 1796501280917,
     "votes": 0
 }
