@@ -57,6 +57,10 @@
    "checked": "2026-10-18",
    "login": null
   },
+  "099ef14d308cea62": {
+   "checked": "2026-12-05",
+   "login": "shimonenator"
+  },
   "0e5836fb1a46ab28": {
    "checked": "2026-10-18",
    "login": "btwshivam"
@@ -387,6 +391,11 @@
    "checked": "2026-11-18",
    "id": 104075461,
    "login": "1010varun"
+  },
+  "14-himanshu": {
+   "checked": "2026-12-05",
+   "id": 185378015,
+   "login": "14-himanshu"
   },
   "a-googler": {
    "checked": "2026-12-03",
@@ -1409,6 +1418,11 @@
    "id": 182691106,
    "login": "Shhazzz"
   },
+  "shimonenator": {
+   "checked": "2026-12-05",
+   "id": 144507,
+   "login": "shimonenator"
+  },
   "shiva119127": {
    "checked": "2026-11-18",
    "id": 256068960,
@@ -1718,6 +1732,10 @@
    "exists": false
   },
   "1010varun": {
+   "checked": "2026-12-05",
+   "exists": false
+  },
+  "14-himanshu": {
    "checked": "2026-12-05",
    "exists": false
   },
@@ -2506,6 +2524,10 @@
    "exists": false
   },
   "shhazzz": {
+   "checked": "2026-12-05",
+   "exists": false
+  },
+  "shimonenator": {
    "checked": "2026-12-05",
    "exists": false
   },
