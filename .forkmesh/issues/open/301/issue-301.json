@@ -42,6 +42,17 @@
             "sig": "",
             "ts": 1796446128448,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of a security issue (exception detail leakage) with exact file and location, plus a concrete fix and test suggestion.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-301-1796446130426",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796446130426,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -53,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] `handle_stats` leaks raw exception details in 500 error responses",
-    "updatedAt": 1796446128448,
+    "updatedAt": 1796446130426,
     "votes": 0
 }
