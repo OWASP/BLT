@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+    "authorName": "el-psy-congro",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796446073797,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "body": "## Description\nIn `blt-api/src/handlers/stats.py`, both exception handlers return raw `str(e)` in the JSON response (`f\"Database connection error: {str(e)}\"` and `f\"Error fetching stats: {str(e)}\"`) to unauthenticated callers, even though the full error is already logged via `logger.error(...)`.\n\n## Proposed Fix\nReturn generic error messages (`\"Database connection error\"` and `\"Error fetching stats\"`) in `blt-api/src/handlers/stats.py` and add unit tests in `blt-api/tests/test_stats_handler.py`.",
+            "id": "open-web-1796446073797",
+            "sig": "OHZgJe3RQvAIIIrZQFVjO9jm48QEl47K3_3nSIVyMh-GbZeqNbiHsRgS7L20l8jVjl3odjbAVimjUzXgZ0ToAg",
+            "title": "[blt-api] `handle_stats` leaks raw exception details in 500 error responses",
+            "ts": 1796446073797,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 301,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "[blt-api] `handle_stats` leaks raw exception details in 500 error responses",
+    "updatedAt": 1796446073797,
+    "votes": 0
+}
