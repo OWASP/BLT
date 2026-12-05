@@ -29,6 +29,17 @@
             "status": "closed",
             "ts": 1796510849215,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #97.",
+            "id": "comment-web-1796510850079",
+            "sig": "SlKGOivuQlHd9cPOoJMm9Pyn1L1m7lPxpT_EHVGXSStdAB5RvBMEMvy2VZq_dPXfzc-Jcz8lpaoCEZ9wNHV6Cw",
+            "ts": 1796510850079,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -40,6 +51,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-legacy: daily reminder email send crashes — EmailMultiAlternatives not imported",
-    "updatedAt": 1796510849215,
+    "updatedAt": 1796510850079,
     "votes": 0
 }
