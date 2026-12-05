@@ -56,6 +56,16 @@
             "sig": "aqa3q9s6O7RFK1ATxppI6ZUK9AZMlwfwULImr8XnNI0OkAX38gdQ5nqvf8G4zQbzlPKQEgL941jtz88LUgZvCw",
             "ts": 1795627537035,
             "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796498352246-1ixppyr",
+            "sig": "Phr-SkybCAhv578qMIa-GZfF3qHigj6vKtQJiyDct_hv5e_9tshYPsdXHsFYbqsnyJQEICQ37_ZyXXxfgnNlDQ",
+            "status": "closed",
+            "ts": 1796498352246,
+            "type": "status"
         }
     ],
     "labels": [
@@ -70,8 +80,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-owasp-bumper: add a timeout and network-error handling to fetch_repos",
-    "updatedAt": 1795627537035,
+    "updatedAt": 1796498352246,
     "votes": 0
 }
