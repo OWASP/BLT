@@ -19,6 +19,16 @@
             "title": "blt-legacy: company team view crashes — UserProfile undefined in the except clause",
             "ts": 1794233123939,
             "type": "open"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796513454338-1a7s3bh",
+            "sig": "4KlS9x1kJI3Coc4U1T0RELe6favDbSQtlq9S_g2z1gqeA4F3seEyMvEmKbMHwrI-jN57SRLa9vTk9MYFjBD3Aw",
+            "status": "closed",
+            "ts": 1796513454338,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -28,8 +38,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-legacy: company team view crashes — UserProfile undefined in the except clause",
-    "updatedAt": 1794233123939,
+    "updatedAt": 1796513454338,
     "votes": 0
 }
