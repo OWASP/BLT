@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+    "authorName": "namrata",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796461358771,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+            "authorName": "namrata",
+            "authorVerified": true,
+            "body": "### Summary\nIn `blt-sizzle`, the public footer `Health` link in `blt-sizzle/src/index.html` points to `GET /api/debug/db` (`handle_debug_db` in `blt-sizzle/workers/main.py`), which runs without authentication and returns internal database details instead of a minimal health-check response.\n\n### Problem\n`GET /api/debug/db` (`handle_debug_db` in `blt-sizzle/workers/main.py`):\n- Requires no session, admin check, or secret header.\n- Exposes internal table counts (`users`, `checkins`) and `_db_initialized` publicly.\n- On database exceptions, returns raw `str(e)` in a JSON `500` response.\n- Is linked directly as `Health` in the public landing page footer (`blt-sizzle/src/index.html`).\n\n### Expected Behavior\n\nThe `Health` should display one of the following two results:\n\n- If the database is reachable: Display `Service: blt-sizzle`, `Status: ok`, `Database: ok` with HTTP status `200`.\n- If the database is unavailable: Display `Service: blt-sizzle`, `Status: error`, `Database: unavailable` with HTTP status `503`.\n\nThe response should contain only these basic health details, without exposing internal database information or raw error messages.",
+            "id": "open-web-1796461358771",
+            "sig": "rv-kNgkZJ8bCSZaQcnmOlpZdySyy3qm2kOX715dBlocDt0WIz4k1nhuIQfTSLKEtGSxX-0qqu_KDZgdhXI7sBA",
+            "title": "[blt-sizzle] Public Health footer link points to unauthenticated /api/debug/db endpoint",
+            "ts": 1796461358771,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 303,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "[blt-sizzle] Public Health footer link points to unauthenticated /api/debug/db endpoint",
+    "updatedAt": 1796461358771,
+    "votes": 0
+}
