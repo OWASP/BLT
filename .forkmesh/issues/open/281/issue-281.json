@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "preetam"
+    ],
     "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
     "authorName": "donnieblt",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-api + blt-flutter: password reset, password change, delete account",
             "ts": 1796349440626,
             "type": "open"
+        },
+        {
+            "assignee": "preetam",
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796556185716-1jfglxq",
+            "sig": "nczynCFR7I4n1O1vasAAsjdAL7JH50DBOlDBzMyKWmppkMVfrE71ZF-ExtDVgmXoM3xOCgtx3JvquriZgUGjBQ",
+            "ts": 1796556185716,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -34,6 +47,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api + blt-flutter: password reset, password change, delete account",
-    "updatedAt": 1796349440626,
+    "updatedAt": 1796556185716,
     "votes": 0
 }
