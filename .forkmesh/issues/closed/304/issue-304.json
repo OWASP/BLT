@@ -41,6 +41,16 @@
             "sig": "OdzXofjZa1RD_-BwrDchzxNuhTxo1yBFAq5eiGRiossro9hlR49CIRq6D3xHkZTsefakhM2nwWMApWsweEcWDg",
             "ts": 1796527763443,
             "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796527771606-vW_2XfqU",
+            "sig": "ceAbwznGkPAuAjMuOIChz5ECdsN0M-iMhrnq60mqBrv7Ny0NXbAuF54GtkZwi8AdoBxoXfKc9XH_oPmrt_C2AA",
+            "status": "closed",
+            "ts": 1796527771606,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -50,8 +60,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "GitHub mirror is behind git.owaspblt.org",
-    "updatedAt": 1796527763443,
+    "updatedAt": 1796527771606,
     "votes": 0
 }
