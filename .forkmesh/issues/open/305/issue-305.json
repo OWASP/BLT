@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "hrinkar01"
+    ],
     "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
     "authorName": "hrinkar01",
     "bountyAddress": "",
@@ -30,6 +32,17 @@
             "triage": "accepted",
             "ts": 1796575299479,
             "type": "comment"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796575312958-mmu7dv",
+            "sig": "UIqVwMsikWzILpyVC2v010FiIweJf_SMk2IEE7rVY4WM_n5fe8C88AxBWmvM158wHYp832f4szVcXImhzGXPAg",
+            "ts": 1796575312958,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -41,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: PATCH /bugs/{id} returns reporter_ip_address in response",
-    "updatedAt": 1796575299479,
+    "updatedAt": 1796575312958,
     "votes": 0
 }
