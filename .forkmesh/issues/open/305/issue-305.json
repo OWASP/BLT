@@ -19,6 +19,17 @@
             "title": "blt-api: PATCH /bugs/{id} returns reporter_ip_address in response",
             "ts": 1796575257080,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe PATCH /bugs/{id} endpoint leaks the reporter_ip_address field, which should be omitted per the API policy. This is a clear bug that can be fixed by applying the private‑field filter before returning the response.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-305-1796575299479",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796575299479,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: PATCH /bugs/{id} returns reporter_ip_address in response",
-    "updatedAt": 1796575257080,
+    "updatedAt": 1796575299479,
     "votes": 0
 }
