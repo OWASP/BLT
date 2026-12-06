@@ -19,6 +19,16 @@
             "title": "[blt-api] `handle_domains` leaks internal exception details in 500/503 responses and omits CORS headers",
             "ts": 1796230431918,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #308 for this issue.",
+            "id": "forkbot-pull-308-issue-266",
+            "sig": "",
+            "ts": 1796560940514,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +40,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] `handle_domains` leaks internal exception details in 500/503 responses and omits CORS headers",
-    "updatedAt": 1796230431918,
+    "updatedAt": 1796560940514,
     "votes": 0
 }
