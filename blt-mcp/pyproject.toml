@@ -18,7 +18,7 @@ dependencies = [
 dev = [
     "pytest",
     "pytest-asyncio",
-    "mcp-vcr==0.2.1"
+    "mcp-vcr==0.2.2"
 ]
 
 [tool.setuptools]
@@ -33,7 +33,7 @@ build-backend = "setuptools.build_meta"
 
 [dependency-groups]
 dev = [
-    "mcp-vcr==0.2.1",
+    "mcp-vcr==0.2.2",
 ]
 
 [tool.pytest.ini_options]

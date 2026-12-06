@@ -11,6 +11,10 @@ MAX_HISTORY_ENTRIES = 30
 HISTORY_BINDING = "blt-monitor-history"
 HISTORY_SHARDS = 4
 SHARD_INTERVAL_MS = 5 * 60 * 1000
+# A shard is written back only when a monitor's status changed or its newest stored check is
+# this old, so a steady day costs 4 x 24 KV writes instead of one every 5 minutes (the free
+# plan allows 1,000 writes a day across the account).
+SAVE_INTERVAL_SECONDS = 60 * 60
 MONITOR_ID_PATTERN = re.compile(r"^[a-z0-9_-]+$")
 
 # Cron dispatch: the blt-cron Worker holds the account's cron trigger and calls
@@ -125,6 +129,7 @@ class Default(WorkerEntrypoint):
         histories = await self.load_histories(shard, env)
         if not histories:
             histories = await self.load_legacy_histories(monitors, shard, env)
+        last_saved = self.newest_entry_time(histories)
         results = []
 
         for monitor in monitors:
@@ -143,7 +148,8 @@ class Default(WorkerEntrypoint):
             self.add_history_entry(histories, monitor_id, result)
             results.append({"id": monitor_id, "previous_status": previous, **result})
 
-        await self.save_histories(shard, histories, env)
+        if self.should_save(results, last_saved):
+            await self.save_histories(shard, histories, env)
         await self.notify_changes(monitors, results, env)
         return [{key: value for key, value in result.items() if key != "previous_status"}
                 for result in results]
@@ -312,6 +318,30 @@ class Default(WorkerEntrypoint):
 
     async def save_histories(self, shard, histories, env=None):
         await self.history_store(env).put(self.histories_key(shard), json.dumps(histories))
+
+    @staticmethod
+    def newest_entry_time(histories):
+        newest = None
+        for history in histories.values():
+            for entry in history[-1:] if isinstance(history, list) else []:
+                try:
+                    stamp = datetime.fromisoformat(str(entry.get("datetime", "")))
+                except (AttributeError, ValueError):
+                    continue
+                if stamp.tzinfo is None:
+                    stamp = stamp.replace(tzinfo=timezone.utc)
+                if newest is None or stamp > newest:
+                    newest = stamp
+        return newest
+
+    @staticmethod
+    def should_save(results, last_saved, now=None):
+        if any(result["status"] != result.get("previous_status") for result in results):
+            return True
+        if last_saved is None:
+            return True
+        now = now or datetime.now(timezone.utc)
+        return (now - last_saved).total_seconds() >= SAVE_INTERVAL_SECONDS
 
     @staticmethod
     def add_history_entry(histories, monitor_id, entry):

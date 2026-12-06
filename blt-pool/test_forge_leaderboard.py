@@ -162,6 +162,17 @@ class TestParsing(unittest.TestCase):
         self.assertEqual(fl.to_ms("2026-10-01T00:00:00Z"), 1790812800000)
         self.assertEqual(fl.to_ms(None), 0)
         self.assertEqual(fl.to_ms("garbage"), 0)
+        # The ledger writes most ``ts`` values in seconds.
+        self.assertEqual(fl.to_ms("1793306365"), 1793306365000)
+        self.assertEqual(fl.to_ms(1793306365), 1793306365000)
+
+    def test_seconds_ts_lands_in_the_right_month(self):
+        pull = fl.parse_pull(46, "---\ntitle: x\nstatus: merged\nts: 1793306365\nauthorName: bob\n"
+                                 "mergedAt: 1794073733241\n---\n",
+                             {"0002-review.md": "---\ntype: review\nauthorName: carol\nts: 1793306274\n---\n"})
+        self.assertEqual(fl.month_of(pull["opened"]), "2026-10")
+        self.assertEqual(fl.month_of(pull["merged"]), "2026-11")
+        self.assertEqual(fl.month_of(pull["events"][0]["ts"]), "2026-10")
 
     def test_parse_merged_pull(self):
         pull = fl.parse_pull(7, pull_md("blt-pool: fix", "merged", "bob", "2026-09-28T10:00:00Z",
@@ -191,6 +202,8 @@ class TestParsing(unittest.TestCase):
         self.assertEqual(fl.pull_projects("[blt-cron] tweak", ""), ["blt-cron"])
         self.assertEqual(fl.pull_projects("my-gsoc-tool: x", ""), ["my-gsoc-tool"])
         self.assertEqual(fl.pull_projects("CI: skip things", ""), [])
+        self.assertEqual(fl.pull_projects("fix(blt-leaf): launch Wrangler", ""), ["blt-leaf"])
+        self.assertEqual(fl.pull_projects("feat(accessibility)!: names", ""), [])
         self.assertEqual(fl.pull_projects("README only", "diff --git a/README.md b/README.md\n"), [])
 
     def test_bots(self):
@@ -445,7 +458,16 @@ class TestSync(unittest.TestCase):
         self.sync()
         self.assertEqual(self.open_prs(), {"bob": 1, "carol": 1})
         oids = {r["pr_number"]: r["oid"] for r in self.db.rows("SELECT pr_number, oid FROM leaderboard_forge_pulls")}
-        self.assertEqual(oids[5], "ref:forkmesh/pull/5")
+        self.assertEqual(oids[5], fl.stored_oid("ref:forkmesh/pull/5"))
+
+    def test_parse_version_change_rereads_and_corrects_old_rows(self):
+        self.forge.set_pull(1, {"pull.md": pull_md("x", "merged", "bob", "2026-10-01T00:00:00Z",
+                                                   merged="2026-10-02T00:00:00Z")}, oid="a")
+        with patch.object(fl, "PARSE_VERSION", 1), patch.object(fl, "STATE_VERSION", 1):
+            self.sync()
+        summary = self.sync(now=NOW + 1200)
+        self.assertEqual(summary["pulls_read"], 1)  # same folder oid, new parser: read again
+        self.assertEqual(self.monthly()[("2026-10", "bob")]["merged_prs"], 1)  # not counted twice
 
     def test_branch_pull_without_patch_uses_compare(self):
         self.forge.set_pull(9, {"pull.md": pull_md("No prefix", "open", "bob", "2026-10-01T00:00:00Z",

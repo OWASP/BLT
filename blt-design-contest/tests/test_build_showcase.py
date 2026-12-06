@@ -100,6 +100,18 @@ class BodyTests(unittest.TestCase):
                 self.assertIn("preview_image", fields, name)
                 self.assertIn("description", fields, name)
 
+    def test_description_strips_uppercase_checkbox(self):
+        fields = {"description": "A shield.\n- [X] I agree to the terms"}
+        self.assertEqual(bs.extract_description(fields), "A shield.")
+
+    def test_description_strips_code_fence(self):
+        fields = {"description": "```markdown\nA shield.\n```"}
+        self.assertEqual(bs.extract_description(fields), "A shield.")
+
+    def test_description_truncates_long_text(self):
+        fields = {"description": "a" * 250}
+        self.assertEqual(bs.extract_description(fields), "a" * 197 + "…")
+
 
 class NormalizeTests(unittest.TestCase):
     def test_forge_issue(self):

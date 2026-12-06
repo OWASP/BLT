@@ -71,6 +71,8 @@ API token) sends a test message.
      deployment and adds its ID to `wrangler.toml`
    - The Worker serves the dashboard, exposes `/api/health`, and runs the
      monitor job every five minutes, checking one quarter of the monitors per run.
+     A run writes its history back to KV only when a monitor's status changed or the
+     newest stored check is an hour old, so steady monitors show hourly history.
      The schedule (`*/5 * * * *`) runs from the blt-cron dispatcher Worker, which
      calls `POST /__scheduled` with a shared secret; set the same value here:
      ```bash

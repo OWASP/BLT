@@ -1,0 +1,200 @@
+{
+    "assignees": [
+        "xnishidh"
+    ],
+    "author": "AeP_iCAa8wgM-aHpRBgiZOKWX0gACzBL1IA5HH9BB3c",
+    "authorName": "kaifblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796149291451,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "AeP_iCAa8wgM-aHpRBgiZOKWX0gACzBL1IA5HH9BB3c",
+            "authorName": "kaifblt",
+            "authorVerified": true,
+            "body": "## Context\n\n`format_contributor_blocks` in `blt-sammich/src/worker.py` sizes the User column from the usernames only:\n\n```python\nuser_width = max(len(str(row[\"user\"])) for row in rows)\n```\n\nThe other three columns use `max(len(\u003cheader\u003e), ...)`. So when every username is shorter than \"User\" (4 chars), the header is wider than its column and the rest of the header no longer lines up with the separator and the rows.\n\nWith one row `{\"user\": \"al\", \"prs\": 1, \"issues\": 2, \"comments\": 3}` the table comes out as:\n\n```\nUser  PRs Merged  Issues Closed  Comments\n--  ----------  -------------  --------\nal  1           2              3\n```\n\n## What to do\n\n1. Use `max(len(\"User\"), max(len(str(row[\"user\"])) for row in rows))` for `user_width`.\n2. Add a test with a short username that checks the header, separator and row line up.\n\n## Acceptance criteria\n\n- [ ] Header, separator and rows are the same width with short usernames\n- [ ] Regression test passes in `scripts/ci/test.sh blt-sammich`\n\nFound while adding tests for issue 135 (pull 244). Drafted with Claude, checked by me.",
+            "id": "open-web-1796149291451",
+            "sig": "fou32U7uS_qGI82rVA4w1ilyzr6UipdOIh-yMVkMsg8XgxzGkCrDb9XwjAv5gLrM24zSK5WIIIo07mthscbwBw",
+            "title": "blt-sammich: contributor table header is misaligned when every username is shorter than 4 characters",
+            "ts": 1796149291451,
+            "type": "open"
+        },
+        {
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "id": "vote-web-1796156975549-1wljz06",
+            "sig": "bzSM4NJ-hlXz5Eyx9mFK1YPhKntNiyY1dsWAnfft1_dXcPDSORJTOygsxelXFpq8ivq2KB58mUvXR83T7sjxAQ",
+            "ts": 1796156975549,
+            "type": "vote"
+        },
+        {
+            "attachments": [],
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "body": "Hey @kaifblt  from what I understand, the User column width is calculated using only usernames, which causes misalignment when usernames are shorter than the header. I'll fix this by including the header length in the width calculation and add a regression test to verify the header, separator, and rows align correctly. Could you assign this to me?",
+            "id": "comment-web-1796156997834",
+            "sig": "9fwpNatLQ1m85SdB3taZwh4FTtX089VMoS6w7fYpRlW2DQk1B-w-g6uALrtD95Rr6-NUqfh3AsAhAXRdoEe_Aw",
+            "ts": 1796156997834,
+            "type": "comment"
+        },
+        {
+            "assignee": "xnishidh",
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796157009062-1oobjrm",
+            "sig": "nq664ld_twOuydbvfQFxWSB8Zpeu70Uyh46XLRsSJw-Ds9-pufEK66DTaWnN_WDyN760Vr0b_2M7FSVis9dBAg",
+            "ts": 1796157009062,
+            "type": "claim"
+        },
+        {
+            "assignee": "xnishidh",
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796157010489-1fvimtk",
+            "sig": "EIT1gmtgfMLZKDV1xbIa25ptua5DAv3YE8D83bdB-0zLoHqVoqzEZkDvmSP2cO5p7-1wpCtrvsyUa8Nzy1JFCg",
+            "ts": 1796157010489,
+            "type": "claim"
+        },
+        {
+            "assignee": "xnishidh",
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796157010641-1hlleu5",
+            "sig": "f2VdTMMYTS6Fh25j8JZsAPtXXQWRAOoCqGT-lliCAK52DTY2g4yU3Bn1dtuYhMSqt7LuE9vWFd0CdhZMQ7VrAw",
+            "ts": 1796157010641,
+            "type": "claim"
+        },
+        {
+            "assignee": "xnishidh",
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796157010646-ouhnz2",
+            "sig": "wZ4VoW-TLpPet0K8XRsgb0VvU32kPjaURsLV78Ve3oyUs-Ihc_i2jheVor47r91GRMZ0V8xz0dAeFF08LD6UCg",
+            "ts": 1796157010646,
+            "type": "claim"
+        },
+        {
+            "assignee": "xnishidh",
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796157010831-55tm7g",
+            "sig": "Sh0b7_JG2r1bKvWAgeuAdzGaUGIFYfz-1gkunaa2EKlZNte6IaaXZUbf6KuBIMKoHaIh3vRg-Z-2rZJAu86-AA",
+            "ts": 1796157010831,
+            "type": "claim"
+        },
+        {
+            "assignee": "xnishidh",
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796157011013-8zq5fh",
+            "sig": "pV4OPr_ZyKWsgdqdI9rZtRqvCe0mpoRWh_W1s0yMBic8UK69wt6kzHVe3edXln0leElr6sxxeNl_EjtwMg6hBA",
+            "ts": 1796157011013,
+            "type": "claim"
+        },
+        {
+            "assignee": "xnishidh",
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796157011801-j85kjt",
+            "sig": "P_hhhiFRPNqRg86580JMAKM-L-ipi6LobVq8-xtXqFq-iJcSml99f5F7_oHpI7LBojpC5RhinZhkY_wcxMBDDQ",
+            "ts": 1796157011801,
+            "type": "claim"
+        },
+        {
+            "assignee": "xnishidh",
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796157011990-dr3uvm",
+            "sig": "G3G2VkZg_Cy50VWZeNIi0SQcXWEBvHBSg_IrafMeGoekjVU0nsR-1cpYn6fafCPvFjLhD0zA5ZdY9smKWgElBw",
+            "ts": 1796157011990,
+            "type": "claim"
+        },
+        {
+            "assignee": "xnishidh",
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796157012167-1gax10z",
+            "sig": "xYga-Y4xM69Ah-v4ehiHgFT-42j7aBH9mHa6BnbCOPFUbvXkbM9vERVvS-8ArMda9F7YpawyvbQJVLvJulsrAA",
+            "ts": 1796157012167,
+            "type": "claim"
+        },
+        {
+            "assignee": "xnishidh",
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796157013482-glbq45",
+            "sig": "dXViYf5JNyE9wh2cDWRH_sND6EpLVFxRUdY9aEDar4sDqlBzxOGJ6FE6ynZH2-us_dmmY6hWRUS_fONRMtp7Bw",
+            "ts": 1796157013482,
+            "type": "claim"
+        },
+        {
+            "assignee": "xnishidh",
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796157013657-vtgany",
+            "sig": "0OcjhcXV9_aCjkrlS9k3QtXdL7Rlc0ia5kIajJ5lGp3J7jBWCpUXgLIaIqNnI1BFYJlpxTFgMtUQwn1a2JraDQ",
+            "ts": 1796157013657,
+            "type": "claim"
+        },
+        {
+            "assignee": "xnishidh",
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796157013841-eflqfb",
+            "sig": "uU5ynDAxDlaCSDKrTpLA2spAYbS2nSt1I9kchKWMGdVZaWY3VLtl44tnR2tF7aq-L3NNW47dBhgZpQ5RsETkCg",
+            "ts": 1796157013841,
+            "type": "claim"
+        },
+        {
+            "assignee": "xnishidh",
+            "author": "23QEBpk-chykoSVT0fWlEtVRkQyMiytos78lST4mK8w",
+            "authorName": "xnishidh",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796157016300-ttyt50",
+            "sig": "uKZMWYd1wRMIpMGXwfhTcxxo7j5GsVE5XeB91fKoXGfq_vGJyW4u6bN4Xhrunzzr6T5tJDdWATM0kcDducAaDw",
+            "ts": 1796157016300,
+            "type": "claim"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 263,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-sammich: contributor table header is misaligned when every username is shorter than 4 characters",
+    "updatedAt": 1796157016300,
+    "votes": 1
+}

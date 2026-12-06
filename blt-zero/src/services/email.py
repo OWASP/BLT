@@ -43,6 +43,8 @@ async def send_email(
         "from": {"email": from_email, "name": from_name},
         "subject": subject,
         "content": [{"type": "text/plain", "value": body}],
+        # No SendGrid click tracking: disclosure links must reach the recipient as written.
+        "tracking_settings": {"click_tracking": {"enable": False, "enable_text": False}},
     }
 
     if attachment_name and (attachment_data is not None or attachment_json is not None):

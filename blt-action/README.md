@@ -245,6 +245,14 @@ The action automatically manages an "assigned" label:
 - **Giphy API**: Requires a free API key from https://developers.giphy.com/
 - **OWASP BLT Team API**: Sends kudos data to https://owaspblt.org/teams/give-kudos/
 
+## The bundle (`dist/`)
+
+`action.yml` runs `dist/index.js`, an [ncc](https://github.com/vercel/ncc) bundle of `src/index.js` and its
+dependencies. It is built, not committed: a rebuilt bundle is a 2-4 MB diff that buries the real change and hits
+the forge's 4 MB pull request limit (BLT pull 235). Change `src/` and `package.json` only. CI (`scripts/ci/test.sh blt-action`) runs
+`npm run build` after the tests, so a change that no longer bundles fails there. To publish the action, run
+`npm ci && npm run build` and ship `dist/index.js` with the release.
+
 ## Contributing
 
 Contributions are what make the open-source community an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.

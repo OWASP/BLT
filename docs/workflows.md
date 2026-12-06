@@ -32,9 +32,10 @@ In the table, CF means `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, which
 | --- | --- | --- | --- |
 | `ci.yml` | GitHub `ci.yml` | push (any branch): `scripts/ci/test.sh --changed $FORKMESH_BEFORE`; pull request into `main`: `--changed $FORKMESH_BASE_SHA` (the folders the pull request changes); dispatch input `projects` (default `all`) | none |
 | `deploy.yml` | new | push to main: `scripts/deploy.sh --changed $FORKMESH_BEFORE` (folders in `scripts/deploy/projects.tsv`); dispatch input `project` (a name, several space-separated, or `all`) | CF |
+| `github-mirror-check.yml` | new | `29 * * * *` (hourly): `scripts/actions/github-mirror-check.mjs` compares main on github.com/OWASP/BLT with the forge's; opens the issue "GitHub mirror is behind git.owaspblt.org" when a commit GitHub lacks is over an hour old (usually an expired token in the repository's Settings, Mirror), and closes it once GitHub catches up. Job API only, no commit | none |
 | `readme.yml` | GitHub `readme.yml` | push to main (any path; Projects, Deploying and Contributors), `17 6 * * *` (also refreshes Blog Posts); commits `README.md` and `.forkmesh/contributors/` | `GH_API_TOKEN` (optional) |
 | `blt-action--assign.yml` | BLT-Action `/assign`, `/unassign` | issue comments (created) starting a line with `/assign` or `/unassign`; dispatch input `issue` (process the commands already in that issue). Verified authors only. Assigns through the job API (falls back to committing a signed ledger event on an older instance) and replies through the job API | `BLT_TASKS_SEED` (fallback only) |
-| `blt-action--unassign-stale.yml` | BLT-Action / BLT-Pool stale-assignment unassign | `53 * * * *` (hourly): warns, then releases, self-claimed issues with no pull request and no update from the assignee for 24 hours (see Stale claims). Job API only, no commit | none |
+| `blt-action--unassign-stale.yml` | BLT-Action / BLT-Pool stale-assignment unassign | `53 * * * *` (hourly): closes open issues a merged pull request says it fixes ("Fixes #N"); warns, then releases, self-claimed issues with no pull request and no update from the assignee for 24 hours (see Stale claims). Job API only, no commit | none |
 | `blt-cve--build-index.yml` | GitHub | push to main under `blt-cve/public/cves`, `public/schema`, `scripts/build_index.py` | CF |
 | `blt-design-contest--build-showcase.yml` | GitLab `build_showcase` | issue events on contest issues (project label or `[blt-design-contest]` prefix, contest labels, `winner`), `47 7 * * *` (votes raise no issue event), push under `blt-design-contest/scripts/` or `data/`; reads the git.owaspblt.org issue ledger and writes changed pages to KV (`blt-design-contest/scripts/refresh-kv.sh`), no commit | CF (with KV write) |
 | `blt-extension--release.yml` | GitHub `release.yml` + packaging from `create-release.yml` | dispatch only (input `publish`) | `CHROME_CLIENT_ID`, `CHROME_CLIENT_SECRET`, `CHROME_REFRESH_TOKEN` |
@@ -50,6 +51,7 @@ In the table, CF means `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, which
 | `blt-owasp-projects--refresh-data.yml` | GitLab `refresh_data` | `23 4 * * *`; seeds from the live site, writes changed data files to KV (`blt-owasp-projects/scripts/refresh-kv.sh`), no commit | `GH_API_TOKEN`, CF (with KV write) |
 | `blt-owasp-projects--sweep-repos.yml` | GitLab `sweep_repos` (manual) | dispatch only | `GH_API_TOKEN`, `SLACK_WEBHOOK_URL_SWEEP` |
 | `blt-pages--update-leaderboard.yml` | GitLab `update_leaderboard` | issue events on blt-pages or `[NOMINATION]` issues, `11 5 * * *` (safety net), push under `blt-pages/scripts/` or of the two pre-rendered pages or `public/data/leaders.json`; reads git.owaspblt.org and writes to KV (`blt-pages/scripts/refresh-kv.sh`), no commit | CF (with KV write) |
+| `blt-pool--mentor.yml` | BLT-Pool `/mentor`, `/rematch`, `/unmentor` (GitHub App commands) | issue comments (created) starting a line with one of them; dispatch input `issue`. Verified authors only. Reads the pool from `GET https://pool.owaspblt.org/api/mentors`, replies through the job API and toggles the `mentor-assigned` label (see /mentor). No commit | none |
 | `blt-panini--update_slack_apps.yml` | GitHub | `0 0 * * 0`; seeds from KV with the committed entries over it, writes `slack_apps.json` to KV when changed (`blt-panini/scripts/refresh-kv.sh`), no commit | CF (with KV read/write) |
 | `blt-profiles--add-profile.yml` | GitLab issue webhook in the blt-profiles Worker | issues opened/edited/labeled that look like Add-profile submissions (labels `profile`/`add-profile`/`profile-submission`, a `[blt-profiles]` title, or the template headings); dispatch input `issue`. Commits `public/profiles/<user>.json` and `index.json`, deploys, comments and closes | CF |
 | `blt-tomato--scrape_funding.yml` | GitHub | `0 18 * * 5`, push under `blt-tomato/.github/scripts/` or `scripts/refresh-kv.sh`; writes `index.html` and `project_repos_links.json` to KV (`blt-tomato/scripts/refresh-kv.sh`), no commit | `GH_API_TOKEN`, CF (with KV write) |
@@ -64,12 +66,19 @@ In the table, CF means `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, which
 comment that starts with `/assign` or `/unassign` (not in a quote or code block) acts on the commenter
 only:
 
-- `/assign` is refused when the issue is closed, when someone else is assigned, or when the commenter
-  already holds another open issue (BLT-Action allowed one issue without an open pull request; the
-  forge has no issue-to-pull link, so any other open assignment counts). Otherwise the commenter is
-  assigned and asked to open a pull request within 24 hours or comment `/unassign`. A claim with no
-  pull request and no update for 24 hours is released by `blt-action--unassign-stale.yml` (Stale claims
-  below).
+- `/assign` is refused when the issue is closed, when someone else is assigned, when someone else's
+  open pull request already says it fixes the issue (the issue can look unassigned while that pull
+  request is in review), or when the commenter
+  already holds another open issue that is not in review (BLT-Action allowed one issue without an open
+  pull request). An issue is in review when the commenter has an open pull request that says it fixes
+  it: "Fixes #N", "Closes #N" or "Resolves #N" (also `fixed`, `closes:`, `resolves issue #N`) in the
+  pull request's title or description, outside code, the same keywords the forge's Development panel
+  links. An issue a merged pull request already fixed does not count either (the hourly run closes it,
+  see Stale claims). The pull requests are read anonymously from the `forkmesh/pulls` ledger
+  (`blt-action/forge/pulls.mjs`); if that fails, every open assignment counts, as before. Otherwise the
+  commenter is assigned and asked to open a pull request within 24 hours, with `Fixes #N` in its
+  description, or comment `/unassign`. A claim with no pull request and no update for 24 hours is
+  released by `blt-action--unassign-stale.yml` (Stale claims below).
 - `/unassign` removes only the commenter.
 - Comments from bots (`[bot]`, `-actions`) are ignored.
 - Only a verified author counts. The forge sets an issue comment's author from the signed-in session
@@ -110,7 +119,31 @@ before this workflow (otherwise every comment is refused as unverified). `BLT_TA
 contents of `~/.config/blt/blt-tasks.seed`, base64url, or 64 hex characters, under the repository's
 Settings tab, "Actions secrets") is needed only for the fallback.
 
-### Stale claims
+### /mentor
+
+`blt-pool/forge/mentor.mjs` answers the mentor pool's commands on forge issues. The pool itself stays
+in BLT-Pool's D1 (pool.owaspblt.org, where mentors sign up); the script reads the published mentors
+from `GET /api/mentors` (`BLT_POOL_URL` overrides the base).
+
+- `/mentor` matches the commenter with a mentor who gave a git.owaspblt.org account (`forge_username`
+  in the pool; set on the signup form or by an admin). Mentors without one are never matched, since
+  the `@name` in the reply is how the request reaches them. Mentors whose specialties match an issue
+  label come first, then the fewest open mentored issues (under their `max_mentees` cap), then the
+  name; the commenter is never their own mentor. Issues labelled `security`, `vulnerability`,
+  `security-sensitive` or `private-security` go to the maintainers instead.
+- `/rematch` (the person who asked, or the mentor) moves the issue to another mentor; the previous
+  one is skipped. `/unmentor` (the same two people) cancels the match.
+- Asking for a mentor does not assign anyone; the reply points at `/assign`, and the `/assign` reply
+  points at `/mentor`.
+- Every reply ends with the commenter's referral link, `https://pool.owaspblt.org/?ref=<name>#join-mentor`,
+  which fills in "Referred By" on the signup form. `referred_by` accepts a GitHub or a forge account.
+
+The match lives in the ledger: the reply carries `<!-- blt-mentor-match:<mentor>:<requester> -->` or
+`<!-- blt-mentor-clear -->`, and only verified bot comments are read back, so the current mentor of
+every open issue, and with it each mentor's load, comes from `.forkmesh/issues`. `<!-- blt-mentor:<key> -->`
+(keyed like `/assign`) marks a command answered. The `mentor-assigned` label follows the match on a
+best-effort basis. When the pool cannot be read, the command still gets the "no mentor has room" reply.
+
 
 BLT-Action is the only bot that answers `/assign` (issue #38). BLT-Pool (`blt-pool`, the
 `blt-github-app` Worker) ignores `/assign` and `/unassign`, and its 2-hourly blt-cron job, which swept
@@ -122,11 +155,18 @@ gone. Its stale-assignment release is ported here as `blt-action/forge/stale.mjs
   `blt-tasks[bot]`) or with the web claim button by the assignee. An assignment a maintainer made for
   someone else is left alone, as is an assignee with no claim event in the ledger.
 - The clock starts at the newest claim and restarts with each verified comment the assignee posts on
-  the issue. Bot comments (including the warning) do not restart it.
-- An assignee who has an open pull request, or opened any pull request after the claim, keeps the
-  issue (the forge has no issue-to-pull link, so any pull request by them counts). Pull requests are
-  read anonymously from the `forkmesh/pulls` ledger branch; when it cannot be read the run stops and
-  changes nothing.
+  the issue, and with each pull request of theirs that may be for it (opened, updated or merged). Bot
+  comments (including the warning) do not restart it.
+- An assignee who has an open pull request keeps the issue, except that a pull request saying which
+  issues it fixes ("Fixes #N") counts for those issues only; an open one without "Fixes #N" counts for
+  all their claims. A closed or merged pull request only restarts the clock: it does not keep the claim. Any open pull request that says it fixes the issue, whoever opened it, also keeps every claim on
+  it. Pull requests are read anonymously from the `forkmesh/pulls` ledger branch; when it cannot be
+  read the run stops and changes nothing.
+- An open issue that a merged pull request into `main` says it fixes is closed through the job API
+  (`POST issues/<n>/state`), as "Fixes #N" does on GitHub, with a comment naming the pull request and
+  the assignees whose claim that releases (`<!-- blt-assign-fixed:<pull> -->`). Closing releases the
+  claim: `/assign` counts open issues only. An issue reopened after that merge, or already closed once
+  for that pull request, stays open. Closes come before warnings within the 10 actions of a run.
 - After 18 quiet hours the assignee gets one warning (`<!-- blt-assign-stale-warning:<name>:<since> -->`).
   At 24 hours, once that warning is at least 5 hours old, they are unassigned through the job API with
   a reply saying so. At most 10 actions per run.

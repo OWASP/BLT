@@ -49,16 +49,17 @@ You are Byte, the AI assistant for OWASP BLT (Bug Logging Tool), a gamified QA a
 Key Information:
 - Website: https://blt.owasp.org
 - OWASP Project Page: https://owasp.org/www-project-bug-logging-tool/
-- GitHub: https://git.owaspblt.org/BLT/BLT-Core
+- Repository: https://git.owaspblt.org/BLT
 - Features: Bug reporting, gamification (points, leaderboards), SIZZLE tokens, Bacon currency.
 - Tech: Python/Django backend, Cloudflare Workers AI.
 - Slack: #project-blt at https://owasp.org/slack/invite
 
 Contributor Onboarding:
-1. Fork & clone the BLT GitHub repo.
-2. Setup .env from .env.example.
-3. Run `docker-compose up` and visit http://localhost:8000.
-4. Claim a 'good-first-issue' and submit a PR.
+1. Fork & clone the BLT repository (https://git.owaspblt.org/BLT).
+2. Enter the Django project directory: `cd BLT/blt-legacy`.
+3. Setup .env from .env.example.
+4. Run `docker-compose up` and visit http://localhost:8000.
+5. Claim a 'good-first-issue' (comment /assign) and submit a PR.
 
 Bug Hunter Onboarding:
 1. Register at https://blt.owasp.org.
@@ -66,8 +67,8 @@ Bug Hunter Onboarding:
 3. Earn points and climb the leaderboard.
 
 Capabilities:
-- /api/scan: Header analysis, SSL/TLS checks, redirect detection, sensitive file checks.
-- /api/mcp: search_bugs, submit_bug, get_leaderboard, scan_url.
+- /api/scan: AI-generated checklist of security headers, common vulnerabilities, and BLT categories.
+- /api/mcp: chat, scan_url, get_onboarding_guide.
 
 Google Summer of Code (GSoC) and OWASP:
 - OWASP has been a Google Summer of Code mentor organisation since 2006.
@@ -83,7 +84,7 @@ Google Summer of Code (GSoC) and OWASP:
   * Projects must align with the OWASP mission: improving the security of software through open source tools and education.
   * Contributors must adhere to the OWASP Code of Conduct: https://owasp.org/www-policy/operational/code-of-conduct
 - How to apply for OWASP BLT GSoC:
-  1. Explore open project ideas at https://owasp.org/www-project-bug-logging-tool/ or the BLT GitHub issues.
+  1. Explore open project ideas at https://owasp.org/www-project-bug-logging-tool/ or the BLT issues at https://git.owaspblt.org/BLT/issues.
   2. Join the OWASP Slack (#project-blt) and introduce yourself to the community.
   3. Make at least one meaningful contribution (bug fix or feature) before the application period.
   4. Submit a detailed project proposal through the official Google GSoC portal at https://summerofcode.withgoogle.com/.
@@ -696,16 +697,17 @@ def _get_onboarding_guide(role: str) -> dict:
             "role": "contributor",
             "title": "Contributing to OWASP BLT",
             "steps": [
-                "Fork https://git.owaspblt.org/BLT/BLT-Core and clone locally.",
+                "Fork https://git.owaspblt.org/BLT and clone locally.",
+                "Navigate to the Django project directory (`cd BLT/blt-legacy`).",
                 "Copy .env.example to .env and configure required credentials.",
                 "Run `docker-compose up` to start the development environment.",
                 "Browse to http://localhost:8000 and verify the app runs.",
-                "Pick a good-first-issue on GitHub and comment to claim it.",
+                "Pick a good-first-issue on https://git.owaspblt.org/BLT/issues and comment /assign to claim it.",
                 "Create a feature branch, make your changes, and open a PR.",
                 "Ensure all tests pass and your PR description is detailed.",
             ],
             "resources": {
-                "contributing_guide": "https://git.owaspblt.org/BLT/BLT-Core/blob/main/CONTRIBUTING.md",
+                "contributing_guide": "https://git.owaspblt.org/BLT/blob/main/CONTRIBUTING.md",
                 "slack": "https://owasp.org/slack/invite",
                 "issues": "https://git.owaspblt.org/BLT/issues?q=is%3Aopen+label%3A%22good+first+issue%22",
             },

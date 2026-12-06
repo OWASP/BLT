@@ -11,7 +11,8 @@
 set -euo pipefail
 
 ROOT="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
-WRANGLER="${WRANGLER:-npx --yes wrangler@4}"
+# An exact wrangler: Renovate's wrangler group moves it with every Worker's (renovate.json customManagers).
+WRANGLER="${WRANGLER:-npx --yes wrangler@4.165.0}"
 
 # project  binding  namespace title
 NAMESPACES=(

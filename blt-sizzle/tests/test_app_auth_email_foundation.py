@@ -78,6 +78,18 @@ class TestEmailFoundation(unittest.TestCase):
         self.assertEqual(payload["custom_args"], {"purpose": "login_otp"})
         json.dumps(payload)
 
+    def test_sendgrid_request_turns_off_click_tracking(self):
+        """Links in the mail must go where they say, not through SendGrid's redirect host."""
+        from email_service import build_provider_request
+
+        _, _, body = build_provider_request(
+            "sendgrid", "test-key", "noreply@owaspblt.org", "BLT Sizzle",
+            "member@example.com", "Reminder", '<a href="https://example.org/checkin">Check in</a>',
+        )
+
+        self.assertEqual(json.loads(body)["tracking_settings"],
+                         {"click_tracking": {"enable": False, "enable_text": False}})
+
     def test_email_service_reports_unconfigured_without_network(self):
         from email_service import SendGridEmailService
 

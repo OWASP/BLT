@@ -1,6 +1,6 @@
 # BLT-API agent instructions
 
-This file is for coding agents working on BLT-API, the Cloudflare Workers API for OWASP BLT. Keep README.md human-first: short, clear, polished, and complete. Put agent-specific operational detail here.
+This file is for coding agents working on BLT-API, the Cloudflare Workers API for OWASP BLT. It adds to the root [AGENTS.md](../AGENTS.md) for this folder and never loosens the root rules or AI_POLICY.md. Keep README.md human-first: short, clear, polished, and complete. Put agent-specific operational detail here.
 
 ## Start here
 

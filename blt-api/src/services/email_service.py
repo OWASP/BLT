@@ -27,6 +27,12 @@ except ImportError:
 
 _SENDGRID_API_URL = "https://api.sendgrid.com/v3/mail/send"
 
+# SendGrid click tracking (on by default for the account) rewrites every link through its own
+# redirect host, so the address shown in the mail doesn't match where it goes and the
+# verification/reset tokens pass through SendGrid's redirector. These are transactional mails,
+# so turn it off per message.
+TRACKING_SETTINGS = {"click_tracking": {"enable": False, "enable_text": False}}
+
 
 class EmailService:
     """SendGrid Web API v3 email service using Workers fetch()."""
@@ -64,6 +70,7 @@ class EmailService:
             "from": {"email": sender_address, "name": sender_name},
             "subject": subject,
             "content": [{"type": mime_type, "value": content}],
+            "tracking_settings": TRACKING_SETTINGS,
         }
         body = json.dumps(payload)
 

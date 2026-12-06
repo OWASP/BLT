@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
+    "authorName": "bksncknpphmcgy8",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796325338610,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
+            "authorName": "bksncknpphmcgy8",
+            "authorVerified": true,
+            "body": "**Where:** `blt-legacy/website/views/company.py`, `OrganizationDashboardManageRolesView.get`\n\n**Bug:** the three permission-denied branches redirect to `organization_dashboard_overview`. No URL pattern has that name, so instead of the error message and a redirect, the user gets HTTP 500.\n\n**Reproduce:** log in as an organization manager who is not the owner and has no active `OrganizationAdmin` role (or only Moderator), then GET `/organization/\u003cid\u003e/dashboard/roles/`.\n\n```\ndjango.urls.exceptions.NoReverseMatch: Reverse for 'organization_dashboard_overview' not found.\n```\n\n**Suggested fix:** redirect to `organization_analytics` for that organization.\n\n_Found and reproduced with AI assistance (Claude Sonnet 5.5, Claude Code)._",
+            "id": "open-web-1796325338610",
+            "sig": "MOj0QM8bi7e8n-FDhfCGfd4CkLiMWSvfcXJYDaDVcoc22olBfigFH3cvAHsDeEpnP7BNCnaWTkJDZByF2Rv6Dg",
+            "title": "blt-legacy: manage-roles page returns 500 for managers without admin rights (NoReverseMatch organization_dashboard_overview)",
+            "ts": 1796325338610,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 269,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-legacy: manage-roles page returns 500 for managers without admin rights (NoReverseMatch organization_dashboard_overview)",
+    "updatedAt": 1796325338610,
+    "votes": 0
+}

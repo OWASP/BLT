@@ -4,8 +4,10 @@ For each participant mapped in the hackathon's ``slackUsersFile`` this counts th
 posted in the OWASP and BLT Slack workspaces during the hackathon, with the same search the GSoC
 progress tracker uses (blt-gsoc/worker/progress.js): ``search.messages`` with ``from:`` and a date
 range, ``count=1``, reading ``messages.total``. Tokens: SLACK_TOKEN_OWASP and SLACK_TOKEN_BLT
-(user tokens with ``search:read``). A missing token leaves that workspace out ("—" on the page);
-no token at all disables the column. Slack errors never fail the run.
+(user tokens with ``search:read``). A workspace with a bot token instead (SLACK_BOT_TOKEN_OWASP,
+SLACK_BOT_TOKEN_BLT) is counted from the public channels the bot has joined, and its participants
+are matched to Slack members automatically (slack_channels.py). A missing token leaves that
+workspace out ("—" on the page); no token at all disables the column. Slack errors never fail the run.
 
 search.messages is Tier 2 (about 20 calls a minute), so calls are spaced by SLACK_CALL_INTERVAL
 seconds (default 3.2), a run makes at most SLACK_MAX_CALLS (default 40), and a participant is
@@ -13,11 +15,13 @@ re-checked only after SLACK_REFRESH_HOURS (default 20). The counts and check tim
 refresh state (KV), so a run that stops at its budget continues with the oldest checks next time.
 
 Mapping file (YAML, keys are git.owaspblt.org usernames, values a Slack handle for both
-workspaces, a per-workspace map, or a Slack member id such as U012ABCDEF):
+workspaces, a per-workspace map, a Slack member id such as U012ABCDEF, or ``-`` to leave a person
+out). Search needs it; with a bot token it only overrides the automatic match:
 
     slack:
       alice: alice.dev
       bob: {owasp: bob.smith, blt: bob}
+      carol: "-"
 """
 
 import json
@@ -30,9 +34,13 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+import slack_channels
+
 logger = logging.getLogger(__name__)
 
 SERVERS = {"owasp": "SLACK_TOKEN_OWASP", "blt": "SLACK_TOKEN_BLT"}
+BOT_SERVERS = {"owasp": "SLACK_BOT_TOKEN_OWASP", "blt": "SLACK_BOT_TOKEN_BLT"}
+LEFT_OUT = "-"
 MEMBER_ID = re.compile(r"^[UW][A-Z0-9]{6,}$")
 
 
@@ -96,15 +104,22 @@ def search_total(token, handle, after_day, before_day, opener=urlopen):
 
 
 def refresh(slug, mapping, start_dt, end_dt, state, env=None, now=None, deadline=None,
-            opener=urlopen, sleep=time.sleep):
-    """Update ``state`` (this hackathon's Slack section, a dict) and return the stats block."""
+            opener=urlopen, sleep=time.sleep, participants=()):
+    """Update ``state`` (this hackathon's Slack section, a dict) and return the stats block.
+
+    ``participants`` are the event's git.owaspblt.org usernames; workspaces with a bot token match
+    them to Slack on their own, so they need no line in the mapping file.
+    """
     env = os.environ if env is None else env
     now = now or datetime.now(timezone.utc)
+    bots = {server: env.get(var, "") for server, var in BOT_SERVERS.items()}
+    bots = {server: token for server, token in bots.items() if token}
     tokens = {server: env.get(var, "") for server, var in SERVERS.items()}
-    tokens = {server: token for server, token in tokens.items() if token}
+    tokens = {server: token for server, token in tokens.items() if token and server not in bots}
+    people = sorted({str(u).lower() for u in participants if u} | set(mapping))
     users = state.setdefault("users", {})
     for username in list(users):
-        if username not in mapping:
+        if username not in people:
             del users[username]
     interval = float(env.get("SLACK_CALL_INTERVAL", "3.2"))
     max_calls = int(env.get("SLACK_MAX_CALLS", "40"))
@@ -128,7 +143,7 @@ def refresh(slug, mapping, start_dt, end_dt, state, env=None, now=None, deadline
     if tokens and started:
         order = sorted((u for u in mapping if due(u)), key=lambda u: (users.get(u) or {}).get("checkedAt") or "")
         for username in order:
-            needed = [s for s in tokens if mapping[username].get(s)]
+            needed = [s for s in tokens if mapping[username].get(s) not in (None, "", LEFT_OUT)]
             if calls + len(needed) > max_calls or (deadline and deadline.remaining() < interval * len(needed) + 5):
                 break
             entry = dict(users.get(username) or {})
@@ -148,12 +163,42 @@ def refresh(slug, mapping, start_dt, end_dt, state, env=None, now=None, deadline
     if calls:
         logger.info("Slack: %d search call(s) for %s", calls, slug)
 
-    servers = [s for s in SERVERS if s in tokens or any(s in u for u in users.values())]
+    runs = {}
+    for server, token in bots.items():
+        wanted = {}
+        for username in people:
+            handle = (mapping.get(username) or {}).get(server)
+            if handle != LEFT_OUT:
+                wanted[username] = handle or None
+        section = state.setdefault("bot", {}).setdefault(server, {})
+        found, made, error = slack_channels.refresh(
+            token, section, wanted, start_dt, end_dt, now,
+            max_calls=int(env.get("SLACK_BOT_MAX_CALLS", "150")),
+            interval=float(env.get("SLACK_BOT_CALL_INTERVAL", "1.3")),
+            deadline=deadline, opener=opener, sleep=sleep)
+        for username in people:
+            entry = users.setdefault(username, {})
+            if found.get(username) is None:
+                entry.pop(server, None)
+            else:
+                entry[server] = found[username]
+        runs[server] = section.get("lastRun") or {}
+        logger.info("Slack %s: %d call(s), %d channel(s)%s", server, made, runs[server].get("channels", 0),
+                    f", {error}" if error else "")
+
+    for username in list(users):
+        if not users[username]:
+            del users[username]
+    servers = [s for s in SERVERS if s in tokens or s in bots or any(s in u for u in users.values())]
     if not servers:
         return {"enabled": False, "reason": "Slack tokens are not configured"}
     participants = []
-    for username in sorted(mapping):
+    for username in people:
         entry = users.get(username) or {}
+        if set((mapping.get(username) or {}).values()) == {LEFT_OUT}:
+            continue
+        if username not in mapping and not any(isinstance(entry.get(s), int) for s in servers):
+            continue  # matched to no Slack member
         counts = {s: entry.get(s) if started else 0 for s in servers}
         known = [v for v in counts.values() if isinstance(v, int)]
         participants.append({
@@ -168,6 +213,7 @@ def refresh(slug, mapping, start_dt, end_dt, state, env=None, now=None, deadline
         "servers": servers,
         "totalMessages": sum(p["total"] or 0 for p in participants),
         "participants": participants,
+        **({"channelReads": runs} if runs else {}),
     }
 
 

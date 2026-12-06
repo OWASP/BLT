@@ -1,0 +1,17 @@
+name: GitHub mirror check
+# The forge pushes main to the read-only GitHub mirror (github.com/OWASP/BLT; repository Settings, Mirror).
+# A failing push shows only on that settings page, so an expired token once left GitHub weeks behind.
+# Once an hour, scripts/actions/github-mirror-check.mjs compares GitHub's main with this checkout's main.
+# It opens an issue when a commit GitHub lacks is over an hour old, and closes that issue once GitHub has
+# caught up. Job API only, no commit. Preview with: node scripts/actions/github-mirror-check.mjs --dry-run
+on:
+  schedule:
+    - cron: "29 * * * *"
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: runner
+    timeout-minutes: 5
+    steps:
+      - name: Compare GitHub's main with the forge's
+        run: node scripts/actions/github-mirror-check.mjs

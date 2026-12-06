@@ -90,4 +90,4 @@ Contributions to improve the documentation are welcome! Please:
 
 ## 📄 License
 
-This documentation is part of the OWASP BLT Project and is licensed under the Apache License 2.0.
+This documentation is part of the OWASP BLT Project and is licensed under the GNU AGPL-3.0, like the rest of BLT-Rewards (see [LICENSE](../LICENSE)).

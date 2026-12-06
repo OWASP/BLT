@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+    "authorName": "namrata",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796398002937,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+            "authorName": "namrata",
+            "authorVerified": true,
+            "body": "## Context\nIn `blt-sizzle/workers/main.py`, the route `POST /api/orgs/\u003cslug\u003e/members/\u003cuser_id\u003e/role` (`handle_update_org_member_role`) only checks if the caller is an `owner` or `admin` (`require_org_admin`). It does not separate `owner` permissions from `admin` permissions.\n\nBecause of this:\n1. **An `admin` can make themselves (or anyone else) an `owner`.**\n2. **An `admin` can demote an `owner`** whenever the organization has more than one owner.\n3. **Two requests sent at the same time can bypass the checks:**\n   - If an `admin` starts changing a member's role right as an `owner` promotes that member to `owner`, the `admin`'s update can overwrite it and demote the new owner.\n   - If two `owner`s try to demote each other at the exact same time, both checks can pass and leave the organization with zero owners.\n\n## What should happen instead\n- Only an `owner` can give someone the `owner` role or change an existing `owner`'s role (`admin` attempts return `403`).\n- If the target user is not an approved member, the request returns `404` right away.\n- Overlapping requests cannot bypass role checks or leave an organization with zero owners.\n\n## Proposed fix\n- Look up both the caller's role and the target's approved role before updating.\n- Put the caller-role, non-owner target, and last-owner checks inside the database `UPDATE` query itself so concurrent requests stay safe.\n- Add unit tests covering role permissions and overlapping requests.",
+            "id": "open-web-1796398002937",
+            "sig": "rR6anZ5rUog_qJswXDC2yVkAxITJiYOea9y1fXGE4UAgXLcblkCWJhQuczulbhzvNXnqTQL9QsxvC3P8b4ocDg",
+            "title": "blt-sizzle: stop org admins from making themselves owners or demoting owners",
+            "ts": 1796398002937,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 295,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-sizzle: stop org admins from making themselves owners or demoting owners",
+    "updatedAt": 1796398002937,
+    "votes": 0
+}

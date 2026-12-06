@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -32,6 +34,50 @@
             "sig": "P1iHEZIeHxPeKJvFom0sCR-Ft0NMm6WA49HnvpEDCievb75Pkk3HzpzA8dispDRUdg1O_9vVQM4XNr-MjnndAg",
             "ts": 1792547524250,
             "type": "labels"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795944665653-189om4r",
+            "sig": "xhs4MgJlbuD8tWf14O-V-MAp_gtZHDgZvPo0cTMS-M8Am2DSR9Xwoy103ZSuQqwr293dObnXc2rVTuDBUmQsDw",
+            "ts": 1795944665653,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1795944832191",
+            "sig": "Tptd00UnPRHNZ-Om77cYCySgyx_QFHu5eNt30gweY0GUJqupGQzWaz7BUcYMBNxUyF6ZWRNLYMj3QgB2NTVqCw",
+            "ts": 1795944832191,
+            "type": "comment"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795944845692-1sluzqq",
+            "sig": "JhZIB8B_qu3byi2Sd6CEkxwjziA-QLOBUXfhCVTC1aoDgdGoPet37OgLM8Z5j2r0-zv1Decdo0lNOYCXxpROBg",
+            "ts": 1795944845692,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@himanshu-pandey you are already assigned to this issue. \u003c!-- blt-assign-refused:himanshu-pandey --\u003e \u003c!-- blt-assign:66ac884702085297d5b0 --\u003e",
+            "id": "actions-1795944850654-ckdC-xK1",
+            "sig": "noR1Bu9qyVVaihGyRlJWmaBEny2W7deuEke5NuFe0P8r1kpR4dzfznmj7RDoUTWC9VlYGQ4eZBV-zkV97-qbAg",
+            "ts": 1795944850654,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -48,6 +94,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-bumper: parse quoted values and YAML-list tags in index.md front matter",
-    "updatedAt": 1792547524250,
+    "updatedAt": 1795944850654,
     "votes": 0
 }

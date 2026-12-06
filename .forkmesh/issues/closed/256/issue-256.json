@@ -1,0 +1,56 @@
+{
+    "assignees": [],
+    "author": "qY51hIb1Lo1qre81jfclH_vdp6eiIcIImp4nhZ7A7Ws",
+    "authorName": "cjyhjy",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1795638359888,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "qY51hIb1Lo1qre81jfclH_vdp6eiIcIImp4nhZ7A7Ws",
+            "authorName": "cjyhjy",
+            "authorVerified": true,
+            "body": "### Reproduction\n\nClone BLT into a directory whose name has a space or Chinese characters. From the checkout root, run:\n\n```bash\nbash scripts/ci/test.sh blt-owasp-bumper\n```\n\nAt `e29f00a` on macOS arm64 with Node 26.7.0 and Python 3.9.6, a plain ASCII checkout passed all 28 tests. Checkouts named `with space`, `中文`, `中文 space`, and `literal%20` each passed 22 tests and failed six with errors such as `spawnSync python3 ENOENT` or `spawnSync bash ENOENT`.\n\n### Cause\n\nSix child-process calls in `test/bumper.test.mjs`, `test/sweep.test.mjs`, and `test/worker.test.mjs` pass a file URL's `.pathname` as `cwd`. It leaves those characters percent-encoded. Passing the file URL directly should let Node resolve the native path.\n\nDrafted with GPT-6.2 Sol via Codex.",
+            "id": "open-web-1795638359888",
+            "sig": "Kx_kSzCoUP1a2GlWxWt1VHv4AhLCQvvk81ABrkdqleYWrg7wXiTieaP5cUGMx677F-KXuCTylxM2BCqyzogiBg",
+            "title": "blt-owasp-bumper: tests fail when the checkout path contains spaces or Unicode",
+            "ts": 1795638359888,
+            "type": "open"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796496847769-y8qmuq",
+            "sig": "wuz5E7sL57Pu3TpUpDxBjxGkm6LCTutnZWyLE6fDdpL8HDSR-TBKpyyGr9NQeAYsZdsIjmACbRXAnApoJD-1BQ",
+            "status": "closed",
+            "ts": 1796496847769,
+            "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #172.",
+            "id": "comment-web-1796496848486",
+            "sig": "L00wyS5QHK97yE9dqtRW9NeWI-2hx6TEUEMDAjGRsveX5hb5WYZTBY2KHqMBaZmWddtOF5SOzehNb2E0S63HBg",
+            "ts": 1796496848486,
+            "type": "comment"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 256,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "blt-owasp-bumper: tests fail when the checkout path contains spaces or Unicode",
+    "updatedAt": 1796496848486,
+    "votes": 0
+}

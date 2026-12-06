@@ -1,0 +1,213 @@
+{
+    "assignees": [
+        "navodit"
+    ],
+    "author": "s_63h0z_rn9tGX5c93aI9sgKHb1iJO4JwP9NvPMuXsE",
+    "authorName": "gitlab-import[bot]",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1792461368745,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "s_63h0z_rn9tGX5c93aI9sgKHb1iJO4JwP9NvPMuXsE",
+            "authorName": "gitlab-import[bot]",
+            "body": "## Screenshot\n![image](https://gitlab.com/-/project/82716662/uploads/966ba54d0f2f8ceb473a86a15777f914/image.png)\n\n---\n\nMoved from https://gitlab.com/owasp-blt/blt-newsletter/-/issues/10 (opened by @mdkaifansari04 on 2026-06-15).\n\n**Discussion summary**\n\n- The review bot listed the fixes in `public/dashboard.html`: add a top-bar menu button that toggles `.sidebar.active` (the sidebar is hidden at 768px and below, so navigation is unreachable on phones), and fix the mobile padding rule `body.px-8`.\n- Still true on main: nothing toggles `.sidebar.active`. Easy first issue.",
+            "id": "gitlab-issue-82716662-10",
+            "sig": "cEYIfgvL1rs4GRkzDHANBboa0ktc5Xg9WRTKDPFlSPmR0yevYfRNoezvqrWJszX7KjZORfe8xggdFh4vd1ZnBA",
+            "title": "blt-newsletter: fix: mobile responsiveness",
+            "ts": 1792461368745,
+            "type": "open"
+        },
+        {
+            "author": "s_63h0z_rn9tGX5c93aI9sgKHb1iJO4JwP9NvPMuXsE",
+            "authorName": "gitlab-import[bot]",
+            "id": "gitlab-labels-82716662-10",
+            "labels": [
+                "blt-newsletter",
+                "good first issue"
+            ],
+            "sig": "Gu0MZCKRmkYL8jc_43jXBQPu7EpnGsrT-4PMC7TbrOI0nn0DhixK5HtCbNybfOhce9RfBSy34OEAuTPGDSK_Cg",
+            "ts": 1792461368746,
+            "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "s_63h0z_rn9tGX5c93aI9sgKHb1iJO4JwP9NvPMuXsE",
+            "authorName": "gitlab-import[bot]",
+            "body": "## Screenshot\n![image](https://gitlab.com/-/project/82716662/uploads/966ba54d0f2f8ceb473a86a15777f914/image.png)\n\n---\n\nMoved from [owasp-blt/blt-newsletter#10](https://gitlab.com/owasp-blt/blt-newsletter/-/issues/10) (opened by @mdkaifansari04 on 2026-06-15).\n\n**Discussion summary**\n\n- The review bot listed the fixes in `public/dashboard.html`: add a top-bar menu button that toggles `.sidebar.active` (the sidebar is hidden at 768px and below, so navigation is unreachable on phones), and fix the mobile padding rule `body.px-8`.\n- Still true on main: nothing toggles `.sidebar.active`. Easy first issue.",
+            "id": "gitlab-links-82716662-10",
+            "sig": "AlsHMs092LzFHiPAb6hbPIoMNxDaCOiSmgimaDDKmw4huZIoJQ-04mX2I29T9jmfJxdRgO9tC5u_Jz3GqphWBA",
+            "target": "gitlab-issue-82716662-10",
+            "ts": 1792463360742,
+            "type": "edit"
+        },
+        {
+            "attachments": [],
+            "author": "Cu6HYOAI_KXF_0n4il24bXIniH5dBGJ0ELffhPIkLLQ",
+            "authorName": "vanshika2720",
+            "body": "/assign",
+            "id": "comment-web-1792477794955",
+            "sig": "TGkAPUdrj8zwol34uowHOFj3O2j8KpHMkcfP54QWrkDICrQ6BCayz9JLmtCQwJXxTUXYVpTHPKcCno1i4UGKCg",
+            "ts": 1792477794955,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "body": "@vanshika2720 you can't be assigned to this issue because you are already assigned to #27. Please open a pull request for it, or comment `/unassign` there, before taking another issue. \u003c!-- blt-assign:f1e3b28facad6f438de8 --\u003e",
+            "id": "actions-1792477812516-YlRplrBk",
+            "sig": "vONWMS7CzP9ZbaXTBmRE2rJxkHAak7T86SluxAG9Z1JUST5kaCPBvAXLsL89CjqRRflXLPrgw8HgsIhoAzzeBA",
+            "ts": 1792477812516,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "FTSqIIVcAz6yrEUfHk8wm1rr_FLa2bBVWJKeRKZCwcQ",
+            "authorName": "navodit",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1792517305889",
+            "sig": "xnaUE7jPG9XV_Aqs346oxSvkr0HC0hc7hQjZYQjWY1cwj3GlmLNWm1ok5AsRynpacmcKcbtjWM3_bVC43pnHDQ",
+            "ts": 1792517305889,
+            "type": "comment"
+        },
+        {
+            "assignee": "navodit",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1792517322402-Cy98RcnJ",
+            "sig": "l7vMVldFql34qnRjxz5AC-eo_vt57bCMZwo92QC2IodqKoi-pLHB48dGANPLp7qM3kPU89-ReLPx7_PZM-QCCg",
+            "ts": 1792517322402,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@navodit you're assigned to this issue. Please open a pull request for it within 7 days. If you stop working on it, comment `/unassign` so someone else can pick it up. \u003c!-- blt-assign:6aa1e4e85cb108e4a64f --\u003e",
+            "id": "actions-1792517322505-K6WeBagS",
+            "sig": "ytP5Qr0gfk8X6KhF5Uu0dbMPIuEf7-PjAZ0XKLMnvpR0PBuvKgdeKL83rPEolOqNUih51U6xnYz-uzuWf62iDg",
+            "ts": 1792517322505,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "Cu6HYOAI_KXF_0n4il24bXIniH5dBGJ0ELffhPIkLLQ",
+            "authorName": "vanshika2720",
+            "authorVerified": true,
+            "body": "@navodit I have already assigned to this issue. and currently working on it.",
+            "id": "comment-web-1792553488557",
+            "sig": "yqtNKoIH3zc8AsaJtjI4T7f1WYjaURyehZVmRyVEZPRc4XhI5QgL3lZqKjYMR_ZnADe67R_TnS9RbubyQe0FAg",
+            "ts": 1792553488557,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "Cu6HYOAI_KXF_0n4il24bXIniH5dBGJ0ELffhPIkLLQ",
+            "authorName": "vanshika2720",
+            "authorVerified": true,
+            "body": "sry @navodit I haven't seen this you can work on it.",
+            "id": "comment-web-1792554578270",
+            "sig": "HB2M1wwD0P9aMrvw9k_h0Q9z95Q-Dfwnwwl7dgoCK3VpzNtsjavq_omSbDsVnt0ggTdQ08tUJh4o_c95HnIhCA",
+            "ts": 1792554578270,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "FTSqIIVcAz6yrEUfHk8wm1rr_FLa2bBVWJKeRKZCwcQ",
+            "authorName": "navodit",
+            "authorVerified": true,
+            "body": "/unassign",
+            "id": "comment-web-1792735632998",
+            "sig": "0evWLJvg4qdsv9T3f5VYq-WjscXh4kKqa_9Hl9Jc7eED1rwa-7d2I8bJOqa8MYIeY3vZySyTeF0vrbDl4gaMBg",
+            "ts": 1792735632998,
+            "type": "comment"
+        },
+        {
+            "assignee": "navodit",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1792735653740-Dy-ABb4b",
+            "sig": "gMfvIyJRoYFVUxjVu5DmEKb4Qcb-uV-d_Qm-ZDT3Vk3PG9fJqyBkA_pM64q4vUUHDirvEo-VFpQYpmpjZ6wiAQ",
+            "ts": 1792735653740,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@navodit you're unassigned from this issue. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign:5f80b713dade80bdac20 --\u003e",
+            "id": "actions-1792735653842-4TyK2gHg",
+            "sig": "Gxy5zArz9O6-ZJ0xrj-iNVuj5_Rc_OpePuQsahGnN6TY1uPCaHvBbwvkhdZYnVOi0VEgC6PZvSWx2p4I-Az4CA",
+            "ts": 1792735653842,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "FTSqIIVcAz6yrEUfHk8wm1rr_FLa2bBVWJKeRKZCwcQ",
+            "authorName": "navodit",
+            "authorVerified": true,
+            "body": "PR raised #5 and it is approved also.",
+            "id": "comment-web-1792735729435",
+            "sig": "JI6iM9wwmEkydStNSh9IOTK-7tnvy0TOIgPTEfbLN80dAdZU2n0CcfD7FYRGt8oQS0Ah-_dErLWcLrSrzLAEBw",
+            "ts": 1792735729435,
+            "type": "comment"
+        },
+        {
+            "assignee": "navodit",
+            "author": "FTSqIIVcAz6yrEUfHk8wm1rr_FLa2bBVWJKeRKZCwcQ",
+            "authorName": "navodit",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1793042530470-n9uht2",
+            "sig": "vMRzU6wNmHeU9URcSUZ6KnUi7Ym3OO-rNSkMiMpVol6jzhI1zxbjtt7BQZnObuHz3AhFKKxetzKwKw6A0wFECg",
+            "ts": 1793042530470,
+            "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796420262825-8ec4id",
+            "sig": "6OqxLQscGJruceOkPB-VltbOghp4sNm6OQJOK3ABmdxM5HbsIqAzAVqbfWfn3zLcMGnrsBtE3qq1ew0PDs-3Bw",
+            "status": "closed",
+            "ts": 1796420262825,
+            "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #5.",
+            "id": "comment-web-1796420264056",
+            "sig": "lBBaLjVdGyGguoOT6fm-FtyO9oSQu8e1KiSwcPHm4tbGPoxF2RadTzAZT_XRpBKxZLKIcQJylgY4H6IBxDIZDw",
+            "ts": 1796420264056,
+            "type": "comment"
+        }
+    ],
+    "labels": [
+        "blt-newsletter",
+        "good first issue"
+    ],
+    "milestone": "",
+    "number": 26,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "blt-newsletter: fix: mobile responsiveness",
+    "updatedAt": 1796420264056,
+    "votes": 0
+}

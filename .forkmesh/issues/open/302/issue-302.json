@@ -1,0 +1,69 @@
+{
+    "assignees": [
+        "el-psy-congro"
+    ],
+    "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+    "authorName": "el-psy-congro",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796446164455,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "body": "## Description\nIn `blt-api/src/handlers/users.py`:\n1. All 8 success responses call `Response.json(...)` directly without `cors_headers()`.\n2. Six subroute error handlers (`get_user`, `get_user_profile`, `get_user_bugs`, `get_user_domains`, `get_user_followers`, `get_user_following`) return raw `str(e)` in 500 error responses.\n\n## Proposed Fix\nReplace `Response.json(...)` with `json_response(...)`, return generic 500 error messages (keeping `logger.error(...)`), and add unit tests in `blt-api/tests/test_users_handler.py`.",
+            "id": "open-web-1796446164455",
+            "sig": "RWBuEXW7g9i3IGRU6qybgOewpKGpVrt8BvYS-g6iUhM8W8uQ3FVpL9C5X7cETxy5Czq4NJOy3nX1_8GUZ3UTCg",
+            "title": "[blt-api] `handle_users` omits CORS headers on success responses and leaks raw exception details",
+            "ts": 1796446164455,
+            "type": "open"
+        },
+        {
+            "assignee": "el-psy-congro",
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796446180014-1uhh5tn",
+            "sig": "mVhkwL_vONg6u--z3U_Me_k1Zyl9DvihLWJworcagj056egNnYlS3ht90djBdT-KKlDQp_UuHKQRiar2eHPVAQ",
+            "ts": 1796446180014,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of missing CORS headers and exception leakage with concrete fix suggestions; ready for implementation.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-302-1796446196723",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796446196723,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@el-psy-congro opened pull request #298 for this issue.",
+            "id": "forkbot-pull-298-issue-302",
+            "sig": "",
+            "ts": 1796446202760,
+            "type": "comment"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 302,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "[blt-api] `handle_users` omits CORS headers on success responses and leaks raw exception details",
+    "updatedAt": 1796446202760,
+    "votes": 0
+}

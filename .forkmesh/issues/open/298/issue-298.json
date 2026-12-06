@@ -1,0 +1,101 @@
+{
+    "assignees": [],
+    "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+    "authorName": "el-psy-congro",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796444401106,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "body": "## Description\nIn `blt-profiles/test/add-profile.test.mjs`, `TEMPLATE` is read with `readFileSync(..., \"utf8\")` without normalizing `\\r\\n` to `\\n`. On Windows (`core.autocrlf=true`), `filled()`'s `.replace()` calls fail to match `\\n\\n` headings, causing 2 tests (`buildProfile cleans links and keeps counters of an existing profile` and `processIssue refuses another account's profile and unconfirmed issues`) to fail.\n\n## Proposed Fix\nNormalize `\\r\\n?` to `\\n` when loading `TEMPLATE` in `blt-profiles/test/add-profile.test.mjs`.",
+            "id": "open-web-1796444401106",
+            "sig": "BHCLgVM7j7cqFWTZkUPOhe_aOm2-CAFxit9YByYbkkHWiABS0PH-zhvJjl8S16WS2Cm53y78fDIYN3vs194UDw",
+            "title": "[blt-profiles] `add-profile.test.mjs` fails on Windows when template has CRLF line endings",
+            "ts": 1796444401106,
+            "type": "open"
+        },
+        {
+            "assignee": "el-psy-congro",
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796444417550-arimv6",
+            "sig": "lRkqg7UvjWP3imuPztaTTvuGN8vOZGqqM4amAAxt90CeoxQHYH9AIGAuz07vsp4DUw9GB6hyib2UJ8_hONfFDw",
+            "ts": 1796444417550,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of a test failure on Windows and a concrete fix; contributors can implement the line‑ending normalization.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-298-1796444462300",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796444462300,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@el-psy-congro there's been no pull request or comment from you here for 18 hours. If you're still working on this issue, please comment with an update or open a pull request; otherwise you'll be unassigned in about 6 hours so someone else can pick it up. \u003c!-- blt-assign-stale-warning:el-psy-congro:1796444417550 --\u003e",
+            "id": "actions-1796512304755-xukLgeFK",
+            "sig": "N1PDu-zgg3Qe8gJu8tlJXj_bJg_QAXFu3eiuhwJS8X_sEgrqxhDBVNpZJF6ICtMpKf33Nmb7dqwpZiMXoa6nAA",
+            "ts": 1796512304755,
+            "type": "comment"
+        },
+        {
+            "assignee": "el-psy-congro",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1796532807384-KxGiLOxs",
+            "sig": "Tp64zE7GqlilXciptbHdWfGPmPRymcNe0F6odj0w-KT-iOOsz2C3jM-YdbWBAsq1hHQZlfFkSjnxuNyhveH3Cg",
+            "ts": 1796532807384,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@el-psy-congro you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:el-psy-congro:1796444417550 --\u003e",
+            "id": "actions-1796532807529-FmqCMb-P",
+            "sig": "oncb23nTzE2UpBAKnuA4g4iyC0QK9czsuW6OvNAncdEnHzvnWaZPohvULIBP4lctS_Ck9eLpJC1Y_gvdPmOgAw",
+            "ts": 1796532807529,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "body": "/assign\n\nPR #295 is already open for this issue and awaiting review.",
+            "id": "comment-web-1796553836955",
+            "sig": "AcypveEyg7MnNYeO--0y2AvsAXQ5cufPuxmIJRlU3q9sxrpj-A9rWpjbPSUQ62pZrmY74AdZ0w5MWFqvOVolAw",
+            "ts": 1796553836955,
+            "type": "comment"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 298,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "[blt-profiles] `add-profile.test.mjs` fails on Windows when template has CRLF line endings",
+    "updatedAt": 1796553836955,
+    "votes": 0
+}

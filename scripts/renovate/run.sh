@@ -56,12 +56,24 @@ rm -rf "$reports" && mkdir -p "$reports"
 # packument it fetched (vite, wrangler and typescript are 15-40 MB of JSON each) until it ends and
 # peaked near 1 GB; jobs here are capped at 700 MB with no swap. Per folder it stays near 550 MB, and
 # the on-disk cache (RENOVATE_CACHE_DIR) means each registry document is still downloaded once.
+# scripts/*.sh holds the deploy wrangler pin (renovate.json customManagers).
 mapfile -t folders < <(git -C "$ROOT" ls-files \
-  | grep -E '(^|/)(package\.json|pyproject\.toml|[A-Za-z0-9_-]*requirements([-._][A-Za-z0-9_]+)?\.(txt|pip)|Cargo\.toml|pubspec\.ya?ml)$' \
-  | grep -v '/node_modules/' | grep / | cut -d/ -f1 | sort -u)
+  | grep -E -e '(^|/)(package\.json|pyproject\.toml|[A-Za-z0-9_-]*requirements([-._][A-Za-z0-9_]+)?\.(txt|pip)|Cargo\.toml|pubspec\.ya?ml)$' \
+    -e '^scripts/.+\.sh$' \
+  | grep -v '/node_modules/' | grep / | cut -d/ -f1 | sort -u \
+  | grep -vx 'blt-legacy')  # being retired; renovate.json ignores it too, so skip its Renovate process
 echo "=== Renovate $RENOVATE_VERSION lookup (renovate.json), ${#folders[@]} folders"
 failed=()
+# The job installs Renovate with --ignore-scripts, so the optional re2 addon is never built and every
+# Renovate process warns "RE2 not usable, falling back to RegExp" with a 30-line stack trace. The
+# fallback is fine; drop that warning (its indented lines included) so the log shows what matters.
+drop_re2_warning() {
+  awk '/^ WARN: RE2 not usable/ { skip = 1; next } skip && /^  / { next } { skip = 0; print; fflush() }'
+}
+n=0
 for folder in "${folders[@]}"; do
+  n=$((n + 1))
+  echo "--- $folder ($n/${#folders[@]})"
   if ! (
     cd "$ROOT"
     export LOG_LEVEL="${LOG_LEVEL:-warn}"
@@ -77,8 +89,8 @@ for folder in "${folders[@]}"; do
     if [[ -n "${GH_API_TOKEN:-}" ]]; then export RENOVATE_GITHUB_COM_TOKEN="$GH_API_TOKEN"; fi
     unset GITHUB_TOKEN FORKMESH_TOKEN BLT_RENOVATE_SEED GH_API_TOKEN
     "$node_dir/bin/node" --max-old-space-size="$RENOVATE_HEAP_MB" --max-semi-space-size=4 \
-      "$renovate_dir/node_modules/renovate/dist/renovate.js"
-  ); then
+      "$renovate_dir/node_modules/renovate/dist/renovate.js" 2>&1
+  ) | drop_re2_warning; then
     echo "--- $folder: Renovate failed" >&2
     failed+=(--failed "$folder")
   fi

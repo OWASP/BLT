@@ -1,0 +1,39 @@
+{
+    "assignees": [],
+    "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+    "authorName": "donnieblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796349430182,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "The global, monthly and company leaderboards call `userscore/` and `leaderboard/` on the old API (`util/endpoints/leaderboard_endpoints.dart`), so they're empty.\n\n- Global → `GET /leaderboard`\n- Monthly → `GET /leaderboard/monthly` (returns 400 without its query parameters; check `/routes` for them)\n- Company → `GET /leaderboard/organizations`\n- Update the three providers in `providers/leaderboards/` and the models for blt-api's JSON shape.\n- Avatars and logos come from `storage.googleapis.com/bhfiles/`; use whatever image URL blt-api returns.\n\nBuilds on https://git.owaspblt.org/BLT/issues/128 / https://git.owaspblt.org/BLT/pull/232 (non-200 handling in `LeaderboardApiClient`); coordinate with that author.\n\n---\nFrom Parag's gap list in #project-blt (2026-11-11). Check the open pull requests first so two people don't do the same screen. The old Django API (`next.owaspblt.org/api/v1/`) is offline; use https://api.owaspblt.org (route list at `/routes`, explorer at `/dashboard`) with the public key already in `general_endpoints.dart`. Run `flutter analyze` and `flutter test` before opening the pull request.",
+            "id": "open-web-1796349430182",
+            "sig": "HT7ddXNBzfZQu-pdqBOGmqwVeDH7rX02m3g6SpMaKeueAYIqGdvMGlwf3bqILIS4BWf7Jjp1FLm8CH84rvZ4CQ",
+            "title": "blt-flutter: load the leaderboards from blt-api",
+            "ts": 1796349430182,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-flutter",
+        "enhancement",
+        "good first issue"
+    ],
+    "milestone": "",
+    "number": 270,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: load the leaderboards from blt-api",
+    "updatedAt": 1796349430182,
+    "votes": 0
+}

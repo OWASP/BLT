@@ -1,0 +1,89 @@
+{
+    "assignees": [],
+    "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+    "authorName": "hrinkar01",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1795279179855,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "### Description\n\nIn `blt-api/src/handlers/bugs.py`, `PATCH /bugs/{id}` currently allows any bug reporter to update privileged fields on their own bug report without requiring staff or admin authorization.\n\nCurrently, `_UPDATABLE_FIELDS` includes administrative and triage fields:\n- `verified` (official verification status)\n- `score` (awarded leaderboard points)\n- `cve_id` and `cve_score` (universal CVE identifiers and CVSS ratings assigned during triage)\n- `status`, `closed_by`, `closed_date`, and `is_hidden` (triage and lifecycle state)\n\nWhile `POST /bugs` explicitly disallows client mass assignment of these fields at creation time, `PATCH /bugs/{id}` permits the bug owner to mutate them.",
+            "id": "open-web-1795279179855",
+            "sig": "UOLmEGXdbTs8qVV-0m0msf0fqXSwZTJrRzpFeBSKfNvhkdQIbIIPBrOhfjZT4NUeDpR_04AyvPmL7_EbxerHCQ",
+            "title": "blt-api: restrict privileged fields on PATCH /bugs/{id} to staff",
+            "ts": 1795279179855,
+            "type": "open"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795279318913-1fuaurr",
+            "sig": "Hlu9HWtEB1cF5dBTvw-faZ1hOlQs_WvQoSGe4hVHmz4zSAfWum21PPDoS7paHvFJCbcoTIK3I1h03oldPv-mDw",
+            "ts": 1795279318913,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "PR Raised!\n\nhttps://git.owaspblt.org/BLT/pull/157",
+            "id": "comment-web-1795294027328",
+            "sig": "Hu9eEkludib2-Aio3CWFLiVIaLQyaEFuDvvI1iskHZ0VRZHkZnjjksRagEWyOIelBvM-HXiq7b8tioSJn_00Aw",
+            "ts": 1795294027328,
+            "type": "comment"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1795558651697-1ib4bm0",
+            "sig": "pYlM1XGA3PVFx8QJkkD3UKkla7IKxlatxwOLtDBnXYVI7NY4UdxG_EtV3_58oD9TjAQfsu7AYNKIbjTPJoVCDQ",
+            "ts": 1795558651697,
+            "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796347231286-fbiht2",
+            "sig": "nLytKPjqi1YwxgACA4xjM6eCNfXke0bX8WruyxGQlv0dvDr0gl1Wg4Ap-wh60qVpThFQbCHLYqIToyn1lCMDCw",
+            "status": "closed",
+            "ts": 1796347231286,
+            "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #157.",
+            "id": "comment-web-1796347233577",
+            "sig": "O_Fyu9ENz5NRj-oDUO8P_lof-cFw7Gns3FUI_mwUQwRhEqSIp1ZQmrKxx7DXLKoU8bvDS0tb24ec-xOUiTphCg",
+            "ts": 1796347233577,
+            "type": "comment"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 254,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "blt-api: restrict privileged fields on PATCH /bugs/{id} to staff",
+    "updatedAt": 1796347233577,
+    "votes": 0
+}

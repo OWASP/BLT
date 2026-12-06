@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
+    "authorName": "bksncknpphmcgy8",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796356864375,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
+            "authorName": "bksncknpphmcgy8",
+            "authorVerified": true,
+            "body": "`_build_broadcast_body` in `blt-hackerhouse/backend/src/pipeline/consumer.py` calls `build_avatar_move` without its required keyword argument `contributor_id`. The resulting `TypeError` is swallowed by the broadcast `except` (logged at debug level), so no processed event is ever sent to the Durable Object.\n\n**Suggested fix:** pass `contributor_id=result.contributor_id`.\n\n_Drafted with Claude Code (Claude Sonnet 5.5); reproduced with a failing test before filing._",
+            "id": "open-web-1796356864375",
+            "sig": "uyCac7EYaXaQXr0eHOdovUxRo5OwhmcRbv61ugoMQKT82WcTsQVo3588M8ZFS38c33NUWkFEVNYU4xUyQseIBg",
+            "title": "blt-hackerhouse: processed events are never broadcast (build_avatar_move missing contributor_id)",
+            "ts": 1796356864375,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 284,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-hackerhouse: processed events are never broadcast (build_avatar_move missing contributor_id)",
+    "updatedAt": 1796356864375,
+    "votes": 0
+}

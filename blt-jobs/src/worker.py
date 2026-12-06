@@ -188,6 +188,8 @@ async def send_candidate_email(env, recipients, subject, message):
                         {"type": "text/plain", "value": message},
                         {"type": "text/html", "value": text_to_html(message)},
                     ],
+                    # No SendGrid click tracking: links reach the candidate as written.
+                    "tracking_settings": {"click_tracking": {"enable": False, "enable_text": False}},
                 }
             ),
         },

@@ -1,0 +1,260 @@
+{
+    "assignees": [],
+    "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+    "authorName": "blt-tasks[bot]",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1792547523599,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "body": "## Context\n\n`src/payload_redact.py` (37 lines, pure) is used by `findings_service.py` and `pdf_report.py`, but nothing under `tests/` covers it.\n\n## What to do\n\n1. Add `tests/test_payload_redact.py` covering top-level keys, case-insensitivity, nested dicts, lists of dicts and non-dict pass-through.\n2. If you find key variants that are *not* redacted (e.g. `access_token`, `api-key`), record them as `xfail` tests with a comment. Don't change redaction behaviour in this issue.\n\n## Acceptance criteria\n\n- [ ] At least 6 test cases\n- [ ] Full suite passes\n\n## How to test locally\n\n```bash\nscripts/ci/test.sh blt-netguardian\n```\n\n---\nSize: **S** · good first issue. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
+            "id": "blt-tasks-issue-74",
+            "sig": "ZpUBPXOz87No-F1IjTPgWN_X9o9UbPefFAUREgQweMxFtTw3AR5WjQjuIINvgJIIn9JYOKoaE55Wvl72jyxDCg",
+            "title": "blt-netguardian: add unit tests for payload_redact.py",
+            "ts": 1792547523599,
+            "type": "open"
+        },
+        {
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "id": "blt-tasks-labels-74",
+            "labels": [
+                "hacktoberfest",
+                "good first issue",
+                "blt-netguardian",
+                "tests"
+            ],
+            "sig": "pQCfxK-qcMnGew-ZjUlKJtXkJiox6nijjzw6n7sGbn1ys9fWBdlLmFlFr8VecNYLsbbmzIjAqQs1goqaqPNbCg",
+            "ts": 1792547523600,
+            "type": "labels"
+        },
+        {
+            "assignee": "owasp-marquina",
+            "author": "SDGRl2pWA4LQfxCX-son7AShrtzI9j9fDXQRG0Duig4",
+            "authorName": "owasp-marquina",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1792910300232-8l29w7",
+            "sig": "fs0cLzOl68HWhgoiZhoEyQxhnWP17okmw-acZXD4FS-GSwxh9AxHXubmOatYfvR7IT1HgRdawrH1nZ_Tvo_UAA",
+            "ts": 1792910300232,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "Hq3ScFNWV2kELU_o5f1ApiQT5WpGQCdRKEebtlDzhfk",
+            "authorName": "emmanuelmj",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1793559705930",
+            "sig": "MmU-NzxoPkT6myda_1qjcilQta_ChkeTRhv8TEEUK4TSl2jThVTUsf63UtcEue9P_eVPNGFXFnhGF9VPRJVMAw",
+            "ts": 1793559705930,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@emmanuelmj this issue is already assigned to @owasp-marquina. Please pick another issue. \u003c!-- blt-assign-refused:emmanuelmj --\u003e \u003c!-- blt-assign:7e4ac7813587686724c9 --\u003e",
+            "id": "actions-1793559724439-vgaPcAGe",
+            "sig": "jpva68-ILudFxYZ8KISd66RPlx1PaIj_G76mKlqHMweE8c0Yrax8bxA25uzSUULJ6B7ETjFyLubKQSAHEP2xBQ",
+            "ts": 1793559724439,
+            "type": "comment"
+        },
+        {
+            "author": "Hq3ScFNWV2kELU_o5f1ApiQT5WpGQCdRKEebtlDzhfk",
+            "authorName": "emmanuelmj",
+            "authorVerified": true,
+            "id": "delete-web-1793559732622-1u2a6sl",
+            "sig": "jIR9OKkruAqpUxdTGsBVNrh6Rpq3A4NjJryDYpx34Bk-xXSFn9mLZ1wgQOC3mzFt5JqHuqHOS7yaW0NDJTsAAg",
+            "target": "comment-web-1793559705930",
+            "ts": 1793559732622,
+            "type": "delete"
+        },
+        {
+            "assignee": "owasp-marquina",
+            "author": "SDGRl2pWA4LQfxCX-son7AShrtzI9j9fDXQRG0Duig4",
+            "authorName": "owasp-marquina",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1794025017676-ai3uoi",
+            "sig": "umC8VHjbBGwLmnzZDSXVOWy2j_RLpfft2Fct9QmjtK0DbadpX1NGqQntO-QNtqVL8UKcjXGOSfcIWV8GVLZlDw",
+            "ts": 1794025017676,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "ZrNrv4aPwgwmqeneGZY_iDpt6Hg5RBi9WqCDx7BQ1C0",
+            "authorName": "shreyanshsingh23",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1795315862593",
+            "sig": "29JxfMI4RgzjbkFmlfIA36AAEE31UJHC6g5JVv1Cs-SY-QQwOrOstTkjRWbk7sePp8NUfgPNw0M86DmW99brCw",
+            "ts": 1795315862593,
+            "type": "comment"
+        },
+        {
+            "assignee": "shreyanshsingh23",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1795315885463-ApdJGwzk",
+            "sig": "mrQYEhC3lpD1kmPO3hZCCcswnbnyBB2w4Zj-DF32oPsLRff0mEDVn1sM2BTKG73ncTVVBUQ31DLRhjXK1d_aDQ",
+            "ts": 1795315885463,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@shreyanshsingh23 you're assigned to this issue. Please open a pull request for it within 24 hours. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:a50449efb997735bc1a7 --\u003e",
+            "id": "actions-1795315885660-nJCg3k-V",
+            "sig": "eECyk0GP6WSMwbr1wYXWZkUXe3HSlPc8GaDJzdZcCLlqXpyi9Bfy7hzfvxiv3-rv2vyJ34dHDGLtfzGxPm3xCA",
+            "ts": 1795315885660,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "ZrNrv4aPwgwmqeneGZY_iDpt6Hg5RBi9WqCDx7BQ1C0",
+            "authorName": "shreyanshsingh23",
+            "authorVerified": true,
+            "body": "will add tests/test_payload_redact.py for top level keys, case insensitivity, nested dicts, lists of dicts and non dict passthrough.\n\nany key that slips through redaction like access_token or api-key goes in as an xfail with a note, no behaviour change",
+            "id": "comment-web-1795315910228",
+            "sig": "dotSe0BHahJlLT-qnbL1te9Z-PrASKjgnr1rbqcJASaJyUC8wKjTIGAsDnOyrQD_XUxqG8oKeBycQjjWqMUlDw",
+            "ts": 1795315910228,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "ZrNrv4aPwgwmqeneGZY_iDpt6Hg5RBi9WqCDx7BQ1C0",
+            "authorName": "shreyanshsingh23",
+            "authorVerified": true,
+            "body": "Update: the tests this issue asks for already seem to be on main.\n\n`blt-netguardian/tests/test_payload_redact.py` was added in 57fc7c3 (Nov 18, the \"issue #54: mirror intake\" commit). It already covers:\n\n- top-level keys, case-insensitivity, nested dicts, lists of dicts, non-dict pass-through\n- extras: no mutation of input, mixed nested lists, empty collections, sensitive keys with dict/list values\n- `access_token` and `api-key` as strict xfails with reasons, so no behaviour change\n\nThat's 13 test functions, 18 cases with parametrize. `scripts/ci/test.sh blt-netguardian` passes locally on main: 378 passed, 2 xfailed (the two are the xfails above).\n\nSo I don't want to open a duplicate PR. Should this issue be closed as done, or is there a gap you'd like covered? Happy to do that, or to `/unassign` if there's nothing left.",
+            "id": "comment-web-1795319066911",
+            "sig": "jm1q9QmYqZiYuUgstnLjr0NAgOBxtU7irT0CG1lSUFsxBvxUEYzBeFplj6-8sDx8gCt_S55yTCZRM0CyXNajAw",
+            "ts": 1795319066911,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@shreyanshsingh23 there's been no pull request or comment from you here for 18 hours. If you're still working on this issue, please comment with an update or open a pull request; otherwise you'll be unassigned in about 6 hours so someone else can pick it up. \u003c!-- blt-assign-stale-warning:shreyanshsingh23:1795319066911 --\u003e",
+            "id": "actions-1795384396150-axORe-k9",
+            "sig": "O9bNHBny9DtZ9M2mcJit_bRceWjBGQewDMOq9FXnZ85Z8U2qWvGfOzrCBt1Zbd3mVH8E-8MZheQoXKiYzcmDCg",
+            "ts": 1795384396150,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "ZrNrv4aPwgwmqeneGZY_iDpt6Hg5RBi9WqCDx7BQ1C0",
+            "authorName": "shreyanshsingh23",
+            "authorVerified": true,
+            "body": "still active here. if the tests on main cover it, ok to close as done? otherwise point me to the gap and i'll put up a PR for it",
+            "id": "comment-web-1795385643487",
+            "sig": "3GaUYVFlzKpN-ZDh0f0xmorU5_xtpqzh8hryhk95NzlkmcmWdGaaCcWsQ7nppRbmy3nY_FAY-w9N4dKwJbe_Cg",
+            "ts": 1795385643487,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "ZrNrv4aPwgwmqeneGZY_iDpt6Hg5RBi9WqCDx7BQ1C0",
+            "authorName": "shreyanshsingh23",
+            "authorVerified": true,
+            "body": "still here, no change since my last comment. the tests look like they're already on main, so it's either close as done or point me at the gap. happy to put a PR up the moment someone says which",
+            "id": "comment-web-1795449173827",
+            "sig": "jb2XpAZPYX-G_W64G9TLV_3m3G58GkAHsK0IDqKfmuWZJAdL124mGBt1lS2mXfO2OXmKGjNFhqhSatKiViI7DA",
+            "ts": 1795449173827,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@shreyanshsingh23 there's been no pull request or comment from you here for 18 hours. If you're still working on this issue, please comment with an update or open a pull request; otherwise you'll be unassigned in about 6 hours so someone else can pick it up. \u003c!-- blt-assign-stale-warning:shreyanshsingh23:1795449173827 --\u003e",
+            "id": "actions-1795514000397-_BW0d3sr",
+            "sig": "O1-VwNutJzpCzz2G9e0FIpd___0coDpmsrXpeWiyNfwVAreoq0SkVPev_MKFWj8Y5WpJmWFmQ9Zthe0RSET8Ag",
+            "ts": 1795514000397,
+            "type": "comment"
+        },
+        {
+            "assignee": "shreyanshsingh23",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1795535600530-uzY8TWFI",
+            "sig": "SEvPsbobFayui8QfQQrJFm1jHtANBKcx9PaSN1d9fU8nCd0-UUW2N3ZK1xLicR4jUObOBizHJL_ahy_091EoCw",
+            "ts": 1795535600530,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@shreyanshsingh23 you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:shreyanshsingh23:1795449173827 --\u003e",
+            "id": "actions-1795535600639-xhQv98gs",
+            "sig": "CevggbINYfEDuFYmrpOysa-M3RG9pF21X5gfaeXCcmFQ2E-Rds1-wSKnZuS3-ePSm3ze0WZmvbUko0fJ8KTsDA",
+            "ts": 1795535600639,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "623ZO6mU8qsP55234JwZlPYuI_z4Tp_B4o9Eofne2Fo",
+            "authorName": "sliced-potato",
+            "authorVerified": true,
+            "body": "It looks like this one may already be done — `tests/test_payload_redact.py` exists with 14 test functions, added across three commits (28b3c69c8, 25fe105f3, 669c265b3, the last from the #20 review). Maybe it can be closed, unless there's remaining scope I'm missing?",
+            "id": "comment-web-1796222655818",
+            "sig": "Y6D7LoS9FwSurNGd-uf04bqDvG1gE2dpY8VWEW3oDq-fK1c_Mq5GSS6a3tdQcEiss_LfJmwBXZ7ko_G9zI-jCw",
+            "ts": 1796222655818,
+            "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796352799997-Dk9ibo9-",
+            "sig": "wX519GG7XlDQtCLlFpJuUVMYsbQ0rhBJM6vI0RaaV8DUhplBaAeiezVCrzks5feAg6MnuqpZuf_kaNuCGc6oCg",
+            "status": "closed",
+            "ts": 1796352799997,
+            "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #20 says it fixes it and has been merged. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:20 --\u003e",
+            "id": "actions-1796352800105-_IiQpbjA",
+            "sig": "3J5H0va3tlvEm2-eB5lQKVlh0PlZ5tG9PE40cQTMnj1MaEJxzjTOiZGSx81d5JY9kUvh7yx5Ah9-3CnsBOSsDw",
+            "ts": 1796352800105,
+            "type": "comment"
+        }
+    ],
+    "labels": [
+        "hacktoberfest",
+        "good first issue",
+        "blt-netguardian",
+        "tests"
+    ],
+    "milestone": "",
+    "number": 74,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "blt-netguardian: add unit tests for payload_redact.py",
+    "updatedAt": 1796352800105,
+    "votes": 0
+}

@@ -1,0 +1,98 @@
+{
+    "assignees": [
+        "preetam"
+    ],
+    "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+    "authorName": "blt-tasks[bot]",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1792547524479,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "body": "## Context\n\n`public/community.html` opens `https://github.com/OWASP-BLT/BLT-OSSH/issues/new?template=user_profile.yml`, the archived repo. The profile job only watches forge issues, so profiles created from this page never reach the site. `public/js/app.js` already builds the right forge URL.\n\n## What to do\n\n1. Build the same forge URL as `app.js` (`[PROFILE]` title, `profile` label), ideally via a shared helper.\n2. Remove the unused constants and add a node test asserting the URL.\n\n## Acceptance criteria\n\n- [ ] No github.com issue URLs in community.html\n- [ ] Button opens a prefilled forge issue\n- [ ] Test passes\n\n## How to test locally\n\n```bash\npython3 -m http.server -d blt-ossh/public 8000   # then open http://localhost:8000\nscripts/ci/test.sh blt-ossh\n```\n\n---\nSize: **S** · good first issue. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
+            "id": "blt-tasks-issue-162",
+            "sig": "8kf-IW-dmWnIOPsZFWXzBgQrCJR9bu5Dd6U15na3WHZYP3d9XzAPxdSI6x1i9SumTw3Fq5THDO0JcxkvRJhhBQ",
+            "title": "blt-ossh: point the Community page's \"Create profile\" button at git.owaspblt.org",
+            "ts": 1792547524479,
+            "type": "open"
+        },
+        {
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "id": "blt-tasks-labels-162",
+            "labels": [
+                "hacktoberfest",
+                "good first issue",
+                "blt-ossh",
+                "bug"
+            ],
+            "sig": "HPavcFRjYgkTLFicYsGMK-3wKU--s8NysQ_t51Mc4rouxdzPPRuOEkG-god0ef0HRtEpgzImdgMtfYZ01YNFDw",
+            "ts": 1792547524480,
+            "type": "labels"
+        },
+        {
+            "assignee": "preetam",
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795868484590-54iday",
+            "sig": "XCGF-_o6J7t_qMhTuSZwQij3QJ49fkGni-naPexb9TACNamxhxbG9sCX0N0yC6f7IvbFRVXAqORfXUmF00jGBg",
+            "ts": 1795868484590,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "body": "pr pulled #190",
+            "id": "comment-web-1795873354976",
+            "sig": "rMyqbKe512nW19elW8YwWWo_t-E3XSSKZFwe22HfQIPqpSa3eL47v4iDj9fsdnw_KLBxxZIjssbDKMiF_QJhAg",
+            "ts": 1795873354976,
+            "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796498879968-p3mnn1",
+            "sig": "Uq4NDd008tOD980K6PQMlx0HS3RIe8lGMLc3p5_mf4CM5me2f7i3jwTpZXL6QVSAh3_y2D2vHTHRMdHMRbejBQ",
+            "status": "closed",
+            "ts": 1796498879968,
+            "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #107.",
+            "id": "comment-web-1796498883698",
+            "sig": "H7r2-k-XvGYgcT6mXceeGIaFD7z90nG92Q8AJFcPmesdSYvkkjDXYdmuJoWMpHb7-uTtsU1y5PPrtQY3St6RDw",
+            "ts": 1796498883698,
+            "type": "comment"
+        }
+    ],
+    "labels": [
+        "hacktoberfest",
+        "good first issue",
+        "blt-ossh",
+        "bug"
+    ],
+    "milestone": "",
+    "number": 162,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "blt-ossh: point the Community page's \"Create profile\" button at git.owaspblt.org",
+    "updatedAt": 1796498883698,
+    "votes": 0
+}

@@ -1,0 +1,69 @@
+{
+    "assignees": [
+        "el-psy-congro"
+    ],
+    "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+    "authorName": "el-psy-congro",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796446073797,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "body": "## Description\nIn `blt-api/src/handlers/stats.py`, both exception handlers return raw `str(e)` in the JSON response (`f\"Database connection error: {str(e)}\"` and `f\"Error fetching stats: {str(e)}\"`) to unauthenticated callers, even though the full error is already logged via `logger.error(...)`.\n\n## Proposed Fix\nReturn generic error messages (`\"Database connection error\"` and `\"Error fetching stats\"`) in `blt-api/src/handlers/stats.py` and add unit tests in `blt-api/tests/test_stats_handler.py`.",
+            "id": "open-web-1796446073797",
+            "sig": "OHZgJe3RQvAIIIrZQFVjO9jm48QEl47K3_3nSIVyMh-GbZeqNbiHsRgS7L20l8jVjl3odjbAVimjUzXgZ0ToAg",
+            "title": "[blt-api] `handle_stats` leaks raw exception details in 500 error responses",
+            "ts": 1796446073797,
+            "type": "open"
+        },
+        {
+            "assignee": "el-psy-congro",
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796446077903-mm8xx6",
+            "sig": "KmuNiFHqPwHQpSSTGUbTAe9cqCtNAMyYptvROEx4Ouw-WMZ5sx6NEKWizvC98Nf8U1i9zKlWqYRayXc0_lsjAA",
+            "ts": 1796446077903,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@el-psy-congro opened pull request #297 for this issue.",
+            "id": "forkbot-pull-297-issue-301",
+            "sig": "",
+            "ts": 1796446128448,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of a security issue (exception detail leakage) with exact file and location, plus a concrete fix and test suggestion.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-301-1796446130426",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796446130426,
+            "type": "comment"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 301,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "[blt-api] `handle_stats` leaks raw exception details in 500 error responses",
+    "updatedAt": 1796446130426,
+    "votes": 0
+}

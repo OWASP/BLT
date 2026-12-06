@@ -1,0 +1,107 @@
+{
+    "assignees": [
+        "ojaswa"
+    ],
+    "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+    "authorName": "blt-tasks[bot]",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1792547524519,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "body": "## Context\n\n`tests/` only has `test_index_page.py`. `validate()` (filename/id mismatch, year/folder mismatch, duplicates, invalid JSON) and `build_index`/`build_feed` are untested, and `build_index.py` crashes on `\"severity\": null`.\n\n## What to do\n\n1. Let `validate(cves_dir=CVES_DIR)` and `collect_entries(cves_dir=...)` take a directory.\n2. Add `tests/test_validate.py` with tempfile fixtures.\n3. Guard against null severity.\n\n## Acceptance criteria\n\n- [ ] Each error branch covered\n- [ ] Null severity doesn't crash\n- [ ] CI diff check still passes\n\n## How to test locally\n\n```bash\nscripts/ci/test.sh blt-cve\n```\n\n---\nSize: **S**. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
+            "id": "blt-tasks-issue-166",
+            "sig": "sujVUsyBiD9F5Nx87laRJ6ck5RXkNgDISO3EadapNxFPPVal2ZOnmP68UWAAgVz28MmfWvtMT6_0fqNkvQMrDw",
+            "title": "blt-cve: add unit tests for validate_cves.py and build_index.py",
+            "ts": 1792547524519,
+            "type": "open"
+        },
+        {
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "id": "blt-tasks-labels-166",
+            "labels": [
+                "hacktoberfest",
+                "blt-cve",
+                "tests"
+            ],
+            "sig": "xHbuTX-0kXXRc3juRG58mh2CZUekAcz8B84CU71dRc8__Gs6F1ISUqgaQF37tRCWFOgZ_BarpW0VkFweukXRBA",
+            "ts": 1792547524520,
+            "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "xP8W3X91Iym28V8rRGc5g9kJmYCRBUiCSI1sKA7ZQvM",
+            "authorName": "ojaswa",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1793023903864",
+            "sig": "10DOHuFExoLxh835tVqBjlBz1BKvT-uoAQbvCaQ0uQ9yC1cFHUQ9yl85LOv0VUEETqoObAUuDPVc0Ci1-EveAw",
+            "ts": 1793023903864,
+            "type": "comment"
+        },
+        {
+            "assignee": "ojaswa",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1793023920651-YIgpDtHZ",
+            "sig": "FiTsfKV7qOgUKe_6_95QYE4kflDNnr8I5lhGwnlfcDFBrOELvHZxcw2dWTyoeEkYPj0NxSSzC844hZdT9qsACA",
+            "ts": 1793023920651,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@ojaswa you're assigned to this issue. Please open a pull request for it within 24 hours. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. \u003c!-- blt-assign:51c4ea0d50aada260b97 --\u003e",
+            "id": "actions-1793023920776--LaDSLTC",
+            "sig": "bni--CRq3HcNjVZQ9dO3jtcJbeNbn1sv2BxC-9JjFA76Fqho0N1nmREWeA-HIv_8GB78U7oSNny-lBSDbqqyBA",
+            "ts": 1793023920776,
+            "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796356406495-jso2ucBc",
+            "sig": "0I61lanv1VotVfcvUgBagKc9V4JyM0J7eI0fxMsZD01Wdz2ZBI9ZhveeB1gF6qrDqaVXxqhOJCVurl4ENUS2CQ",
+            "status": "closed",
+            "ts": 1796356406495,
+            "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #32 says it fixes it and has been merged. @ojaswa your claim is released, so you can take another issue. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:32 --\u003e",
+            "id": "actions-1796356406681-gi4eHo8W",
+            "sig": "U2ns3mdjU-MYcgi1-Zf4XZ-KZ3OPCHbmluo4pugNOZuJ4K_4cpN86ShUZNQcNj4__CkqI3ihcA2uBMQlqMMXDw",
+            "ts": 1796356406681,
+            "type": "comment"
+        }
+    ],
+    "labels": [
+        "hacktoberfest",
+        "blt-cve",
+        "tests"
+    ],
+    "milestone": "",
+    "number": 166,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "blt-cve: add unit tests for validate_cves.py and build_index.py",
+    "updatedAt": 1796356406681,
+    "votes": 0
+}

@@ -1,0 +1,39 @@
+{
+    "assignees": [],
+    "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+    "authorName": "donnieblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796349441172,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "- `pages/home/start_hunt.dart:302` and `pages/drawer/company_dashboard.dart:50,69` have `onPressed: () {}`; `bug_hunt_desc_page.dart:240` shows \"Coming Soon\".\n- Sizzle runs a local timer only (`pages/sizzle/`), nothing is saved.\n\nFor now: disable these or show a clear \"not available in the app yet, use the website\" message linking to the page on the website. Creating hunts (needs a `POST /hunts` in blt-api) and syncing Sizzle with blt-sizzle's check-ins/time logs are larger follow-ups listed in the blt-flutter tracking issue.\n\n---\nFrom Parag's gap list in #project-blt (2026-11-11). Check the open pull requests first so two people don't do the same screen. The old Django API (`next.owaspblt.org/api/v1/`) is offline; use https://api.owaspblt.org (route list at `/routes`, explorer at `/dashboard`) with the public key already in `general_endpoints.dart`. Run `flutter analyze` and `flutter test` before opening the pull request.",
+            "id": "open-web-1796349441172",
+            "sig": "hEJey4dQVLVMP7eD9UgeMNmXIH0hIqd7M1ifbU7lHQIp4HQl2uR_DkAXOChKZjJGjPfax9CHIMta57yEKvL8CA",
+            "title": "blt-flutter: stop showing dead buttons on Start hunt, Company dashboard and Sizzle",
+            "ts": 1796349441172,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-flutter",
+        "bug",
+        "good first issue"
+    ],
+    "milestone": "",
+    "number": 282,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: stop showing dead buttons on Start hunt, Company dashboard and Sizzle",
+    "updatedAt": 1796349441172,
+    "votes": 0
+}

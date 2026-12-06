@@ -1,10 +1,10 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "prabhat1",
- "generated": "2026-11-07",
+ "generated": "2026-12-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "954114a0961cb7c5",
- "score": 25,
+ "inputs": "49256b7b6f6ddd8e",
+ "score": 26,
  "level": "Getting started",
  "areas": [
   {
@@ -15,7 +15,7 @@
   {
    "key": "collaboration",
    "label": "Collaboration",
-   "score": 15
+   "score": 20
   },
   {
    "key": "community",
@@ -30,26 +30,26 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 94
   }
  ],
- "headline": "You made a strong start with 5 pull requests in BLT projects.",
+ "headline": "You made a strong start with 5 pull requests this month.",
  "strengths": [
   "5 opened pull requests across projects",
   "1 merged pull request",
   "4 comments on pull requests"
  ],
  "grow": [
-  "Try reviewing a teammate's pull request to share your expertise",
-  "Add a bio to your profile to connect with others"
+  "Review a teammate's pull request to share your expertise",
+  "Adding a bio to your profile can help others connect with you"
  ],
- "next_step": "Explore open issues in blt-gsoc and blt-start, and consider leaving a review on a pull request this week on…",
+ "next_step": "Pick an open issue in blt-gsoc or blt-start and leave a comment or review on a pull request this week on…",
  "stats": {
   "commits": 0,
   "pulls_merged": 1,
   "reviews": 0,
   "issues": 0,
-  "comments": 4,
+  "comments": 8,
   "projects": 2,
   "last_active": "2026-11-02"
  },

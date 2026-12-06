@@ -14,7 +14,7 @@ Deploy this application to Cloudflare Workers with one click:
 ## Project Structure
 
 ```
-BLT-Dash/
+blt-dash/
 ├── public/              # Static assets served by Cloudflare Workers
 │   └── index.html      # Cybersecurity dashboard frontend (single-page app)
 ├── src/                 # Backend Python code
@@ -54,7 +54,7 @@ BLT-Dash/
 
 ```bash
 git clone https://git.owaspblt.org/BLT.git
-cd BLT-Dash
+cd BLT/blt-dash
 ```
 
 2. Install Wrangler (if not already installed):

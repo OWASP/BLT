@@ -221,7 +221,7 @@ const NotesApp = (() => {
   /* ── AI Features (client-side text processing) ── */
   function summarize(text) {
     if (!text.trim()) return "(no content to summarize)";
-    const sentences = text.match(/[^.!?]+[.!?]+/g) || [text];
+    const sentences = text.trimEnd().match(/(?:^[.!?]+)?[^.!?]+(?:[.!?]+|$)/g) || [text];
     // Score sentences by keyword frequency
     const words = text
       .toLowerCase()
@@ -406,7 +406,18 @@ const NotesApp = (() => {
       });
   }
 
-  return { init, createNote, deleteNote, exportNote, exportAllNotes, notes: () => notes };
+  return {
+    init,
+    createNote,
+    deleteNote,
+    exportNote,
+    exportAllNotes,
+    summarize,
+    extractKeyPoints,
+    extractActionItems,
+    wordFrequency,
+    notes: () => notes,
+  };
 })();
 
 document.addEventListener("DOMContentLoaded", () => NotesApp.init());

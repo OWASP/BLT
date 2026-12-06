@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
+    "authorName": "bksncknpphmcgy8",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796372078510,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
+            "authorName": "bksncknpphmcgy8",
+            "authorVerified": true,
+            "body": "`blt-lettuce/tests/test_owasp_welcome.py::test_welcome_text_is_sammichs_current_message` fails on `main` (1 failed, 86 passed).\n\n**Cause:** 2be0516e0a moved `Welcome aboard! :rocket:` out of sammich's templates into its footer. `blt-lettuce/src/lettuce/messages/T04T40NHX-team_join.txt` is a copy of sammich's message and still ends with that line. That commit changed only blt-sammich.\n\n**Reproduce:** from `blt-lettuce`, `PYTHONPATH=src python -m pytest tests/ -q`.\n\n**Suggested fix:** drop the trailing line from the lettuce copy.\n\n_Drafted with Claude Code (Claude Sonnet 5.5); reproduced before filing._",
+            "id": "open-web-1796372078510",
+            "sig": "oRVzSrwV5Vk2FdZFgM3S5C0XQknzpgH-QJm-E-LBvoZYaoMu_PTSlDYfrrli3mZMT7wryvsz-mjjLA4-xp9fBA",
+            "title": "blt-lettuce: test suite fails on main (OWASP welcome text out of sync with blt-sammich)",
+            "ts": 1796372078510,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 290,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-lettuce: test suite fails on main (OWASP welcome text out of sync with blt-sammich)",
+    "updatedAt": 1796372078510,
+    "votes": 0
+}

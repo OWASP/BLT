@@ -578,8 +578,8 @@ def test_consent_record_stores_all_type_values(consent_page):
 
 # ── Notes AI feature tests ────────────────────────────────────────────────────
 # Notes.js AI functions (summarize, extractKeyPoints, extractActionItems,
-# wordFrequency) are internal to the IIFE.  We exercise them via the exported
-# API: create a note, set its content directly through the notes() array
+# wordFrequency) are also exported.  We exercise them here through the
+# UI: create a note, set its content directly through the notes() array
 # reference, then click the corresponding AI toolbar button.
 
 _NOTES_PREPARE_JS = """

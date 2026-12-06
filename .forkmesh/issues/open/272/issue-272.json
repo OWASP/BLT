@@ -1,0 +1,39 @@
+{
+    "assignees": [],
+    "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+    "authorName": "donnieblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796349432793,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "The company list, company detail and company issues screens (`pages/companies/`, `pages/company_details.dart`, `util/api/company_api.dart`) call `domain/` on the old API.\n\n- List → `GET /organizations`\n- Detail → `GET /organizations/{id}` (+ `/stats`, `/domains`)\n- Issues tab → `GET /organizations/{id}/bugs`\n\n---\nFrom Parag's gap list in #project-blt (2026-11-11). Check the open pull requests first so two people don't do the same screen. The old Django API (`next.owaspblt.org/api/v1/`) is offline; use https://api.owaspblt.org (route list at `/routes`, explorer at `/dashboard`) with the public key already in `general_endpoints.dart`. Run `flutter analyze` and `flutter test` before opening the pull request.",
+            "id": "open-web-1796349432793",
+            "sig": "F15SveawVgPQUdonQfnnf_Q6lMzJV8SnPYcNOkSgPJjnsZHDj-AGRlcvtipOoAOaNCUlfyuLEBHbxULIgctQAg",
+            "title": "blt-flutter: load companies from blt-api's /organizations",
+            "ts": 1796349432793,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-flutter",
+        "enhancement",
+        "good first issue"
+    ],
+    "milestone": "",
+    "number": 272,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: load companies from blt-api's /organizations",
+    "updatedAt": 1796349432793,
+    "votes": 0
+}

@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "ujdOKxrhXKiXbLf0qztEwA-tknuRxTD8Ydh8okJZWCw",
+    "authorName": "kaifblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796375190941,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "ujdOKxrhXKiXbLf0qztEwA-tknuRxTD8Ydh8okJZWCw",
+            "authorName": "kaifblt",
+            "authorVerified": true,
+            "body": "## Context\n\nBLT-Action has no page under Repositories on docs.owaspblt.org. Every contributor uses `/assign` and `/unassign` on issues, but the exact rules are only written in the code in `blt-action/forge/`: one open issue per person, the warning after 18 quiet hours, the release at 24 hours and what keeps a claim alive. The product README only describes the original GitHub Action, so there is nowhere to read how claiming works on the forge.\n\n## What to do\n\n1. Add `blt-docs/docs/repositories/blt-action.md`, following the repository page template in `blt-docs/docs/developer-guide/writing-docs.md`.\n2. Write it from the code in `blt-action/`: what it does, how it is built, how it connects to other BLT projects, where to start, and how it is tested and deployed. Keep the forge automation and the original GitHub Action apart.\n3. Add the page to the Repositories navigation in `blt-docs/mkdocs.yml`.\n\n## Acceptance criteria\n\n- [ ] The page exists and is linked from the Repositories navigation\n- [ ] `mkdocs build --strict` passes in `blt-docs/`\n- [ ] Nothing on the page contradicts the code in `blt-action/`\n\n## How to test locally\n\n```bash\ncd blt-docs \u0026\u0026 uvx --with-requirements requirements.txt mkdocs build --strict\n```\n\nDrafted with Claude, checked by me.",
+            "id": "open-web-1796375190941",
+            "sig": "b0oo10aWlN5DAkyyN8TCA_LNX06K4IFGt80BWdsqhe5OMQe_i3UbGZNTJH71CulPwT7dYpZsj0a5VwcA91s-CQ",
+            "title": "blt-docs: add a repository page for BLT-Action",
+            "ts": 1796375190941,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 291,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-docs: add a repository page for BLT-Action",
+    "updatedAt": 1796375190941,
+    "votes": 0
+}

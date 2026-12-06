@@ -24,6 +24,10 @@ MAILTRAP_API_URL = "https://send.api.mailtrap.io/api/send"
 MAILGUN_API_BASE = "https://api.mailgun.net"
 SUPPORTED_PROVIDERS = ("sendgrid", "resend", "mailgun", "mailtrap")
 
+# SendGrid click tracking (on by default for the account) rewrites every link through its own
+# redirect host, so the address shown in the mail doesn't match where it goes. Off per message.
+SENDGRID_TRACKING_SETTINGS = {"click_tracking": {"enable": False, "enable_text": False}}
+
 try:  # pragma: no cover - only available in the Cloudflare Workers runtime.
     from js import Headers as JsHeaders
     from js import Object as JsObject
@@ -102,6 +106,7 @@ def build_sendgrid_payload(
         "from": {"email": from_email, "name": from_name},
         "subject": subject,
         "content": content,
+        "tracking_settings": SENDGRID_TRACKING_SETTINGS,
     }
 
     if custom_args:

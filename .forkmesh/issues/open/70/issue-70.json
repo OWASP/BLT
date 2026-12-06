@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -12,7 +14,7 @@
             "attachments": [],
             "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
             "authorName": "blt-tasks[bot]",
-            "body": "## Context\n\n`workers/api/src/pipeline/signals.ts` uses unanchored regexes: `src/feedback.py` is tagged database, `AUTHORS` auth, `lessons.css` auth (\"sso\"), `capitalize.js` api, and `.env.example` secret, which `score.ts` (`hardSecret`) escalates to CRITICAL. The TS worker has no tests.\n\n## What to do\n\n1. Match on path segments or word boundaries.\n2. Exclude `.env.example`, `.env.sample` and `.env.template` from the secret check.\n3. Add a test runner to `workers/api` (vitest, or `node --test` with tsx) and tests for `classifyFiles`, `scoreSignals` and `formatGitLabComment`.\n\n## Acceptance criteria\n\n- [ ] The five paths above are no longer misclassified\n- [ ] `src/auth/login.py` and `.env` are still flagged\n- [ ] `npm test` in `workers/api` runs the tests\n\n## How to test locally\n\n```bash\ncd blt-preflight/workers/api && npm install && npm test\n```\n\n---\nSize: **M**. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
+            "body": "## Context\n\n`workers/api/src/pipeline/signals.ts` uses unanchored regexes: `src/feedback.py` is tagged database, `AUTHORS` auth, `lessons.css` auth (\"sso\"), `capitalize.js` api, and `.env.example` secret, which `score.ts` (`hardSecret`) escalates to CRITICAL. The TS worker has no tests.\n\n## What to do\n\n1. Match on path segments or word boundaries.\n2. Exclude `.env.example`, `.env.sample` and `.env.template` from the secret check.\n3. Add a test runner to `workers/api` (vitest, or `node --test` with tsx) and tests for `classifyFiles`, `scoreSignals` and `formatGitLabComment`.\n\n## Acceptance criteria\n\n- [ ] The five paths above are no longer misclassified\n- [ ] `src/auth/login.py` and `.env` are still flagged\n- [ ] `npm test` in `workers/api` runs the tests\n\n## How to test locally\n\n```bash\ncd blt-preflight/workers/api \u0026\u0026 npm install \u0026\u0026 npm test\n```\n\n---\nSize: **M**. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
             "id": "blt-tasks-issue-70",
             "sig": "YcGIWLyvxlbZ2KdJ5Fv0AkHVWX2NJfwKzUvCWBWtsajyAC3i1dmVqHKbH2jdP9pblxmbmnjthzpMXurTLzvtCg",
             "title": "blt-preflight: fix substring false positives in the workers/api file classifier and add tests",
@@ -31,6 +33,39 @@
             "sig": "TfE3Yjt4iyUXoSQUpE0Yk_LjaqFpd2v2Rl23JEQcBPh5ZfxG_YVxwDB_Gweia0I2pvQYus-l3CBIiDBId7zNBw",
             "ts": 1792547523560,
             "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1796108650843",
+            "sig": "awSpzgePL0D-UwPVnXA0TNBAda4Cn-ls_jypANPZUcDXQkMr1xGAp5396224ebUdRICbTkt0_peUA_FcXGXmBQ",
+            "ts": 1796108650843,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@himanshu-pandey you can't be assigned to this issue because you are already assigned to #106, #139, #182, #201, #211. Please open a pull request for it, or comment `/unassign` there, before taking another issue. \u003c!-- blt-assign-refused:himanshu-pandey --\u003e \u003c!-- blt-assign:b5816c9530434dce4614 --\u003e",
+            "id": "actions-1796109117764-AbzHQwo4",
+            "sig": "Gfnn9d-kbTkqvCzdcW2kkDa8dl5vxDSouCxPUJqY5FdNSbaTaA6CN3JDfSPETahYJBdCrHcTnkTrKJoGZznuBw",
+            "ts": 1796109117764,
+            "type": "comment"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796371449682-1nvxvmm",
+            "sig": "P7sAI6eTyJspR_bblXN4jlDDnfEsLK50hQ7FNrSEuyA-NC6JpBQhCic5gFxdHm_PvrRcQPOdaC_3t328XD7eCw",
+            "ts": 1796371449682,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -46,6 +81,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-preflight: fix substring false positives in the workers/api file classifier and add tests",
-    "updatedAt": 1792547523560,
+    "updatedAt": 1796371449682,
     "votes": 0
 }

@@ -77,7 +77,7 @@ export default function Triage() {
   return (
     <div className="space-y-8">
       {usingFallback && (
-        <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-800">
+        <div role="status" className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-800">
           <AlertTriangle size={16} />
           <span>
             Unable to connect to backend API — displaying demo data.
@@ -104,6 +104,7 @@ export default function Triage() {
               className="mr-2 flex h-8 w-8 items-center justify-center rounded-md border border-neutral-border bg-white text-gray-500 transition-colors hover:bg-gray-50"
               disabled={qLoading}
               title="Refresh"
+              aria-label="Refresh quarantine items"
             >
               {qLoading ? <Loader2 size={14} className="animate-spin" /> : <RefreshCw size={14} />}
             </button>
@@ -112,6 +113,7 @@ export default function Triage() {
               <button
                 key={f}
                 onClick={() => setFilter(f)}
+                aria-pressed={filter === f}
                 className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-150 ${
                   filter === f
                     ? 'bg-brand text-white'
@@ -237,6 +239,7 @@ export default function Triage() {
               className="flex h-7 w-7 items-center justify-center rounded-md border border-neutral-border bg-white text-gray-400 transition-colors hover:bg-gray-50"
               disabled={dLoading}
               title="Refresh"
+              aria-label="Refresh duplicate detections"
             >
               {dLoading ? <Loader2 size={12} className="animate-spin" /> : <RefreshCw size={12} />}
             </button>

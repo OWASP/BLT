@@ -8,6 +8,37 @@ Before you start, read the [AI Policy](https://git.owaspblt.org/BLT/blob/AI_POLI
 [Code of Conduct](https://git.owaspblt.org/BLT/blob/CODE_OF_CONDUCT.md). Security problems go through
 [SECURITY.md](https://git.owaspblt.org/BLT/blob/SECURITY.md), never a public issue.
 
+## New here? Your first pull request on the forge
+
+The short version; the sections below have the details.
+
+1. **Make an account.** Sign up at [git.owaspblt.org](https://git.owaspblt.org) and verify your email. Your GitHub
+   account doesn't carry over; the forge is its own site.
+2. **Pick an issue.** Start with [good first issues](https://git.owaspblt.org/BLT/issues?label=good%20first%20issue).
+   Read the issue and its comments; if someone is already assigned, pick another one.
+3. **Claim it.** Comment `/assign` on the issue. The bot replies and assigns you. You can claim another issue once
+   your pull request for this one says `Fixes #N`. Open it within 24 hours or post an update on the issue, or the
+   claim is released after a warning; comment `/unassign` if you change your mind. Want help? Comment `/mentor` to
+   ask for a mentor; if none has room the bot says so, and you can ask in `#project-blt` instead.
+4. **Fork and branch.** Press **Fork** on [git.owaspblt.org/BLT](https://git.owaspblt.org/BLT), clone your fork, and
+   create a branch named after the project folder: `git switch -c blt-leaf/fix-login-redirect`.
+5. **Change one folder, then test it.** Stay inside the project folder the issue is about and run
+   `scripts/ci/test.sh <folder>`.
+6. **Push and open the pull request.** Push the branch to your fork, then choose **Contribute: Open pull request**
+   on your fork's page. Target `BLT` `main`, fill in the **AI model** field (`None` if you used no AI), and write
+   `Fixes #123` in the description so the pull request is linked to its issue (the issue closes after the merge).
+7. **Wait for CI.** On your first pull requests a maintainer has to approve the CI run before it starts. That can
+   take a while; you don't need to ask.
+8. **Get one approval.** A pull request needs passing CI and at least one approval from someone other than you; then
+   a maintainer decides and merges (see [Reviews and approval](#reviews-and-approval)). If nobody has reviewed after a
+   few days, comment on the pull request mentioning a reviewer (`@name`), or post the link once in `#project-blt` on
+   the [OWASP Slack](https://owasp.org/slack/invite). Answer every review comment. Push fixes to the same branch on
+   your fork, then open your pull request and press **Update pull request**. No force push is needed; comments and
+   reviews stay.
+
+Stuck? Ask on the issue, in [Discussions](https://git.owaspblt.org/BLT/discussions), or in `#project-blt`.
+[SUPPORT.md](https://git.owaspblt.org/BLT/blob/SUPPORT.md) lists where each kind of question goes.
+
 ## How the repository is laid out
 
 BLT is one monorepo. Each project is a top-level folder with its own README, tests, licence and deploy config:
@@ -46,14 +77,34 @@ you can paste into a coding agent to start.
    git switch -c blt-leaf/fix-login-redirect
    ```
 
-3. Make your change inside the project folder. Keep it to one issue and one concern; don't touch unrelated projects.
+3. Make your change inside the project folder. Keep it to one issue and one concern; don't touch unrelated projects,
+   and don't let an agent reformat or rewrite code the issue didn't ask about
+   (see [Keep pull requests scoped](https://git.owaspblt.org/BLT/blob/AI_POLICY.md#keep-pull-requests-scoped)).
 4. Run that project's tests (see below).
 5. Push to your fork and choose **Contribute: Open pull request** on the forge to open a pull request into `BLT` `main`.
 6. Fill in the pull request form, including the required **AI model** field, and link the issue it addresses (for example `#123`).
 
-Maintainers review on the forge. On your first pull requests a maintainer approves the CI run before it starts
+On your first pull requests a maintainer approves the CI run before it starts
 (regular contributors are trusted and run straight away). CI runs the tests of every folder your push touches, and a merge to `main` deploys
 the changed projects automatically.
+
+## Reviews and approval
+
+- **Approvals help a maintainer decide; they don't merge on their own.** A pull request needs at least one approval
+  from someone other than its author, and passing CI. It doesn't need every listed reviewer to approve. More
+  approvals and careful reviews make it easier to judge that a change is ready, and a maintainer makes that call
+  and merges. There is no fixed review time: maintainers are volunteers and merge when they can.
+- **Anyone can review.** You don't need to be a maintainer or be asked. Read the diff, run the tests if you can, and
+  approve, comment or request changes. You can't review your own pull request. Reviews earn points on the
+  leaderboard, so a careful review is worth your time; see the [AI Policy](https://git.owaspblt.org/BLT/blob/AI_POLICY.md)
+  for reviews drafted with AI.
+- **Change requests are for real problems.** Say what has to change and why. When the author pushes a fix, come back
+  and approve or say what is still missing.
+- **An addressed change request doesn't hold a pull request forever.** If the author has fixed what a reviewer asked
+  for and the reviewer hasn't come back, the maintainer can weigh the fix themselves and dismiss that review.
+- **Asking for a re-review.** After you push the fix, reply on each review thread you addressed, then leave a comment
+  that mentions the reviewers (for example `@reviewer ready for another look`). Please be patient; don't repost
+  the request or ping maintainers directly to hurry a merge.
 
 ## Tests
 
@@ -76,7 +127,7 @@ changes need a test. Each project's README has its own setup and local-run instr
 - **AI disclosure (required):** every pull request fills in the **AI model** field with the model(s) and tool you
   used, for example `Claude Opus 5.5 via Claude Code`, or `None`. The forge enforces this
   (`.forkmesh/pulls.json` sets `requireAiDisclosure`). Commits written or substantially edited by an agent end with
-  a trailer naming the model:
+  a trailer naming the model (details in the [AI Policy](https://git.owaspblt.org/BLT/blob/AI_POLICY.md#disclose-the-tool-and-model)):
 
   ```
   Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

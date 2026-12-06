@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "kirito"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -32,6 +34,71 @@
             "sig": "_H9QZj1RetmNvzWiqhcr-jVYtrLKRbB_GEvx3D6NLnYQRcvrgvxkp7uqr6-YbCwMAGEFB6KH_7kRvdLtLJl3CA",
             "ts": 1792547524160,
             "type": "labels"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795850195461-1cwwx2a",
+            "sig": "AQseXBSi-u8yU0Lmb-br5XpayAcvmvUHsWKYxgFcfWwtCWJDt8lyvTZmTf9GOzcQ5d134NZAUcwOGsPgSwQQAA",
+            "ts": 1795850195461,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@aaudhkumar there's been no pull request or comment from you here for 18 hours. If you're still working on this issue, please comment with an update or open a pull request; otherwise you'll be unassigned in about 6 hours so someone else can pick it up. \u003c!-- blt-assign-stale-warning:aaudhkumar:1795850195461 --\u003e",
+            "id": "actions-1796360006468-zG5FnTA0",
+            "sig": "hxy318p5DkGWbI-TCL-_U5zPeyZijRzTcH1GxTaDQv83Sk5RS9mvQYWt5A86Ld7dkHaapONmpPo_76DsBdQtDw",
+            "ts": 1796360006468,
+            "type": "comment"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1796378015504-nwaePzb-",
+            "sig": "QqQudAfGUp6wzIMl8439OxgqVnANIomQa5s8yIAh-MxEirW7f3D-yAQIpYe5z2jbKW0fJEY3S3UUYevTqdaGBA",
+            "ts": 1796378015504,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@aaudhkumar you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:aaudhkumar:1795850195461 --\u003e",
+            "id": "actions-1796378015603-jokzAMu3",
+            "sig": "-UiGOfzDOUksG9PYZ1rfueptG57JdBVCeLsroaUyjsb-Sy_rLn2EkYfsiFZoNzxuKQ6x2r05tsUwswh_XHrCAg",
+            "ts": 1796378015603,
+            "type": "comment"
+        },
+        {
+            "assignee": "kirito",
+            "author": "uFH9ZKvYF9lVmSHRgI3Tx55PQ06O4UJHjVXmx1tvh-c",
+            "authorName": "kirito",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796450767350-rl28lu",
+            "sig": "v58DxsA-liVoztKJynXzDqLD6vbBrGDfOzq-oXPDw238f3Dq22xP85xyUVpcZNO1Ge64c4_Z59bZU4cZjHDCAQ",
+            "ts": 1796450767350,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@kirito opened pull request #300 for this issue.",
+            "id": "forkbot-pull-300-issue-130",
+            "sig": "",
+            "ts": 1796451547060,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -48,6 +115,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-newsletter: announce form status and error messages to screen readers",
-    "updatedAt": 1792547524160,
+    "updatedAt": 1796451547060,
     "votes": 0
 }

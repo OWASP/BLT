@@ -1,0 +1,168 @@
+{
+    "assignees": [
+        "harshita8120"
+    ],
+    "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+    "authorName": "blt-tasks[bot]",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1792547524579,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "body": "## Context\n\nAll three READMEs clone `https://git.owaspblt.org/BLT.git` and then `cd BLT-Dash`, `cd BLT-Rewards` or `cd Github_Sportscaster`. The root README uses `cd BLT/\u003cproject\u003e`.\n\n## What to do\n\n1. Change them to `cd BLT/blt-dash`, `cd BLT/blt-rewards` and `cd BLT/blt-gitcaster`.\n\n## Acceptance criteria\n\n- [ ] Commands work when pasted in order\n- [ ] They match the root README\n\n## How to test locally\n\n```bash\nFollow the steps in a temp directory.\n```\n\n---\nSize: **S** · good first issue. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
+            "id": "blt-tasks-issue-172",
+            "sig": "-bZM3bTlt7O4HADG71fuDihUZz2wXsUXdrQgQbf274fa5UET_tKwNzu8EjkDg3Cmr7v1VlPLWr36s3qMJ_quCg",
+            "title": "blt-dash: fix the `cd` path after `git clone` in the blt-dash, blt-rewards and blt-gitcaster READMEs",
+            "ts": 1792547524579,
+            "type": "open"
+        },
+        {
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "id": "blt-tasks-labels-172",
+            "labels": [
+                "hacktoberfest",
+                "good first issue",
+                "blt-dash",
+                "blt-rewards",
+                "blt-gitcaster",
+                "documentation"
+            ],
+            "sig": "XFgOkSNoAqdhioeJCTS76bahW15xz0H5uMpwTAcQ5c0mhHQcyZI2UOHCFnPTtwW3xVxuIgT8ir4j3xjc-yW5BA",
+            "ts": 1792547524580,
+            "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "Hq3ScFNWV2kELU_o5f1ApiQT5WpGQCdRKEebtlDzhfk",
+            "authorName": "emmanuelmj",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1793728012753",
+            "sig": "rC814wSG9l1Oj-faK9aJxIVZfQmCAk2qCkRgdnPkcK9RI5CRq7RvQhE8lEsmszbVvdFCXWvsM6G5UaE4j14fCA",
+            "ts": 1793728012753,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@emmanuelmj you can't be assigned to this issue because you are already assigned to #108. Please open a pull request for it, or comment `/unassign` there, before taking another issue. \u003c!-- blt-assign-refused:emmanuelmj --\u003e \u003c!-- blt-assign:0cc2abddfaf1306df933 --\u003e",
+            "id": "actions-1793728031404-elFwtU51",
+            "sig": "64W7WbGNZLhyWureLCx8X1O53leK-_N_BnKNsYYASjOiAdL6SFDYOGyYQ0_1oUnuOOczhpyLBJU1rnqpCm-WCQ",
+            "ts": 1793728031404,
+            "type": "comment"
+        },
+        {
+            "assignee": "emmanuelmj",
+            "author": "shGX3dQR9Rrobo7sHWc0ZYZ9XbxHHpyGvbsuopBXKWk",
+            "authorName": "emmanuelmj",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1793854640489-df4myt",
+            "sig": "uSOArTjHTrB8DiJDEGxZU1TzB2CtRJFTMU7_53dQui8fYCbX0mXGKwAD1VsMzZzBNsxjs4a7xKCPT9RdTs5LBw",
+            "ts": 1793854640489,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "Hq3ScFNWV2kELU_o5f1ApiQT5WpGQCdRKEebtlDzhfk",
+            "authorName": "emmanuelmj",
+            "authorVerified": true,
+            "body": "PR raised at: https://git.owaspblt.org/BLT/pull/71",
+            "id": "comment-web-1793881942984",
+            "sig": "nOVCcOMuMrwCKxCVC-25cFME76oDLVwQ8JJZ06IcxYJAs8Rn2yvl_o2Buc6SXKvqp86mlLP7PvqnR1BYk0HrCA",
+            "ts": 1793881942984,
+            "type": "comment"
+        },
+        {
+            "assignee": "emmanuelmj",
+            "author": "Hq3ScFNWV2kELU_o5f1ApiQT5WpGQCdRKEebtlDzhfk",
+            "authorName": "emmanuelmj",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1793882044360-v8bmyb",
+            "sig": "PfvqJnJLhoE1T-tcLMDd8cc4lke7-Q79vXTbmqMbhVvZg7B-EIOnwm57cukJMwXDIn_5Uu4OzKQEj4YW35SlCg",
+            "ts": 1793882044360,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "Kl9Q1HpO9QmNUFBELhuFdtBrzkH6SJUZTGXDNfZrs1E",
+            "authorName": "harshita8120",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1794386132022",
+            "sig": "q5Q_WY_WxTvQDS40mt5JbLDNHkqCtRniCA8LRour-RssJSIueC732lKIqSW-WMjVzeJYqXLpAfoB-PYajbaHBA",
+            "ts": 1794386132022,
+            "type": "comment"
+        },
+        {
+            "assignee": "harshita8120",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1794386148217-_UZlrmSI",
+            "sig": "LMFY_5XMYyKQoO9hspazuhX8yBI8cBwDMZ1_ISZepIgkZgQr-mMZmnYhErnUfGDPaJ_L56N7Ceg53ab-XlA1DA",
+            "ts": 1794386148217,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@harshita8120 you're assigned to this issue. Please open a pull request for it within 24 hours. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:7038c76d4cf248ce3ccc --\u003e",
+            "id": "actions-1794386148340-rVmlhevF",
+            "sig": "Chro0MNyeByr590Uc38IBuzxnn1iThLKRTZbqYnJvGz-usoaFF2G9L8FKUxJggNY5u8_4oIuRLiYdAUoiYAqAg",
+            "ts": 1794386148340,
+            "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796509352913-17vtvdv",
+            "sig": "Be_V8aiJR1b95g9bFKjOEJBXHXQiHQ1cuLD73AfEqyGkpNe0pPyEN4qTZj2n-4zBjOGv7QDJYxsQmO5dnhPzDg",
+            "status": "closed",
+            "ts": 1796509352913,
+            "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #71.",
+            "id": "comment-web-1796509353682",
+            "sig": "MJ-62d8oTwJiXell8nGyPTLcjeNlLUJHD-t_lIpt3vBc2bE9vYAccHbjETSdpQlkCuenVnjwvk0MeE_P2LBbAw",
+            "ts": 1796509353682,
+            "type": "comment"
+        }
+    ],
+    "labels": [
+        "hacktoberfest",
+        "good first issue",
+        "blt-dash",
+        "blt-rewards",
+        "blt-gitcaster",
+        "documentation"
+    ],
+    "milestone": "",
+    "number": 172,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "blt-dash: fix the `cd` path after `git clone` in the blt-dash, blt-rewards and blt-gitcaster READMEs",
+    "updatedAt": 1796509353682,
+    "votes": 0
+}

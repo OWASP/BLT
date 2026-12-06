@@ -20,7 +20,7 @@
         "postinstall": "rm -rf node_modules/auto-assign-issue"
     },
     "devDependencies": {
-        "@vercel/ncc": "^0.38.4",
+        "@vercel/ncc": "^0.45.0",
         "assert": "^2.1.0",
         "axios": "^1.8.3",
         "mocha": "^10.7.3",

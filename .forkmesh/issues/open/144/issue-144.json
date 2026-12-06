@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "aaudhkumar"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -32,6 +34,46 @@
             "sig": "VGx68famNNvRNnN-gYERPkH3JUBszsT-jhGcgz9nFSz2jpHCmj-2yf6BA_85-4_O4xhltKVxHhoH4u3dilEXCg",
             "ts": 1792547524300,
             "type": "labels"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795204695549-10c8ay3",
+            "sig": "I2VTFupEavEubaU_UmJy5TeeYnb2UaaogNwCCE5pfagtz_QvQvtkr0CXoc1fosg-DCnjbOLLeVojYJ0hXmmpCw",
+            "ts": 1795204695549,
+            "type": "claim"
+        },
+        {
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "id": "vote-web-1795212134937-7jta17",
+            "sig": "K7iNmAmKA6KV8DBge8kzFcNS-pwfTAsnfXBLnHhaKcbQFwdPlny7y953NMulU16pE-bC2i_jHUZo1pcyIg3iCQ",
+            "ts": 1795212134937,
+            "type": "vote"
+        },
+        {
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "id": "vote-web-1795212139183-16llvxg",
+            "sig": "SJmKXt2Dnq8JvzQFBlJ8Ixm7eO8CdTxlgmpgslJA9v_LvkArvsGCSzimkrXJMlcmQ9Mc_ps8N1IvTZApffczAQ",
+            "ts": 1795212139183,
+            "type": "vote"
+        },
+        {
+            "attachments": [],
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Raised PR for the issue https://git.owaspblt.org/BLT/pull/153",
+            "id": "comment-web-1795627333653",
+            "sig": "W0RVOg377x6j0LK8gOkFTwmtEzTOFrUwTwIQ3OQ63yalrPb2TukHGAhAEE7as2JfdHfq86RHX06eacWj5-KWCQ",
+            "ts": 1795627333653,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -48,6 +90,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-metadata: pin Chart.js on charts.html instead of loading the latest from jsDelivr",
-    "updatedAt": 1792547524300,
-    "votes": 0
+    "updatedAt": 1795627333653,
+    "votes": 2
 }

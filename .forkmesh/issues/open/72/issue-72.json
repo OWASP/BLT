@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "sliced-potato"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -31,6 +33,50 @@
             "sig": "mqSgwbTeBWOx6UXJtCfjjoWiOa_3Ki7wjqIQINwp7W9PjbMndsvWnykX_Pa-3SdiB15BvW0vwa6-S0cp2A61Dw",
             "ts": 1792547523580,
             "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "623ZO6mU8qsP55234JwZlPYuI_z4Tp_B4o9Eofne2Fo",
+            "authorName": "sliced-potato",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1796221839333",
+            "sig": "IoKaBWJoQ_EVgJY2pfGXI600x-r_mTAM-xYmJJJlzT-5OkSrrwFBN8XvSDfmK8aqCFuwJqvyIFluItmMCAyiBg",
+            "ts": 1796221839333,
+            "type": "comment"
+        },
+        {
+            "assignee": "sliced-potato",
+            "author": "623ZO6mU8qsP55234JwZlPYuI_z4Tp_B4o9Eofne2Fo",
+            "authorName": "sliced-potato",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796221842331-1g6amwn",
+            "sig": "UVGjZsG_KSGt7qJHN85bNIXpluY5mw7rF7EmTN13uVhh4GCDRqeC3IMcBO_lCBhbqU2k27QyGcZfED8cIzBmCw",
+            "ts": 1796221842331,
+            "type": "claim"
+        },
+        {
+            "assignee": "sliced-potato",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1796221858539-AYkoa6N3",
+            "sig": "XMdM1BLr_a8vsZ1s_M_tU4BL-q0gGbt0oSuzPNktXw4SNTbe6xGLZ21VsJMjU9iO-y4IBgeG41Z_7ILSStSEBQ",
+            "ts": 1796221858539,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@sliced-potato you're assigned to this issue. Please open a pull request for it within 24 hours. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:701780f10159f5b0fb5f --\u003e",
+            "id": "actions-1796221858669-ta1GuTHS",
+            "sig": "dCPwUVlHkHwWZDvgkJvTc-jCYGezHHlq3zBQbkxEufHpSwuW_K2fA4cH_4yOGFqrpWMCRMUk1JMpdDnaN4zCAg",
+            "ts": 1796221858669,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -46,6 +92,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian-client: add unit tests for the Target and AgentResult models and their managers",
-    "updatedAt": 1792547523580,
+    "updatedAt": 1796221858669,
     "votes": 0
 }

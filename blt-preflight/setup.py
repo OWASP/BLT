@@ -13,7 +13,7 @@ setup(
     long_description_content_type="text/markdown",
     author="OWASP BLT",
     url="https://git.owaspblt.org/BLT/BLT-Preflight",
-    license="Apache-2.0",
+    license="AGPL-3.0",
     packages=find_packages(where="src"),
     package_dir={"": "src"},
     python_requires=">=3.8",
@@ -25,7 +25,7 @@ setup(
     classifiers=[
         "Development Status :: 4 - Beta",
         "Intended Audience :: Developers",
-        "License :: OSI Approved :: Apache Software License",
+        "License :: OSI Approved :: GNU Affero General Public License v3",
         "Programming Language :: Python :: 3",
         "Topic :: Security",
         "Topic :: Software Development :: Quality Assurance",

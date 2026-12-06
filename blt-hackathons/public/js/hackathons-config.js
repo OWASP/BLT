@@ -12,6 +12,7 @@ const OWASP_BLT_PROJECT_FOLDERS = [
     "blt-action",
     "blt-api",
     "blt-autopatch",
+    "blt-blog",
     "blt-byte",
     "blt-cli",
     "blt-cron",
@@ -227,7 +228,8 @@ const HACKATHONS_CONFIG = {
             },
 
             // Slack messages per participant in the OWASP and BLT workspaces during the event.
-            // Participants are mapped to Slack in slackUsersFile (see SETUP.md).
+            // With a bot token participants are matched to Slack automatically; slackUsersFile
+            // overrides a match (see README.md, "Slack activity").
             trackSlack: true,
             slackUsersFile: "hackathon-participants/gsoc-2027-warmup-slack.yml",
 

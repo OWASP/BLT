@@ -1,0 +1,61 @@
+{
+    "assignees": [
+        "aaudhkumar"
+    ],
+    "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+    "authorName": "donnieblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796349436033,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "`ChatBotPage` posts to `api/chatbot/conversation/` on the old site, which is gone. Remove the route/entry point (`routes/routing.dart:506`) for now. Pointing it at BLT-Byte can be a separate issue once Byte has a public chat API.\n\n---\nFrom Parag's gap list in #project-blt (2026-11-11). Check the open pull requests first so two people don't do the same screen. The old Django API (`next.owaspblt.org/api/v1/`) is offline; use https://api.owaspblt.org (route list at `/routes`, explorer at `/dashboard`) with the public key already in `general_endpoints.dart`. Run `flutter analyze` and `flutter test` before opening the pull request.",
+            "id": "open-web-1796349436033",
+            "sig": "F_LNTJXON-Yrje6CMErqmaN3CKXRSZmGPPli3kuRmwmAn66lnRCniI1Ao3Zd8rANJ_bAMC0f3e13ABpt2N_eAQ",
+            "title": "blt-flutter: hide the chatbot until it has a backend",
+            "ts": 1796349436033,
+            "type": "open"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796411984204-ci2q3o",
+            "sig": "bGS2vz-ndP0NtiCLHN_q2wUyZws981fw2-7E5nAyBghWSDarVy84w2W0JJWoTtwDJ0beVcJ30R5N0VrzegeWCA",
+            "ts": 1796411984204,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aaudhkumar opened pull request #293 for this issue.",
+            "id": "forkbot-pull-293-issue-278",
+            "sig": "",
+            "ts": 1796417773117,
+            "type": "comment"
+        }
+    ],
+    "labels": [
+        "blt-flutter",
+        "good first issue"
+    ],
+    "milestone": "",
+    "number": 278,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: hide the chatbot until it has a backend",
+    "updatedAt": 1796417773117,
+    "votes": 0
+}

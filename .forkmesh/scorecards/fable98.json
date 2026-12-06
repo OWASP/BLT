@@ -1,9 +1,9 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "fable98",
- "generated": "2026-11-07",
+ "generated": "2026-12-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "5aac368d7b270da4",
+ "inputs": "a9584c5524496aad",
  "score": 20,
  "level": "Getting started",
  "areas": [
@@ -30,19 +30,19 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 94
   }
  ],
- "headline": "You started strong with blt-pages this week.",
+ "headline": "You started strong with blt-pages this month.",
  "strengths": [
   "1 opened pull request in blt-pages",
   "2 thoughtful comments on pull requests"
  ],
  "grow": [
-  "Reviewing a teammate's pull request is a great way to learn new corners of BLT",
-  "Adding a bio to your profile helps others find you for help"
+  "Explore other projects like blt-leaf to expand your impact",
+  "Adding a bio to your profile can help others connect with you"
  ],
- "next_step": "Explore open issues in blt-pages and consider opening a new pull request or commenting on an existing one on…",
+ "next_step": "Browse open issues in blt-pages and consider opening a new pull request or leaving a comment on an existing one",
  "stats": {
   "commits": 0,
   "pulls_merged": 0,

@@ -20,7 +20,7 @@
         "open-source"
     ],
     "author": "OWASP BLT",
-    "license": "MIT",
+    "license": "AGPL-3.0",
     "devDependencies": {
         "wrangler": "^4.64.0"
     }

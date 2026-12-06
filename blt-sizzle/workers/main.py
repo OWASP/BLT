@@ -2477,6 +2477,102 @@ async def handle_update_org_member_role(request, env, org_name, target_user_id):
         return json_error("Role could not be updated", 500)
 
 
+async def handle_update_org_settings(request, env, org_name):
+    """Update an organization's name, description and check-in setting. Owners and admins only.
+    Only the fields present in the request body are changed; the slug is immutable."""
+    try:
+        admin_id, org, error = await require_org_admin(request, env, org_name)
+        if error:
+            return error
+        data = await safe_request_json(request)
+        if not isinstance(data, dict):
+            return json_error("Invalid JSON body", 400)
+        updates, params = [], []
+        if "name" in data or "orgName" in data:
+            name = data.get("name") if "name" in data else data.get("orgName")
+            # Validate the type instead of str()-coercing: a list or number must not become its repr.
+            if name is not None and not isinstance(name, str):
+                return json_error("Organization name must be a string", 400)
+            name = (name or "").strip()
+            if not name:
+                return json_error("Organization name cannot be empty", 400)
+            if len(name) > 200:
+                return json_error("Organization name must be 200 characters or fewer", 400)
+            updates.append("name = ?")
+            params.append(name)
+        if "description" in data:
+            description = data.get("description")
+            if description is None:
+                description = ""
+            if not isinstance(description, str):
+                return json_error("description must be a string", 400)
+            description = description.strip()
+            # Reject over-length input rather than silently truncating it (a surprise later).
+            if len(description) > 500:
+                return json_error("description must be 500 characters or fewer", 400)
+            updates.append("description = ?")
+            params.append(description)
+        if "checkinEnabled" in data or "checkin_enabled" in data:
+            enabled = data["checkinEnabled"] if "checkinEnabled" in data else data["checkin_enabled"]
+            # Validate the type: the string "false" is truthy, so truthiness-testing whatever
+            # arrives would turn it into 1. Only an actual boolean is accepted.
+            if not isinstance(enabled, bool):
+                return json_error("checkinEnabled must be true or false", 400)
+            updates.append("checkin_enabled = ?")
+            params.append(1 if enabled else 0)
+        if not updates:
+            return json_error("No settings to update", 400)
+        params.append(org.get("id"))
+        await env.sizzle_db.prepare(
+            "UPDATE organizations SET " + ", ".join(updates)
+            + ", updated_at = CURRENT_TIMESTAMP WHERE id = ?"
+        ).bind(*params).run()
+        updated = await get_org_by_slug(env, org.get("slug") or org_name)
+        return json_response({"success": True, "org": org_row_to_api(updated) if updated else None})
+    except Exception as e:
+        logger.error("Error updating org settings: %s", e, exc_info=True)
+        return json_error("Organization settings could not be updated", 500)
+
+
+async def handle_remove_org(request, env, org_name):
+    """Delete an organization. Owners only. Memberships are removed and the org's check-ins are
+    unfiled (org_id set to NULL, the schema's 'personal check-in' state) so history is kept."""
+    try:
+        admin_id, org, error = await require_org_admin(request, env, org_name)
+        if error:
+            return error
+        role_proxy = await env.sizzle_db.prepare("""
+            SELECT role FROM user_organizations
+            WHERE user_id = ? AND org_id = ? AND status = 'approved'
+        """).bind(admin_id, org.get("id")).first()
+        role_row = role_proxy.to_py() if hasattr(role_proxy, "to_py") else role_proxy
+        if not isinstance(role_row, dict) or role_row.get("role") != "owner":
+            return json_error("Only an owner can remove the organization", 403)
+        org_id = org.get("id")
+        # Two tables reference organizations(id), both without ON DELETE CASCADE, and a scan of the
+        # migrations confirms there is no third: user_organizations.org_id and checkins.org_id. The
+        # org's check-ins are unfiled (org_id = NULL, the schema's "personal check-in" state, so the
+        # history is kept) and memberships removed, then the org row is deleted.
+        #
+        # All three run as ONE D1 batch (a single transaction): a worker kill, or the final DELETE
+        # failing on an as-yet-unknown constraint, must not be able to leave an organization that
+        # still exists but has lost its members and detached its check-ins. It is all-or-nothing.
+        db = env.sizzle_db
+        results = await db.batch(to_js([
+            db.prepare("UPDATE checkins SET org_id = NULL WHERE org_id = ?").bind(org_id),
+            db.prepare("DELETE FROM user_organizations WHERE org_id = ?").bind(org_id),
+            db.prepare("DELETE FROM organizations WHERE id = ?").bind(org_id),
+        ]))
+        results_py = results.to_py() if hasattr(results, "to_py") else results
+        # The last statement is the org delete; 0 rows changed means the org was already gone.
+        if not results_py or d1_changes(results_py[-1]) == 0:
+            return json_error("Organization not found", 404)
+        return json_response({"success": True})
+    except Exception as e:
+        logger.error("Error removing org: %s", e, exc_info=True)
+        return json_error("Organization could not be removed", 500)
+
+
 async def handle_get_org_checkins(request, env, org_name):
     """Fetch today's check-ins for all approved members of an org.
     Caller must be an approved member. Org-key-encrypted data is decrypted server-side."""

@@ -2,3 +2,5 @@ node_modules/
 .DS_Store
 *.log
 *.backup
+# Built by npm run build (CI and releases); see README "The bundle".
+dist/

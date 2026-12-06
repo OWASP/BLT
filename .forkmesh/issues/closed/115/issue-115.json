@@ -1,0 +1,107 @@
+{
+    "assignees": [],
+    "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+    "authorName": "blt-tasks[bot]",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1792547524009,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "body": "## Context\n\n`public/chat.html` (about L129-131) `#messageInput` has only a placeholder, which doesn't count as a label.\n\n## What to do\n\n1. Add a visually hidden `\u003clabel for=\"messageInput\"\u003e` or an `aria-label`.\n\n## Acceptance criteria\n\n- [ ] Lighthouse/axe report no unlabelled form element on /chat\n\n## How to test locally\n\n```bash\ncd blt-byte \u0026\u0026 npx wrangler dev   # Lighthouse on /chat\n```\n\n---\nSize: **S** · good first issue. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
+            "id": "blt-tasks-issue-115",
+            "sig": "DxyrAWj1qHrNqplHE6G9Y3K31ROrIelMK9xykCT66vuFOEm7jWBaZHTGmPE4CqXfJtDHKtvBevjyrYDMpd1iAQ",
+            "title": "blt-byte: give the chat textarea an accessible label",
+            "ts": 1792547524009,
+            "type": "open"
+        },
+        {
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "id": "blt-tasks-labels-115",
+            "labels": [
+                "hacktoberfest",
+                "good first issue",
+                "blt-byte",
+                "accessibility"
+            ],
+            "sig": "DZP3oGE-aEcXlEeTrDt7Jmo3WqSTQ-KK07NC8RPyWMs-uI1c6LUZo-vBoR_vlUfx3AECjvYbHN42RXRNyrA6DQ",
+            "ts": 1792547524010,
+            "type": "labels"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1794686172023-1xo0gme",
+            "sig": "XKAuOsnrQUXtXUIAwCnm14fcmNgvQH6_3oEqzP9g-Uo0JGphiWB3fZPy8kWLLcD0tmDmxg7uwD_0mjwm2ybxAA",
+            "ts": 1794686172023,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Raised an PR for this issue https://git.owaspblt.org/BLT/pull/128",
+            "id": "comment-web-1794728719198",
+            "sig": "XEsHHGX4SeP3XzjmBgBifQ85Qc1ZuKnySQczPN0Xl4NZNyboOC9YNjHYbK5rvC8la81xsrxJgkRgLWewe03oDA",
+            "ts": 1794728719198,
+            "type": "comment"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1795260665248-qdxa8t",
+            "sig": "S70asRANhHotA1E1ER7xRDPRMY71AZZdqbG-LlT2JKA_FwaBPRueXfeya0tFEQdjRY2P-cIgIZfDi1jlu_DnAw",
+            "ts": 1795260665248,
+            "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796421495238-1aon9ab",
+            "sig": "qhpXnnK5GxZyzgIsc5_zlyr_KmJsu40T-J4Q2okP6zZQ7tVqUoIn7DJXcUKgidEAkYZfC31ymCpe3SZiRS7mBg",
+            "status": "closed",
+            "ts": 1796421495238,
+            "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #128.",
+            "id": "comment-web-1796421496135",
+            "sig": "nsBWsweJiIGJHtglpopYqLmlMRESK7emIPBr9giMFV_8Yv1hmA4Bm4HtEUl6AKcr8NmDlxiqVOPe48naxq0EDw",
+            "ts": 1796421496135,
+            "type": "comment"
+        }
+    ],
+    "labels": [
+        "hacktoberfest",
+        "good first issue",
+        "blt-byte",
+        "accessibility"
+    ],
+    "milestone": "",
+    "number": 115,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "blt-byte: give the chat textarea an accessible label",
+    "updatedAt": 1796421496135,
+    "votes": 0
+}

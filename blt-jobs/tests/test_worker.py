@@ -99,5 +99,28 @@ class SessionSecretTest(unittest.TestCase):
         self.assertFalse(worker.is_authenticated(self.Request(self.forged_cookie("other")), env))
 
 
+class SendCandidateEmailTest(unittest.TestCase):
+    def test_turns_off_sendgrid_click_tracking(self):
+        sent = {}
+
+        class Ok:
+            ok = True
+
+        async def fake_fetch(url, options):
+            sent["url"], sent["payload"] = url, json.loads(options["body"])
+            return Ok()
+
+        original = worker.fetch_url
+        worker.fetch_url = fake_fetch
+        try:
+            env = type("Env", (), {"SENDGRID_API_KEY": "key", "EMAIL_FROM": "jobs@example.org"})()
+            provider = asyncio.run(worker.send_candidate_email(env, ["a@example.org"], "Hi", "See https://x"))
+        finally:
+            worker.fetch_url = original
+        self.assertEqual(provider, "sendgrid")
+        self.assertEqual(sent["payload"]["tracking_settings"],
+                         {"click_tracking": {"enable": False, "enable_text": False}})
+
+
 if __name__ == "__main__":
     unittest.main()

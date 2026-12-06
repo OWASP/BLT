@@ -1,0 +1,56 @@
+{
+    "assignees": [],
+    "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+    "authorName": "donnieblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796401405334,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "This is a short test to confirm the new ForkBot issue triage runs with the forge's Workers AI settings. It is not a real bug report and will be closed once ForkBot posts its verdict. No action needed.",
+            "id": "open-web-1796401405334",
+            "sig": "0ngRosulRJUsNC2rO7EgNAc4b_6HNEImzQ0uKUpnzCfSxJY13ML8rQGQmO8HtPMQxA08pmT61fx1Bb38zBVxAA",
+            "title": "Test: checking the issue triage bot (will be closed)",
+            "ts": 1796401405334,
+            "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **not actionable**.\n\nThis is a test placeholder issue confirming the triage bot; it is not a real bug or feature request and will be closed.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-296-1796402001393",
+            "sig": "",
+            "triage": "not-actionable",
+            "ts": 1796402001393,
+            "type": "comment"
+        },
+        {
+            "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796402380987-g879fm",
+            "sig": "LJDqmR7-F4jCSs8c7sLz3mODeQcyrmkSLFphDuptY8LpfRWariHZb2o5SfqhbPuOni3AmSkjkezQwCypEb7gAA",
+            "status": "closed",
+            "ts": 1796402380987,
+            "type": "status"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 296,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "Test: checking the issue triage bot (will be closed)",
+    "updatedAt": 1796402380987,
+    "votes": 0
+}

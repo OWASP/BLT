@@ -1,0 +1,118 @@
+{
+    "assignees": [
+        "emmanuelmj"
+    ],
+    "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+    "authorName": "blt-tasks[bot]",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1792547524359,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "body": "## Context\n\n`compliance_checker.py` sets `current_score = 0` only in `__init__`, so calling `check_compliance` twice on one instance (README \"As a Python Module\") adds the scores. A GitHub URL with fewer than 2 path parts silently scores 0 with no error. CONTRIBUTING says `pytest tests/`, but there's no `tests/` and no tests.tsv row.\n\n## What to do\n\n1. Reset `current_score` at the start of `check_compliance`; set `results[\"error\"]` for incomplete URLs.\n2. Add `tests/test_compliance_checker.py` with a fake repo object (stub `get_repo`/`get_contents`) so it runs offline.\n3. Add `blt-owasp-wich\\tpython\\tpip install -r requirements.txt pytest \u0026\u0026 python -m pytest tests -q` to `scripts/ci/tests.tsv`.\n\n\u003e **Note:** Don't change which checks pass or how they're scored, and don't touch `public/` styling (under review in #39).\n\n## Acceptance criteria\n\n- [ ] Two calls give the same score\n- [ ] A bad URL gives an `error`\n- [ ] At least 5 offline tests\n- [ ] tests.tsv row passes\n\n## How to test locally\n\n```bash\nscripts/ci/test.sh blt-owasp-wich\n```\n\n---\nSize: **M**. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
+            "id": "blt-tasks-issue-150",
+            "sig": "KEYKoy2wWdeBZTDt5AKSwaEkmrfNo8IMCwHqCyr42Hgft8MBMN6Lv8osy5e_8wP8Q1N19t13DvodfL59NaIhCQ",
+            "title": "blt-owasp-wich: add a Python test suite and CI row; reset the score between checks",
+            "ts": 1792547524359,
+            "type": "open"
+        },
+        {
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "id": "blt-tasks-labels-150",
+            "labels": [
+                "hacktoberfest",
+                "blt-owasp-wich",
+                "tests"
+            ],
+            "sig": "-oJd6h0V35txhpn4C9hFavtsjKG1RW8umB7NhctO-oRSLxypVsNfxdSa5luwjwnpV_ik0oAgJKujSJUPxLn8Aw",
+            "ts": 1792547524360,
+            "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "Hq3ScFNWV2kELU_o5f1ApiQT5WpGQCdRKEebtlDzhfk",
+            "authorName": "emmanuelmj",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1794103556038",
+            "sig": "g8Nkt1J2vcDLxxq80WEji1q7rIDzTrIs060nYfCWBaOFXrIxutYc1gGM1Nd-C6XjwlePvZTcF_MvBZLfg7cSDQ",
+            "ts": 1794103556038,
+            "type": "comment"
+        },
+        {
+            "assignee": "emmanuelmj",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1794103576799-zI1kJd2B",
+            "sig": "U8BJkakKl2D_oCnqGtUdIUd2V2n4GgngeI-8zUub40MWV02HX9ghMnq1jL38YhGf4o4z66yOimRaOWoQaOQTDg",
+            "ts": 1794103576799,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@emmanuelmj you're assigned to this issue. Please open a pull request for it within 24 hours. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:2a7f45a5e59d205a21e5 --\u003e",
+            "id": "actions-1794103576930-8tYq4GMz",
+            "sig": "3ClaqGUq7MFMuv_PeECTScNbctvwaTJYyQ7DYud7jbcfqAAUxKc6HdCqTIHNq86V--MTMJUkBFcP0gw0yyn8BA",
+            "ts": 1794103576930,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "lJIMl3X9dy_EhiCbSdL9jZqcxWjH-P4q6v3bQQr2J_4",
+            "authorName": "emmanuelmj",
+            "authorVerified": true,
+            "body": "PR raised: https://git.owaspblt.org/BLT/pull/87",
+            "id": "comment-web-1794187071667",
+            "sig": "locCGgNsfKi3rEB5kP0yKUAK6ZM4NnafaRf1PF9Q74RRnrhTSxSrQ0jhnyWgpxkyCXo1NeTmTchfgdfDHiIRCQ",
+            "ts": 1794187071667,
+            "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796510196419-zrmxoh",
+            "sig": "RmlguZd03Z_GbR_rJs6YdHE2yMEv3FOohNaHenXXXRylLmKAoZfMwQyckfasOtdef3P4jQQAQGMFNH2ItAfOAA",
+            "status": "closed",
+            "ts": 1796510196419,
+            "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #87.",
+            "id": "comment-web-1796510197948",
+            "sig": "Wjz6CivUpYZkw_eEfeQyLuaguMXQ27fnb_w3j7lXWLwuk5c38skhfznnL_Kj7M7M-d7wjVb-kn4CbYw6R6zTAg",
+            "ts": 1796510197948,
+            "type": "comment"
+        }
+    ],
+    "labels": [
+        "hacktoberfest",
+        "blt-owasp-wich",
+        "tests"
+    ],
+    "milestone": "",
+    "number": 150,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "blt-owasp-wich: add a Python test suite and CI row; reset the score between checks",
+    "updatedAt": 1796510197948,
+    "votes": 0
+}

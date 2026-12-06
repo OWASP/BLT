@@ -7,7 +7,6 @@ from django.contrib.auth.models import User
 from django.template.defaultfilters import truncatechars
 from django.utils import timezone
 from django.utils.html import format_html
-from django.utils.safestring import mark_safe
 from import_export import resources
 from import_export.admin import ImportExportModelAdmin
 
@@ -282,6 +281,18 @@ class SubscriptionAdmin(ImportExportModelAdmin):
     )
 
 
+def _safe_http_url(value):
+    if not value:
+        return None
+    try:
+        parsed = urlparse(value)
+    except ValueError:
+        return None
+    if parsed.scheme in ("http", "https") and parsed.netloc and not (parsed.username or parsed.password):
+        return parsed
+    return None
+
+
 class OrganizationAdmins(ImportExportModelAdmin):
     resource_class = OrganizationResource
     list_display = (
@@ -300,14 +311,16 @@ class OrganizationAdmins(ImportExportModelAdmin):
     ordering = ("-created",)
 
     def get_url_icon(self, obj):
-        if obj.url:
-            # just return the domain part of the url
-            domain_part = urlparse(obj.url).netloc
-            return mark_safe(f'<a href="{domain_part}" target="_blank"><i class="fas fa-external-link-alt"></i></a>')
+        parsed = _safe_http_url(obj.url)
+        if parsed:
+            return format_html(
+                '<a href="{}://{}" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i></a>',
+                parsed.scheme,
+                parsed.netloc,
+            )
         return ""
 
     get_url_icon.short_description = " "
-    get_url_icon.allow_tags = True
 
 
 class JobAdmin(admin.ModelAdmin):
@@ -868,8 +881,8 @@ class QueueAdmin(admin.ModelAdmin):
     short_message.short_description = "Message"
 
     def url_link(self, obj):
-        if obj.url:
-            return format_html('<a href="{}" target="_blank">View</a>', obj.url)
+        if _safe_http_url(obj.url):
+            return format_html('<a href="{}" target="_blank" rel="noopener noreferrer">View</a>', obj.url)
         return "-"
 
     url_link.short_description = "URL"

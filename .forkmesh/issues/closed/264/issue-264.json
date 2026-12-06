@@ -1,0 +1,89 @@
+{
+    "assignees": [],
+    "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+    "authorName": "hrinkar01",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796223823981,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "## Summary\nIn blt-legacy/website/admin.py (lines 302–307), DomainAdmin.get_url_icon builds an anchor tag using an f-string with urlparse(obj.url).netloc and wraps it in mark_safe(...), which skips Django's HTML escaping.\n\n## Why this is a problem\n- Stored XSS in Django Admin: Because mark_safe disables escaping and urlparse().netloc doesn't strip quotes or angle brackets, a crafted obj.url with \" in the netloc can break out of the href attribute and inject arbitrary HTML/event handlers into the Admin list view.\n- Broken link: href=\"{domain_part}\" is missing the http:// or https:// scheme, so clicking the icon in Admin resolves as a relative path.\n- Missing rel=\"noopener noreferrer\" on target=\"_blank\".",
+            "id": "open-web-1796223823981",
+            "sig": "bubdvHmj2yVoCrVNbrWYXANQ4FBipQmC484iR5ZpqQPPeoAINTXbH6AEhF5vJ_-ZREBHO5fczdb1syZuCm8BAw",
+            "title": "blt-legacy: fix stored XSS and missing URL scheme in DomainAdmin.get_url_icon",
+            "ts": 1796223823981,
+            "type": "open"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796223917183-dmcvlp",
+            "sig": "TuaqNgUQWW-o0I79fiI91LE-8KuazVg0F55OiwlQ92xaFMZMaTjsiIN2l3oQRjuSxV946T2jBPBplHlx2JOGDQ",
+            "ts": 1796223917183,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "Working on it!",
+            "id": "comment-web-1796233739708",
+            "sig": "4_y6qs5je7LUJTCRPAiByS8TXyvOJIXA2BJMu0PQ0hVZUFekfEhl5gBRtboHGsKddirzU-cl5dyfikqvrB2YAg",
+            "ts": 1796233739708,
+            "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796525608168-tBv5tSNq",
+            "sig": "odqTeNeqyQyW-90iSZqf7EMF7_A7giAXAgIQa9zGlWm9cutsIgSnFvkQk-0us3bwtxmgimZ6-8-aKr6Zhlc1Aw",
+            "status": "closed",
+            "ts": 1796525608168,
+            "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #268 says it fixes it and has been merged. @hrinkar01 your claim is released, so you can take another issue. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:268 --\u003e",
+            "id": "actions-1796525608440-VoNIRrmj",
+            "sig": "-vzOjeC81QpYWQ2IaQlTofg0dsEaUyZgMpV50ZfjkCBKEChbRENJhwVOMOhJpaSqh-_GQh5V61EPz7uinGO3Cw",
+            "ts": 1796525608440,
+            "type": "comment"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "g4zKzd5qI2ZOHVQpfCK_wlazIkZ8L6fuW1YkXn09xsE",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1796530310754-4niasz",
+            "sig": "YRpFR6vVbl6IoeT87r9e6XfzSEN-cKHGlOHHOtw1EhozdcQWLesPSPR-QoUDT65pqqW6v1ooxaP6klELAjYbBw",
+            "ts": 1796530310754,
+            "type": "claim"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 264,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "blt-legacy: fix stored XSS and missing URL scheme in DomainAdmin.get_url_icon",
+    "updatedAt": 1796530310754,
+    "votes": 0
+}

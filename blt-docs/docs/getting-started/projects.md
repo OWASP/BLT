@@ -25,7 +25,7 @@ It means BLT-docs does not currently have enough evidence to publish a canonical
 | BLT Blog | [blt-blog](https://git.owaspblt.org/BLT/BLT-Blog) | [blog.owaspblt.org](https://blog.owaspblt.org) | News, release notes and contributor stories, built from Markdown posts. |
 | BLT Jobs | [blt-jobs](https://git.owaspblt.org/BLT/BLT-Jobs) | [jobs.owaspblt.org](https://jobs.owaspblt.org) | Git-native jobs content served by Worker static assets. |
 | BLT Sizzle | [blt-sizzle](https://git.owaspblt.org/BLT/BLT-Sizzle) | [sizzle.owaspblt.org](https://sizzle.owaspblt.org) | Organization check-ins with Python Workers, D1, and scheduled reminders. |
-| BLT Toasty | [blt-toasty](https://git.owaspblt.org/BLT/BLT-Toasty) | [toasty.owaspblt.org](https://toasty.owaspblt.org) | AI code review application. |
+| BLT Toasty | [blt-toasty](https://git.owaspblt.org/BLT/BLT-Toasty) | [toasty.owaspblt.org](https://toasty.owaspblt.org) | AI triage and responsible-disclosure assistant for vulnerability reports. |
 | BLT SafeCloak | [blt-safecloak](https://git.owaspblt.org/BLT/BLT-SafeCloak) | [safecloak.owaspblt.org](https://safecloak.owaspblt.org) | Secure communication and privacy application. |
 | BLT Vanish | [blt-vanish](https://git.owaspblt.org/BLT/BLT-Vanish) | [vanish.owaspblt.org](https://vanish.owaspblt.org) | Privacy data-removal application. |
 | BLT Monitor | [blt-monitor](https://git.owaspblt.org/BLT/BLT-Monitor) | [monitor.owaspblt.org](https://monitor.owaspblt.org) | BLT service monitoring dashboard. |
@@ -33,7 +33,7 @@ It means BLT-docs does not currently have enough evidence to publish a canonical
 | BLT GSoC | [blt-gsoc](https://git.owaspblt.org/BLT/BLT-GSOC) | [gsoc.owaspblt.org](https://gsoc.owaspblt.org) | Google Summer of Code program hub. |
 | BLT University | [blt-university](https://git.owaspblt.org/BLT/BLT-University) | [university.owaspblt.org](https://university.owaspblt.org) | Security learning platform. |
 | BLT MCP | [blt-mcp](https://git.owaspblt.org/BLT/BLT-MCP) | [mcp.owaspblt.org](https://mcp.owaspblt.org) | AI-assisted BLT integration service. |
-| BLT NetGuardian | [blt-netguardian](https://git.owaspblt.org/BLT/BLT-NetGuardian) | [netguardian.owaspblt.org](https://netguardian.owaspblt.org) | Autonomous security scanning service. |
+| BLT NetGuardian | [blt-netguardian](https://git.owaspblt.org/BLT/BLT-NetGuardian) | [netguardian.owaspblt.org](https://netguardian.owaspblt.org) | Signed findings ingest, shared domain crawl queue and org triage service. |
 | BLT Tomato | [blt-tomato](https://git.owaspblt.org/BLT/BLT-Tomato) | [tomato.owaspblt.org](https://tomato.owaspblt.org) | OWASP project funding discovery service. |
 | BLT OWASP Wich | [blt-owasp-wich](https://git.owaspblt.org/BLT/BLT-OWASP-Wich) | [wich.owaspblt.org](https://wich.owaspblt.org) | OWASP project compliance checker. |
 | BLT OWASP Bumper | [blt-owasp-bumper](https://git.owaspblt.org/BLT/BLT-OWASP-Bumper) | [bumper.owaspblt.org](https://bumper.owaspblt.org) | OWASP repository dashboard. |

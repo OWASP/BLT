@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -32,6 +34,17 @@
             "sig": "86hjCrL0mTtUsTaDm7WdTG-FP5l7oWimyIgAeHLbkd54_MkIK6IOUG1qh3lkOvRKpZtv9_VN9mTF98sU7UcXCA",
             "ts": 1792782010888,
             "type": "labels"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1795546315904-1udmsw0",
+            "sig": "EqDNFdPtYi_qv8570F9kZDb9IUp6BXflM_OS4p_OVwK-8aSzN5d_F5jlewlwc8T7CQlg9Y999MLlcz7NxmEmAw",
+            "ts": 1795546315904,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -48,6 +61,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-projects: reach the gold standard (silver today, 1 step)",
-    "updatedAt": 1792782010888,
+    "updatedAt": 1795546315904,
     "votes": 0
 }

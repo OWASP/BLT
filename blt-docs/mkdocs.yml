@@ -122,6 +122,7 @@ copyright: Copyright &copy; 2026 OWASP Foundation
 nav:
   - Home: index.md
   - Getting Started:
+      - Your First Contribution: getting-started/first-contribution.md
       - Setup Guide: getting-started/setup.md
       - Project Proposal: getting-started/proposal.md
       - Project Map: getting-started/projects.md

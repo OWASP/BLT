@@ -1,0 +1,118 @@
+{
+    "assignees": [],
+    "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+    "authorName": "blt-tasks[bot]",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1792547524709,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "body": "## Context\n\n`docs/superpowers/plans/2026-08-20-blt-documentation-modernization.md` isn't in the nav but is still built into the public site, with gitlab.com API commands. `mkdocs.yml` has `repo_name: owasp-blt/blt-docs` and a 2024 copyright.\n\n## What to do\n\n1. Add `exclude_docs: superpowers/` to `mkdocs.yml` (or move the file out of `docs/`).\n2. Set `repo_name: BLT/blt-docs` and update the year.\n\n## Acceptance criteria\n\n- [ ] No `site/superpowers/` after a build\n- [ ] Header/footer show current names\n- [ ] Strict build passes\n\n## How to test locally\n\n```bash\ncd blt-docs \u0026\u0026 uvx --with-requirements requirements.txt mkdocs build --strict\n```\n\n---\nSize: **S** · good first issue. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
+            "id": "blt-tasks-issue-185",
+            "sig": "3XJNQHi9uluOZZTCi64hk1AOcsOuWW4MQgaEBC0_0BXlVfWXlgAw4j2ijNZfhJObPGpQAlGgb9eU1KghrWIkAQ",
+            "title": "blt-docs: stop publishing the internal superpowers/ plan and fix GitLab-era metadata",
+            "ts": 1792547524709,
+            "type": "open"
+        },
+        {
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "id": "blt-tasks-labels-185",
+            "labels": [
+                "hacktoberfest",
+                "good first issue",
+                "blt-docs",
+                "documentation"
+            ],
+            "sig": "z-fnXaH6kuSagIv7qsBTjEcTsqBbuFxNGuSQ0jlghkjWpUgu5LWt8IhjV9MkWuGRN9Vb3sAvhT1lKFBSzwnTAw",
+            "ts": 1792547524710,
+            "type": "labels"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1792943644737-ug4a7c",
+            "sig": "owo2MqQfKuYUXdRVP-Dt7RsNV9pm_zq_lfwa4XMaTGfLmWAbrqNXc1MNxO1WWCXmwlyb50LLv2kKp9eoM0GkDQ",
+            "ts": 1792943644737,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "PR raised for this issue: [#22](https://git.owaspblt.org/BLT/pull/22)",
+            "id": "comment-web-1792955345600",
+            "sig": "-EiflrU9I-4T-anUDxnPp-UL90KqRQjIwFL5UCFWjo1QoFouCIBcLyZep43e7N5AQlIg1tJYsUiPhHbxFohiDQ",
+            "ts": 1792955345600,
+            "type": "comment"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1792987656357-3ul8l9",
+            "sig": "7XAoNuKHAnLZD7cfAQqubHvSw2NIINu2KeDlf-0Lvkq9_dEdgQ0xnlC1n1B8NYg8Wslf__f3fXtTmRtFG32CBA",
+            "ts": 1792987656357,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "PR Merged!\n\nhttps://git.owaspblt.org/BLT/pull/22",
+            "id": "comment-web-1792987708564",
+            "sig": "WFL7MIOiN6A7bImw-aAZXLddM_gCDdqycVof6U0fy71nVGAquv0o99_9l-62A959WIlK_HKipnxp2TVxU4X4Cw",
+            "ts": 1792987708564,
+            "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796356408568-8JVwFxpB",
+            "sig": "dJR-eTkAAY9kRY8TlLCg2eUVSHxnyjuFFFp60wxUvil0vdb6v98ht5X9WXJSoF9Xh47zHizugX6Ybgzcn5OLAg",
+            "status": "closed",
+            "ts": 1796356408568,
+            "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #22 says it fixes it and has been merged. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:22 --\u003e",
+            "id": "actions-1796356408682-KPvT6q68",
+            "sig": "fxD95kfdmLouMhxYGVWyMbpEWTkD-MIIouTQsFP5yRivOhCydO3WuiUiKyUEV2u08vlxbITonpYz9tGndV0JDw",
+            "ts": 1796356408682,
+            "type": "comment"
+        }
+    ],
+    "labels": [
+        "hacktoberfest",
+        "good first issue",
+        "blt-docs",
+        "documentation"
+    ],
+    "milestone": "",
+    "number": 185,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "blt-docs: stop publishing the internal superpowers/ plan and fix GitLab-era metadata",
+    "updatedAt": 1796356408682,
+    "votes": 0
+}

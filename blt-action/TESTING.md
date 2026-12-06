@@ -140,14 +140,13 @@ npm test
 
 ### Run Build Verification
 ```bash
-npm run build
-git status dist/
+npm run build   # dist/ is built, never committed
 ```
 
 ### Simulate Integration Tests
 Run the verification checks manually:
 ```bash
-# Check action structure
+# Check action structure (dist/index.js exists after npm run build)
 test -f action.yml && echo "✓ action.yml exists"
 test -f dist/index.js && echo "✓ dist/index.js exists"
 
@@ -223,8 +222,8 @@ All tests must pass before code can be merged.
 - Check Node.js version matches CI (v20)
 
 ### Build verification fails
-- Run `npm run build` to update `dist/`
-- Commit the updated `dist/index.js` file
+- Run `npm run build` and fix what it reports
+- Don't commit `dist/`: it is ignored and built by CI and at release
 
 ### Mock tests fail
 - Check if Nock is properly cleaning up: `nock.cleanAll()` in `beforeEach`

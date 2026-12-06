@@ -1,0 +1,67 @@
+{
+    "assignees": [],
+    "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+    "authorName": "owasp-blt-actions",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796524165437,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "The read-only mirror at https://github.com/OWASP/BLT is not keeping up with main here. GitHub's main (`ada420f316`) is 2 commit(s) behind; the oldest one it lacks is 702 hour(s) old.\n\nThe forge pushes main to GitHub itself. To fix it:\n\n1. Open this repository's Settings, Mirror, and read the last push error.\n2. `could not read Username` or a refused token means the GitHub token expired or was revoked. Make a new one (a fine-grained token for OWASP/BLT with Contents, Issues and Pull requests read and write, or a classic token with `repo`) and save it there.\n3. The next push (within about 11 minutes) catches GitHub up.\n\nThis issue closes itself once GitHub's main matches. Checked hourly by `.forkmesh/github-mirror-check.yml`.",
+            "id": "actions-1796524165437-R4fcyxX7",
+            "sig": "KE1Sz_x7eQXvqs7Rt4TQRe-UnME9T2BFHz3HOGXgudJtVB_6pxPJUWdBxQ_fqbsRlu0IKmR7l3_U4dX0jEDNCA",
+            "title": "GitHub mirror is behind git.owaspblt.org",
+            "ts": 1796524165437,
+            "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe mirror is out of sync and needs the token refreshed; this is a clear, actionable maintenance task.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-304-1796524311251",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796524311251,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "GitHub's main matches again (`96ede50727`). Closing.",
+            "id": "actions-1796527763443-z49rdjGY",
+            "sig": "OdzXofjZa1RD_-BwrDchzxNuhTxo1yBFAq5eiGRiossro9hlR49CIRq6D3xHkZTsefakhM2nwWMApWsweEcWDg",
+            "ts": 1796527763443,
+            "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796527771606-vW_2XfqU",
+            "sig": "ceAbwznGkPAuAjMuOIChz5ECdsN0M-iMhrnq60mqBrv7Ny0NXbAuF54GtkZwi8AdoBxoXfKc9XH_oPmrt_C2AA",
+            "status": "closed",
+            "ts": 1796527771606,
+            "type": "status"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 304,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "GitHub mirror is behind git.owaspblt.org",
+    "updatedAt": 1796527771606,
+    "votes": 0
+}

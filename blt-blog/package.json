@@ -8,6 +8,6 @@
     "import:devto": "python3 scripts/import_devto.py"
   },
   "dependencies": {
-    "marked": "18.1.1"
+    "marked": "18.2.1"
   }
 }

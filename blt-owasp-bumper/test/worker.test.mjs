@@ -43,7 +43,7 @@ test("refresh-kv.sh writes the data only when it lists enough repositories", () 
     writeFileSync(fakepy, `#!/bin/bash\necho "{\\"total\\":$N}" > "$OUTPUT_FILE"\n`);
     chmodSync(fakepy, 0o755);
     const opts = (n) => ({
-      cwd: new URL("..", import.meta.url).pathname,
+      cwd: new URL("..", import.meta.url),
       encoding: "utf8",
       env: {
         ...process.env, N: n, PYTHON: fakepy, PUBLIC_DIR: pub,

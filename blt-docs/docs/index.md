@@ -8,6 +8,12 @@ BLT-docs is the documentation hub for the project. It covers user workflows, con
 
 <div class="grid cards" markdown>
 
+-   **Make your first contribution**
+
+    Claim an issue with `/assign`, fork, branch, open a pull request on the forge, and get it reviewed.
+
+    [Open the first-contribution guide](getting-started/first-contribution.md)
+
 -   **Set up the docs locally**
 
     Run the MkDocs site, validate changes, and understand the repository layout.

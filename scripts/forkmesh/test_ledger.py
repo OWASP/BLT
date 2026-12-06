@@ -62,6 +62,24 @@ class LedgerTest(unittest.TestCase):
         ledger.issues(client, cache)
         self.assertFalse([c for c in client.calls if c[0] == "blob"])
 
+    def test_pull_conversations_counts_comments_and_reviews(self):
+        names = ["pull.md", "0002-review.md", "0003-revision.md", "0004-comment.md", "0005-line-comment.md",
+                 "0006-comment.md", "0007-comment-delete.md", "0008-delete.md", "0009-comment-edit.md"]
+
+        def answers(op, params):
+            if params["path"] == ".forkmesh/pulls":
+                return {"commit": "c"}
+            if params["path"].endswith("/7"):
+                return {"entries": [{"type": "blob", "name": n} for n in names]}
+            return None
+        self.assertEqual(ledger.pull_conversations(FakeClient(answers), [7, 8]), {7: 3, 8: 0})
+
+    def test_issue_refs(self):
+        text = "Fixes #26 and closes https://git.owaspblt.org/BLT/issues/30.\nSee #99, resolves issue #26. Fixes #400"
+        self.assertEqual(ledger.issue_refs(text), [26, 30, 400])
+        self.assertEqual(ledger.issue_refs(text, {26, 30}), [26, 30])
+        self.assertEqual(ledger.issue_refs(None), [])
+
     def test_history_pages_by_parent_and_stops_at_since(self):
         def commit(n, day):
             return {"hash": f"h{n}", "parents": f"h{n + 1}", "date": f"2026-10-{day:02d}T00:00:00Z"}

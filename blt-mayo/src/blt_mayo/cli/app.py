@@ -55,10 +55,18 @@ def scan(
 
 @app.command()
 def report(
-    report_file: Annotated[Path, typer.Argument(help="Existing BLT-MAYO JSON report")],
+    report_file: Annotated[
+        Path,
+        typer.Argument(exists=True, dir_okay=False, readable=True, help="Existing BLT-MAYO JSON report"),
+    ],
 ) -> None:
     """Render a concise summary from a saved JSON report."""
-    data = json.loads(report_file.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(report_file.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise typer.BadParameter(f"{report_file} is not valid JSON: {exc}") from exc
+    if not isinstance(data, dict):
+        raise typer.BadParameter(f"{report_file} is not a BLT-MAYO JSON report")
     summary = data.get("summary", {})
     console.print(f"[bold]Findings:[/bold] {summary.get('findings', 0)}")
     for finding in data.get("findings", []):

@@ -6,7 +6,7 @@
 <p align="center"><img src="logo.png" alt="blt-safecloak logo" width="160" height="160"></p>
 
 [![Video Chat E2E Tests](https://git.owaspblt.org/BLT/actions/workflows/test.yml/badge.svg)](https://git.owaspblt.org/BLT/actions/workflows/test.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Node >= 18](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)](package.json)
 [![Python >= 3.11](https://img.shields.io/badge/python-%3E%3D3.11-3776AB?logo=python&logoColor=white)](pyproject.toml)
 
@@ -336,7 +336,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines and resources.
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+GNU AGPL-3.0 — see [LICENSE](LICENSE) for details.
 
 ## OWASP
 

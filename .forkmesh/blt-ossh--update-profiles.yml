@@ -20,7 +20,7 @@ permissions:
   contents: write
 jobs:
   update-profiles:
-    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'profile') || github.event.label.name == 'profile'
+    if: github.event_name != 'issues' || contains(github.event.issue.labels.*.name, 'profile') || github.event.label.name == 'profile' || startsWith(github.event.issue.title, '[PROFILE]')
     runs-on: runner
     timeout-minutes: 10
     defaults:

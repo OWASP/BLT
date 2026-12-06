@@ -1,0 +1,107 @@
+{
+    "assignees": [],
+    "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+    "authorName": "blt-tasks[bot]",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1792547523539,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "body": "## Context\n\n`src/blt_mayo/cli/app.py` (about L56-68) takes a `Path` without `exists=True` and calls `json.loads` unguarded, so bad input prints a traceback. `report` has no CLI test.\n\n## What to do\n\n1. Use `typer.Argument(exists=True, dir_okay=False, readable=True)`.\n2. Catch `json.JSONDecodeError` and raise `typer.BadParameter`.\n3. Add three tests in `tests/test_cli.py`: valid report (from `scan --output`), missing file, invalid JSON.\n\n## Acceptance criteria\n\n- [ ] Clear message and non-zero exit, no traceback\n- [ ] Three new tests pass\n\n## How to test locally\n\n```bash\nscripts/ci/test.sh blt-mayo\n```\n\n---\nSize: **S** · good first issue. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
+            "id": "blt-tasks-issue-68",
+            "sig": "KsNuXkKDFRy526JXp0_BVFFPb9azTn30ikrBQntKh2emIHFqDqIbJ68P6jYbU8EizfBEG-dSI_8nPJ4OOi35DA",
+            "title": "blt-mayo: make `blt-mayo report` fail cleanly on a missing file or invalid JSON",
+            "ts": 1792547523539,
+            "type": "open"
+        },
+        {
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "id": "blt-tasks-labels-68",
+            "labels": [
+                "hacktoberfest",
+                "good first issue",
+                "blt-mayo",
+                "bug"
+            ],
+            "sig": "n6R66vWgtg6uTuMyuJPtjgjqLzyejSTsrDUadQkhz6WfhYJUaREiNAbSS1xud6tcgXjZCC5vZ8YcctK2zqLBDw",
+            "ts": 1792547523540,
+            "type": "labels"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1794812188132-1w2w4iz",
+            "sig": "is1ZO1-7YR9V8_ZoAejbgE9_GpM66Ge9717Wl9TBHM5dHxDVnifycR3vYRmJ7d-hXx70oaTglFuGivyxBQpxBw",
+            "ts": 1794812188132,
+            "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Raised a Pr for this issue https://git.owaspblt.org/BLT/pull/134",
+            "id": "comment-web-1794858286521",
+            "sig": "B0zOEI_bcotyfUqkO7wwzGgcb5qVniC1Lb-_bdU1XoJ_YNWVoTGAICnfRu23Iymz4bMdmXEjMLsQpHfjD9gdBQ",
+            "ts": 1794858286521,
+            "type": "comment"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1794858294396-im6qxb",
+            "sig": "MxL5ta7-XiAKOs7TBPSMW8QCb6_xEHs9a86dcxuWySF1M7V-cLDp0xcRH2vmcbImQAeW1RXOYBFBoxLFqIxmCg",
+            "ts": 1794858294396,
+            "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796501475249-tku9qn",
+            "sig": "53-YmzM6BZeX3KjDJeX3D56jRx19YOaxFuCg6KWZB1op5ESnY_XzY-kO817EWN3arRyerVpiFEr5dZu19UL9DQ",
+            "status": "closed",
+            "ts": 1796501475249,
+            "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #134.",
+            "id": "comment-web-1796501475862",
+            "sig": "ij8KJMROkLztgx7DrTJBPPMJUsTivumq_9exAwyAZSlAGk83Xj_JgLn1rqg88pdWumCBpQaTjCHRJfTOUBwlBw",
+            "ts": 1796501475862,
+            "type": "comment"
+        }
+    ],
+    "labels": [
+        "hacktoberfest",
+        "good first issue",
+        "blt-mayo",
+        "bug"
+    ],
+    "milestone": "",
+    "number": 68,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "blt-mayo: make `blt-mayo report` fail cleanly on a missing file or invalid JSON",
+    "updatedAt": 1796501475862,
+    "votes": 0
+}

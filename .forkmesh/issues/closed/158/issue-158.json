@@ -1,0 +1,118 @@
+{
+    "assignees": [],
+    "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+    "authorName": "blt-tasks[bot]",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1792547524439,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "body": "## Context\n\n`scripts/update_slack_apps.py` has pure functions (`merge_apps`, `parse_app_cards`, `_find_apps_in_json`, `_parse_next_data`) with no tests; CI only runs `py_compile` on it. `merge_apps` must keep curated security fields.\n\n## What to do\n\n1. Add `tests/test_update_slack_apps.py` with fixture HTML/JSON.\n2. Extend the blt-panini row in `scripts/ci/tests.tsv` with `pip install -r scripts/requirements.txt \u0026\u0026 python -m unittest discover -s tests`.\n\n## Acceptance criteria\n\n- [ ] Merge keeps curated fields and adds new apps with defaults\n- [ ] Parser handles card HTML and a `__NEXT_DATA__` blob\n- [ ] CI runs the tests\n\n## How to test locally\n\n```bash\nscripts/ci/test.sh blt-panini\n```\n\n---\nSize: **M**. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
+            "id": "blt-tasks-issue-158",
+            "sig": "xRjPUjmS-GpP9SEVh4ZPwMSeGdP6QWQrEiHUxrtuYN214R2qYSm_M52Fm7R6DsrsdVNZk6xYvQ45yeOtoLGBAA",
+            "title": "blt-panini: add unit tests for update_slack_apps.py merge and parse helpers",
+            "ts": 1792547524439,
+            "type": "open"
+        },
+        {
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "id": "blt-tasks-labels-158",
+            "labels": [
+                "hacktoberfest",
+                "blt-panini",
+                "tests"
+            ],
+            "sig": "-PUIG0bu4ip5uMxzEH-31jHu35NUoTvAZHb6zdUvbhn9AjjSXf6yicyGbJknZVaLKxQvMdFtMiCv0mKJXugfBQ",
+            "ts": 1792547524440,
+            "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "body": "fixed in #30",
+            "id": "comment-web-1793528628617",
+            "sig": "B5kzB4_nwCLzefTPTzGTG6wYRxrMtnorhdaR3e30-9H4I8DSS-i7VRuKzBvw9Ctffb7s5Pn-GQ1MPekTIaazAQ",
+            "ts": 1793528628617,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "body": "fixed in #158",
+            "id": "edit-web-1794023952383-141ew2m",
+            "sig": "kvgEZL0ExA6fV5G_iLm0Ip_0fg7sGLfAxornY3ibDwE9D36HcB9IbStm_6P2raeRa7coedAm9PeiNSIANLyKDA",
+            "target": "comment-web-1793528628617",
+            "ts": 1794023952383,
+            "type": "edit"
+        },
+        {
+            "attachments": [],
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "body": "fixed ",
+            "id": "edit-web-1794467145871-1wrgz63",
+            "sig": "sx7k_ZZO_OQ1ROHnbgBcD69mB__HRa-MsZCSqt2XjNi3pwqVgkTmtrC7182a09r-t3qw0dquJ3soUd_sxSY-CA",
+            "target": "comment-web-1793528628617",
+            "ts": 1794467145871,
+            "type": "edit"
+        },
+        {
+            "attachments": [],
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "body": "pr merged",
+            "id": "comment-web-1794825300222",
+            "sig": "Q6dUFvvbhb0uy4ZYv-jFWxUd5zmqR-6L3xt1dSkVC2UKTqIMPTlC9B2xf563WUlvvFGD694-i4f43SBtisrhDg",
+            "ts": 1794825300222,
+            "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796356404718-FRZid-Qa",
+            "sig": "-4wjrBwy1nrNo0NQPInpafFJk_LaQzKMyxISLFihqWUt4zoO_ifZ3yiclyYeSevSnsLu_6MQPlZkxvlFHSPMAQ",
+            "status": "closed",
+            "ts": 1796356404718,
+            "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #30 says it fixes it and has been merged. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:30 --\u003e",
+            "id": "actions-1796356404978-vew8K5jW",
+            "sig": "bQqorjlRTpzH4u28rhn2kAdRBK8fieoCBI7u8mKp4VH2j65Vq4F1eU4cX6uR65jygmsR6fDizemFXK5zhWBEBw",
+            "ts": 1796356404978,
+            "type": "comment"
+        }
+    ],
+    "labels": [
+        "hacktoberfest",
+        "blt-panini",
+        "tests"
+    ],
+    "milestone": "",
+    "number": 158,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "blt-panini: add unit tests for update_slack_apps.py merge and parse helpers",
+    "updatedAt": 1796356404978,
+    "votes": 0
+}

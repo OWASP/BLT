@@ -1,0 +1,121 @@
+{
+    "assignees": [
+        "vanshika2720"
+    ],
+    "author": "s_63h0z_rn9tGX5c93aI9sgKHb1iJO4JwP9NvPMuXsE",
+    "authorName": "gitlab-import[bot]",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1792461368545,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "s_63h0z_rn9tGX5c93aI9sgKHb1iJO4JwP9NvPMuXsE",
+            "authorName": "gitlab-import[bot]",
+            "body": "The Severity and Bug Type fields in the submit form are free-text inputs, requiring users to type values like \"Critical\" or \"High\" manually. This is error-prone and slow.\n\n### **Current Behavior**\n\n* Severity and Bug Type are plain `String` fields in **`VulnerabilityForm`**\n* Users must type the exact severity string with no validation\n* Easy to mistype and too slow\n\n### **Expected Behavior**\n\n* When the Severity field is active, Up/Down arrows (or Left/Right) should cycle through: `Critical → High → Medium → Low`\n* When the Bug Type field is active, Up/Down should cycle through common categories: `XSS, SQL Injection, CSRF, IDOR, Authentication Bypass, Information Disclosure, Other`\n* The UI should show the current selection and hint that arrow keys cycle options\n\n---\n\nMoved from https://gitlab.com/owasp-blt/blt-mcp/-/issues/13 (opened by @Nachiket_R on 2026-08-30).\n\n**Discussion summary**\n\n- Still open: `VulnerabilityForm.severity` is a `String` (blt-cli/src/app.rs:74). No MR covers it. The TUI lives in `blt-cli` now.",
+            "id": "gitlab-issue-82715256-13",
+            "sig": "FEeDTbutL4StFH0LktX4VIHiOoeJUKEDbtHbwLHUHyBycQoLj0DSNvI8rVpiHrIPaI3c5j1tVPuNG5gOce0fAg",
+            "title": "blt-cli: Replace free-text Severity and Bug Type fields with cycle-able selectors",
+            "ts": 1792461368545,
+            "type": "open"
+        },
+        {
+            "author": "s_63h0z_rn9tGX5c93aI9sgKHb1iJO4JwP9NvPMuXsE",
+            "authorName": "gitlab-import[bot]",
+            "id": "gitlab-labels-82715256-13",
+            "labels": [
+                "blt-cli"
+            ],
+            "sig": "82r0BaVsdGVtfREn9fALXYu_lGMsV3EzWYY2Czbd76SXAKBWYQmcyYyxKb8jMX-Az00ndbcqfGldSN5HH-mzDg",
+            "ts": 1792461368546,
+            "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "s_63h0z_rn9tGX5c93aI9sgKHb1iJO4JwP9NvPMuXsE",
+            "authorName": "gitlab-import[bot]",
+            "body": "The Severity and Bug Type fields in the submit form are free-text inputs, requiring users to type values like \"Critical\" or \"High\" manually. This is error-prone and slow.\n\n### **Current Behavior**\n\n* Severity and Bug Type are plain `String` fields in **`VulnerabilityForm`**\n* Users must type the exact severity string with no validation\n* Easy to mistype and too slow\n\n### **Expected Behavior**\n\n* When the Severity field is active, Up/Down arrows (or Left/Right) should cycle through: `Critical → High → Medium → Low`\n* When the Bug Type field is active, Up/Down should cycle through common categories: `XSS, SQL Injection, CSRF, IDOR, Authentication Bypass, Information Disclosure, Other`\n* The UI should show the current selection and hint that arrow keys cycle options\n\n---\n\nMoved from [owasp-blt/blt-mcp#13](https://gitlab.com/owasp-blt/blt-mcp/-/issues/13) (opened by @Nachiket_R on 2026-08-30).\n\n**Discussion summary**\n\n- Still open: `VulnerabilityForm.severity` is a `String` (blt-cli/src/app.rs:74). No MR covers it. The TUI lives in `blt-cli` now.",
+            "id": "gitlab-links-82715256-13",
+            "sig": "VclfKMuoORxN_CwR44Br8n8EheGYXx7_T3hNJPSap6w_AczRHsNUbHU0l17sQV0eHAns2JFIiMRAHJ6eim0iAw",
+            "target": "gitlab-issue-82715256-13",
+            "ts": 1792463360542,
+            "type": "edit"
+        },
+        {
+            "attachments": [],
+            "author": "Cu6HYOAI_KXF_0n4il24bXIniH5dBGJ0ELffhPIkLLQ",
+            "authorName": "vanshika2720",
+            "body": "/assign",
+            "id": "comment-web-1792477854456",
+            "sig": "wW_9rjkgLmJylVtyoeWmq2T7df5jJpKhwuj7-RDo04etEjYoGaDzWmPtlQ6raE23TAglO876M4YBp0a9DBd0DQ",
+            "ts": 1792477854456,
+            "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "body": "@vanshika2720 you can't be assigned to this issue because you are already assigned to #27. Please open a pull request for it, or comment `/unassign` there, before taking another issue. \u003c!-- blt-assign:1740e1898483dd7cf491 --\u003e",
+            "id": "actions-1792477881438-CmP5OC7y",
+            "sig": "cwI-fWGNogAlRm4pNRV8f2JwPXjq0iVEKzsszpVcNwBbLVIsZd-beD2lWRPxhIywCXjUmZasO9i9X8m4SFM8Aw",
+            "ts": 1792477881438,
+            "type": "comment"
+        },
+        {
+            "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
+            "authorName": "blt-tasks[bot]",
+            "id": "delete-bot-1792482111829-CmP5OC7y",
+            "sig": "MPeAiCwONq59i3yBKGE0k60gwTQJKMSkM5TRlfGY8wBOB9EbWCYhwxcZ5KyrJiU502i2CqutRiV8RWvV09JEAA",
+            "target": "actions-1792477881438-CmP5OC7y",
+            "ts": 1792482111829,
+            "type": "delete"
+        },
+        {
+            "assignee": "vanshika2720",
+            "author": "Cu6HYOAI_KXF_0n4il24bXIniH5dBGJ0ELffhPIkLLQ",
+            "authorName": "vanshika2720",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1792774804188-168mtrc",
+            "sig": "jbHfLkWf74IfprOKry7E9Jch4OeMNjkHT8cwt0sV_071u274hg4hExx-REZb4kFVb6ecCepyn58NVlqXS-tQDA",
+            "ts": 1792774804188,
+            "type": "claim"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796352796569-NCN2hPm-",
+            "sig": "WqAMYP7RcI3syuuPqcyXH-Xkfwj9WZfM6eviRyKGgGb_pJ7TwEOTH4GATIbkE1DpYXIygkHydxCE4Lw53ccaAA",
+            "status": "closed",
+            "ts": 1796352796569,
+            "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #16 says it fixes it and has been merged. @vanshika2720 your claim is released, so you can take another issue. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:16 --\u003e",
+            "id": "actions-1796352796750-dQeNmEEP",
+            "sig": "yXHymNwthZ8mC_4VnDZ-GWEbK9Oo0RBxcZ7eJ7xP9AN0pluvM7_sNObhu_kyOGrTRtXCv0Xez32a58Ga5jUHBw",
+            "ts": 1796352796750,
+            "type": "comment"
+        }
+    ],
+    "labels": [
+        "blt-cli"
+    ],
+    "milestone": "",
+    "number": 6,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "blt-cli: Replace free-text Severity and Bug Type fields with cycle-able selectors",
+    "updatedAt": 1796352796750,
+    "votes": 0
+}

@@ -4,7 +4,8 @@ Since the move from GitHub, pull requests live on the ForkMesh forge. Its public
 ``forkmesh/pulls`` ledger branch anonymously:
 
 - ``.forkmesh/pulls/<n>/pull.md``: front matter ``title``, ``status`` (open, closed, merged,
-  closed-merged, deleted), ``ts`` (opened, ms), ``authorName``, ``mergedAt`` (ms), ``derive``,
+  closed-merged, deleted), ``ts`` (opened; seconds on most pulls, ms on some), ``authorName``,
+  ``mergedAt`` (ms), ``derive``,
   merge/creation oids;
 - ``.forkmesh/pulls/<n>/NNNN-<type>.md``: one file per event (``review`` with ``state``,
   ``comment``, ``line-comment``, ``thread-comment``, ...), each with ``authorName`` and ``ts``;
@@ -49,7 +50,9 @@ PULL_LEDGER = "forkmesh/pulls"
 ROSTER_PATH = ".forkmesh/contributors/contributors.json"
 ROSTER_MAX_AGE = 86400
 BLOB_BATCH = 50
-STATE_VERSION = 1
+STATE_VERSION = 2          # 2: re-list the ledger once for PARSE_VERSION 2
+PARSE_VERSION = 2          # bump when parsing changes (and STATE_VERSION): every pull is read again
+SECONDS_BEFORE = 10 ** 11  # epoch values below this are seconds (ms would be before 1973)
 MAX_REQUESTS = 40          # of the free plan's 50 subrequests per invocation
 MAX_PULLS_PER_RUN = 8      # keeps D1 statements per run well under 50
 REVIEW_CREDITS_PER_PR = 2  # first two reviewers per PR and month, as on GitHub
@@ -96,14 +99,18 @@ def parse_front_matter(text: Optional[str]) -> tuple:
 
 
 def to_ms(value: Any) -> int:
-    """Epoch milliseconds from ms (int or digits) or an ISO time; 0 when unknown."""
+    """Epoch milliseconds from seconds or ms (int or digits) or an ISO time; 0 when unknown.
+
+    The ledger writes ``ts`` in seconds for most pulls and events and in ms for others.
+    """
     if value is None or value == "":
         return 0
     if isinstance(value, (int, float)) or (isinstance(value, str) and value.strip().isdigit()):
         try:
-            return max(int(value), 0)
+            number = max(int(value), 0)
         except (TypeError, ValueError):
             return 0
+        return number * 1000 if number < SECONDS_BEFORE else number
     match = re.match(r"(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})", str(value))
     if not match:
         return 0
@@ -134,7 +141,8 @@ def is_counted_comment(body: str) -> bool:
 
 
 _DIFF_PATH = re.compile(r"^diff --git a/(\S+) b/(\S+)", re.MULTILINE)
-_TITLE_PREFIX = re.compile(r"^\s*(?:\[([A-Za-z0-9_.-]+)\]|([A-Za-z0-9_.-]+)\s*:)")
+# "blt-leaf: x", "[blt-leaf] x" or a conventional "fix(blt-leaf): x"
+_TITLE_PREFIX = re.compile(r"^\s*(?:\[([A-Za-z0-9_.-]+)\]|[A-Za-z]+\(([A-Za-z0-9_.-]+)\)!?\s*:|([A-Za-z0-9_.-]+)\s*:)")
 
 
 def path_project(path: str) -> str:
@@ -151,7 +159,7 @@ def path_project(path: str) -> str:
 
 def title_project(title: Optional[str]) -> str:
     match = _TITLE_PREFIX.match(title or "")
-    return (match.group(1) or match.group(2)).lower() if match else ""
+    return next(g for g in match.groups() if g).lower() if match else ""
 
 
 def pull_projects(title: Optional[str], patch_text: str) -> list:
@@ -522,12 +530,17 @@ async def sync(client: ForgeClient, store, org: str, now: Optional[int] = None,
     return summary
 
 
+def stored_oid(oid: str) -> str:
+    """The folder oid as stored, tagged with PARSE_VERSION so a parsing change re-reads every pull."""
+    return f"{oid}@{PARSE_VERSION}"
+
+
 async def _sync_pulls(client, store, org, tree, state, roster, now, max_pulls, summary) -> tuple:
     commit = str(tree.get("commit") or "")
-    listed = {n: (oid, commit) for n, oid in numbered_dirs(tree).items()}
+    listed = {n: (stored_oid(oid), commit) for n, oid in numbered_dirs(tree).items()}
     for number, ref in (tree.get("pullRefs") or {}).items():
         if str(number).isdigit() and str(number) not in listed and ref:
-            listed[str(number)] = (f"ref:{ref}", str(ref))
+            listed[str(number)] = (stored_oid(f"ref:{ref}"), str(ref))
 
     known_rows = await store.all("SELECT pr_number, oid FROM leaderboard_forge_pulls WHERE org = ?", (org,))
     known = {str(int(r.get("pr_number"))): str(r.get("oid") or "") for r in known_rows}

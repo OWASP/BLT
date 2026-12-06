@@ -99,6 +99,26 @@ class TestOrganizationRoutesContract(unittest.TestCase):
             self.assertIn(key, body)
         self.assertIn("LEFT JOIN user_organizations", body)
 
+    def test_org_settings_and_removal_routes_have_handlers(self):
+        # Routes are wired for both endpoints.
+        self.assertIn('api_path.endswith("/settings") and method == "POST"', self.source)
+        self.assertIn('startswith("/api/orgs/") and method == "DELETE"', self.source)
+        # Both handlers the router calls are actually defined (regression guard for the
+        # NameError where the two routes referenced undefined functions).
+        for name in ["handle_update_org_settings", "handle_remove_org"]:
+            self.assertIn(f"async def {name}", self.source)
+        settings = self.source[
+            self.source.index("async def handle_update_org_settings"):self.source.index("async def handle_remove_org")
+        ]
+        self.assertIn("require_org_admin", settings)
+        self.assertIn("UPDATE organizations", settings)
+        remove = self.source[
+            self.source.index("async def handle_remove_org"):self.source.index("async def handle_get_org_checkins")
+        ]
+        self.assertIn("require_org_admin", remove)
+        self.assertIn('"owner"', remove)
+        self.assertIn("DELETE FROM organizations", remove)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

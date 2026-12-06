@@ -21,7 +21,7 @@
     "ai"
   ],
   "author": "OWASP BLT",
-  "license": "MIT",
+  "license": "AGPL-3.0",
   "devDependencies": {
     "wrangler": "^4.0.0"
   }

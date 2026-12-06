@@ -1,0 +1,56 @@
+{
+    "assignees": [],
+    "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
+    "authorName": "bksncknpphmcgy8",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1794233250093,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
+            "authorName": "bksncknpphmcgy8",
+            "authorVerified": true,
+            "body": "## Bug\n\n`website/views/issue.py` references `SocialToken` at lines 2694, 2712 and 2713 (e.g. `SocialToken.objects.filter(account__user=request.user, account__provider=\"github\")` in `dispatch()` of the GitHub-issue view), but `SocialToken` is never imported in the module. Any request to that view raises `NameError: name 'SocialToken' is not defined` on dispatch.\n\n## Repro\n\nOpen the GitHub-issue view (the `github_issue.html` view) as a logged-in user → NameError at line 2694.\n\n## Suggested fix\n\n    from allauth.socialaccount.models import SocialToken\n\nFound by static analysis (ruff F821); no star-import masks the name. AI model used in analysis: Claude Opus 4.8 (Claude Code).",
+            "id": "open-web-1794233250093",
+            "sig": "Xp5X8n4MZXlsimjCG940oJE4Yte0a2vy4QSiXcriZ1ZX-OkTN0Y_d9wjCkxgJ1OtyoOZW_s5UMr57m5aZ_CFDQ",
+            "title": "blt-legacy: GitHub issue view dispatch crashes — SocialToken not imported",
+            "ts": 1794233250093,
+            "type": "open"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796510240498-10z2xe5",
+            "sig": "8_4gLBa_gb7h-Cd6MDrh0t_qPLAbfvsoE7jRhBw64XjnzI8auBca5_uPkBQjwjY6qV4rUeG3wuqe8oR0Fhi8Bg",
+            "status": "closed",
+            "ts": 1796510240498,
+            "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #98.",
+            "id": "comment-web-1796510240939",
+            "sig": "6-CqXX9BPiMGps-qSSWqEYzm5eXgfrbz4uE9yeYKnAIRMOZPGBjwM5AfW4c4R3ndBqXbbaCIB-lcyHKa2mvPDg",
+            "ts": 1796510240939,
+            "type": "comment"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 239,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "closed",
+    "title": "blt-legacy: GitHub issue view dispatch crashes — SocialToken not imported",
+    "updatedAt": 1796510240939,
+    "votes": 0
+}
