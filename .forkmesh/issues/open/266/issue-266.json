@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
     "authorName": "el-psy-congro",
     "bountyAddress": "",
@@ -29,6 +31,17 @@
             "sig": "",
             "ts": 1796560940514,
             "type": "comment"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796579932832-gbgn3u",
+            "sig": "jEjxsEQhq7Ao8bEhkZyCLXrITzOrfLTXrytqAShzeD04oeGDwaAEw_PLIBIlGf-y1GaTQdSB8kvynU3hI4AlBA",
+            "ts": 1796579932832,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -40,6 +53,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] `handle_domains` leaks internal exception details in 500/503 responses and omits CORS headers",
-    "updatedAt": 1796560940514,
+    "updatedAt": 1796579932832,
     "votes": 0
 }
