@@ -74,6 +74,17 @@
             "sig": "oncb23nTzE2UpBAKnuA4g4iyC0QK9czsuW6OvNAncdEnHzvnWaZPohvULIBP4lctS_Ck9eLpJC1Y_gvdPmOgAw",
             "ts": 1796532807529,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
+            "authorName": "el-psy-congro",
+            "authorVerified": true,
+            "body": "/assign\n\nPR #295 is already open for this issue and awaiting review.",
+            "id": "comment-web-1796553836955",
+            "sig": "AcypveEyg7MnNYeO--0y2AvsAXQ5cufPuxmIJRlU3q9sxrpj-A9rWpjbPSUQ62pZrmY74AdZ0w5MWFqvOVolAw",
+            "ts": 1796553836955,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -85,6 +96,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-profiles] `add-profile.test.mjs` fails on Windows when template has CRLF line endings",
-    "updatedAt": 1796532807529,
+    "updatedAt": 1796553836955,
     "votes": 0
 }
