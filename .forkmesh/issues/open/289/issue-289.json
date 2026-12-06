@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "cocco"
-    ],
+    "assignees": [],
     "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
     "authorName": "bksncknpphmcgy8",
     "bountyAddress": "",
@@ -43,6 +41,17 @@
             "sig": "xt5ZLKcJMh2QHNQw_1PKIvc_01PmYcn2AHLfjO47fn5mSpedLIA45i70frY83ihcsyrBxrHzNmFLQCxHBP57DA",
             "ts": 1796532806310,
             "type": "comment"
+        },
+        {
+            "assignee": "cocco",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1796554419594-NkxcRxMU",
+            "sig": "uZ8QOKiKGafec9F8R2iODTkvPnTV4l7HbooDBq3Qk3EtT7lMgxdOh0v34cm9huX-bICU6V2wuIF-x64EfwyYDA",
+            "ts": 1796554419594,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -54,6 +63,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: no one can be signed in, so /dashboard and the workspace management API are unreachable",
-    "updatedAt": 1796532806310,
+    "updatedAt": 1796554419594,
     "votes": 0
 }
