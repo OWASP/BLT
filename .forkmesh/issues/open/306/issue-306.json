@@ -19,6 +19,17 @@
             "title": "blt-toasty: webhook handler drops D1 inserts and burns delivery_ids on errors",
             "ts": 1796585799826,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes a concrete bug in the webhook handler with reproducible symptoms and a detailed fix plan, making it ready for implementation.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-306-1796585883340",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796585883340,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-toasty: webhook handler drops D1 inserts and burns delivery_ids on errors",
-    "updatedAt": 1796585799826,
+    "updatedAt": 1796585883340,
     "votes": 0
 }
