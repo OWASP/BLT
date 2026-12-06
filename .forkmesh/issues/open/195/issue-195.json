@@ -45,6 +45,16 @@
             "sig": "Nvur2DcczcyS86tG2Swohgba93eHwFSZws2xmd4itN8RqYtI6qz8eF4tVxLFWxV9tJFq6yQUNf0yo5pq4NpUBg",
             "ts": 1796505703407,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aaudhkumar opened pull request #306 for this issue.",
+            "id": "forkbot-pull-306-issue-195",
+            "sig": "",
+            "ts": 1796549017718,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -61,6 +71,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cve: reach the gold standard (bronze today, 1 step)",
-    "updatedAt": 1796505703407,
+    "updatedAt": 1796549017718,
     "votes": 0
 }
