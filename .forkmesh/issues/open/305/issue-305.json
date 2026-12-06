@@ -43,6 +43,16 @@
             "sig": "UIqVwMsikWzILpyVC2v010FiIweJf_SMk2IEE7rVY4WM_n5fe8C88AxBWmvM158wHYp832f4szVcXImhzGXPAg",
             "ts": 1796575312958,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@hrinkar01 opened pull request #309 for this issue.",
+            "id": "forkbot-pull-309-issue-305",
+            "sig": "",
+            "ts": 1796577119529,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: PATCH /bugs/{id} returns reporter_ip_address in response",
-    "updatedAt": 1796575312958,
+    "updatedAt": 1796577119529,
     "votes": 0
 }
