@@ -63,6 +63,17 @@
             "sig": "Tp64zE7GqlilXciptbHdWfGPmPRymcNe0F6odj0w-KT-iOOsz2C3jM-YdbWBAsq1hHQZlfFkSjnxuNyhveH3Cg",
             "ts": 1796532807384,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@el-psy-congro you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:el-psy-congro:1796444417550 --\u003e",
+            "id": "actions-1796532807529-FmqCMb-P",
+            "sig": "oncb23nTzE2UpBAKnuA4g4iyC0QK9czsuW6OvNAncdEnHzvnWaZPohvULIBP4lctS_Ck9eLpJC1Y_gvdPmOgAw",
+            "ts": 1796532807529,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -74,6 +85,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-profiles] `add-profile.test.mjs` fails on Windows when template has CRLF line endings",
-    "updatedAt": 1796532807384,
+    "updatedAt": 1796532807529,
     "votes": 0
 }
