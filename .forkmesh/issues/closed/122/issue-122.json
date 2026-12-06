@@ -45,6 +45,16 @@
             "sig": "ztXgxppxT0Pwmx4cKcAx6DPYPYqCDMlt_PGvm6SEGJKWbqYZxMdyC4nFYXaX-kYUapq0PrJu11oT0oWZjggjDA",
             "ts": 1793995015259,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1796524159806-16o1a88",
+            "sig": "qT8LTPhik5EmdLHdNcxOAFehnCTjAVmsSyq6YNDdtfWpvppJHXs3Z0UKmSgfW75qAAByGZqXQV6cDosqDmkgCA",
+            "status": "closed",
+            "ts": 1796524159806,
+            "type": "status"
         }
     ],
     "labels": [
@@ -59,8 +69,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-timer-web: remove the dead public/dashboard.js left over from the dashboard split",
-    "updatedAt": 1793995015259,
+    "updatedAt": 1796524159806,
     "votes": 0
 }
