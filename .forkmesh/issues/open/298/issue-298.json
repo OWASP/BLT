@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "el-psy-congro"
-    ],
+    "assignees": [],
     "author": "gqlk_cp4MWY38JdnCVqs4riZ-VjQeubO4J6dcEVTVdE",
     "authorName": "el-psy-congro",
     "bountyAddress": "",
@@ -54,6 +52,17 @@
             "sig": "N1PDu-zgg3Qe8gJu8tlJXj_bJg_QAXFu3eiuhwJS8X_sEgrqxhDBVNpZJF6ICtMpKf33Nmb7dqwpZiMXoa6nAA",
             "ts": 1796512304755,
             "type": "comment"
+        },
+        {
+            "assignee": "el-psy-congro",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1796532807384-KxGiLOxs",
+            "sig": "Tp64zE7GqlilXciptbHdWfGPmPRymcNe0F6odj0w-KT-iOOsz2C3jM-YdbWBAsq1hHQZlfFkSjnxuNyhveH3Cg",
+            "ts": 1796532807384,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -65,6 +74,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-profiles] `add-profile.test.mjs` fails on Windows when template has CRLF line endings",
-    "updatedAt": 1796512304755,
+    "updatedAt": 1796532807384,
     "votes": 0
 }
