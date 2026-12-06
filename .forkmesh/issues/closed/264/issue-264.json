@@ -53,6 +53,17 @@
             "status": "closed",
             "ts": 1796525608168,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #268 says it fixes it and has been merged. @hrinkar01 your claim is released, so you can take another issue. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:268 --\u003e",
+            "id": "actions-1796525608440-VoNIRrmj",
+            "sig": "-vzOjeC81QpYWQ2IaQlTofg0dsEaUyZgMpV50ZfjkCBKEChbRENJhwVOMOhJpaSqh-_GQh5V61EPz7uinGO3Cw",
+            "ts": 1796525608440,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -64,6 +75,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-legacy: fix stored XSS and missing URL scheme in DomainAdmin.get_url_icon",
-    "updatedAt": 1796525608168,
+    "updatedAt": 1796525608440,
     "votes": 0
 }
