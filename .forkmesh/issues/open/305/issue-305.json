@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+    "authorName": "hrinkar01",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796575257080,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "In blt-api/src/handlers/bugs.py (update_bug, lines 619–625), PATCH /bugs/{id} returns the raw updated_bug row without calling _without_private_fields().\n\nBecause of this, the response includes reporter_ip_address. Even though PATCH is restricted to the bug owner or staff, this still exposes the reporter's IP address to staff editing any bug and contradicts the policy in bugs.py:34 (\"Stored for abuse handling only; never returned by the API\").",
+            "id": "open-web-1796575257080",
+            "sig": "-curO-_to9-Nk6K9dos3QDzD625iGYtezKGbF0xsi3KJ3XYCEYfMnMbdOikITZmh_LmqHaKMJx7OcV_h07dgDQ",
+            "title": "blt-api: PATCH /bugs/{id} returns reporter_ip_address in response",
+            "ts": 1796575257080,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 305,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: PATCH /bugs/{id} returns reporter_ip_address in response",
+    "updatedAt": 1796575257080,
+    "votes": 0
+}
