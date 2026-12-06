@@ -616,7 +616,7 @@ async def update_bug(db: Any, request: Any, env: Any, bug_id_str: str, logger: A
 
         await Bug.objects(db).filter(id=bug_id).update(**updates)
 
-        updated_bug = await Bug.objects(db).get(id=bug_id)
+        updated_bug = _without_private_fields(await Bug.objects(db).get(id=bug_id))
 
         return Response.json({
             "success": True,
