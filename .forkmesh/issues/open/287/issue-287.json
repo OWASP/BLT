@@ -32,6 +32,16 @@
             "sig": "gr9-ITX8CjrvEOf9-4YZFEBiz_BuQ7954gA6thDt9iTscoI3JpZVu9O-AjUQCS-YiPZBz46lk_MHBTeWUyL4Aw",
             "ts": 1796534737025,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #304 for this issue.",
+            "id": "forkbot-pull-304-issue-287",
+            "sig": "",
+            "ts": 1796534871308,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +53,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-hackerhouse: scripts/migrate.py and scripts/seed.py fail with ImportError",
-    "updatedAt": 1796534737025,
+    "updatedAt": 1796534871308,
     "votes": 0
 }
