@@ -19,6 +19,16 @@
             "title": "blt-legacy: course content management page returns 500 (education/content_management.html missing)",
             "ts": 1796356949170,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #305 for this issue.",
+            "id": "forkbot-pull-305-issue-286",
+            "sig": "",
+            "ts": 1796534872102,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +40,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-legacy: course content management page returns 500 (education/content_management.html missing)",
-    "updatedAt": 1796356949170,
+    "updatedAt": 1796534872102,
     "votes": 0
 }
