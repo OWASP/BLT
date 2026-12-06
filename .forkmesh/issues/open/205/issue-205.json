@@ -45,6 +45,16 @@
             "sig": "fuuC74jL8RF16__-w6Wq3FAzCIEH0IAvnBwoGRf_AafcTQ65AHn55FDa55cUehd_QTAzh8jCKqWEcHblprX1Aw",
             "ts": 1796550117303,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aaudhkumar opened pull request #307 for this issue.",
+            "id": "forkbot-pull-307-issue-205",
+            "sig": "",
+            "ts": 1796554824390,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -61,6 +71,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-hackerhouse: reach the gold standard (bronze today, 3 steps)",
-    "updatedAt": 1796550117303,
+    "updatedAt": 1796554824390,
     "votes": 0
 }
