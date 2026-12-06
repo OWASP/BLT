@@ -43,6 +43,16 @@
             "sig": "4_y6qs5je7LUJTCRPAiByS8TXyvOJIXA2BJMu0PQ0hVZUFekfEhl5gBRtboHGsKddirzU-cl5dyfikqvrB2YAg",
             "ts": 1796233739708,
             "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1796525608168-tBv5tSNq",
+            "sig": "odqTeNeqyQyW-90iSZqf7EMF7_A7giAXAgIQa9zGlWm9cutsIgSnFvkQk-0us3bwtxmgimZ6-8-aKr6Zhlc1Aw",
+            "status": "closed",
+            "ts": 1796525608168,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -52,8 +62,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-legacy: fix stored XSS and missing URL scheme in DomainAdmin.get_url_icon",
-    "updatedAt": 1796233739708,
+    "updatedAt": 1796525608168,
     "votes": 0
 }
