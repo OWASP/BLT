@@ -32,6 +32,17 @@
             "sig": "ADTc1oB35uVy_pI0OwlD8eb4eY3tGeD40S9N0vYt0skkyQdMW0IS1lfZvS1PpfH9aRkFvdPem7OH7y7zMHapAw",
             "ts": 1796465248757,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@cocco there's been no pull request or comment from you here for 18 hours. If you're still working on this issue, please comment with an update or open a pull request; otherwise you'll be unassigned in about 6 hours so someone else can pick it up. \u003c!-- blt-assign-stale-warning:cocco:1796465248757 --\u003e",
+            "id": "actions-1796532806310-15Sk0PQP",
+            "sig": "xt5ZLKcJMh2QHNQw_1PKIvc_01PmYcn2AHLfjO47fn5mSpedLIA45i70frY83ihcsyrBxrHzNmFLQCxHBP57DA",
+            "ts": 1796532806310,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: no one can be signed in, so /dashboard and the workspace management API are unreachable",
-    "updatedAt": 1796465248757,
+    "updatedAt": 1796532806310,
     "votes": 0
 }
