@@ -1498,27 +1498,6 @@
    "avatar_checked": null
   },
   {
-   "slug": "saurabhyadav0",
-   "name": "saurabhyadav0",
-   "login": "Saurabhyadav0",
-   "profile": "https://github.com/Saurabhyadav0",
-   "source": "github",
-   "github": "Saurabhyadav0",
-   "gitlab": null,
-   "commits": 14,
-   "first": "2026-10-20",
-   "last": "2026-11-17",
-   "projects": [
-    "BLT-Legacy",
-    "BLT-Toasty",
-    "BLT-CLI",
-    "BLT"
-   ],
-   "avatar": ".forkmesh/contributors/saurabhyadav0.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-11-21"
-  },
-  {
    "slug": "tia-ani",
    "name": "Anishka Khurana",
    "login": "Tia-ani",
