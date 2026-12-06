@@ -9,7 +9,9 @@
 # {"updatedAt": <now>} metadata like kv-data.js putData(). Needs CLOUDFLARE_API_TOKEN (with
 # Workers KV Storage: Edit) and CLOUDFLARE_ACCOUNT_ID. KV_PUT_DRY_RUN=1 prints the keys only;
 # KV_NAMESPACE_ID overrides the id read from wrangler.toml. Images, fonts and PDFs are sent
-# base64-encoded ("base64": true) so their bytes arrive unchanged.
+# base64-encoded ("base64": true) so their bytes arrive unchanged. A key whose stored value
+# already matches the file is not written again (one read instead of a write: the free plan
+# allows 100,000 reads but only 1,000 writes a day); KV_PUT_FORCE=1 writes every key.
 set -euo pipefail
 
 [[ $# -ge 3 ]] || { sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
@@ -35,11 +37,25 @@ fi
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 now="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+# 0 when <key> already holds exactly the bytes of <file>.
+unchanged() {
+  [[ "${KV_PUT_FORCE:-}" != 1 && "${KV_PUT_DRY_RUN:-}" != 1 ]] || return 1
+  [[ -n "${CLOUDFLARE_API_TOKEN:-}" && -n "${CLOUDFLARE_ACCOUNT_ID:-}" ]] || return 1
+  local encoded code
+  encoded="$(jq -rn --arg k "$1" '$k | @uri')"
+  code="$(curl -sS -o "$tmp/current" -w '%{http_code}' \
+    "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/storage/kv/namespaces/$ns/values/$encoded" \
+    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")" || return 1
+  [[ "$code" == 200 ]] && cmp -s "$tmp/current" "$2"
+}
+
 keys=()
+same=()
 for file in "$@"; do
   [[ -f "$file" ]] || { echo "kv-put: missing $file" >&2; exit 1; }
   key="${file#"$base"/}"
   [[ "$key" != "$file" ]] || { echo "kv-put: $file is not under $base" >&2; exit 1; }
+  if unchanged "$key" "$file"; then same+=("$key"); continue; fi
   keys+=("$key")
   case "${file##*.}" in
     jpg|jpeg|png|webp|gif|ico|woff|woff2|pdf)
@@ -53,6 +69,7 @@ for file in "$@"; do
       ;;
   esac
 done
+[[ ${#same[@]} -eq 0 ]] || printf 'unchanged %s\n' "${same[@]}"
 [[ ${#keys[@]} -gt 0 ]] || { echo "kv-put: nothing to write"; exit 0; }
 
 if [[ "${KV_PUT_DRY_RUN:-}" == 1 ]]; then
