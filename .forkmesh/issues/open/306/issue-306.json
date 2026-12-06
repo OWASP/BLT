@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+    "authorName": "namrata",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796585799826,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+            "authorName": "namrata",
+            "authorVerified": true,
+            "body": "While reviewing `blt-toasty/src/webhook_handler.py`, I noticed a few issues in `POST /webhook/gitlab`:\n\n- D1 events aren't persisted: `store_triage_event` doesn't use the statement returned by `.bind(*params)` and doesn't await `.run()`. As a result, the handler may return `202 Accepted` even though the event wasn't stored.\n- Delivery IDs are consumed too early:`check_and_store_delivery_id` writes IDs to KV before validating the event or persisting it to D1. Failed requests can therefore make legitimate retries return `409 Duplicate delivery_id`. KV errors are also incorrectly treated as duplicates.\n- Missing DB binding causes data loss: If `env.DB` is unavailable but KV is configured, the handler skips persistence, records the delivery ID, and still returns `202`.\n- Insufficient validation and error handling: Raw exception messages are exposed in `500` responses, while malformed payloads, invalid field types, and whitespace-only headers or secrets aren't handled safely.\n\n### What we should do\n- fix `store_triage_event` to keep the `.bind(*params)` return value and `await stmt.run()`, and map D1/SQLite `delivery_id` unique-constraint errors to `409`\n- run header + payload validation first (`401`/`422`), check KV read-only second (`409`), require and write to D1 third (`500`/`409`), and only write `delivery_id` to KV after D1 succeeds\n- fail closed with `500` when `env.DB` is missing, log errors server-side instead of leaking `str(e)`, and add SQLite-backed tests",
+            "id": "open-web-1796585799826",
+            "sig": "jtOu1Ree3S9dlI9Xm20dkA-rK0_SMq83SodU16LQzMG_j6YdsZ00voviYo5hkLsmVvcWPFyIGp3iV18p7h_xCw",
+            "title": "blt-toasty: webhook handler drops D1 inserts and burns delivery_ids on errors",
+            "ts": 1796585799826,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 306,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-toasty: webhook handler drops D1 inserts and burns delivery_ids on errors",
+    "updatedAt": 1796585799826,
+    "votes": 0
+}
