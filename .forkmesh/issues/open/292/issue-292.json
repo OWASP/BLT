@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "kirito"
+    ],
     "author": "ujdOKxrhXKiXbLf0qztEwA-tknuRxTD8Ydh8okJZWCw",
     "authorName": "kaifblt",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-docs: add a repository page for BLT-MCP",
             "ts": 1796375222032,
             "type": "open"
+        },
+        {
+            "assignee": "kirito",
+            "author": "uFH9ZKvYF9lVmSHRgI3Tx55PQ06O4UJHjVXmx1tvh-c",
+            "authorName": "kirito",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796630504481-18ihq9b",
+            "sig": "efVS1EdYaZzqtRNyEh6y9eh3z-yIhIwk6P_Y4rx4fJjnqNvek5mjB4jowjipMB-sRtePTykFxjob35-gdLZtCg",
+            "ts": 1796630504481,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-docs: add a repository page for BLT-MCP",
-    "updatedAt": 1796375222032,
+    "updatedAt": 1796630504481,
     "votes": 0
 }
