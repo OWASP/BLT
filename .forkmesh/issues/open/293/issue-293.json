@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "kirito"
+    ],
     "author": "ujdOKxrhXKiXbLf0qztEwA-tknuRxTD8Ydh8okJZWCw",
     "authorName": "kaifblt",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-docs: add a repository page for BLT-Legacy",
             "ts": 1796375245696,
             "type": "open"
+        },
+        {
+            "assignee": "kirito",
+            "author": "uFH9ZKvYF9lVmSHRgI3Tx55PQ06O4UJHjVXmx1tvh-c",
+            "authorName": "kirito",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796627957868-ikdy2d",
+            "sig": "OiOt4fqiK-RnaCwnYXUz9Ac3mrKQLzypLz10JbWPZZ6svTD0_9tGSBAwQjiTRzJrel7oUwOv2XgzYJpebjIWDQ",
+            "ts": 1796627957868,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-docs: add a repository page for BLT-Legacy",
-    "updatedAt": 1796375245696,
+    "updatedAt": 1796627957868,
     "votes": 0
 }
