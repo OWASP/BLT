@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1796585883340,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@namrata opened pull request #310 for this issue.",
+            "id": "forkbot-pull-310-issue-306",
+            "sig": "",
+            "ts": 1796587280477,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +51,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-toasty: webhook handler drops D1 inserts and burns delivery_ids on errors",
-    "updatedAt": 1796585883340,
+    "updatedAt": 1796587280477,
     "votes": 0
 }
