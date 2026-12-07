@@ -45,6 +45,17 @@
             "sig": "ayoxp3bYu5EMDC3Xx9lnrJzFBuqyvpSc0xO9jgfV0Dj2BpHXE0EAos5odpn0YX5WUrjjaVT2mI94mpTgMUAeBA",
             "ts": 1796665844664,
             "type": "claim"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796665850756-13qq395",
+            "sig": "N1oSH66BJCKefyey03xiin2eoX_L6QNDRc-umH3tq7BwsTrBYO8_OrMYQr0iGjmYPPAOA-5Q4_lMi12rYdjtCQ",
+            "ts": 1796665850756,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -61,6 +72,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: reach the gold standard (bronze today, 3 steps)",
-    "updatedAt": 1796665844664,
+    "updatedAt": 1796665850756,
     "votes": 0
 }
