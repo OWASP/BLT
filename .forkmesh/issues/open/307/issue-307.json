@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+    "authorName": "hrinkar01",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796655260281,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "In blt-api/src/handlers/bugs.py, update_bug (PATCH /bugs/{id}, lines 547–549) and delete_bug (DELETE /bugs/{id}, lines 645–647) decode the Bearer JWT with decode_jwt() and only check if not payload or not payload.get(\"user_id\").\n\nUnlike get_authenticated_user_id() in blt-api/src/libs/auth_context.py (line 43), neither handler rejects tokens that carry a purpose claim (such as purpose: \"email_verification\" generated for email verification links).\n\n### Impact\nA purpose-scoped JWT (such as an email verification token sent in verification URLs) can be replayed as a Bearer token to update or soft-delete that user's bug reports.",
+            "id": "open-web-1796655260281",
+            "sig": "E_DluXvyWJAcOpLUNHs1N0bdCtX6nvNIYds083SASHrmA3i91nRp-7RcC1ql1ZR0N1oA-ysqs9A8JEGk-nkdAg",
+            "title": "blt-api: PATCH and DELETE /bugs/{id} accept purpose-scoped JWTs as session tokens",
+            "ts": 1796655260281,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 307,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: PATCH and DELETE /bugs/{id} accept purpose-scoped JWTs as session tokens",
+    "updatedAt": 1796655260281,
+    "votes": 0
+}
