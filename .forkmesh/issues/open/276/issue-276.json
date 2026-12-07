@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "kirito"
-    ],
+    "assignees": [],
     "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
     "authorName": "donnieblt",
     "bountyAddress": "",
@@ -54,6 +52,17 @@
             "sig": "p9vYaObKTKHCgCy-yxOSxhjBr-c72dZI0XOjio9C2eK-n01RGVsZWn9JPzFnRGeDU-N7CKDvw6yjwpdSuazpCg",
             "ts": 1796639128360,
             "type": "claim"
+        },
+        {
+            "assignee": "kirito",
+            "author": "uFH9ZKvYF9lVmSHRgI3Tx55PQ06O4UJHjVXmx1tvh-c",
+            "authorName": "kirito",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1796645310462-t4dk09",
+            "sig": "g7TaD_Ts58w4LElIGPgfvWvv3RVUet0lDyDsc5q5DafzH-mFrEBgTvFBf7ERrTdefWN6n1gpsDvXXhf7AkodAw",
+            "ts": 1796645310462,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -68,6 +77,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: sign in and sign up through blt-api",
-    "updatedAt": 1796639128360,
+    "updatedAt": 1796645310462,
     "votes": 0
 }
