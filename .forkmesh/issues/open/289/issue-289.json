@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "kirito"
-    ],
+    "assignees": [],
     "author": "8HN7YjuxtFh9GGbCoFYgPCLpHD_i8QIup1rL2yINASw",
     "authorName": "bksncknpphmcgy8",
     "bountyAddress": "",
@@ -76,6 +74,17 @@
             "sig": "EuAZa_4uY9P9WmTImbAoqyz2qc8qkHnZA_h_4Tqte23nJUpMVJgrm4dY0kTfB8FkGz1n24YpPNIJmnQh3Bt4Bw",
             "ts": 1796627045296,
             "type": "claim"
+        },
+        {
+            "assignee": "kirito",
+            "author": "uFH9ZKvYF9lVmSHRgI3Tx55PQ06O4UJHjVXmx1tvh-c",
+            "authorName": "kirito",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1796627739124-3v1x9o",
+            "sig": "o2EhZaL8fEFIOYQt4gF-wnH3PcQMnCwGTswTtrS1QfMhWnkkGzr8CakH066BTMjHAsGmMYNkDEeBO-hcga7HDw",
+            "ts": 1796627739124,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -87,6 +96,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: no one can be signed in, so /dashboard and the workspace management API are unreachable",
-    "updatedAt": 1796627045296,
+    "updatedAt": 1796627739124,
     "votes": 0
 }
