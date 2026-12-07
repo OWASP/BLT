@@ -19,6 +19,17 @@
             "title": "blt-flutter: load the leaderboards from blt-api",
             "ts": 1796349430182,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Working on the fix for this issue ✌🏻",
+            "id": "comment-web-1796679821852",
+            "sig": "M_YdCKhg6BkHkRdFCb6ubBGnQhCz06XsLT4xqJ1lXsH4GxamHT1F-v-JnF9EldthYfQN_TJ8QpRABSrsXBZTCQ",
+            "ts": 1796679821852,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -34,6 +45,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: load the leaderboards from blt-api",
-    "updatedAt": 1796349430182,
+    "updatedAt": 1796679821852,
     "votes": 0
 }
