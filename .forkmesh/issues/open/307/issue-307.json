@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "hrinkar01"
+    ],
     "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
     "authorName": "hrinkar01",
     "bountyAddress": "",
@@ -30,6 +32,17 @@
             "triage": "accepted",
             "ts": 1796655323473,
             "type": "comment"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796655331460-udhj28",
+            "sig": "DVETccTOgWk0ynpFIZvQ_Kp3UaAdtxQrF3rbO6oqOaH5iLC7v9PyZAvKx2ylSduJO0FS_IQSjxoHAQDKH6lIDg",
+            "ts": 1796655331460,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -41,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: PATCH and DELETE /bugs/{id} accept purpose-scoped JWTs as session tokens",
-    "updatedAt": 1796655323473,
+    "updatedAt": 1796655331460,
     "votes": 0
 }
