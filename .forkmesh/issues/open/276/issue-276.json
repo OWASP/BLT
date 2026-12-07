@@ -32,6 +32,17 @@
             "sig": "UP2bYjSXaClhNUC7XU3g1xxvOW5OlYSNBpPl3BJ2J9bP2sXP_BHNt1KGSKnHlAH-szoERPGnwLvrGoeV3gJ0CQ",
             "ts": 1796639109315,
             "type": "claim"
+        },
+        {
+            "assignee": "kirito",
+            "author": "uFH9ZKvYF9lVmSHRgI3Tx55PQ06O4UJHjVXmx1tvh-c",
+            "authorName": "kirito",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796639109901-15v0bvc",
+            "sig": "-vmaZeidIZy5LrX-O_kt5M7lATI9uqntNFoto39Kj2ZaAo6imGbaPe5p2VQqqEhMNF1xPzgL_5OOFSsVpw7vCA",
+            "ts": 1796639109901,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -46,6 +57,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: sign in and sign up through blt-api",
-    "updatedAt": 1796639109315,
+    "updatedAt": 1796639109901,
     "votes": 0
 }
