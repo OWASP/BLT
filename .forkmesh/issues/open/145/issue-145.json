@@ -55,6 +55,16 @@
             "sig": "ema6617TV8-8wdE2BBLj4y96QTnUqkUvctHm3HFfjaD4nEI6D1ytGVMqEFDAA2Afo73coGAPgYCqyA3tqrvwCg",
             "ts": 1796645322517,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@kirito opened pull request #315 for this issue.",
+            "id": "forkbot-pull-315-issue-145",
+            "sig": "",
+            "ts": 1796645757727,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -70,6 +80,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-metadata: anchor front-matter parsing and add timeouts and tests to the scraper",
-    "updatedAt": 1796645322517,
+    "updatedAt": 1796645757727,
     "votes": 0
 }
