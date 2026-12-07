@@ -132,6 +132,17 @@
             "sig": "1sbwrku0all_KyTB8jhwk1Ut16fYJgfDxXjup17ywkXCbuZT6in_7Tru_i1wewnCDetemdRasYTdZuAe0-_ADg",
             "ts": 1796638292350,
             "type": "claim"
+        },
+        {
+            "assignee": "kirito",
+            "author": "uFH9ZKvYF9lVmSHRgI3Tx55PQ06O4UJHjVXmx1tvh-c",
+            "authorName": "kirito",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796638306044-xde6hd",
+            "sig": "HCQEVX3DZ7I7TDN_GGcHP_haWJ1RZ9lr-FLjy8SmuFU5bzwVJ5l46glwscrjs8v5j1kbW_yC6rYxQXNq81sUBw",
+            "ts": 1796638306044,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -147,6 +158,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-vanish: manage focus in the broker details dialog and label the password field",
-    "updatedAt": 1796638292350,
+    "updatedAt": 1796638306044,
     "votes": 0
 }
