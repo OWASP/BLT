@@ -19,6 +19,16 @@
             "title": "blt-flutter: remove the old Django API leftovers",
             "ts": 1796349439116,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@cherrybowcharm opened pull request #318 for this issue.",
+            "id": "forkbot-pull-318-issue-279",
+            "sig": "",
+            "ts": 1796669147268,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -33,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: remove the old Django API leftovers",
-    "updatedAt": 1796349439116,
+    "updatedAt": 1796669147268,
     "votes": 0
 }
