@@ -51,6 +51,17 @@
             "sig": "bMcBQBqJ6WCaM_i12TPuqwYSSCB0ElK7fSEkwyAyOTx-ApjY8Lo3mXB2xhIU1Wxj24xkWuTAwTxAzaiScWRKBw",
             "ts": 1796637139675,
             "type": "claim"
+        },
+        {
+            "assignee": "kirito",
+            "author": "uFH9ZKvYF9lVmSHRgI3Tx55PQ06O4UJHjVXmx1tvh-c",
+            "authorName": "kirito",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1796637160273-xgzbei",
+            "sig": "5JsUAaTxVtJ4iKMLOvlEp2PFxdxhraDtd4XRSE1karRuxCciOCP16k8mN1NogoIUm5lBXSyQTgXhdfHCytofBA",
+            "ts": 1796637160273,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -62,6 +73,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-docs: add a repository page for BLT-Legacy",
-    "updatedAt": 1796637139675,
+    "updatedAt": 1796637160273,
     "votes": 0
 }
