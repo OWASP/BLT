@@ -43,6 +43,16 @@
             "sig": "DVETccTOgWk0ynpFIZvQ_Kp3UaAdtxQrF3rbO6oqOaH5iLC7v9PyZAvKx2ylSduJO0FS_IQSjxoHAQDKH6lIDg",
             "ts": 1796655331460,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@hrinkar01 opened pull request #316 for this issue.",
+            "id": "forkbot-pull-316-issue-307",
+            "sig": "",
+            "ts": 1796662539990,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: PATCH and DELETE /bugs/{id} accept purpose-scoped JWTs as session tokens",
-    "updatedAt": 1796655331460,
+    "updatedAt": 1796662539990,
     "votes": 0
 }
