@@ -32,6 +32,16 @@
             "sig": "OiOt4fqiK-RnaCwnYXUz9Ac3mrKQLzypLz10JbWPZZ6svTD0_9tGSBAwQjiTRzJrel7oUwOv2XgzYJpebjIWDQ",
             "ts": 1796627957868,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@kirito opened pull request #313 for this issue.",
+            "id": "forkbot-pull-313-issue-293",
+            "sig": "",
+            "ts": 1796629655326,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +53,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-docs: add a repository page for BLT-Legacy",
-    "updatedAt": 1796627957868,
+    "updatedAt": 1796629655326,
     "votes": 0
 }
