@@ -19,6 +19,17 @@
             "title": "blt-api: PATCH and DELETE /bugs/{id} accept purpose-scoped JWTs as session tokens",
             "ts": 1796655260281,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear security issue with specific endpoints and code locations; a fix can be implemented by rejecting purpose-scoped JWTs similar to other handlers.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-307-1796655323473",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796655323473,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: PATCH and DELETE /bugs/{id} accept purpose-scoped JWTs as session tokens",
-    "updatedAt": 1796655260281,
+    "updatedAt": 1796655323473,
     "votes": 0
 }
