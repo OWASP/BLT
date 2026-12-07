@@ -143,6 +143,16 @@
             "sig": "HCQEVX3DZ7I7TDN_GGcHP_haWJ1RZ9lr-FLjy8SmuFU5bzwVJ5l46glwscrjs8v5j1kbW_yC6rYxQXNq81sUBw",
             "ts": 1796638306044,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@kirito opened pull request #314 for this issue.",
+            "id": "forkbot-pull-314-issue-61",
+            "sig": "",
+            "ts": 1796638824006,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -158,6 +168,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-vanish: manage focus in the broker details dialog and label the password field",
-    "updatedAt": 1796638306044,
+    "updatedAt": 1796638824006,
     "votes": 0
 }
