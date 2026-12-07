@@ -56,6 +56,16 @@
             "sig": "N1oSH66BJCKefyey03xiin2eoX_L6QNDRc-umH3tq7BwsTrBYO8_OrMYQr0iGjmYPPAOA-5Q4_lMi12rYdjtCQ",
             "ts": 1796665850756,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@hrinkar01 opened pull request #317 for this issue.",
+            "id": "forkbot-pull-317-issue-193",
+            "sig": "",
+            "ts": 1796666916195,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -72,6 +82,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: reach the gold standard (bronze today, 3 steps)",
-    "updatedAt": 1796665850756,
+    "updatedAt": 1796666916195,
     "votes": 0
 }
