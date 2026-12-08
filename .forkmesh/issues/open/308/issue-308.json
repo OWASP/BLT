@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+    "authorName": "himanshu-pandey",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796715780720,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "body": "### Description\nIn `blt-hackerhouse/backend/src/api/routes.py`, `gitlab_webhook` calls `payload = await request.json()` outside the `try...except` block and assumes `payload` is a `dict` (`payload.get(...)`).\n\nSending malformed JSON or a non-object JSON payload (`[]`, `\"str\"`, `null`) with a valid token raises an unhandled `JSONDecodeError` or `AttributeError` and returns HTTP 500 instead of HTTP 400. There are also no tests covering `/webhook/gitlab`.\n\n### Proposed Fix\n- Catch JSON parse errors and validate `isinstance(payload, dict)`, returning HTTP 400 (`Invalid JSON payload`).\n- Add unit tests covering invalid token (401), malformed JSON (400), non-dict JSON (400), and valid payload acceptance (200).",
+            "id": "open-web-1796715780720",
+            "sig": "hKYj4nL30yjx23uwZtbuy78iFBhrRy-Og0YaFNa7LBE6qP_cBAGK7P-Q-p6Cq6RFxCPrA-uMVzugQvl8h3OwCQ",
+            "title": "blt-hackerhouse: POST /webhook/gitlab returns HTTP 500 on malformed or non-dict JSON",
+            "ts": 1796715780720,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 308,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-hackerhouse: POST /webhook/gitlab returns HTTP 500 on malformed or non-dict JSON",
+    "updatedAt": 1796715780720,
+    "votes": 0
+}
