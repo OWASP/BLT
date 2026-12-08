@@ -43,6 +43,16 @@
             "triage": "accepted",
             "ts": 1796715821185,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #319 for this issue.",
+            "id": "forkbot-pull-319-issue-308",
+            "sig": "",
+            "ts": 1796716341024,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-hackerhouse: POST /webhook/gitlab returns HTTP 500 on malformed or non-dict JSON",
-    "updatedAt": 1796715821185,
+    "updatedAt": 1796716341024,
     "votes": 0
 }
