@@ -32,6 +32,17 @@
             "sig": "GdtB2U72qvEA65wvZj4Qy-Itori5vNJrhTjzDM0QU1_FDawG6BrMCx6F-ZcU-6OraSetu3bGYfGkg1K8SwMrAA",
             "ts": 1796715872918,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly identifies security-sensitive exception leakage in specific handlers and proposes concrete code changes and tests, making it actionable for contributors.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-309-1796715935492",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796715935492,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: handle_auth_login, handle_auth_signup, and Default.fetch leak raw exception strings and fail on non-dict JSON",
-    "updatedAt": 1796715872918,
+    "updatedAt": 1796715935492,
     "votes": 0
 }
