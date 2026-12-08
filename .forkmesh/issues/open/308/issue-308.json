@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
     "authorName": "himanshu-pandey",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-hackerhouse: POST /webhook/gitlab returns HTTP 500 on malformed or non-dict JSON",
             "ts": 1796715780720,
             "type": "open"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796715805522-1kbr0c4",
+            "sig": "r0tz5ue2iAGOR72BEWSvNrY2ZN6S-Ws5xd5_DYvv85FJLedQsxPYTW-Nd4ETBcd7tYh997CBZzbMrFJHRkrLBA",
+            "ts": 1796715805522,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-hackerhouse: POST /webhook/gitlab returns HTTP 500 on malformed or non-dict JSON",
-    "updatedAt": 1796715780720,
+    "updatedAt": 1796715805522,
     "votes": 0
 }
