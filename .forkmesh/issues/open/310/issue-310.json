@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+    "authorName": "namrata",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796747955856,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+            "authorName": "namrata",
+            "authorVerified": true,
+            "body": "### What's broken\n1. GitHub OAuth users can't use the app:\n  `handle_auth_callback` in `blt-sizzle/workers/main.py` fetches verified emails from GitHub, but leaves `users.email = NULL` and `email_verified = 0`.\n   Because `get_verified_session_user` blocks every user with `email_verified == 0` (`403 Email verification required`), GitHub OAuth users are locked out of `/api/checkin`, `/api/dashboard`, and `/api/orgs*`.\n\n2. Affected users can't verify their email afterward:\n   - `handle_auth_resend_verification` returns `404 Account not found` because `users.email` is `NULL`.\n   - `handle_auth_verify_email` runs `UPDATE users ... WHERE email = ?`, which matches `0` rows when `users.email` is `NULL`.\n\n3. Suspended users can still sign in with OTP:\n   `handle_auth_verify_otp` looks up the user with `WHERE email = ?` without checking `status = 'active'`, allowing suspended accounts to log in.\n\n### Expected behavior\n- GitHub OAuth sign-in should require a verified email from GitHub, save `email` and `email_verified = 1`, match safely by `github_id` / verified `email` (never by username alone), and work for both new and already-locked-out GitHub users.\n- `handle_auth_resend_verification` and `handle_auth_verify_email` should fall back to `encrypted_email` when `users.email` is `NULL` and update logged-in users by `user_id`.\n- `handle_auth_verify_otp` (and active session lookups) should block suspended (`status != 'active'`) accounts.",
+            "id": "open-web-1796747955856",
+            "sig": "m4PdpiPvx3XZag9g1anCmFPtPcxKQ1FoKRuamjuHj_JuGw5zqMfWKFOlHFqhx1ee3-sUWur0O1Uz4zbMSvo1Cg",
+            "title": "blt-sizzle: GitHub OAuth users are locked out with 403 Email verification required",
+            "ts": 1796747955856,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 310,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-sizzle: GitHub OAuth users are locked out with 403 Email verification required",
+    "updatedAt": 1796747955856,
+    "votes": 0
+}
