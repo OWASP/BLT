@@ -19,6 +19,17 @@
             "title": "blt-sizzle: GitHub OAuth users are locked out with 403 Email verification required",
             "ts": 1796747955856,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes a bug with GitHub OAuth handling, provides reproducible details, and outlines the expected behavior, making it actionable for developers.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-310-1796747985342",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796747985342,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sizzle: GitHub OAuth users are locked out with 403 Email verification required",
-    "updatedAt": 1796747955856,
+    "updatedAt": 1796747985342,
     "votes": 0
 }
