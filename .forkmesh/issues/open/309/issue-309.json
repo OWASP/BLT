@@ -43,6 +43,16 @@
             "triage": "accepted",
             "ts": 1796715935492,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #320 for this issue.",
+            "id": "forkbot-pull-320-issue-309",
+            "sig": "",
+            "ts": 1796716363531,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: handle_auth_login, handle_auth_signup, and Default.fetch leak raw exception strings and fail on non-dict JSON",
-    "updatedAt": 1796715935492,
+    "updatedAt": 1796716363531,
     "votes": 0
 }
