@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+    "authorName": "himanshu-pandey",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796715865607,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "body": "### Description\nIn `blt-next/workers/main.py`:\n- `handle_auth_login` (lines 210-242) and `handle_auth_signup` (lines 244-287) call `body.get(...)` without checking `isinstance(body, dict)` and catch `Exception as e` returning `'error': str(e)` directly in 400 responses.\n- `Default.fetch` (lines 1081-1087) catches unhandled exceptions and returns `'message': str(e)` in 500 responses (CWE-209).\n- No unit tests in `blt-next/tests/` cover `handle_auth_login`, `handle_auth_signup`, or `Default.fetch`.\n\n### Proposed Fix\n- Validate `isinstance(body, dict)` in `handle_auth_login` and `handle_auth_signup`, and return generic error messages instead of `str(e)`.\n- Remove `'message': str(e)` from `Default.fetch`'s 500 response.\n- Add unit tests in `blt-next/tests/` covering malformed/non-dict JSON and 500 error redaction.",
+            "id": "open-web-1796715865607",
+            "sig": "Wuys6LyzpypkNmHenfzzleJLX2XVrAcUyGUCXoN3oBi7n0pPgcjKGbOddhS2zq2CQKPbFEA5ukDvBEM9SJggCg",
+            "title": "blt-next: handle_auth_login, handle_auth_signup, and Default.fetch leak raw exception strings and fail on non-dict JSON",
+            "ts": 1796715865607,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 309,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-next: handle_auth_login, handle_auth_signup, and Default.fetch leak raw exception strings and fail on non-dict JSON",
+    "updatedAt": 1796715865607,
+    "votes": 0
+}
