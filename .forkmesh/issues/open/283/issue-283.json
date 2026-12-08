@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "aaudhkumar"
-    ],
+    "assignees": [],
     "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
     "authorName": "donnieblt",
     "bountyAddress": "",
@@ -75,6 +73,17 @@
             "sig": "oys363uO7tiM3zb5cfuOSAOtsWReadgvxxpYIyFzDruinbE3qK4idFphPpfNkg3dy8UsNCq57fyS6vFLcYbVAg",
             "ts": 1796748811556,
             "type": "comment"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1796770410101-dC8t24NE",
+            "sig": "L39dswkmpkPh1qYJOi3qivzRFV2Vb-37ucqV9F381uPkxj7Xwd3BmczMk4IoR3wtMk3xtBLoo1wXWsggZwqbAA",
+            "ts": 1796770410101,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -89,6 +98,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: website features the app doesn't have yet (tracking)",
-    "updatedAt": 1796748811556,
+    "updatedAt": 1796770410101,
     "votes": 0
 }
