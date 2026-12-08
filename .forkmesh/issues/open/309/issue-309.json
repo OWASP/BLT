@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
     "authorName": "himanshu-pandey",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-next: handle_auth_login, handle_auth_signup, and Default.fetch leak raw exception strings and fail on non-dict JSON",
             "ts": 1796715865607,
             "type": "open"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796715872918-1eo2s5d",
+            "sig": "GdtB2U72qvEA65wvZj4Qy-Itori5vNJrhTjzDM0QU1_FDawG6BrMCx6F-ZcU-6OraSetu3bGYfGkg1K8SwMrAA",
+            "ts": 1796715872918,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: handle_auth_login, handle_auth_signup, and Default.fetch leak raw exception strings and fail on non-dict JSON",
-    "updatedAt": 1796715865607,
+    "updatedAt": 1796715872918,
     "votes": 0
 }
