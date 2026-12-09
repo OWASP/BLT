@@ -43,6 +43,17 @@
             "sig": "FSaITrau5SRfaBDu_OR_iEUyCEEH3O6HT-m6Hy5p5YoHzqaLK8Sft5XmJQE894zF9Aqh2dQQretgeDw9BfgPAg",
             "ts": 1796831391698,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThis is a clear security bug where hidden/soft‑deleted bug reports are still exposed through public API endpoints. The description provides enough detail to reproduce and fix the issue.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-312-1796831403615",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796831403615,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +65,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: hidden/soft-deleted bug reports are still readable through public bug endpoints",
-    "updatedAt": 1796831391698,
+    "updatedAt": 1796831403615,
     "votes": 0
 }
