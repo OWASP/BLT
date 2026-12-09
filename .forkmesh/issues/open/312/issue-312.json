@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+    "authorName": "hrinkar01",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796831377757,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "DELETE /bugs/{id} and staff moderation only set bugs.is_hidden = 1, but every public bug read endpoint ignores that flag. A report that reporter “deleted” or staff hid can still be fetched by ID, listed in /bugs, returned by /bugs/search, and read through /users/{id}/bugs and /organizations/{id}/bugs.\n\nBecause GET /bugs is only gated by the shared X-BLT-API-Key (which is public and committed in the repo), this is effectively unauthenticated exposure of hidden report content.\n\n- DELETE /bugs/{id} returns \"Bug deleted successfully\", but the row remains readable\n- GET /bugs/{id} returns the hidden report with full description, URL, screenshots, tags, etc\n- GET /bugs and GET /bugs/search include hidden reports\n- GET /users/{id}/bugs and GET /organizations/{id}/bugs include hidden reports",
+            "id": "open-web-1796831377757",
+            "sig": "ZDzjRsAm0aiaZ1v3MAXNEInX2r80QnQEbXuGFEFdeoNkgzAzKaAw6xqjWzIr_X3VHeWPUC6Qy9SFi9luQsR7Cw",
+            "title": "blt-api: hidden/soft-deleted bug reports are still readable through public bug endpoints",
+            "ts": 1796831377757,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 312,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: hidden/soft-deleted bug reports are still readable through public bug endpoints",
+    "updatedAt": 1796831377757,
+    "votes": 0
+}
