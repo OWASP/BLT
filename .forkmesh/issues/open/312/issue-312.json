@@ -76,6 +76,16 @@
             "sig": "tCVV1NLHKEAi-WMEFoQ-2MfgwA0Wo67GFBksbThrZopA8JZEqzKVWmE4nBvUlJ9_uCK54T674mJhssdu_n4uDQ",
             "ts": 1796831898735,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@hrinkar01 opened pull request #324 for this issue.",
+            "id": "forkbot-pull-324-issue-312",
+            "sig": "",
+            "ts": 1796850027567,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -87,6 +97,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: hidden/soft-deleted bug reports are still readable through public bug endpoints",
-    "updatedAt": 1796831898735,
+    "updatedAt": 1796850027567,
     "votes": 0
 }
