@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "hrinkar01"
+    ],
     "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
     "authorName": "hrinkar01",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-api: hidden/soft-deleted bug reports are still readable through public bug endpoints",
             "ts": 1796831377757,
             "type": "open"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796831386153-jlcm84",
+            "sig": "82cSjOLshLH_YnQ7uOyQMU4lKS8RStYpuCsxcFuuF4-T-KSihEOSVnhBgt63Z7SoGWfNjBIPhRvuThRwz9G5BQ",
+            "ts": 1796831386153,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: hidden/soft-deleted bug reports are still readable through public bug endpoints",
-    "updatedAt": 1796831377757,
+    "updatedAt": 1796831386153,
     "votes": 0
 }
