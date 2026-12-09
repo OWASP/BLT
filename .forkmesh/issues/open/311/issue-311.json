@@ -19,6 +19,17 @@
             "title": "blt-next: Align signup password validation with backend password requirements",
             "ts": 1796795974668,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes a mismatch between frontend and backend password requirements and provides reproducible steps and a concrete fix, making it ready for implementation.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-311-1796795998499",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796795998499,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: Align signup password validation with backend password requirements",
-    "updatedAt": 1796795974668,
+    "updatedAt": 1796795998499,
     "votes": 0
 }
