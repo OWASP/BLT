@@ -65,6 +65,16 @@
             "sig": "-c_foVPp09PrOPHGgsw_P8rwvIDCu6GSOquDltYhNueVCpf63jIqiM5tRQMSKp5mwKE0RUa9encZzOq7ZSSOCg",
             "ts": 1796796127498,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@sriharsha2209 opened pull request #323 for this issue.",
+            "id": "forkbot-pull-323-issue-311",
+            "sig": "",
+            "ts": 1796833988901,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -76,6 +86,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: Align signup password validation with backend password requirements",
-    "updatedAt": 1796796127498,
+    "updatedAt": 1796833988901,
     "votes": 0
 }
