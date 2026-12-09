@@ -30,6 +30,17 @@
             "triage": "accepted",
             "ts": 1796795998499,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "Cc5hwl2Tbl3YOU9wpPmFAyxAPjVijx_hzz4qLVtXpI0",
+            "authorName": "sriharsha2209",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1796796049586",
+            "sig": "udC-WtpfE917skVqmRBjC5TvqY4yRzy8TAqKyGnxS4sq3qzUO2km8rJ4PiznTWHuNSEjiZX1ENDpNNDnoIM9Dg",
+            "ts": 1796796049586,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: Align signup password validation with backend password requirements",
-    "updatedAt": 1796795998499,
+    "updatedAt": 1796796049586,
     "votes": 0
 }
