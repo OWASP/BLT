@@ -54,6 +54,17 @@
             "triage": "accepted",
             "ts": 1796831403615,
             "type": "comment"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1796831454718-15d55j6",
+            "sig": "eXcvwxZ157i1p5kCE6_BsqMFJTM74FBUmlwd2P055vC4f6uRgJLk5LVTjxrpzLLiTphSuWA4pAoS7PmJ9ZbqCA",
+            "ts": 1796831454718,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -65,6 +76,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: hidden/soft-deleted bug reports are still readable through public bug endpoints",
-    "updatedAt": 1796831403615,
+    "updatedAt": 1796831454718,
     "votes": 0
 }
