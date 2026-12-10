@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "himaneeesh"
-    ],
+    "assignees": [],
     "author": "s3hhVb22t037OCG2vjJx291ljjPDh7-mX6PliP4yDAI",
     "authorName": "himaneeesh",
     "bountyAddress": "",
@@ -93,6 +91,17 @@
             "sig": "_Lb_5HmA6wd5UJyKOJYnmP35EEx4_MSZtnb1UP4Wj6M6ucBV85gZkOvDNTxgTCuA7ZXkRNVYKCzZV6xujgPTAA",
             "ts": 1794025420133,
             "type": "labels"
+        },
+        {
+            "assignee": "himaneeesh",
+            "author": "s3hhVb22t037OCG2vjJx291ljjPDh7-mX6PliP4yDAI",
+            "authorName": "himaneeesh",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1796882643685-109nrc6",
+            "sig": "6dx-22YKVNopPIoB_MOaS_zbQiHoFhB6vs7vGfpzGEc81L1ScyU_zyF1ispsRRDXxm5L8fVFfpJDThRPlGKUBw",
+            "ts": 1796882643685,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -106,6 +115,6 @@
     "startDate": 0,
     "status": "open",
     "title": "forge: allow authors to edit their own pull-request comments",
-    "updatedAt": 1794025420133,
+    "updatedAt": 1796882643685,
     "votes": 3
 }
