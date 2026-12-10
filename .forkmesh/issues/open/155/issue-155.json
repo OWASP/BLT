@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "prithvi-singh"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -76,6 +78,17 @@
             "sig": "nZufi9n9BHiNn_k1SqQFCYOXI2H5vR7Pi3tD9yoLIxqmjlCNEir6UqzpKEEln3BOsiGYVJ5VsQVL9Fiks3CwBQ",
             "ts": 1796891690361,
             "type": "comment"
+        },
+        {
+            "assignee": "prithvi-singh",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1796891716554-RtLgOCEO",
+            "sig": "c9u4fOxy6GiaThdoKK3WBf-3azUrnXn4DbqmfkcJ008vDTFDfEJqcGAvLeISgKL3bPmPPx-YO6Ei3hf_0ay5Ag",
+            "ts": 1796891716554,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -92,6 +105,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-tomato: add request timeouts and skip empty or invalid FUNDING.yml files",
-    "updatedAt": 1796891690361,
+    "updatedAt": 1796891716554,
     "votes": 0
 }
