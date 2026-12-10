@@ -1,7 +1,6 @@
 {
     "assignees": [
-        "hrinkar01",
-        "prithvi-singh"
+        "hrinkar01"
     ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
@@ -57,6 +56,17 @@
             "sig": "gHmaP_NQeX9xKtKRBZYsNeepKc1Tq853RJb3WSwKLyeUA7ZI1fZdc5ww_HS_mznZ9BbZk9QSNZMZ9C_lXOWBDg",
             "ts": 1796878885239,
             "type": "claim"
+        },
+        {
+            "assignee": "prithvi-singh",
+            "author": "qcw7kyygwEsf-fLfDKHnHLXhuFvIU00fTVsCaVlYJj4",
+            "authorName": "prithvi-singh",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1796890040029-1bhs70j",
+            "sig": "G_gk6iRg5JnBjDv7KcqNpvGGOe-G0w3ChNVQHBO4ZzurauvtMJBsWqD-QVcald-f0zqzFUA8AD4EnX_1wbmGAQ",
+            "ts": 1796890040029,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -73,6 +83,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-rewards: remove unused public/script.js, styles.css and Jekyll _config.yml and fix the docs",
-    "updatedAt": 1796878885239,
+    "updatedAt": 1796890040029,
     "votes": 0
 }
