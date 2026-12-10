@@ -19,6 +19,17 @@
             "title": "blt-flutter: stop showing dead buttons on Start hunt, Company dashboard and Sizzle",
             "ts": 1796349441172,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "8XNxmPdYMfkKX7Yk-DYeSke44OCDTKIT4wf1-EDGHJQ",
+            "authorName": "ayush-shft",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1796901085153",
+            "sig": "g8UOMcpCzp6zXIBRqjpHCehAnkB-fsThXr5IMpENDdijaPBY9wTEMFrMguSgCMW4BF8jrrbW3_Kbzeems7L2Cg",
+            "ts": 1796901085153,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -34,6 +45,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: stop showing dead buttons on Start hunt, Company dashboard and Sizzle",
-    "updatedAt": 1796349441172,
+    "updatedAt": 1796901085153,
     "votes": 0
 }
