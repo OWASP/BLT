@@ -66,6 +66,16 @@
             "sig": "Tgfqw7BkpEmNRrj9WBtLfNBHNsjqh2LX7VSESFDpryeyryF9Yfp7xSP7Xt4V7bHO4vv4Kr-hVzp0eRxFnvT3CA",
             "ts": 1796876225824,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@emmanuelmj opened pull request #326 for this issue.",
+            "id": "forkbot-pull-326-issue-146",
+            "sig": "",
+            "ts": 1796883327517,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -81,6 +91,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-metadata: make the explorer's sortable column headers keyboard-accessible",
-    "updatedAt": 1796876225824,
+    "updatedAt": 1796883327517,
     "votes": 0
 }
