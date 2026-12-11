@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "3cIKt6QHe1ZjzCjPlsQ7oQy6zV8ZvM2SMlMXzkAVT5M",
+    "authorName": "kaifblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797007069365,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "3cIKt6QHe1ZjzCjPlsQ7oQy6zV8ZvM2SMlMXzkAVT5M",
+            "authorName": "kaifblt",
+            "authorVerified": true,
+            "body": "## Context\n`GET /api/leaderboard` (`handle_leaderboard` in `blt-sizzle/workers/main.py`) needs no session. It returns the `user_id`, current streak and longest streak of the top 20 users across all organizations.\n\nSo anyone on the internet can read who uses Sizzle and how regularly, and a member of one organization sees people from every other one. When the query fails it also returns the raw exception text (`str(e)`).\n\nSizzle is organized around organizations, so a leaderboard should only be visible inside the organization it is about.\n\n## What to do\n- Require a verified session and an `orgSlug`, and answer only approved members of that organization.\n- Rank that organization's approved members by their check-ins in that organization. The global `users.current_streak` mixes every organization a user belongs to, so it can't be used as is.\n- Name members by display name. Return no user ids and no emails.\n- Return a generic error message on failure.\n\n## Acceptance criteria\n- Signed-out request returns 401; a signed-in user who is not an approved member of the organization gets 403.\n- The response lists only approved members of the requested organization.\n- Check-ins made in other organizations do not change a member's count or streak.\n- The payload contains no `user_id` and no email.\n- Tests cover the cases above.\n\nDrafted with Claude, checked by me.",
+            "id": "open-web-1797007069365",
+            "sig": "RdHUNOdoCtQhvVknHAem0qt7XbOachcaigxstBm7acMePODw1EHRCEVZcsOYL-Kp0OwhFdzCIxObYI7wu7PABw",
+            "title": "blt-sizzle: /api/leaderboard is public and lists streaks for users of every organization",
+            "ts": 1797007069365,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 315,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-sizzle: /api/leaderboard is public and lists streaks for users of every organization",
+    "updatedAt": 1797007069365,
+    "votes": 0
+}
