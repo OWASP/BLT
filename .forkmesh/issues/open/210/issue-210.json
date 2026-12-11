@@ -32,6 +32,16 @@
             "sig": "RrLY5r5c8lsjEMh_DAakLMT7Er-8sfIxfUWIY3XxpR4G3sEDy5HhX0Q4ZvGi5IkUTSOZdViiqETxPI7XkqfvCg",
             "ts": 1792782010886,
             "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@preetam opened pull request #328 for this issue.",
+            "id": "forkbot-pull-328-issue-210",
+            "sig": "",
+            "ts": 1796964926549,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -48,6 +58,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-nexus: reach the gold standard (bronze today, 3 steps)",
-    "updatedAt": 1792782010886,
+    "updatedAt": 1796964926549,
     "votes": 0
 }
