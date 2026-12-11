@@ -32,6 +32,17 @@
             "sig": "dYjPIADSIpmZkYeafNLRa216CKqk5d6Nt4Cf17IYgIr8uIOD47FCKS0pmZ4U4vwQjlXLjh0MZ65DW8ZYTl9sDQ",
             "ts": 1797003587639,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear bug description with concrete location and suggested fix; no known duplicate, so it can be acted on.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-314-1797003619669",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797003619669,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-dash: preserve HTTP method on /dash redirect or restrict to GET/HEAD",
-    "updatedAt": 1797003587639,
+    "updatedAt": 1797003619669,
     "votes": 0
 }
