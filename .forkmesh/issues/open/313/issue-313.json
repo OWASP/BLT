@@ -19,6 +19,17 @@
             "title": "[BUG] : Return clear 400 errors for malformed JSON in Bitcoin API requests",
             "ts": 1796977357966,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of a bug with expected behavior and test suggestions; a contributor can implement proper JSON parsing error handling.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-313-1796977418466",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1796977418466,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[BUG] : Return clear 400 errors for malformed JSON in Bitcoin API requests",
-    "updatedAt": 1796977357966,
+    "updatedAt": 1796977418466,
     "votes": 0
 }
