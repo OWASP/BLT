@@ -19,6 +19,17 @@
             "title": "blt-flutter: load companies from blt-api's /organizations",
             "ts": 1796349432793,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "body": "working on it",
+            "id": "comment-web-1796971529416",
+            "sig": "B3aPogEuB-AhBzNnm91qOlnYYPcesAtYBVrkPEwj8cJYuPD0m6D6cvVxb0TygU1X4pGnmfXkPo1PiAwnGAIrBg",
+            "ts": 1796971529416,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -34,6 +45,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: load companies from blt-api's /organizations",
-    "updatedAt": 1796349432793,
+    "updatedAt": 1796971529416,
     "votes": 0
 }
