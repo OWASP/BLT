@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1796977418466,
             "type": "comment"
+        },
+        {
+            "author": "IGHram6SDEenViA6Iesu2b9AraIdxVUnx7va68fUPW0",
+            "authorName": "hrshjswni",
+            "authorVerified": true,
+            "id": "title-web-1796977424733-7q8cgp",
+            "sig": "RJG6HgdFBxZtPlkNlM0Dx3eX1AGLkXSW2xanUmLNaQoomOC8DF0Kc9qltmodvbGDrBYJhbO5lUnQEazzIJVvCw",
+            "title": "[blt-rewards] : [BUG] : Return clear 400 errors for malformed JSON in Bitcoin API requests",
+            "ts": 1796977424733,
+            "type": "title"
         }
     ],
     "labels": [],
@@ -40,7 +50,7 @@
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
     "status": "open",
-    "title": "[BUG] : Return clear 400 errors for malformed JSON in Bitcoin API requests",
-    "updatedAt": 1796977418466,
+    "title": "[blt-rewards] : [BUG] : Return clear 400 errors for malformed JSON in Bitcoin API requests",
+    "updatedAt": 1796977424733,
     "votes": 0
 }
