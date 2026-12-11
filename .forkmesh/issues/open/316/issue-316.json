@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "3cIKt6QHe1ZjzCjPlsQ7oQy6zV8ZvM2SMlMXzkAVT5M",
+    "authorName": "kaifblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797007284468,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "3cIKt6QHe1ZjzCjPlsQ7oQy6zV8ZvM2SMlMXzkAVT5M",
+            "authorName": "kaifblt",
+            "authorVerified": true,
+            "body": "## Context\n`handle_get_org_checkins` in `blt-sizzle/workers/main.py` (`GET /api/orgs/\u003cslug\u003e/checkins`) returns a whole team's check-ins for one day. It is the one check-in route that does not go through `get_approved_org_membership`, and it has drifted from the others:\n\n- It uses `get_session_user`, so a user whose email is not verified can read the team's check-ins. Every other check-in route refuses that user with 403.\n- It looks the organization up with the raw path segment instead of the normalised slug, so `/api/orgs/Acme/checkins` is \"not found\" while the other org routes accept it.\n- `?date=` is passed to the query without validation, and the default day is the server's UTC date instead of the caller's day.\n- On an error it returns `str(e)` to the client.\n- It still tries to decrypt an \"org key\" layer that no write path applies (`encrypted_org_key` is never set anywhere).\n\n## What to do\n- Use `get_approved_org_membership`, like `handle_checkin` and `handle_get_all_checkins` do.\n- Accept `date` only as `YYYY-MM-DD` (400 otherwise) and default to today in the caller's timezone.\n- Return a generic message on failure.\n- Drop the unused org-key decryption and reuse `decrypt_checkin_row`.\n\n## Acceptance criteria\n- A signed-out caller gets 401; an unverified user, a pending member and a member of another organization get 403.\n- The organization is found whatever the case of the slug in the URL.\n- A malformed `date` returns 400.\n- With no `date`, the response is for today in the caller's timezone.\n- A database error does not show its message to the client.\n- Tests cover the cases above.\n\nDrafted with Claude, checked by me.",
+            "id": "open-web-1797007284468",
+            "sig": "md_nix-cGh5ZUFaAQ-0cLJHumyEgN-TqzVnZDLAVM_-nGC1ndHmTssVxbAYjoj-Nti69B3xveXTqzCH2WPJQBg",
+            "title": "blt-sizzle: GET /api/orgs/\u003cslug\u003e/checkins skips email verification and accepts any date",
+            "ts": 1797007284468,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 316,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-sizzle: GET /api/orgs/\u003cslug\u003e/checkins skips email verification and accepts any date",
+    "updatedAt": 1797007284468,
+    "votes": 0
+}
