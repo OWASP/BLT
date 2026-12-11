@@ -150,6 +150,17 @@
             "sig": "mlBEP-6F3TyodcmhaNdFUYhc_8z39khCVxUuPhH-8m75QkQOhNto_dYo_pZnRVnJM7g5FBOT4eeET4QQz-WQAw",
             "ts": 1797011614052,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@aaudhkumar you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:aaudhkumar:1796922454919 --\u003e",
+            "id": "actions-1797011614651-lbjqcq1e",
+            "sig": "qNI5UfTv4fLeiYICNkojDxPZj2IOhX9ijJzBai7NNv6lccV-4XZrxv18_YKucMyqCGpDoEf2scV_y-wTIVMxBg",
+            "ts": 1797011614651,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -164,6 +175,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: website features the app doesn't have yet (tracking)",
-    "updatedAt": 1797011614052,
+    "updatedAt": 1797011614651,
     "votes": 0
 }
