@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "IGHram6SDEenViA6Iesu2b9AraIdxVUnx7va68fUPW0",
+    "authorName": "hrshjswni",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1796977357966,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "IGHram6SDEenViA6Iesu2b9AraIdxVUnx7va68fUPW0",
+            "authorName": "hrshjswni",
+            "authorVerified": true,
+            "body": "The Bitcoin API endpoints in `ord-server/ord-api.py` access request fields with request.json.get(...). If a request has no JSON body, contains invalid JSON, or sends a JSON value that isn’t an object, this access can fail before the endpoint’s normal validation runs. The client may receive a server error instead of a useful response explaining that the request is invalid.\n\nHandle malformed or missing JSON consistently across the Bitcoin endpoints. Return HTTP 400 with a clear error message when the body cannot be parsed as a JSON object, and keep the existing field validation for valid JSON requests. Add tests for missing, invalid, and non-object JSON bodies.",
+            "id": "open-web-1796977357966",
+            "sig": "W9CNq8-z4tJBfoCKxHez1yEYqXckdkdyI65taX3pIIDVVOcjikShK1STnsBrLXHyx6f4PXUojzxZSJIRanHKCw",
+            "title": "[BUG] : Return clear 400 errors for malformed JSON in Bitcoin API requests",
+            "ts": 1796977357966,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 313,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "[BUG] : Return clear 400 errors for malformed JSON in Bitcoin API requests",
+    "updatedAt": 1796977357966,
+    "votes": 0
+}
