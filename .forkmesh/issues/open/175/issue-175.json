@@ -67,6 +67,16 @@
             "sig": "G_gk6iRg5JnBjDv7KcqNpvGGOe-G0w3ChNVQHBO4ZzurauvtMJBsWqD-QVcald-f0zqzFUA8AD4EnX_1wbmGAQ",
             "ts": 1796890040029,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@prithvi-singh opened pull request #329 for this issue.",
+            "id": "forkbot-pull-329-issue-175",
+            "sig": "",
+            "ts": 1796970867517,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -83,6 +93,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-rewards: remove unused public/script.js, styles.css and Jekyll _config.yml and fix the docs",
-    "updatedAt": 1796890040029,
+    "updatedAt": 1796970867517,
     "votes": 0
 }
