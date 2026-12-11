@@ -43,6 +43,17 @@
             "sig": "zkN1mdg99cesRGwELENrvLT9cdPtNesbs9uV1DVmqcFWxEfJbKFJuk1Q5Ftl-8AnmZ1xcct_95rjWcWJUl7fDg",
             "ts": 1797023254567,
             "type": "claim"
+        },
+        {
+            "assignee": "nikhil",
+            "author": "g5_R4eG9TERJBq5ye8MW9guLdn1Lhoe2Gu9rXQJAAuo",
+            "authorName": "nikhil",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797023254990-1huc0cc",
+            "sig": "eGT3eGlskdMhfwiFkBZ1K16Z-iWpwIjoGjNk3ehx_sJVK_tZ-q9JfJOlWLtvz9b2y2Q2bLvC6-j-zG2zi5yADw",
+            "ts": 1797023254990,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -58,6 +69,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: open an issue by id from blt-api",
-    "updatedAt": 1797023254567,
+    "updatedAt": 1797023254990,
     "votes": 0
 }
