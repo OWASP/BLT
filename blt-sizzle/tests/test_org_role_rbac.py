@@ -1,4 +1,4 @@
-"""Behavioral RBAC tests for POST /api/orgs/<slug>/members/<user_id>/role."""
+"""Behavioural RBAC tests for POST /api/orgs/<slug>/members/<user_id>/role."""
 import importlib.util
 import json
 import sqlite3
@@ -77,10 +77,6 @@ class _BoundStatement:
         row = cur.fetchone()
         return _RowProxy(row) if row is not None else None
 
-    async def all(self):
-        cur = self.conn.execute(self.sql, self.params)
-        return _RowProxy({"results": [_RowProxy(r) for r in cur.fetchall()]})
-
     async def run(self):
         if self.db.on_before_role_update and self.sql.lstrip().startswith("UPDATE user_organizations"):
             cb = self.db.on_before_role_update
@@ -103,13 +99,8 @@ class _SqliteD1:
         return _BoundStatement(self, sql)
 
 
-class _Headers(dict):
-    def get(self, key, default=None):
-        return super().get(key, default)
-
-
 def _request(body, session_token=None):
-    headers = _Headers()
+    headers = {}
     if session_token:
         headers["Cookie"] = f"sizzle_session={session_token}"
     return types.SimpleNamespace(
