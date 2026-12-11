@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "nikhil"
+    ],
     "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
     "authorName": "donnieblt",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-api + blt-flutter: like and flag bugs",
             "ts": 1796349440156,
             "type": "open"
+        },
+        {
+            "assignee": "nikhil",
+            "author": "g5_R4eG9TERJBq5ye8MW9guLdn1Lhoe2Gu9rXQJAAuo",
+            "authorName": "nikhil",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797021204018-56uoav",
+            "sig": "nt8eL1wagqzqlmp8ES7vuT5Fvzf0NQmOSYAjjzV_NKnWS7NvpqJT7afQn9pWBQcGCzTlDWApTK5wejQUrmwtDQ",
+            "ts": 1797021204018,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -34,6 +47,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api + blt-flutter: like and flag bugs",
-    "updatedAt": 1796349440156,
+    "updatedAt": 1797021204018,
     "votes": 0
 }
