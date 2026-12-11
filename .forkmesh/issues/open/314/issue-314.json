@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
+    "authorName": "hiralmodi",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797003575242,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
+            "authorName": "hiralmodi",
+            "authorVerified": true,
+            "body": "## Summary\nIn blt-dash/src/index.py (lines 11-13), Response.redirect(..., 302) is returned for every HTTP method on /dash and /dash/ instead of restricting the redirect to GET/HEAD or using a method-preserving 308 status code.\n\n## Impact\nBecause HTTP 302 converts non-GET requests into GET and drops the request body, any POST, PUT, or DELETE request sent to /dash silently becomes a GET / request instead of preserving the method or being handled appropriately.",
+            "id": "open-web-1797003575242",
+            "sig": "vKAVklqhIxbA9UkPmTd79Um0K3zP0VUBl6PVLxca8ZTMUGfPjMIUwjjBrMLW9GFWHRbD59264IrOPpszAk7QCQ",
+            "title": "blt-dash: preserve HTTP method on /dash redirect or restrict to GET/HEAD",
+            "ts": 1797003575242,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 314,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-dash: preserve HTTP method on /dash redirect or restrict to GET/HEAD",
+    "updatedAt": 1797003575242,
+    "votes": 0
+}
