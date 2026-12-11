@@ -42,6 +42,17 @@
             "sig": "-8-rpNT8h26SqL56Ib5HCnKy37bI3zrJ5wiSj01dHlBZ7WJY4l2O-cwoFvolEFTkjtaEJF3D8H6I3ni1huSJBA",
             "ts": 1796981969792,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@cherrybowcharm you can't be assigned to this issue because you are already assigned to #50. Please open a pull request for it that says `Fixes #50` in its description, or comment `/unassign` there, before taking another issue. \u003c!-- blt-assign-refused:cherrybowcharm --\u003e \u003c!-- blt-assign:5ed37ab2fb5ce3d4d8ad --\u003e",
+            "id": "actions-1796981996567-xQhKB_RV",
+            "sig": "BN4PN7ISgld2ZwFx_pi-DADfWQSd1uA12zKIW36stexgqeSpqNTjZcjE7s9GPhnw2ab3RTR4t_bgscW0I5DPCw",
+            "ts": 1796981996567,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -57,6 +68,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-gitcaster: reach the gold standard (bronze today, 2 steps)",
-    "updatedAt": 1796981969792,
+    "updatedAt": 1796981996567,
     "votes": 0
 }
