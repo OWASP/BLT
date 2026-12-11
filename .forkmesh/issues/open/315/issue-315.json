@@ -19,6 +19,17 @@
             "title": "blt-sizzle: /api/leaderboard is public and lists streaks for users of every organization",
             "ts": 1797007069365,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of a privacy/security issue with the public leaderboard endpoint and concrete steps to fix it; actionable for developers.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-315-1797007214544",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797007214544,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sizzle: /api/leaderboard is public and lists streaks for users of every organization",
-    "updatedAt": 1797007069365,
+    "updatedAt": 1797007214544,
     "votes": 0
 }
