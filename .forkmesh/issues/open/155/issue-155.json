@@ -100,6 +100,17 @@
             "sig": "QOC-jlGgs79cRnVr4sC2Ii5uLgNJlK_MsJFasyky7RInm21FA3QpI3qdzoG9_9v_Bdwmogj0rl6MI51rahrgCA",
             "ts": 1796891716681,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@prithvi-singh there's been no pull request or comment from you here for 18 hours. If you're still working on this issue, please comment with an update or open a pull request; otherwise you'll be unassigned in about 6 hours so someone else can pick it up. \u003c!-- blt-assign-stale-warning:prithvi-singh:1796891716554 --\u003e",
+            "id": "actions-1796957606698-ajIQa2sv",
+            "sig": "ofoQS60PyMuU9u_E5DghQMkzgvrWnjsCzj4ny_BGQm02A3gmznijfcpZ3aWIA74gHn_MJ1HG0WFun7iFJAbeBQ",
+            "ts": 1796957606698,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -116,6 +127,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-tomato: add request timeouts and skip empty or invalid FUNDING.yml files",
-    "updatedAt": 1796891716681,
+    "updatedAt": 1796957606698,
     "votes": 0
 }
