@@ -111,6 +111,16 @@
             "sig": "ofoQS60PyMuU9u_E5DghQMkzgvrWnjsCzj4ny_BGQm02A3gmznijfcpZ3aWIA74gHn_MJ1HG0WFun7iFJAbeBQ",
             "ts": 1796957606698,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@prithvi-singh opened pull request #331 for this issue.",
+            "id": "forkbot-pull-331-issue-155",
+            "sig": "",
+            "ts": 1796975267444,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -127,6 +137,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-tomato: add request timeouts and skip empty or invalid FUNDING.yml files",
-    "updatedAt": 1796957606698,
+    "updatedAt": 1796975267444,
     "votes": 0
 }
