@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "hrshjswni"
+    ],
     "author": "IGHram6SDEenViA6Iesu2b9AraIdxVUnx7va68fUPW0",
     "authorName": "hrshjswni",
     "bountyAddress": "",
@@ -40,6 +42,17 @@
             "title": "[blt-rewards] : [BUG] : Return clear 400 errors for malformed JSON in Bitcoin API requests",
             "ts": 1796977424733,
             "type": "title"
+        },
+        {
+            "assignee": "hrshjswni",
+            "author": "IGHram6SDEenViA6Iesu2b9AraIdxVUnx7va68fUPW0",
+            "authorName": "hrshjswni",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797006364230-qiq5nb",
+            "sig": "DBkkiSIDfIQ9s1zjuVeroiA103UAMemg5FJKLgbJuRiibbrXur6NIR9tM_MXLcTmrS07MTz-zuCRRAchAXJyAw",
+            "ts": 1797006364230,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -51,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-rewards] : [BUG] : Return clear 400 errors for malformed JSON in Bitcoin API requests",
-    "updatedAt": 1796977424733,
+    "updatedAt": 1797006364230,
     "votes": 0
 }
