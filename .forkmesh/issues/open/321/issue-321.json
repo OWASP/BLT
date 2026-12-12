@@ -54,6 +54,17 @@
             "sig": "NWG8zy-jf9v08JhABfTtXlgbQtpBghBlraT_17Zo72vOuGUl6ayPBuM9qCALVJ9-vFPwreBdaGEZltxjrcn5CA",
             "ts": 1797074460037,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@maxmeet you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #321` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:7ef2d8db2c57c3f78ed0 --\u003e",
+            "id": "actions-1797074460271-5jAR-q6B",
+            "sig": "7ub3OkcnGz_seqM0QpJ-qNVLEdg8oNKm75FgWKtH4FjOkTZ_CXF5EjmlRZsjtPaHd5FXlJXtkGEwgHqvLkY2Dg",
+            "ts": 1797074460271,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -65,6 +76,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: show encrypted usernames in leaderboard and contributor endpoints",
-    "updatedAt": 1797074460037,
+    "updatedAt": 1797074460271,
     "votes": 0
 }
