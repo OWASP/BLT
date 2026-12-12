@@ -64,6 +64,17 @@
             "sig": "PniIANtWVhOgV7owy3SleI_HixJTZNsE4FVWTe94nR2S_GfGvlwf6qWUwpTF7oTN1Pz99gsxyrKMZ94gDFExBA",
             "ts": 1797072817155,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "IGHram6SDEenViA6Iesu2b9AraIdxVUnx7va68fUPW0",
+            "authorName": "hrshjswni",
+            "authorVerified": true,
+            "body": "Still working on it!, will submit a PR by tomorrow!",
+            "id": "comment-web-1797074225201",
+            "sig": "h1Wowekh9RfMi6hYZRl6zjLAnBwFKg9zDPCK9070DX3mwmqwxn75UpBOFz7dAKD1WaGTjix1UXoKtf2N6arVCA",
+            "ts": 1797074225201,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -75,6 +86,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-rewards] : [BUG] : Return clear 400 errors for malformed JSON in Bitcoin API requests",
-    "updatedAt": 1797072817155,
+    "updatedAt": 1797074225201,
     "votes": 0
 }
