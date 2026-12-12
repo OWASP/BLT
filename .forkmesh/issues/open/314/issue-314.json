@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "hiralmodi"
-    ],
+    "assignees": [],
     "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
     "authorName": "hiralmodi",
     "bountyAddress": "",
@@ -54,6 +52,17 @@
             "sig": "qME_OOKUHZ4WH6pB9PC3KWjk9y-jCl3fMJjJuv2SKIv549Ud751zAE8bMm8TOcUcObMH6nhVQ2xEoWhBQgzABw",
             "ts": 1797069224470,
             "type": "comment"
+        },
+        {
+            "assignee": "hiralmodi",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1797090816829-pI2P3f37",
+            "sig": "GdZvcpdr5zOk3q8KjBPJi8pmZIKQZEz1v_Zq7moIO8mHRXUGfG3lVghcbjqNgd9I49jFoY2vxPCvYlx3RTZ6Ag",
+            "ts": 1797090816829,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -65,6 +74,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-dash: preserve HTTP method on /dash redirect or restrict to GET/HEAD",
-    "updatedAt": 1797069224470,
+    "updatedAt": 1797090816829,
     "votes": 0
 }
