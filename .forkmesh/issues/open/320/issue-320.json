@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+    "authorName": "namrata",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797068928419,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+            "authorName": "namrata",
+            "authorVerified": true,
+            "body": "In `redaction_engine.py`, the catch-all exception handler calls `_quarantine_event()` to quarantine the event, but immediately afterward, `_transition_state()` overwrites its status with `redaction_failed`.\n\nThis causes quarantined events to disappear from the dashboard and quarantine API and makes the database status inconsistent with the audit log.\n\n**What needs to change:**\n Remove or adjust the subsequent `_transition_state()` call so that once an event is marked as `quarantined`, it retains its terminal status. Keep the `RedactionFailedError` exception to ensure the failure is still propagated to the caller.",
+            "id": "open-web-1797068928419",
+            "sig": "cGZ_AgnWm7Vx7FNi4pioIgLppqQI_OaB_2b_SOXFXVNNgqV7uwV8gQpRaFzeofGaJuUe99kCa1XIZQcJqWeMBg",
+            "title": "blt-toasty: fail-closed redaction overwrites quarantined status with redaction_failed",
+            "ts": 1797068928419,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 320,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-toasty: fail-closed redaction overwrites quarantined status with redaction_failed",
+    "updatedAt": 1797068928419,
+    "votes": 0
+}
