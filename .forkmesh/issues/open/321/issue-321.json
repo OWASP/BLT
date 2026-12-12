@@ -19,6 +19,17 @@
             "title": "blt-api: show encrypted usernames in leaderboard and contributor endpoints",
             "ts": 1797074149985,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear bug report with reproducible steps and expected behavior; implement fallback to encrypted username for display.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-321-1797074374789",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797074374789,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: show encrypted usernames in leaderboard and contributor endpoints",
-    "updatedAt": 1797074149985,
+    "updatedAt": 1797074374789,
     "votes": 0
 }
