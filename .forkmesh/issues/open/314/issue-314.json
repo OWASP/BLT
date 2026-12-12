@@ -43,6 +43,17 @@
             "triage": "accepted",
             "ts": 1797003619669,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@hiralmodi there's been no pull request or comment from you here for 18 hours. If you're still working on this issue, please comment with an update or open a pull request; otherwise you'll be unassigned in about 6 hours so someone else can pick it up. \u003c!-- blt-assign-stale-warning:hiralmodi:1797003587639 --\u003e",
+            "id": "actions-1797069224470-Mwczd03x",
+            "sig": "qME_OOKUHZ4WH6pB9PC3KWjk9y-jCl3fMJjJuv2SKIv549Ud751zAE8bMm8TOcUcObMH6nhVQ2xEoWhBQgzABw",
+            "ts": 1797069224470,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +65,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-dash: preserve HTTP method on /dash redirect or restrict to GET/HEAD",
-    "updatedAt": 1797003619669,
+    "updatedAt": 1797069224470,
     "votes": 0
 }
