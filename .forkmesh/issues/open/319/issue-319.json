@@ -19,6 +19,17 @@
             "title": "BLT-MCP: Fix unsafe query parameter handling in V2 resources",
             "ts": 1797064721334,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly identifies unsafe handling of query parameters in specific functions and requests proper URL encoding, which is a concrete bug fix that can be acted on.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-319-1797064762956",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797064762956,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "BLT-MCP: Fix unsafe query parameter handling in V2 resources",
-    "updatedAt": 1797064721334,
+    "updatedAt": 1797064762956,
     "votes": 0
 }
