@@ -53,6 +53,17 @@
             "sig": "DBkkiSIDfIQ9s1zjuVeroiA103UAMemg5FJKLgbJuRiibbrXur6NIR9tM_MXLcTmrS07MTz-zuCRRAchAXJyAw",
             "ts": 1797006364230,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@hrshjswni there's been no pull request or comment from you here for 18 hours. If you're still working on this issue, please comment with an update or open a pull request; otherwise you'll be unassigned in about 6 hours so someone else can pick it up. \u003c!-- blt-assign-stale-warning:hrshjswni:1797006364230 --\u003e",
+            "id": "actions-1797072817155-3eH-cvIL",
+            "sig": "PniIANtWVhOgV7owy3SleI_HixJTZNsE4FVWTe94nR2S_GfGvlwf6qWUwpTF7oTN1Pz99gsxyrKMZ94gDFExBA",
+            "ts": 1797072817155,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -64,6 +75,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-rewards] : [BUG] : Return clear 400 errors for malformed JSON in Bitcoin API requests",
-    "updatedAt": 1797006364230,
+    "updatedAt": 1797072817155,
     "votes": 0
 }
