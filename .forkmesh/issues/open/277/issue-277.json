@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "nevus"
+    ],
     "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
     "authorName": "donnieblt",
     "bountyAddress": "",
@@ -30,6 +32,17 @@
             "sig": "SZsHU14jD-EI-cQ7IjpTqEPf6cIa43TIiFvKopp6UiYcDCaIgkQwvBN2IRUNZM7MPGBfB4p6E-YSs4LJ7yDMDg",
             "ts": 1797060292628,
             "type": "comment"
+        },
+        {
+            "assignee": "nevus",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1797060345390--Of4Kr6L",
+            "sig": "oeiamsadF-qKCVknlx-6C05Gjwi-bJVFkU-23cG8BpzKbo2q7P6K8v_W9aLIaqJ8q-GE08EVJCgUOaw1mvRjDA",
+            "ts": 1797060345390,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -45,6 +58,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: send the whole bug report, not just url and description",
-    "updatedAt": 1797060292628,
+    "updatedAt": 1797060345390,
     "votes": 0
 }
