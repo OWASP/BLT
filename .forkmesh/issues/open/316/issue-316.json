@@ -62,6 +62,16 @@
             "sig": "DbiiTqIy2GaVVAHALIdGQdVQc4DQc8JeQyWNiY2ZV2l6OSa6FfQD1etOcbkUnuQi17nZUdwxsTe5S3H_X_EiBQ",
             "ts": 1797066661815,
             "type": "comment"
+        },
+        {
+            "author": "s6TWzF7uncs4gcCKG3kPbNjqv-bmtdyyYEbV85-dyQo",
+            "authorName": "xomnibot",
+            "authorVerified": true,
+            "id": "delete-web-1797067027117-16hmgc9",
+            "sig": "Vi2V2DBE7U9F1mLojtv3dm0p-y_RmV_XVEOfYUTxRv7EP9dzPVhIwxTq-AWtPb_6l8uRZl9jIC8hvLs2zvlrCw",
+            "target": "comment-web-1797066626099",
+            "ts": 1797067027117,
+            "type": "delete"
         }
     ],
     "labels": [],
@@ -73,6 +83,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sizzle: GET /api/orgs/\u003cslug\u003e/checkins skips email verification and accepts any date",
-    "updatedAt": 1797066661815,
+    "updatedAt": 1797067027117,
     "votes": 0
 }
