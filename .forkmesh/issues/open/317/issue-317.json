@@ -19,6 +19,17 @@
             "title": "blt-sizzle: replace the base64 placeholder with real AES-GCM encryption for stored fields",
             "ts": 1797058961089,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly defines a concrete enhancement (real AES‑GCM encryption with migration) and provides acceptance criteria, making it ready for implementation.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-317-1797059035876",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797059035876,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sizzle: replace the base64 placeholder with real AES-GCM encryption for stored fields",
-    "updatedAt": 1797058961089,
+    "updatedAt": 1797059035876,
     "votes": 0
 }
