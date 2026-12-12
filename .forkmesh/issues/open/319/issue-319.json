@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1797064762956,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@preetam opened pull request #337 for this issue.",
+            "id": "forkbot-pull-337-issue-319",
+            "sig": "",
+            "ts": 1797064812448,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +51,6 @@
     "startDate": 0,
     "status": "open",
     "title": "BLT-MCP: Fix unsafe query parameter handling in V2 resources",
-    "updatedAt": 1797064762956,
+    "updatedAt": 1797064812448,
     "votes": 0
 }
