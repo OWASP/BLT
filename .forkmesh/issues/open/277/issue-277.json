@@ -76,6 +76,17 @@
             "sig": "Vs3jAdlperf25i8b5eCFygiJ-4A_7v_7IuSw1YZ22-u-1pB09zMS-lQ9rM7FbnDjyYUwsMYXBAf6dZ3mtzdMAQ",
             "ts": 1797060488817,
             "type": "claim"
+        },
+        {
+            "assignee": "nevus",
+            "author": "RM1lSqsrim7jUqATvJzK9Pv-JqhRm7F-SW2wZCV-e8I",
+            "authorName": "nevus",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797060491064-5w9m07",
+            "sig": "cZoA9G8XYvo2shWQIEJkEcEACxugYlWckat6tYwcbq7Pdg1NMZgANv33GnI12_KbuieiT-722yjhBMLKJjuBCg",
+            "ts": 1797060491064,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -91,6 +102,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: send the whole bug report, not just url and description",
-    "updatedAt": 1797060488817,
+    "updatedAt": 1797060491064,
     "votes": 0
 }
