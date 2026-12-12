@@ -19,6 +19,17 @@
             "title": "GitHub mirror is behind git.owaspblt.org",
             "ts": 1797060589204,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes a problem with the GitHub mirror being out of sync and provides concrete steps to resolve it, making it actionable for contributors.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-318-1797060778980",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797060778980,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "GitHub mirror is behind git.owaspblt.org",
-    "updatedAt": 1797060589204,
+    "updatedAt": 1797060778980,
     "votes": 0
 }
