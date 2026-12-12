@@ -87,6 +87,17 @@
             "sig": "wFFxaXON3XpGnibCsjpJ8x-1x3nyyLs8bi3LGzDMZdd0r2zevAFPxtFWMWHm6DsdJ6ZJtDx_qr_6dd8hIH2oDg",
             "ts": 1797095615275,
             "type": "claim"
+        },
+        {
+            "assignee": "hiralmodi",
+            "author": "w5H8MR9mrR3nKiCCdbQoJaWxX2mbwNJgNrNIzSrJhV4",
+            "authorName": "hiralmodi",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797095615690-1txkhit",
+            "sig": "9Xp2wvUtSyWsptHFkDYjoPjN0LvPnJKD2a4clvDYoDq5EkRAeVs6UtVM8rbXUidTZE6fgVtMdE2xWjVqrMzLBA",
+            "ts": 1797095615690,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -98,6 +109,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-dash: preserve HTTP method on /dash redirect or restrict to GET/HEAD",
-    "updatedAt": 1797095615275,
+    "updatedAt": 1797095615690,
     "votes": 0
 }
