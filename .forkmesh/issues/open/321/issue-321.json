@@ -30,6 +30,17 @@
             "triage": "accepted",
             "ts": 1797074374789,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "MsQ3R0hPO9p69JFmSzjysa6GjcRHL5a4pGIy2sIeQ6I",
+            "authorName": "maxmeet",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1797074403304",
+            "sig": "KYSyaFme0-TFywdzBDUI6K6kO82NmW7qubGhB5ZdlBRgFoxC8dad_pRpSYeS3AIezdNTaLLqGjdNKbPiGoljCQ",
+            "ts": 1797074403304,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: show encrypted usernames in leaderboard and contributor endpoints",
-    "updatedAt": 1797074374789,
+    "updatedAt": 1797074403304,
     "votes": 0
 }
