@@ -30,6 +30,17 @@
             "triage": "accepted",
             "ts": 1797060778980,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "GitHub's main matches again (`1b42ec0480`). Closing.",
+            "id": "actions-1797064160000-zV5eAHnF",
+            "sig": "PKWynMt83KXXVUc4Ntjx5AkuCn-3BXqawoKP5qPBBIV3TKH7GPiyjMuwMbR84NB-m8Hb1yqknlpUqknahrmUDw",
+            "ts": 1797064160000,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "GitHub mirror is behind git.owaspblt.org",
-    "updatedAt": 1797060778980,
+    "updatedAt": 1797064160000,
     "votes": 0
 }
