@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "MsQ3R0hPO9p69JFmSzjysa6GjcRHL5a4pGIy2sIeQ6I",
+    "authorName": "maxmeet",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797074149985,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "MsQ3R0hPO9p69JFmSzjysa6GjcRHL5a4pGIy2sIeQ6I",
+            "authorName": "maxmeet",
+            "authorVerified": true,
+            "body": "New accounts store usernames in username_encrypted and username_hash, while the plaintext username field may be empty. The leaderboard and contributor handlers still read the plaintext field, so newly created users can appear without names.\n\nAffected files:\n- blt-api/src/handlers/leaderboard.py — global and monthly leaderboards\n- blt-api/src/handlers/contributors.py — contributor list and detail\n- blt-api/src/handlers/projects.py — project contributor list\nTo reproduce:\n1. Create an account using the current signup flow on a database with current migrations.\n2. Check that the account has an empty plaintext username and an encrypted username.\n3. If the account has a score or contributor record, request the relevant leaderboard or contributor endpoint.\n4. The response may show a null username.\nExpected behavior:\nThese endpoints should return the display username for accounts whose usernames are stored encrypted. They should not return the encrypted username or username hash.\n\nAcceptance criteria:\n- The affected endpoints return the display username when the plaintext username is empty and the encrypted username exists.\n- Responses do not expose encrypted username or username hash fields.\n- Regression tests cover the affected endpoints and encrypted username case.\nTest with: scripts/ci/test.sh blt-api\n\nAI disclosure: Drafted with GPT-6 via Codex and checked against the current local source tree.",
+            "id": "open-web-1797074149985",
+            "sig": "SAXNX0hW9ShIrihA3wmYDwN2FTAGNZmkehbJI48aQb1XGMGRpLoDv3IwpcJ0OS3mY5_DSPqEgwJzxetwMFJ1BQ",
+            "title": "blt-api: show encrypted usernames in leaderboard and contributor endpoints",
+            "ts": 1797074149985,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 321,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: show encrypted usernames in leaderboard and contributor endpoints",
+    "updatedAt": 1797074149985,
+    "votes": 0
+}
