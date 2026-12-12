@@ -40,6 +40,17 @@
             "sig": "",
             "ts": 1797057734029,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "s6TWzF7uncs4gcCKG3kPbNjqv-bmtdyyYEbV85-dyQo",
+            "authorName": "xomnibot",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1797066626099",
+            "sig": "v_cir_DTiaSTjxlx47pJZf0E6Kjm1YSZ3l5oFk1fjsGuL52xxfWz89LAuai4QOq902JV6zHs-72GZNGHF5k-AQ",
+            "ts": 1797066626099,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -51,6 +62,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sizzle: GET /api/orgs/\u003cslug\u003e/checkins skips email verification and accepts any date",
-    "updatedAt": 1797057734029,
+    "updatedAt": 1797066626099,
     "votes": 0
 }
