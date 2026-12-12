@@ -65,6 +65,17 @@
             "sig": "37saxmHB49QiiklfUXuIrNPeArlcxrqzDldoWZpatlCuCPiBmGV47kb8s07HKwrGzJ3Uix_NELPerS__XjjlCA",
             "ts": 1797090815993,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "g5_R4eG9TERJBq5ye8MW9guLdn1Lhoe2Gu9rXQJAAuo",
+            "authorName": "nikhil",
+            "authorVerified": true,
+            "body": "Hi @donnieblt ,\n\nI'm actively working on issue #275. The GET /bugs/{id} integration, detail-page changes, routing, and unit tests are implemented.\n\nI'm completing final verification and preparing the pull request. I'll share the PR shortly. Thank you!",
+            "id": "comment-web-1797097805319",
+            "sig": "HGkuHxSw1FrTQmG6imDUchHjNlbBiaBzKDNam6dNgDd_KL4-ZgGePFwMbQDrYuvcf0YRdKWa1DbEo8QhuXpsBQ",
+            "ts": 1797097805319,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -80,6 +91,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: open an issue by id from blt-api",
-    "updatedAt": 1797090815993,
+    "updatedAt": 1797097805319,
     "votes": 0
 }
