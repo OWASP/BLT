@@ -51,6 +51,17 @@
             "sig": "v_cir_DTiaSTjxlx47pJZf0E6Kjm1YSZ3l5oFk1fjsGuL52xxfWz89LAuai4QOq902JV6zHs-72GZNGHF5k-AQ",
             "ts": 1797066626099,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@xomnibot pull request #335 by kaifblt already says it fixes this issue and is open for review, so it can't be assigned. Please review that pull request or pick another issue. \u003c!-- blt-assign-refused:xomnibot --\u003e \u003c!-- blt-assign:7f5b72cecbf15dcb4fda --\u003e",
+            "id": "actions-1797066661815-NqProGll",
+            "sig": "DbiiTqIy2GaVVAHALIdGQdVQc4DQc8JeQyWNiY2ZV2l6OSa6FfQD1etOcbkUnuQi17nZUdwxsTe5S3H_X_EiBQ",
+            "ts": 1797066661815,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -62,6 +73,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sizzle: GET /api/orgs/\u003cslug\u003e/checkins skips email verification and accepts any date",
-    "updatedAt": 1797066626099,
+    "updatedAt": 1797066661815,
     "votes": 0
 }
