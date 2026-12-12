@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1797059035876,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@kaifblt opened pull request #336 for this issue.",
+            "id": "forkbot-pull-336-issue-317",
+            "sig": "",
+            "ts": 1797059075754,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +51,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sizzle: replace the base64 placeholder with real AES-GCM encryption for stored fields",
-    "updatedAt": 1797059035876,
+    "updatedAt": 1797059075754,
     "votes": 0
 }
