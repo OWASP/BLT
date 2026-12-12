@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+    "authorName": "owasp-blt-actions",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797060589204,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "The read-only mirror at https://github.com/OWASP/BLT is not keeping up with main here. GitHub's main (`0af7264b6b`) is not in the forge's history, so the mirror can't fast-forward it.\n\nThe forge pushes main to GitHub itself. To fix it:\n\n1. Open this repository's Settings, Mirror, and read the last push error.\n2. `could not read Username` or a refused token means the GitHub token expired or was revoked. Make a new one (a fine-grained token for OWASP/BLT with Contents, Issues and Pull requests read and write, or a classic token with `repo`) and save it there.\n3. The next push (within about 11 minutes) catches GitHub up.\n\nThis issue closes itself once GitHub's main matches. Checked hourly by `.forkmesh/github-mirror-check.yml`.",
+            "id": "actions-1797060589204-AzY-ZIf9",
+            "sig": "TKpYaDrsh7hSCfeOVpuvWTb1s76rvNwmAmM4y3dGIKd5r_gJb22CpJ8_r7vEocAaNGOl36DvsHntZfnF93hFDg",
+            "title": "GitHub mirror is behind git.owaspblt.org",
+            "ts": 1797060589204,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 318,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "GitHub mirror is behind git.owaspblt.org",
+    "updatedAt": 1797060589204,
+    "votes": 0
+}
