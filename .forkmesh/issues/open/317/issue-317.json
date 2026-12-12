@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "AKQCQoddxevBOHlt5obF-Cn4N4Jt52fW_xdV74OZfO4",
+    "authorName": "kaifblt",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797058961089,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "AKQCQoddxevBOHlt5obF-Cn4N4Jt52fW_xdV74OZfO4",
+            "authorName": "kaifblt",
+            "authorVerified": true,
+            "body": "## Context\n\nThe blt-sizzle README lists this under \"Still worth hardening before broad production use\": the `encrypted_*` columns (check-in text, display names, email addresses, Slack webhook URLs) are written by `encrypt_data` in `blt-sizzle/workers/main.py`, which is still the placeholder that base64-encodes the text behind a random prefix. The README asks to keep that limitation visible until it is replaced with Web Crypto AES-GCM. `workers/scheduler.py` carries its own copy of the decoder (`_decrypt_simple`).\n\n## What to do\n\n* Encrypt with AES-256-GCM through the Workers Web Crypto API, with a key derived from `ENCRYPTION_KEY` and a fresh nonce per value.\n* Give the stored value a version prefix so values written by the placeholder stay readable.\n* Rewrite existing rows to the new format in small batches, in a way that can stop and resume.\n* Never store plain text when encryption fails, and never return a stored value as-is when it cannot be decrypted.\n* Use one implementation from both `main.py` and `scheduler.py`.\n\n## Acceptance criteria\n\n* A new check-in, profile or webhook is stored as AES-GCM ciphertext; the text and its base64 form do not appear in the stored value.\n* Rows written before the change still read correctly, before and after they are rewritten.\n* A changed ciphertext or a different key reads as empty and is logged, without the text in the log.\n* Reminders (email and Slack) still reach users whose address or webhook is stored in the new format.\n* Tests cover round trip, old-format reads, tamper detection and the batch rewrite; the README security notes are updated.\n\nDrafted with Claude, checked by me.",
+            "id": "open-web-1797058961089",
+            "sig": "noDiHlnhx8-MGRlSfyR0ABKdFOJf3fjY9v06Vv8iOxCBHP3EyP9MsCGXqHiKyLND3L0Rl5Ooq2u4SES3v3i4Bg",
+            "title": "blt-sizzle: replace the base64 placeholder with real AES-GCM encryption for stored fields",
+            "ts": 1797058961089,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 317,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-sizzle: replace the base64 placeholder with real AES-GCM encryption for stored fields",
+    "updatedAt": 1797058961089,
+    "votes": 0
+}
