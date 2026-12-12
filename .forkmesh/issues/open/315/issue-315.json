@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1797007214544,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@kaifblt opened pull request #335 for this issue.",
+            "id": "forkbot-pull-335-issue-315",
+            "sig": "",
+            "ts": 1797057734023,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +51,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sizzle: /api/leaderboard is public and lists streaks for users of every organization",
-    "updatedAt": 1797007214544,
+    "updatedAt": 1797057734023,
     "votes": 0
 }
