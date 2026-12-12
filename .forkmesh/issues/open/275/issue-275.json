@@ -76,6 +76,16 @@
             "sig": "HGkuHxSw1FrTQmG6imDUchHjNlbBiaBzKDNam6dNgDd_KL4-ZgGePFwMbQDrYuvcf0YRdKWa1DbEo8QhuXpsBQ",
             "ts": 1797097805319,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@nikhil opened pull request #341 for this issue.",
+            "id": "forkbot-pull-341-issue-275",
+            "sig": "",
+            "ts": 1797099120684,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -91,6 +101,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: open an issue by id from blt-api",
-    "updatedAt": 1797097805319,
+    "updatedAt": 1797099120684,
     "votes": 0
 }
