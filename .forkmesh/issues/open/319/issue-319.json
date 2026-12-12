@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+    "authorName": "preetam",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797064721334,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "body": "## Description\n\nWhile going through the BLT-MCP V2 resources, I noticed that the email verification token and bug search query are directly added to the URL.\n\nThis could cause issues when the values contain spaces, special characters, or Unicode characters, as they may not be encoded correctly.\n\nThis affects:\n- `v2_verify_email()` – verification token\n- `v2_search_bugs()` – bug search query\n\nIt would be good to handle these values properly to avoid malformed URLs and ensure requests work as expected.",
+            "id": "open-web-1797064721334",
+            "sig": "N-IXdnufZkWxHFATuspqJwCHuPoFDr9Kq07DxlGaldw8x712JVqmeCLNs9i1JdmsFD18VDcTaR9CQ_RxBan7DQ",
+            "title": "BLT-MCP: Fix unsafe query parameter handling in V2 resources",
+            "ts": 1797064721334,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 319,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "BLT-MCP: Fix unsafe query parameter handling in V2 resources",
+    "updatedAt": 1797064721334,
+    "votes": 0
+}
