@@ -19,6 +19,17 @@
             "title": "blt-toasty: fail-closed redaction overwrites quarantined status with redaction_failed",
             "ts": 1797068928419,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes a bug in `redaction_engine.py` where the state transition overwrites a quarantined status, and provides a concrete change request. A contributor can address it directly.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-320-1797068988475",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797068988475,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-toasty: fail-closed redaction overwrites quarantined status with redaction_failed",
-    "updatedAt": 1797068928419,
+    "updatedAt": 1797068988475,
     "votes": 0
 }
