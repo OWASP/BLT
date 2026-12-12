@@ -19,6 +19,17 @@
             "title": "blt-flutter: send the whole bug report, not just url and description",
             "ts": 1796349435527,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "RM1lSqsrim7jUqATvJzK9Pv-JqhRm7F-SW2wZCV-e8I",
+            "authorName": "nevus",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1797060292628",
+            "sig": "SZsHU14jD-EI-cQ7IjpTqEPf6cIa43TIiFvKopp6UiYcDCaIgkQwvBN2IRUNZM7MPGBfB4p6E-YSs4LJ7yDMDg",
+            "ts": 1797060292628,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -34,6 +45,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: send the whole bug report, not just url and description",
-    "updatedAt": 1796349435527,
+    "updatedAt": 1797060292628,
     "votes": 0
 }
