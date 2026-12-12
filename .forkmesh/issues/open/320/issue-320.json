@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1797068988475,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@namrata opened pull request #338 for this issue.",
+            "id": "forkbot-pull-338-issue-320",
+            "sig": "",
+            "ts": 1797073488538,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +51,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-toasty: fail-closed redaction overwrites quarantined status with redaction_failed",
-    "updatedAt": 1797068988475,
+    "updatedAt": 1797073488538,
     "votes": 0
 }
