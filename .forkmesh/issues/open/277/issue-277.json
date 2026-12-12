@@ -43,6 +43,17 @@
             "sig": "oeiamsadF-qKCVknlx-6C05Gjwi-bJVFkU-23cG8BpzKbo2q7P6K8v_W9aLIaqJ8q-GE08EVJCgUOaw1mvRjDA",
             "ts": 1797060345390,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@nevus you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #277` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:a7c5ba80f7b8a9d03c0c --\u003e",
+            "id": "actions-1797060346482-I0g-9Vwx",
+            "sig": "Np6PJWv_YjEKX6HKySlc4bkAVDegGBB1jjaSvQg6341x454CLF-7qc4xye5cv_8kibzMpAURu-cANJzBx42jDg",
+            "ts": 1797060346482,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -58,6 +69,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: send the whole bug report, not just url and description",
-    "updatedAt": 1797060345390,
+    "updatedAt": 1797060346482,
     "votes": 0
 }
