@@ -98,6 +98,16 @@
             "sig": "9Xp2wvUtSyWsptHFkDYjoPjN0LvPnJKD2a4clvDYoDq5EkRAeVs6UtVM8rbXUidTZE6fgVtMdE2xWjVqrMzLBA",
             "ts": 1797095615690,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@hiralmodi opened pull request #339 for this issue.",
+            "id": "forkbot-pull-339-issue-314",
+            "sig": "",
+            "ts": 1797096386916,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -109,6 +119,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-dash: preserve HTTP method on /dash redirect or restrict to GET/HEAD",
-    "updatedAt": 1797095615690,
+    "updatedAt": 1797096386916,
     "votes": 0
 }
