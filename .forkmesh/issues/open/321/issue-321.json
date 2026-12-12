@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "maxmeet"
+    ],
     "author": "MsQ3R0hPO9p69JFmSzjysa6GjcRHL5a4pGIy2sIeQ6I",
     "authorName": "maxmeet",
     "bountyAddress": "",
@@ -41,6 +43,17 @@
             "sig": "KYSyaFme0-TFywdzBDUI6K6kO82NmW7qubGhB5ZdlBRgFoxC8dad_pRpSYeS3AIezdNTaLLqGjdNKbPiGoljCQ",
             "ts": 1797074403304,
             "type": "comment"
+        },
+        {
+            "assignee": "maxmeet",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1797074460037-y9LOD7t_",
+            "sig": "NWG8zy-jf9v08JhABfTtXlgbQtpBghBlraT_17Zo72vOuGUl6ayPBuM9qCALVJ9-vFPwreBdaGEZltxjrcn5CA",
+            "ts": 1797074460037,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -52,6 +65,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: show encrypted usernames in leaderboard and contributor endpoints",
-    "updatedAt": 1797074403304,
+    "updatedAt": 1797074460037,
     "votes": 0
 }
