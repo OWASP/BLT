@@ -63,6 +63,17 @@
             "sig": "GdZvcpdr5zOk3q8KjBPJi8pmZIKQZEz1v_Zq7moIO8mHRXUGfG3lVghcbjqNgd9I49jFoY2vxPCvYlx3RTZ6Ag",
             "ts": 1797090816829,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@hiralmodi you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:hiralmodi:1797003587639 --\u003e",
+            "id": "actions-1797090816916-UEt8wZUs",
+            "sig": "ryPQafsZ8V5lykItcHCJpLJGv4VupfiS4iopef1D1PnwmM0978BDY6xf6klJuF0YzDaw0AKQRwnVFnHS07H4Bg",
+            "ts": 1797090816916,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -74,6 +85,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-dash: preserve HTTP method on /dash redirect or restrict to GET/HEAD",
-    "updatedAt": 1797090816829,
+    "updatedAt": 1797090816916,
     "votes": 0
 }
