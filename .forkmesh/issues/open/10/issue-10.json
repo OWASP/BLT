@@ -75,6 +75,16 @@
             "sig": "j1kmRDgopuyS_NvYouX6KOzPQW4cuQH8VAYsa25Ex1VBqxAMVSF_4KwNRdt57u0T0vC3ry8rDap6wrUhlwNiCg",
             "ts": 1797151497352,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #344 for this issue.",
+            "id": "forkbot-pull-344-issue-10",
+            "sig": "",
+            "ts": 1797151566162,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -88,6 +98,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-hackathons: Clean stale GitHub-only docs and copy",
-    "updatedAt": 1797151497352,
+    "updatedAt": 1797151566162,
     "votes": 0
 }
