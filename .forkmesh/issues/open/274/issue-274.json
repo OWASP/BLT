@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
     "authorName": "donnieblt",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-flutter: load projects and contributors from blt-api",
             "ts": 1796349434000,
             "type": "open"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797152208296-1lfj1ij",
+            "sig": "tkbroU-7MT-3KQsPxHt8rzjm4oz4FBkJNMfvuXL038j30tVNRg_RbzXS4m827GmdvaCPuo29KfrC3SuNGkjrBQ",
+            "ts": 1797152208296,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -34,6 +47,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: load projects and contributors from blt-api",
-    "updatedAt": 1796349434000,
+    "updatedAt": 1797152208296,
     "votes": 0
 }
