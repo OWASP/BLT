@@ -32,6 +32,16 @@
             "sig": "tkbroU-7MT-3KQsPxHt8rzjm4oz4FBkJNMfvuXL038j30tVNRg_RbzXS4m827GmdvaCPuo29KfrC3SuNGkjrBQ",
             "ts": 1797152208296,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #345 for this issue.",
+            "id": "forkbot-pull-345-issue-274",
+            "sig": "",
+            "ts": 1797152343022,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -47,6 +57,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: load projects and contributors from blt-api",
-    "updatedAt": 1797152208296,
+    "updatedAt": 1797152343022,
     "votes": 0
 }
