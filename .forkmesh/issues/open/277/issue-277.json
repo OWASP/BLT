@@ -87,6 +87,16 @@
             "sig": "cZoA9G8XYvo2shWQIEJkEcEACxugYlWckat6tYwcbq7Pdg1NMZgANv33GnI12_KbuieiT-722yjhBMLKJjuBCg",
             "ts": 1797060491064,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@nevus opened pull request #342 for this issue.",
+            "id": "forkbot-pull-342-issue-277",
+            "sig": "",
+            "ts": 1797126446281,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -102,6 +112,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: send the whole bug report, not just url and description",
-    "updatedAt": 1797060491064,
+    "updatedAt": 1797126446281,
     "votes": 0
 }
