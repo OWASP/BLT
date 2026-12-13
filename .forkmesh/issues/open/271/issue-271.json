@@ -32,6 +32,16 @@
             "sig": "Cf09GD04FiOEg--gcHsqcMUy8zPUR672Ao8sHRHNzkd6Po83JmOD70_aIrUZ0GCVYHxznyv6P3nziGv4Ip3FDw",
             "ts": 1797126575203,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@nevus opened pull request #346 for this issue.",
+            "id": "forkbot-pull-346-issue-271",
+            "sig": "",
+            "ts": 1797180195395,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -47,6 +57,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: load bug hunts from blt-api",
-    "updatedAt": 1797126575203,
+    "updatedAt": 1797180195395,
     "votes": 0
 }
