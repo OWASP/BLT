@@ -19,6 +19,17 @@
             "title": "blt-flutter: flutter build fails in linux with clang 20 or newer",
             "ts": 1797210995230,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue provides a clear reproducible failure with clang 20+, includes environment details, and suggests concrete fixes (updating flutter_secure_storage or adjusting CMake flags), enabling contributors to address it.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-322-1797211038796",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797211038796,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: flutter build fails in linux with clang 20 or newer",
-    "updatedAt": 1797210995230,
+    "updatedAt": 1797211038796,
     "votes": 0
 }
