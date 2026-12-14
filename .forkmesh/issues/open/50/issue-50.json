@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "cherrybowcharm"
-    ],
+    "assignees": [],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -78,6 +76,17 @@
             "sig": "oCOGfcxMKOSKLFM9CrNGkWTh4gTshkeSV_gwTLjJgufketFcJPZY3IT3bxeAJOlDwCTnBKlUAM0MpOnXaKcvCQ",
             "ts": 1795772693987,
             "type": "comment"
+        },
+        {
+            "assignee": "cherrybowcharm",
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1797249277425-1xyqqik",
+            "sig": "y_F-3EORSAJHclcrsHBCIwN6KYxIBKJmVnJJniLvrYcFsM_MthJ63i490OPBnvXNS4jSTjv8kBYiXh5phh7EDA",
+            "ts": 1797249277425,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -94,6 +103,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-pool: run test_checks_api.py and test_check_orchestrator.py in CI",
-    "updatedAt": 1795772693987,
+    "updatedAt": 1797249277425,
     "votes": 0
 }
