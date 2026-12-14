@@ -31,6 +31,17 @@
             "sig": "3xnELgOlD0YDJsOT1P3D8sOxGgYe-6a2lj2r4w2mTqjdTTbYD1_n1CA9EB_bQdpuBojCIruh7gfhcsDUPY5BCQ",
             "ts": 1792547524470,
             "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1797249247421",
+            "sig": "5K_j7YzsOBbNX05iEEdsGPmWX_Lo0Zcvd7zSR_Bp0dheEm_r8Fdb3i2f2-GGSB7RY-lRH-qPehjWItM4MhaHCw",
+            "ts": 1797249247421,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -46,6 +57,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-waypoint: fix the \"View on GitHub\" labels on screenshots.html and sync the screenshot files",
-    "updatedAt": 1792547524470,
+    "updatedAt": 1797249247421,
     "votes": 0
 }
