@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "cherrybowcharm"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -31,6 +33,17 @@
             "sig": "9wR3lKL2ZLJGgQih3QFq_kvs-IF8tyOXwGczynPffxAhC7N82ZJKf75QlMeh1MaJxYO8dG6qrvXTN59yrp5HAw",
             "ts": 1792547523710,
             "type": "labels"
+        },
+        {
+            "assignee": "cherrybowcharm",
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797248784395-mee3ya",
+            "sig": "1UF5aTCE968PjLd3tnmCnDzbg8pAR6GWQ-gJt5-kkvUjXSrAYiNqKnSJFnwGNJ6x3liaouo0Ru99KRxbUioKDg",
+            "ts": 1797248784395,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -46,6 +59,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: add unit tests for generate_page.py and a CI entry",
-    "updatedAt": 1792547523710,
+    "updatedAt": 1797248784395,
     "votes": 0
 }
