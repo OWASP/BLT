@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "RM1lSqsrim7jUqATvJzK9Pv-JqhRm7F-SW2wZCV-e8I",
+    "authorName": "nevus",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797210995230,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RM1lSqsrim7jUqATvJzK9Pv-JqhRm7F-SW2wZCV-e8I",
+            "authorName": "nevus",
+            "authorVerified": true,
+            "body": "# Issue\n`flutter run` fails on linux machines with error:\n```bash\n\u003e cd blt-flutter\n\u003e flutter pub get\n\u003e flutter run\nLaunching lib/main.dart on Linux in debug mode...\n/BLT/blt-flutter/linux/flutter/ephemeral/.plugin_symlinks/flutter_secure_storage_linux/linux/include/json.hpp:24392:35: error: identifier '_json' preceded by whitespace in a literal operator declaration is deprecated [-Werror,-Wdeprecated-literal-operator]\n/BLT/blt-flutter/linux/flutter/ephemeral/.plugin_symlinks/flutter_secure_storage_linux/linux/include/json.hpp:24400:49: error: identifier '_json_pointer' preceded by whitespace in a literal operator declaration is deprecated [-Werror,-Wdeprecated-literal-operator]\n/BLT/blt-flutter/linux/flutter/ephemeral/.plugin_symlinks/flutter_secure_storage_linux/linux/include/json.hpp:24464:58: error: identifier '_json' preceded by whitespace in a literal operator declaration is deprecated [-Werror,-Wdeprecated-literal-operator]\n/BLT/blt-flutter/linux/flutter/ephemeral/.plugin_symlinks/flutter_secure_storage_linux/linux/include/json.hpp:24465:58: error: identifier '_json_pointer' preceded by whitespace in a literal operator declaration is deprecated [-Werror,-Wdeprecated-literal-operator]\nBuilding Linux application...                                           \nError: Build process failed\n```\n\n# Environment\nUbuntu 26.04.1 LTS\nUbuntu clang 21.1.8\nFlutter 3.50.3 stable (Dart 3.14.3)\n\n\n# Reason\nclang 20 or newer throws error due to a dependency pulled by flutter_secure_storage. This is fixed in versions 10.0.0 or later.\nLinks:\n[issue 920](https://github.com/juliansteenbakker/flutter_secure_storage/issues/920)\n[issue 965](https://github.com/juliansteenbakker/flutter_secure_storage/issues/965)\n\n# Fix\n1. Updating flutter_secure_storage to 11.2.0 (latest version) will resolve this but changes the minimum supported android version from minSdk = 23 to minSdk = 24 and ios version from 12.0 to 13.0.\n2. The error can be ignored with `-Wno-deprecated-literal-operator` in linux/CMakeLists.txt",
+            "id": "open-web-1797210995230",
+            "sig": "6xY4-Mn1q2Z0k5xS0dvJoJoU7SQIzuUXAd9XpMD1aXcy0V6OSmmiUDyUwgNbDqYHk2pCbBSN8KSv5Hif-DSBAQ",
+            "title": "blt-flutter: flutter build fails in linux with clang 20 or newer",
+            "ts": 1797210995230,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 322,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: flutter build fails in linux with clang 20 or newer",
+    "updatedAt": 1797210995230,
+    "votes": 0
+}
