@@ -42,6 +42,17 @@
             "sig": "5K_j7YzsOBbNX05iEEdsGPmWX_Lo0Zcvd7zSR_Bp0dheEm_r8Fdb3i2f2-GGSB7RY-lRH-qPehjWItM4MhaHCw",
             "ts": 1797249247421,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@cherrybowcharm you can't be assigned to this issue because you are already assigned to #50, #85. Please open a pull request for it that says `Fixes #50` in its description, or comment `/unassign` there, before taking another issue. \u003c!-- blt-assign-refused:cherrybowcharm --\u003e \u003c!-- blt-assign:f7c4f8c5ec50d1a8ac94 --\u003e",
+            "id": "actions-1797249287410-buJRb-L-",
+            "sig": "Q9QSxzzld8S18Q7O9Q2HyuJ3Ma0Vd_NzUOcfFbrZCPkLcRBHUzF_Q1Y2dbg7EzM53q-fXQZDHxOQhZoce_LyCg",
+            "ts": 1797249287410,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -57,6 +68,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-waypoint: fix the \"View on GitHub\" labels on screenshots.html and sync the screenshot files",
-    "updatedAt": 1797249247421,
+    "updatedAt": 1797249287410,
     "votes": 0
 }
