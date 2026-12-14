@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1797211038796,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@nevus opened pull request #348 for this issue.",
+            "id": "forkbot-pull-348-issue-322",
+            "sig": "",
+            "ts": 1797212107080,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +51,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: flutter build fails in linux with clang 20 or newer",
-    "updatedAt": 1797211038796,
+    "updatedAt": 1797212107080,
     "votes": 0
 }
