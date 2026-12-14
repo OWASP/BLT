@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "nevus"
-    ],
+    "assignees": [],
     "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
     "authorName": "donnieblt",
     "bountyAddress": "",
@@ -65,6 +63,17 @@
             "sig": "RKzz1rhhIdYRess_hqDIfWJfPaIhaFETFcaO9kimDFUBsyYCdVda2VXLnZuHSnjAYcOPtSBf7GEF02sH1-ciBA",
             "ts": 1797181083396,
             "type": "claim"
+        },
+        {
+            "assignee": "nevus",
+            "author": "RM1lSqsrim7jUqATvJzK9Pv-JqhRm7F-SW2wZCV-e8I",
+            "authorName": "nevus",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1797215192626-mr17ao",
+            "sig": "k_CeX9uU2JeCnaHw4WvsBwRA_EnYkWicYE-AlkOHHQKbMaN0Pe77MChg-yx7c0-oURc0krzn9gR_SFHYUhn6Cg",
+            "ts": 1797215192626,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -80,6 +89,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api + blt-flutter: like and flag bugs",
-    "updatedAt": 1797181083396,
+    "updatedAt": 1797215192626,
     "votes": 0
 }
