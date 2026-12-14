@@ -53,6 +53,16 @@
             "sig": "Q9QSxzzld8S18Q7O9Q2HyuJ3Ma0Vd_NzUOcfFbrZCPkLcRBHUzF_Q1Y2dbg7EzM53q-fXQZDHxOQhZoce_LyCg",
             "ts": 1797249287410,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@cherrybowcharm opened pull request #352 for this issue.",
+            "id": "forkbot-pull-352-issue-161",
+            "sig": "",
+            "ts": 1797266063581,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -68,6 +78,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-waypoint: fix the \"View on GitHub\" labels on screenshots.html and sync the screenshot files",
-    "updatedAt": 1797249287410,
+    "updatedAt": 1797266063581,
     "votes": 0
 }
