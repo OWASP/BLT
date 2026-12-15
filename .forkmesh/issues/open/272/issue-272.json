@@ -30,6 +30,17 @@
             "sig": "B3aPogEuB-AhBzNnm91qOlnYYPcesAtYBVrkPEwj8cJYuPD0m6D6cvVxb0TygU1X4pGnmfXkPo1PiAwnGAIrBg",
             "ts": 1796971529416,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "rh_te-F8-44AAPlNc6C6lLsjUZS9eTvmo0p47miT0nI",
+            "authorName": "shivangi",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1797319775404",
+            "sig": "NiTcfdVO54NxI4Ysxwez63nSVgKV5-MPZLclfPF-SFJ9TgvLXI6rhd7KXOnDa06zTI0ZL8L9vT_H5FUj-fBlBQ",
+            "ts": 1797319775404,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -45,6 +56,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: load companies from blt-api's /organizations",
-    "updatedAt": 1796971529416,
+    "updatedAt": 1797319775404,
     "votes": 0
 }
