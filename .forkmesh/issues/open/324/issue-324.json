@@ -43,6 +43,16 @@
             "sig": "w1qfrwA_tfBIn807hgzCLLHgy5tVfMDDPFcn1bOfSPgkiKSqu-ka7h9Q0pI8hJjumESmilvq81e3y55OR1-2Cg",
             "ts": 1797313644793,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #356 for this issue.",
+            "id": "forkbot-pull-356-issue-324",
+            "sig": "",
+            "ts": 1797313701698,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] organizations handler omits CORS headers on 200 responses and lacks unit tests",
-    "updatedAt": 1797313644793,
+    "updatedAt": 1797313701698,
     "votes": 0
 }
