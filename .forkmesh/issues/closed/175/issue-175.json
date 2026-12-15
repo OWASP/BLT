@@ -77,6 +77,16 @@
             "sig": "",
             "ts": 1796970867517,
             "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1797372256603-gni4ux",
+            "sig": "dXrHPlJavOBGn-Iiq5TZo1SSBzk-5Se6SLmCcZdUOCc299aZRTGcVgj8Vo4YXWb2Ak6SLYHHtGpQYyAn8f-hDQ",
+            "status": "closed",
+            "ts": 1797372256603,
+            "type": "status"
         }
     ],
     "labels": [
@@ -91,8 +101,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-rewards: remove unused public/script.js, styles.css and Jekyll _config.yml and fix the docs",
-    "updatedAt": 1796970867517,
+    "updatedAt": 1797372256603,
     "votes": 0
 }
