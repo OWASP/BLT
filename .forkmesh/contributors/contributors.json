@@ -1305,6 +1305,34 @@
    "avatar_checked": null
   },
   {
+   "slug": "preetam-77",
+   "name": "preetan bannenavar",
+   "login": "Preetam-77",
+   "profile": "https://github.com/Preetam-77",
+   "source": "github",
+   "github": "Preetam-77",
+   "gitlab": null,
+   "commits": 18,
+   "first": "2025-12-13",
+   "last": "2026-11-27",
+   "projects": [
+    "BLT",
+    "MY-GSOC-TOOL",
+    "BLT-Panini",
+    "BLT-Action",
+    "BLT-Blog",
+    "BLT-CLI",
+    "BLT-Next",
+    "BLT-OWASP-Projects",
+    "BLT-SafeCloak",
+    "BLT-Timer",
+    "BLT-Vanish"
+   ],
+   "avatar": ".forkmesh/contributors/preetam-77.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-11-19"
+  },
+  {
    "slug": "git-ramansh",
    "name": "Ramansh",
    "login": null,
@@ -1520,32 +1548,6 @@
    "avatar": ".forkmesh/contributors/git-jan-rys.png",
    "avatar_kind": "identicon",
    "avatar_checked": null
-  },
-  {
-   "slug": "preetam-77",
-   "name": "preetan bannenavar",
-   "login": "Preetam-77",
-   "profile": "https://github.com/Preetam-77",
-   "source": "github",
-   "github": "Preetam-77",
-   "gitlab": null,
-   "commits": 14,
-   "first": "2025-12-13",
-   "last": "2026-11-27",
-   "projects": [
-    "BLT",
-    "BLT-Panini",
-    "BLT-Action",
-    "BLT-CLI",
-    "BLT-Next",
-    "BLT-OWASP-Projects",
-    "BLT-SafeCloak",
-    "BLT-Timer",
-    "BLT-Vanish"
-   ],
-   "avatar": ".forkmesh/contributors/preetam-77.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-11-19"
   },
   {
    "slug": "tia-ani",
