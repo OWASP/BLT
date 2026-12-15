@@ -375,6 +375,17 @@
             "sig": "TlaEhZvTlmmvx_rDiEM9gCDAVNpQE1adkP94t7ikjePt8_vWqwdIAsufDX26FgCRjSQQSHipRNEZ42PbnNUNBQ",
             "ts": 1797315506236,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@shivangi you are already assigned to this issue. \u003c!-- blt-assign-refused:shivangi --\u003e \u003c!-- blt-assign:97d4b8f4e2003a9f2165 --\u003e",
+            "id": "actions-1797315644822-dmo9E9lc",
+            "sig": "SERFPHYxqfVFA6t3BMYdTfD52hyiinnUq-rCCUAw33-5CpqfXh83A5fMj8EZdaG3aHHYiiglYJpbpKbjelwhAw",
+            "ts": 1797315644822,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -391,6 +402,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-web: make the landing-page mobile menu toggle accessible",
-    "updatedAt": 1797315506236,
+    "updatedAt": 1797315644822,
     "votes": 0
 }
