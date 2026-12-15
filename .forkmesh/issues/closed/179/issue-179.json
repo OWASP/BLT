@@ -65,6 +65,17 @@
             "status": "closed",
             "ts": 1797368022911,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "Closing this issue: pull request #78 says it fixes it and has been merged. @preetam your claim is released, so you can take another issue. If something is still left to do, reopen the issue. \u003c!-- blt-assign-fixed:78 --\u003e",
+            "id": "actions-1797368024550--_HlM7v-",
+            "sig": "QSMClrufckZdbXTifNs_X4E18O7CgWvshs7lMbkCPQEz2OLGJbfJaPHFSMLUcOBHlWj6q7AkGT2m3V6dgsteCw",
+            "ts": 1797368024550,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -80,6 +91,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-extension: make the popup and job-tracking tests exercise the real popup.js and jobtracking.js",
-    "updatedAt": 1797368022911,
+    "updatedAt": 1797368024550,
     "votes": 0
 }
