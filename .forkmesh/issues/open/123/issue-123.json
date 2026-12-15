@@ -386,6 +386,17 @@
             "sig": "SERFPHYxqfVFA6t3BMYdTfD52hyiinnUq-rCCUAw33-5CpqfXh83A5fMj8EZdaG3aHHYiiglYJpbpKbjelwhAw",
             "ts": 1797315644822,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "rh_te-F8-44AAPlNc6C6lLsjUZS9eTvmo0p47miT0nI",
+            "authorName": "shivangi",
+            "authorVerified": true,
+            "body": "Hi, I've started investigating issue #123, but I noticed a possible mismatch between the issue description and the repository files.\n\nThe issue mentions `public/index.html`, `public/app.js`, and the `#mobile-toggle` element. However, in the `blt-timer-web/public` folder I currently have, I can see files such as `index.html`, `timer-page.js`, `dashboard.html`, and other page-related files, but I couldn't locate `app.js` or the `mobile-toggle` element.\n\nCould you please confirm the correct file paths or the latest branch/commit I should work with?\n\nI'd appreciate some guidance so I can implement the fix in the correct place. Thank you!",
+            "id": "comment-web-1797318875508",
+            "sig": "kqUr1pIs5z4fxF6PrtZzMyhwMt6RHuBzPjDW5g9jztgL5V150qMy3p-fT-kpy_lk7f6z1oSTtHJwQYk3WEZjAA",
+            "ts": 1797318875508,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -402,6 +413,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-web: make the landing-page mobile menu toggle accessible",
-    "updatedAt": 1797315644822,
+    "updatedAt": 1797318875508,
     "votes": 0
 }
