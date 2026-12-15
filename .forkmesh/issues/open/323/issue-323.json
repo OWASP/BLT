@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
     "authorName": "himanshu-pandey",
     "bountyAddress": "",
@@ -30,6 +32,17 @@
             "triage": "accepted",
             "ts": 1797312963009,
             "type": "comment"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797313436646-uupl3b",
+            "sig": "ZMcH9W9AiOMm--UmK1sxPLpgOdVJ2lsaq3kO5u4eDZXTjrAMrUgmtZ7fs2b0Uuze4leRwYyqO7OHpwDDHAtbAA",
+            "ts": 1797313436646,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -41,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] users handler leaks internal exception details in 500 responses and omits CORS headers",
-    "updatedAt": 1797312963009,
+    "updatedAt": 1797313436646,
     "votes": 0
 }
