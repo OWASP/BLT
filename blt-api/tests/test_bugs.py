@@ -971,6 +971,48 @@ class TestUpdateBug:
             steps_to_reproduce="Step 2"
         )
 
+    async def test_update_bug_strips_reporter_ip_address(self):
+        bug = {"id": 1, "user": 1, "title": "Old Title", "reporter_ip_address": "1.2.3.4"}
+        updated = {"id": 1, "user": 1, "title": "New Title", "reporter_ip_address": "1.2.3.4"}
+        mock_bug, mock_qs = _make_mock_bug_qs()
+        mock_qs.get = AsyncMock(side_effect=[bug, updated])
+        db = MockDB()
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug):
+            resp = await handle_bugs(
+                MockRequest(
+                    method="PATCH",
+                    body={"title": "New Title"},
+                    headers=_make_auth_header(1),
+                ),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 200
+        assert "reporter_ip_address" not in resp.data["data"]
+        assert resp.data["data"]["title"] == "New Title"
+
+    async def test_update_bug_staff_strips_reporter_ip_address(self):
+        bug = {"id": 1, "user": 1, "title": "Old Title", "reporter_ip_address": "1.2.3.4"}
+        updated = {"id": 1, "user": 1, "title": "New Title", "reporter_ip_address": "1.2.3.4"}
+        mock_bug, mock_qs = _make_mock_bug_qs()
+        mock_qs.get = AsyncMock(side_effect=[bug, updated])
+        mock_user = _make_mock_user_qs({"id": 2, "is_staff": 1})
+        db = MockDB()
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)), \
+             patch("handlers.bugs.Bug", mock_bug), \
+             patch("handlers.bugs.User", mock_user):
+            resp = await handle_bugs(
+                MockRequest(
+                    method="PATCH",
+                    body={"title": "New Title"},
+                    headers=_make_auth_header(2),
+                ),
+                MockEnv(), {"id": "1"}, {}, "/bugs/1",
+            )
+        assert resp.status == 200
+        assert "reporter_ip_address" not in resp.data["data"]
+        assert resp.data["data"]["title"] == "New Title"
+
 
 class TestDeleteBug:
     """Tests for DELETE /bugs/{id}."""
