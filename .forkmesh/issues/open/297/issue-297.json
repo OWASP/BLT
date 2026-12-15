@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "aaudhkumar"
-    ],
+    "assignees": [],
     "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
     "authorName": "aaudhkumar",
     "bountyAddress": "",
@@ -64,6 +62,17 @@
             "sig": "kGfTTBv6gnICImYksGoZnMBr1m9zVuWsH_ST8vNg_3hLIm4DpGQiC23wcxBchfKoNq05YLQF2dfc60CREJkWAg",
             "ts": 1797281624900,
             "type": "comment"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1797303206429--qIDuYd4",
+            "sig": "gjyoY9yRLGIgJm1o5quV6tn9KBZk7vDQ7bd6-93CwNhn9qK35nJNMbxOV0pMgN51NYYcZ_ZFwTG8bipaSn2mDQ",
+            "ts": 1797303206429,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -75,6 +84,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: make flutter test compile on current Flutter (flutter_gen imports and font_awesome_flutter)",
-    "updatedAt": 1797281624900,
+    "updatedAt": 1797303206429,
     "votes": 0
 }
