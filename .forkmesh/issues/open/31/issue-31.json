@@ -53,6 +53,16 @@
             "sig": "1OtziZ9p58sJi-HEuQygvCFz95Qm_iAm6bcPmqOhoflgioJdh635q-Eh5L3ryvlpjoYVXz9_AW_DFyALe7HsCA",
             "ts": 1797312856510,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #354 for this issue.",
+            "id": "forkbot-pull-354-issue-31",
+            "sig": "",
+            "ts": 1797313369265,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -66,6 +76,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-safecloak: make the new safecloak chat / workspace app more prominent add a linux download button",
-    "updatedAt": 1797312856510,
+    "updatedAt": 1797313369265,
     "votes": 0
 }
