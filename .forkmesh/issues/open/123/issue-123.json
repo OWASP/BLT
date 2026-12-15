@@ -342,6 +342,17 @@
             "sig": "MWDwmJXZtw4RLSANHddpUVYQ5p2bzysdH0LbbmKweMS6JJn7GHwJBLCiLFp_J_1Z-0xjZ8IpM77RB_UvOfnJCQ",
             "ts": 1797315500087,
             "type": "claim"
+        },
+        {
+            "assignee": "shivangi",
+            "author": "rh_te-F8-44AAPlNc6C6lLsjUZS9eTvmo0p47miT0nI",
+            "authorName": "shivangi",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797315505410-13wc1k9",
+            "sig": "7jYr95hUo6EnojrYOZYSP3WNjlDrYBjJhRBcUkcypEiwwP4zDzBlVfljpJPyvqKp_0gmdS6h1Dy4T9uy5uWuDg",
+            "ts": 1797315505410,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -358,6 +369,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-web: make the landing-page mobile menu toggle accessible",
-    "updatedAt": 1797315500087,
+    "updatedAt": 1797315505410,
     "votes": 0
 }
