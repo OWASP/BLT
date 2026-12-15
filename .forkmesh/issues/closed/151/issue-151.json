@@ -54,6 +54,17 @@
             "status": "closed",
             "ts": 1797372106311,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #269.",
+            "id": "comment-web-1797372107047",
+            "sig": "upqiOBa2hSLj7vjS_u0aSGK4rEO_SbF2kHL7FUcxodH9g9ocvnIs1D3dcaKiaOBwYpWduJz8EI6_6-Ul2XV3Dg",
+            "ts": 1797372107047,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -69,6 +80,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-owasp-wich: fix contributor docs, unused requirements and the .env.example nothing loads",
-    "updatedAt": 1797372106311,
+    "updatedAt": 1797372107047,
     "votes": 0
 }
