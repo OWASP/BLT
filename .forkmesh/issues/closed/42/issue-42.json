@@ -87,6 +87,17 @@
             "status": "closed",
             "ts": 1797371085350,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #72.",
+            "id": "comment-web-1797371090038",
+            "sig": "WIXGg3c6mxA72ZkSeXza1n1ZfkGtdHKAJdOKT2zEg4nQWFj-NItkD_7wcNMdCyY5boOTmfpmiKDMaF0L6BqoAA",
+            "ts": 1797371090038,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -102,6 +113,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-core: replace deprecated bleach (django-bleach) with nh3 for GitHub issue bodies",
-    "updatedAt": 1797371085350,
+    "updatedAt": 1797371090038,
     "votes": 0
 }
