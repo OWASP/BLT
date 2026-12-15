@@ -287,6 +287,17 @@
             "sig": "czZLwB6n_aqmPROMNY3TIF0AMrnMhFecA5kjDNXJC5g-AIc13f-1T4636EZMfzOOWmTjD7n4dm8tOBR1IVtNCA",
             "ts": 1797315385906,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "rh_te-F8-44AAPlNc6C6lLsjUZS9eTvmo0p47miT0nI",
+            "authorName": "shivangi",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1797315381888",
+            "sig": "S6DUqW8aZvA2KidZBEBbUpoJvR-T-LQPghVFfe6v6UTaY9aXGFoSQgqRHf5N40cYYGKcuAyWx8-J__WZwvp-DA",
+            "ts": 1797315381888,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -303,6 +314,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-web: make the landing-page mobile menu toggle accessible",
-    "updatedAt": 1797315385906,
+    "updatedAt": 1797315381888,
     "votes": 0
 }
