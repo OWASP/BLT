@@ -32,6 +32,17 @@
             "sig": "MT99JZw-gPjy64PK_mHuPXGgm3_WZbLOowEaVwTIyntlFbRV2kJM5qepshTy98CudvnUhTdNQouqmIUPuFEOCw",
             "ts": 1792547523970,
             "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "o1Qotmi2hOO9oXZjlmJnF9XeNeKTSwDfP5G7ctN_9V8",
+            "authorName": "akti-tech",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1797333337231",
+            "sig": "C0Rc3ygfpZIICpa_OvJPcK9hdNgdV1gKTxFB07I5of4d61ewhg9urrl5MjGg_wXixNczl1ZJvINUvT3PYkvyCA",
+            "ts": 1797333337231,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -48,6 +59,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-leaf: fix README setup and CI sections that no longer match the repo",
-    "updatedAt": 1792547523970,
+    "updatedAt": 1797333337231,
     "votes": 0
 }
