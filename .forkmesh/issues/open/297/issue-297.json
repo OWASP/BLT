@@ -73,6 +73,17 @@
             "sig": "gjyoY9yRLGIgJm1o5quV6tn9KBZk7vDQ7bd6-93CwNhn9qK35nJNMbxOV0pMgN51NYYcZ_ZFwTG8bipaSn2mDQ",
             "ts": 1797303206429,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@aaudhkumar you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:aaudhkumar:1796457031000 --\u003e",
+            "id": "actions-1797303206676-IryUq-JQ",
+            "sig": "7T5WphdGcHATykonhsE4gzHs3NvxPm7vXfdpZ_t9mRQzHiLA_8xS-FBinSzySBMR2WaqzIuqQgHA6p_POKMXBQ",
+            "ts": 1797303206676,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -84,6 +95,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: make flutter test compile on current Flutter (flutter_gen imports and font_awesome_flutter)",
-    "updatedAt": 1797303206429,
+    "updatedAt": 1797303206676,
     "votes": 0
 }
