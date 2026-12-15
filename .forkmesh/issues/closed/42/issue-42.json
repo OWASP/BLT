@@ -77,6 +77,16 @@
             "sig": "A7s-GLXljU54AL_--EmmVCR_1Zj9HSQS8HtUvsomLX3VaqhLGYF1MJ2BaVfmWCAA00KIDBuHoRLQwZvO7pqGAA",
             "ts": 1793907583209,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1797371085350-16m2ffc",
+            "sig": "kSnPPUM9cayRfs3ZnkHxg5Jx_Gs2gLLd1PxoRkcjwQuLYa739ZWH5U7Sqs-HeZozy_hKGT_pkCaT2hF5Ipe4DA",
+            "status": "closed",
+            "ts": 1797371085350,
+            "type": "status"
         }
     ],
     "labels": [
@@ -90,8 +100,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-core: replace deprecated bleach (django-bleach) with nh3 for GitHub issue bodies",
-    "updatedAt": 1793907583209,
+    "updatedAt": 1797371085350,
     "votes": 0
 }
