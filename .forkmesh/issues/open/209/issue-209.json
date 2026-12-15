@@ -32,6 +32,17 @@
             "sig": "kdpL9X_z1ElsCfCkIPuhqJVueLVYI3ltvJ0GFcP5b2iDQftBl-I2giL1QB1GWNwTd6WCaX8QBNh-uY7UKRxxBg",
             "ts": 1792782010884,
             "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "o1Qotmi2hOO9oXZjlmJnF9XeNeKTSwDfP5G7ctN_9V8",
+            "authorName": "akti-tech",
+            "authorVerified": true,
+            "body": "Hi maintainers, I'd like to take this one on once my open PR (#357, for #111) is merged, since BLT allows one assignment at a time.\n\nOne question before I start on the licence step: the issue suggests copying the root LICENSE as AGPL-3.0, but the root LICENSE says the monorepo has no single licence and each project is licensed separately. Should `blt-mayo/LICENSE` be AGPL-3.0, or do you prefer another licence for this project (for example MIT, to match its original repository)? I'll use whichever you choose.",
+            "id": "comment-web-1797334184763",
+            "sig": "EfuivgZUa1GMGRN7DDI3hscGHdgXNL65JLMq7MKvMiAhbi6Xrxd0YapLb4W9ZoNNyNcZzNfsTdgY-Dh0HjVIBg",
+            "ts": 1797334184763,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -48,6 +59,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mayo: reach the gold standard (bronze today, 3 steps)",
-    "updatedAt": 1792782010884,
+    "updatedAt": 1797334184763,
     "votes": 0
 }
