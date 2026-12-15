@@ -19,6 +19,17 @@
             "title": "[blt-api] organizations handler omits CORS headers on 200 responses and lacks unit tests",
             "ts": 1797312954224,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly identifies missing CORS headers in specific handler responses and the lack of unit tests, providing concrete locations and a straightforward fix. This is a actionable bug/feature request.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-324-1797313066009",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797313066009,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] organizations handler omits CORS headers on 200 responses and lacks unit tests",
-    "updatedAt": 1797312954224,
+    "updatedAt": 1797313066009,
     "votes": 0
 }
