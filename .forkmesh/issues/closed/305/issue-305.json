@@ -53,6 +53,16 @@
             "sig": "",
             "ts": 1796577119529,
             "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1797372032417-yulrfb",
+            "sig": "T2e4aMvce-_EnqHtb4gpZVausoChlNNTnuRle1k_zSjDSc5SVq7H0doNcPAQLZ2bKzXHBQ0W6ilAe1qx_nMgBg",
+            "status": "closed",
+            "ts": 1797372032417,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -62,8 +72,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-api: PATCH /bugs/{id} returns reporter_ip_address in response",
-    "updatedAt": 1796577119529,
+    "updatedAt": 1797372032417,
     "votes": 0
 }
