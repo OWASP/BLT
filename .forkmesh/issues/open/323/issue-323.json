@@ -43,6 +43,16 @@
             "sig": "ZMcH9W9AiOMm--UmK1sxPLpgOdVJ2lsaq3kO5u4eDZXTjrAMrUgmtZ7fs2b0Uuze4leRwYyqO7OHpwDDHAtbAA",
             "ts": 1797313436646,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #355 for this issue.",
+            "id": "forkbot-pull-355-issue-323",
+            "sig": "",
+            "ts": 1797313499525,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] users handler leaks internal exception details in 500 responses and omits CORS headers",
-    "updatedAt": 1797313436646,
+    "updatedAt": 1797313499525,
     "votes": 0
 }
