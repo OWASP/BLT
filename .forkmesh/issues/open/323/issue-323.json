@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+    "authorName": "himanshu-pandey",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797312879601,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "body": "### Description\nIn `blt-api/src/handlers/users.py`:\n- Six exception handlers (`get_user_by_id`, `get_user_profile`, `get_user_bugs`, `get_user_domains`, `get_user_followers`, `get_user_following`) return raw `str(e)` in 500 JSON responses (CWE-209).\n- Eight `Response.json(...)` responses omit `cors_headers()` (unlike `utils.json_response(...)`), breaking cross-origin browser requests.\n- There are no unit tests in `blt-api/tests/` covering `users.py`.\n\n### Proposed Fix\n- Log exceptions server-side with `logger.exception(...)` and return fixed generic error messages.\n- Switch `Response.json(...)` calls in `users.py` to `json_response(...)` so `cors_headers()` are included consistently.\n- Add unit tests in `blt-api/tests/test_users_handler.py` covering CORS headers, `caplog`, and full-body error redaction.",
+            "id": "open-web-1797312879601",
+            "sig": "2KEDhb03CPu7Z2WvBdzB-b1OWMfNSgIRgsaRS_yxLXhd4sT1G2YKbuPldO1WyHDbzUKx5FgmO0C19lGzdDBWBg",
+            "title": "[blt-api] users handler leaks internal exception details in 500 responses and omits CORS headers",
+            "ts": 1797312879601,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 323,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "[blt-api] users handler leaks internal exception details in 500 responses and omits CORS headers",
+    "updatedAt": 1797312879601,
+    "votes": 0
+}
