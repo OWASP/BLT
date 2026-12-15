@@ -87,6 +87,17 @@
             "status": "closed",
             "ts": 1797372256603,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #177.",
+            "id": "comment-web-1797372256975",
+            "sig": "vYSxVrgR6kAlM0s2Eh7cKnJwBtQ_Pm0CCWGNmTJmU9e1tgZ5ZHDYfxV3bzarLIrImOpSerGZ0F2jn-VutB8NBg",
+            "ts": 1797372256975,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -103,6 +114,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-rewards: remove unused public/script.js, styles.css and Jekyll _config.yml and fix the docs",
-    "updatedAt": 1797372256603,
+    "updatedAt": 1797372256975,
     "votes": 0
 }
