@@ -1,156 +1,59 @@
-/**
- * Tests for popup.js
- * Tests verify DOM structure and Chrome API mocks
- */
+const fs = require('fs');
+const path = require('path');
 
-describe('Popup', () => {
-  let screenshotBtn;
-  let jobTrackingBtn;
-  let runScanBtn;
+describe('Popup functionality', () => {
+    beforeEach(() => {
+        jest.resetModules();
 
-  beforeEach(() => {
-    // Set up DOM elements
-    document.body.innerHTML = `
-      <button id="screenshotBtn">Take Screenshot</button>
-      <button id="jobTrackingBtn">Job Tracking Dashboard</button>
-      <button id="runScanBtn">Run Trademark Scanner</button>
-    `;
+        const html = fs.readFileSync(
+            path.join(__dirname, '../popup.html'),
+            'utf8'
+        );
 
-    screenshotBtn = document.getElementById('screenshotBtn');
-    jobTrackingBtn = document.getElementById('jobTrackingBtn');
-    runScanBtn = document.getElementById('runScanBtn');
+        const body = html.match(/<body[^>]*>([\s\S]*)<\/body>/i)[1];
+        document.body.innerHTML = body;
 
-    jest.clearAllMocks();
-  });
-
-  afterEach(() => {
-    jest.resetModules();
-  });
-
-  describe('DOM Elements', () => {
-    it('should have screenshot button in the DOM', () => {
-      expect(screenshotBtn).not.toBeNull();
-      expect(screenshotBtn.id).toBe('screenshotBtn');
+        require('../popup.js');
     });
 
-    it('should have job tracking button in the DOM', () => {
-      expect(jobTrackingBtn).not.toBeNull();
-      expect(jobTrackingBtn.id).toBe('jobTrackingBtn');
+    test('loads the actual popup buttons from popup.html', () => {
+        expect(document.getElementById('screenshotBtn')).not.toBeNull();
+        expect(document.getElementById('jobTrackingBtn')).not.toBeNull();
+        expect(document.getElementById('runScanBtn')).not.toBeNull();
     });
 
-    it('should have run scan button in the DOM', () => {
-      expect(runScanBtn).not.toBeNull();
-      expect(runScanBtn.id).toBe('runScanBtn');
-    });
-  });
+    test('clicking screenshot sends a message and closes the popup', () => {
+        document.getElementById('screenshotBtn').click();
 
-  describe('Chrome API Availability', () => {
-    it('should have chrome.runtime.sendMessage available', () => {
-      expect(chrome.runtime.sendMessage).toBeDefined();
-      expect(typeof chrome.runtime.sendMessage).toBe('function');
+        expect(chrome.runtime.sendMessage).toHaveBeenCalledWith({
+            action: 'takeScreenshot'
+        });
+
+        expect(window.close).toHaveBeenCalled();
     });
 
-    it('should have chrome.tabs.create available', () => {
-      expect(chrome.tabs.create).toBeDefined();
-      expect(typeof chrome.tabs.create).toBe('function');
+    test('clicking job tracking opens the dashboard and closes the popup', () => {
+        document.getElementById('jobTrackingBtn').click();
+
+        expect(chrome.runtime.getURL).toHaveBeenCalledWith('jobtracking.html');
+
+        expect(chrome.tabs.create).toHaveBeenCalledWith({
+            url: 'chrome-extension://test-id/jobtracking.html'
+        });
+
+        expect(window.close).toHaveBeenCalled();
     });
 
-    it('should have chrome.tabs.query available', () => {
-      expect(chrome.tabs.query).toBeDefined();
-      expect(typeof chrome.tabs.query).toBe('function');
-    });
+    test('clicking trademark scanner sends a message to the active tab', () => {
+        document.getElementById('runScanBtn').click();
 
-    it('should have chrome.tabs.sendMessage available', () => {
-      expect(chrome.tabs.sendMessage).toBeDefined();
-      expect(typeof chrome.tabs.sendMessage).toBe('function');
-    });
+        expect(chrome.tabs.query).toHaveBeenCalledWith(
+            { active: true, currentWindow: true },
+            expect.any(Function)
+        );
 
-    it('should have chrome.runtime.getURL available', () => {
-      expect(chrome.runtime.getURL).toBeDefined();
-      expect(typeof chrome.runtime.getURL).toBe('function');
+        expect(chrome.tabs.sendMessage).toHaveBeenCalledWith(1, {
+            action: 'RUN_TRADEMARK_SCAN'
+        });
     });
-  });
-
-  describe('Screenshot Functionality', () => {
-    it('should construct correct message for screenshot', () => {
-      const msg = { action: 'takeScreenshot' };
-      expect(msg.action).toBe('takeScreenshot');
-    });
-
-    it('should call runtime.sendMessage correctly', (done) => {
-      chrome.runtime.sendMessage({ action: 'takeScreenshot' }, () => {
-        expect(chrome.runtime.sendMessage).toHaveBeenCalled();
-        done();
-      });
-    });
-  });
-
-  describe('Job Tracking Functionality', () => {
-    it('should construct correct URL for job tracking', () => {
-      const url = chrome.runtime.getURL('jobtracking.html');
-      expect(url).toBe('chrome-extension://test-id/jobtracking.html');
-    });
-
-    it('should call tabs.create with correct URL', (done) => {
-      chrome.tabs.create({ url: 'chrome-extension://test-id/jobtracking.html' }, () => {
-        expect(chrome.tabs.create).toHaveBeenCalled();
-        done();
-      });
-    });
-  });
-
-  describe('Trademark Scanner Functionality', () => {
-    it('should construct correct message for trademark scan', () => {
-      const msg = { action: 'RUN_TRADEMARK_SCAN' };
-      expect(msg.action).toBe('RUN_TRADEMARK_SCAN');
-    });
-
-    it('should query active tab correctly', (done) => {
-      chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-        expect(chrome.tabs.query).toHaveBeenCalled();
-        expect(tabs).toBeDefined();
-        done();
-      });
-    });
-
-    it('should handle tabs query response', (done) => {
-      chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-        expect(tabs).toBeInstanceOf(Array);
-        if (tabs && tabs.length > 0) {
-          expect(tabs[0]).toHaveProperty('id');
-        }
-        done();
-      });
-    });
-  });
-
-  describe('Window Close Functionality', () => {
-    it('should have window.close available', () => {
-      expect(window.close).toBeDefined();
-      expect(typeof window.close).toBe('function');
-    });
-  });
-
-  describe('Event Handlers', () => {
-    it('should be able to attach click handlers', () => {
-      const clickHandler = jest.fn();
-      screenshotBtn.addEventListener('click', clickHandler);
-      screenshotBtn.click();
-      expect(clickHandler).toHaveBeenCalled();
-    });
-
-    it('should be able to attach multiple click handlers', () => {
-      const handler1 = jest.fn();
-      const handler2 = jest.fn();
-      
-      jobTrackingBtn.addEventListener('click', handler1);
-      runScanBtn.addEventListener('click', handler2);
-      
-      jobTrackingBtn.click();
-      runScanBtn.click();
-      
-      expect(handler1).toHaveBeenCalled();
-      expect(handler2).toHaveBeenCalled();
-    });
-  });
 });
