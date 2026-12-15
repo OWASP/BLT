@@ -79,7 +79,7 @@ For automation and integration into CI/CD pipelines, you can also use the Python
 1. Clone the repository:
 ```bash
 git clone https://git.owaspblt.org/BLT.git
-cd OWASP-Wich
+cd BLT/blt-owasp-wich
 ```
 
 2. Install dependencies:
@@ -91,6 +91,7 @@ pip install -r requirements.txt
 ```bash
 export GITHUB_TOKEN="your_github_token_here"
 ```
+Or copy `.env.example` to `.env` and set `GITHUB_TOKEN` there (`compliance_checker.py` loads `.env` automatically).
 
 #### CLI Usage
 
