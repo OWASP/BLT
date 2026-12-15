@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import types
 import unittest
@@ -261,3 +262,66 @@ class OnFetchTests(unittest.IsolatedAsyncioTestCase):
 
         self.assertEqual(response.status, 500)
         self.assertEqual(response.headers.get("Cache-Control"), "no-store")
+
+
+class PublicAssetsTests(unittest.TestCase):
+    """Regression tests verifying public asset hygiene and local link validity (Issue #175)."""
+
+    def setUp(self):
+        self.public_dir = Path(__file__).resolve().parents[1] / "public"
+
+    def test_local_href_and_src_point_to_existing_files(self):
+        """Ensure all local relative href and src attributes in HTML pages resolve to real files."""
+        html_files = [f for f in self.public_dir.glob("*.html")]
+        self.assertGreater(len(html_files), 0, "Expected HTML pages in public/")
+
+        link_pattern = re.compile(r'(?:href|src)=["\']([^"\']+)["\']')
+        ignore_prefixes = ("http://", "https://", "//", "#", "mailto:", "data:", "javascript:")
+
+        checked_links = 0
+        for html_file in html_files:
+            content = html_file.read_text(encoding="utf-8")
+            for link in link_pattern.findall(content):
+                if link.startswith(ignore_prefixes):
+                    continue
+                clean_link = link.split("?")[0].split("#")[0]
+                if not clean_link:
+                    continue
+
+                target_relative = (html_file.parent / clean_link).resolve()
+                target_root = (self.public_dir / clean_link.lstrip("/")).resolve()
+                link_exists = target_relative.exists() or target_root.exists()
+
+                with self.subTest(file=html_file.name, link=clean_link):
+                    self.assertTrue(
+                        link_exists,
+                        f"Broken reference in {html_file.name}: '{clean_link}' does not exist on disk",
+                    )
+                checked_links += 1
+
+        self.assertGreater(checked_links, 0, "Expected to check local relative links")
+
+    def test_required_theme_and_navigation_assets_exist(self):
+        """Verify remaining theme and navigation assets are present and valid."""
+        theme_css = self.public_dir / "static" / "blt-theme.css"
+        self.assertTrue(theme_css.exists(), "static/blt-theme.css must exist")
+        self.assertGreater(theme_css.stat().st_size, 0, "static/blt-theme.css must not be empty")
+
+        images_dir = self.public_dir / "static" / "images"
+        for logo_name in ("logo.png", "blt-rewards-logo.svg"):
+            logo_path = images_dir / logo_name
+            with self.subTest(logo=logo_name):
+                self.assertTrue(logo_path.exists(), f"{logo_name} must exist under static/images/")
+                self.assertGreater(logo_path.stat().st_size, 0, f"{logo_name} must not be empty")
+
+    def test_html_pages_reference_theme_and_shared_nav(self):
+        """Ensure all HTML pages load the shared navigation bar and theme stylesheet."""
+        html_files = list(self.public_dir.glob("*.html"))
+        self.assertGreater(len(html_files), 0, "Expected documentation HTML pages in public/")
+        for html_file in html_files:
+            content = html_file.read_text(encoding="utf-8")
+            with self.subTest(html=html_file.name, check="blt-nav"):
+                self.assertIn("blt-nav.js", content, f"{html_file.name} missing shared blt-nav.js")
+            with self.subTest(html=html_file.name, check="blt-theme"):
+                self.assertIn("static/blt-theme.css", content, f"{html_file.name} missing static/blt-theme.css")
+
