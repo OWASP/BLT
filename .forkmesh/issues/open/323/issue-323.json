@@ -19,6 +19,17 @@
             "title": "[blt-api] users handler leaks internal exception details in 500 responses and omits CORS headers",
             "ts": 1797312879601,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes a security and CORS problem in specific handler functions, provides concrete locations, and suggests a fix with tests, making it actionable.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-323-1797312963009",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797312963009,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] users handler leaks internal exception details in 500 responses and omits CORS headers",
-    "updatedAt": 1797312879601,
+    "updatedAt": 1797312963009,
     "votes": 0
 }
