@@ -42,6 +42,17 @@
             "status": "closed",
             "ts": 1797359540149,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #89.",
+            "id": "comment-web-1797359541555",
+            "sig": "j-S3C9qzFvdCkmehg0t0Z5Rkzb4fYYImymOuhn3fDUZFQTZOJ7gyYTxdl1DwFbXOOK_PajZrq0DA6BoMKCtHAw",
+            "ts": 1797359541555,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -53,6 +64,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-owasp-projects: fetch_open_work.py crashes (NameError: resp not defined) when a repo can't be read",
-    "updatedAt": 1797359540149,
+    "updatedAt": 1797359541555,
     "votes": 0
 }
