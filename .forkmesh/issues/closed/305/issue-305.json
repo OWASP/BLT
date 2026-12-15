@@ -63,6 +63,17 @@
             "status": "closed",
             "ts": 1797372032417,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #309.",
+            "id": "comment-web-1797372033236",
+            "sig": "nwBciDUsLNZi59gydXW06Q88zXQgt8KtiWT-7sCzvkFnu0kxPBAyjzg4vC447Xb38Ti0FnC2OL-DBJZ2i6DOBA",
+            "ts": 1797372033236,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -74,6 +85,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-api: PATCH /bugs/{id} returns reporter_ip_address in response",
-    "updatedAt": 1797372032417,
+    "updatedAt": 1797372033236,
     "votes": 0
 }
