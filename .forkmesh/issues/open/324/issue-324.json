@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
     "authorName": "himanshu-pandey",
     "bountyAddress": "",
@@ -30,6 +32,17 @@
             "triage": "accepted",
             "ts": 1797313066009,
             "type": "comment"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797313644793-9mamjw",
+            "sig": "w1qfrwA_tfBIn807hgzCLLHgy5tVfMDDPFcn1bOfSPgkiKSqu-ka7h9Q0pI8hJjumESmilvq81e3y55OR1-2Cg",
+            "ts": 1797313644793,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -41,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] organizations handler omits CORS headers on 200 responses and lacks unit tests",
-    "updatedAt": 1797313066009,
+    "updatedAt": 1797313644793,
     "votes": 0
 }
