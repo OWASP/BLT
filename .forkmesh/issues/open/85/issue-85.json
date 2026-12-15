@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "aaudhkumar"
-    ],
+    "assignees": [],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -142,6 +140,17 @@
             "sig": "Es0OShLN2GA3R7HmBqK8LvjLOkcC7vle2-_-YX7Vmqak7uUeoJtbcnrDG3Y2PNUKmfEfGEHWdGx3Bxs7WhG9Ag",
             "ts": 1797332016074,
             "type": "comment"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1797353618382-8cRJhmo0",
+            "sig": "i4HjFbyvH51gfehURhCzmZmd1aiuFb5DPN2PRZvWlNlZH-up2V8knDzedrbMq2JcbGBfsMEJ1uBO8PO-oO-EDg",
+            "ts": 1797353618382,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -157,6 +166,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: add unit tests for generate_page.py and a CI entry",
-    "updatedAt": 1797332016074,
+    "updatedAt": 1797353618382,
     "votes": 0
 }
