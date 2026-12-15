@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "akti-tech"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -43,6 +45,17 @@
             "sig": "C0Rc3ygfpZIICpa_OvJPcK9hdNgdV1gKTxFB07I5of4d61ewhg9urrl5MjGg_wXixNczl1ZJvINUvT3PYkvyCA",
             "ts": 1797333337231,
             "type": "comment"
+        },
+        {
+            "assignee": "akti-tech",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1797333366876-R2NvTwdZ",
+            "sig": "w_Ck_k9XUGSkdz4z70i17LEqfR-Kq_Xs7FCTplq8P4A6Ge0JFTM_jIn9OJN1oS1ldzfPUm4CKSYTJTJHV4kzAg",
+            "ts": 1797333366876,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -59,6 +72,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-leaf: fix README setup and CI sections that no longer match the repo",
-    "updatedAt": 1797333337231,
+    "updatedAt": 1797333366876,
     "votes": 0
 }
