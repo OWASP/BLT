@@ -55,6 +55,16 @@
             "sig": "U7aj781q5wM0uCWQeDqTigHpGK9YuVp3mUQE96etRBoThg9cX8eHAMpYHia5qQsG6ooztUqkbxLNRy5s7dVJBg",
             "ts": 1794033380861,
             "type": "comment"
+        },
+        {
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "id": "actions-1797368022911-Di5MFJWV",
+            "sig": "kpJTvIL5PUmf9JTO-LVw882l9Q_6Qa8MGeMy6zeh-2lkiBD6QIUuGNZtAg5YCOLf_6cV5ni9maxjj3JA0_MLCw",
+            "status": "closed",
+            "ts": 1797368022911,
+            "type": "status"
         }
     ],
     "labels": [
@@ -68,8 +78,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-extension: make the popup and job-tracking tests exercise the real popup.js and jobtracking.js",
-    "updatedAt": 1794033380861,
+    "updatedAt": 1797368022911,
     "votes": 0
 }
