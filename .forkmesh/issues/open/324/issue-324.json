@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+    "authorName": "himanshu-pandey",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797312954224,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "body": "### Description\nIn `blt-api/src/handlers/organizations.py`:\n- Five success responses (`Response.json(...)` on lines 129, 147, 165, 206, 267) omit `cors_headers()` (unlike `utils.json_response(...)`), causing cross-origin browser requests to `/organizations` endpoints to fail CORS checks.\n- There are no unit tests in `blt-api/tests/` covering `organizations.py`.\n\n### Proposed Fix\n- Replace `Response.json(...)` with `utils.json_response(...)` on all success responses in `blt-api/src/handlers/organizations.py` (and remove unused `Response` import).\n- Add unit tests in `blt-api/tests/test_organizations_handler.py` covering list/detail/sub-resource responses and CORS headers.",
+            "id": "open-web-1797312954224",
+            "sig": "mTKpE_mThC9fBtDfje3xWFRE1cFEnIwNw9dqqxlRaoFf3jVxf5ZUgo_j2p2jTHVbld14V89QDI0Vf-TIPyixCQ",
+            "title": "[blt-api] organizations handler omits CORS headers on 200 responses and lacks unit tests",
+            "ts": 1797312954224,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 324,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "[blt-api] organizations handler omits CORS headers on 200 responses and lacks unit tests",
+    "updatedAt": 1797312954224,
+    "votes": 0
+}
