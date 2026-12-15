@@ -13,13 +13,13 @@ from decimal import Decimal
 from urllib.parse import urlparse
 
 import markdown
+import nh3
 import requests
 import six
 from allauth.account.models import EmailAddress
 from allauth.account.signals import user_logged_in
 from allauth.socialaccount.models import SocialToken
 from better_profanity import profanity
-from bleach import clean
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
@@ -2860,6 +2860,60 @@ def contribute(request):
     return {"good_first_issues": good_first_issues}
 
 
+_GITHUB_ISSUE_MD_EXTENSIONS = [
+    "markdown.extensions.fenced_code",
+    "markdown.extensions.tables",
+    "markdown.extensions.nl2br",
+]
+
+_GITHUB_ISSUE_ALLOWED_TAGS = {
+    "a",
+    "b",
+    "i",
+    "em",
+    "strong",
+    "p",
+    "br",
+    "code",
+    "pre",
+    "ul",
+    "ol",
+    "li",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "blockquote",
+    "table",
+    "thead",
+    "tbody",
+    "tr",
+    "th",
+    "td",
+}
+
+
+def _render_github_issue_body_html(body):
+    """Render GitHub issue markdown into sanitized HTML."""
+    raw_body = body or ""
+    try:
+        html = markdown.markdown(raw_body, extensions=_GITHUB_ISSUE_MD_EXTENSIONS)
+        return mark_safe(
+            nh3.clean(
+                html,
+                tags=_GITHUB_ISSUE_ALLOWED_TAGS,
+                clean_content_tags={"script", "style"},
+                attributes={"*": set(), "a": {"href", "title"}},
+                url_schemes={"http", "https", "mailto"},
+                link_rel="noopener noreferrer",
+            )
+        )
+    except Exception:
+        return escape(raw_body)
+
+
 class GitHubIssuesView(ListView):
     model = GitHubIssue
     template_name = "github_issues.html"
@@ -2907,52 +2961,7 @@ class GitHubIssuesView(ListView):
         # Add the form for adding GitHub issues
         context["form"] = GitHubIssueForm()
         for issue in context.get("object_list", []):
-            body = issue.body or ""
-            try:
-                html = markdown.markdown(
-                    body,
-                    extensions=[
-                        "markdown.extensions.fenced_code",
-                        "markdown.extensions.tables",
-                        "markdown.extensions.nl2br",
-                    ],
-                )
-                issue.body_html = mark_safe(
-                    clean(
-                        html,
-                        tags=[
-                            "a",
-                            "b",
-                            "i",
-                            "em",
-                            "strong",
-                            "p",
-                            "br",
-                            "code",
-                            "pre",
-                            "ul",
-                            "ol",
-                            "li",
-                            "h1",
-                            "h2",
-                            "h3",
-                            "h4",
-                            "h5",
-                            "h6",
-                            "blockquote",
-                            "table",
-                            "thead",
-                            "tbody",
-                            "tr",
-                            "th",
-                            "td",
-                        ],
-                        strip=True,
-                    )
-                )
-
-            except Exception:
-                issue.body_html = escape(body)
+            issue.body_html = _render_github_issue_body_html(issue.body)
 
         return context
 
@@ -3090,47 +3099,9 @@ class GitHubIssueDetailView(DetailView):
         # Convert markdown bodies to HTML for display using markdown
 
         issue = context.get("object")
-        body = issue.body or ""
         # Add any additional context needed for the detail view
         context["comment_list"] = issue.get_comments()
-        md_extensions = ["markdown.extensions.fenced_code", "markdown.extensions.tables", "markdown.extensions.nl2br"]
-        allowed_tags = [
-            "a",
-            "b",
-            "i",
-            "em",
-            "strong",
-            "p",
-            "br",
-            "code",
-            "pre",
-            "ul",
-            "ol",
-            "li",
-            "h1",
-            "h2",
-            "h3",
-            "h4",
-            "h5",
-            "h6",
-            "blockquote",
-            "table",
-            "thead",
-            "tbody",
-            "tr",
-            "th",
-            "td",
-        ]
-        try:
-            issue.body_html = mark_safe(
-                clean(
-                    markdown.markdown(body, extensions=md_extensions),
-                    tags=allowed_tags,
-                    strip=True,
-                )
-            )
-        except Exception:
-            issue.body_html = escape(issue.body or "")
+        issue.body_html = _render_github_issue_body_html(issue.body)
 
         return context
 
