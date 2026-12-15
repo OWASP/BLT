@@ -32,6 +32,16 @@
             "sig": "mwLdjFNqqID8RC_ixiYJD5M-zvqsLaEYdXvNX280nLem9cQcO1n3GsObWRDRI5pBM2tdcqA9WyIzrUpLDYWTAA",
             "ts": 1794143452242,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1797359540149-1ajtxcs",
+            "sig": "VOi4HW7sEuCVDZTGmY3A4mJe4ECp0rymvQvlVkwHnL95ASrxWW1S5tmTrCiDPlID8JjUrar2P6HVzmIXV3lQAQ",
+            "status": "closed",
+            "ts": 1797359540149,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -41,8 +51,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-owasp-projects: fetch_open_work.py crashes (NameError: resp not defined) when a repo can't be read",
-    "updatedAt": 1794143452242,
+    "updatedAt": 1797359540149,
     "votes": 0
 }
