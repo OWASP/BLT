@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "shivangi"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -274,6 +276,17 @@
             "sig": "8SwbdKuD0VVybjBU23z6sIzODhniHavYf9IrD8LU-FUnLzXphS9Vd5JU_8j74IR6_tCiuj0F0gMaZw61zw5jDQ",
             "ts": 1797270828702,
             "type": "comment"
+        },
+        {
+            "assignee": "shivangi",
+            "author": "rh_te-F8-44AAPlNc6C6lLsjUZS9eTvmo0p47miT0nI",
+            "authorName": "shivangi",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797315385906-1lkfjvo",
+            "sig": "czZLwB6n_aqmPROMNY3TIF0AMrnMhFecA5kjDNXJC5g-AIc13f-1T4636EZMfzOOWmTjD7n4dm8tOBR1IVtNCA",
+            "ts": 1797315385906,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -290,6 +303,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-web: make the landing-page mobile menu toggle accessible",
-    "updatedAt": 1797270828702,
+    "updatedAt": 1797315385906,
     "votes": 0
 }
