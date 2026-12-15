@@ -1,9 +1,9 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "shreyanshsingh23",
- "generated": "2026-12-01",
+ "generated": "2026-12-15",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "53cc50c1a7f66a0b",
+ "inputs": "e6fdd9b2ac9c6344",
  "score": 20,
  "level": "Getting started",
  "areas": [
@@ -30,19 +30,19 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 97
   }
  ],
- "headline": "You started strong with OWASP BLT this month.",
+ "headline": "You started with OWASP BLT this month.",
  "strengths": [
-  "5 thoughtful comments on issues",
-  "Joined the community recently"
+  "5 comments on issues",
+  "joined the community recently"
  ],
  "grow": [
-  "Exploring projects on git.owaspblt.org can help you find a good fit",
+  "Exploring projects on git.owaspblt.org is a great next step",
   "Adding a bio to your profile can help others get to know you"
  ],
- "next_step": "Browse open issues across different projects on git.owaspblt.org and consider commenting on one that interests you…",
+ "next_step": "Browse open issues on git.owaspblt.org and consider commenting on one that interests you this week",
  "stats": {
   "commits": 0,
   "pulls_merged": 0,

@@ -1,9 +1,9 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "krish",
- "generated": "2026-12-01",
+ "generated": "2026-12-15",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "8b7536de30694f3f",
+ "inputs": "225d38f9036cbaec",
  "score": 27,
  "level": "Getting started",
  "areas": [
@@ -30,20 +30,20 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 95
   }
  ],
- "headline": "You started strong with 2 pull requests in BLT this month.",
+ "headline": "You started strong with 2 pull requests in blt-pages and blt-sizzle.",
  "strengths": [
-  "2 pull requests opened in blt-pages and blt-sizzle",
+  "2 opened pull requests in blt-pages and blt-sizzle",
   "3 helpful comments on pull requests",
-  "3 informative comments on issues"
+  "3 comments on issues"
  ],
  "grow": [
-  "Reviewing others' pull requests can help you learn from their code",
-  "Opening an issue can help you get feedback from the community"
+  "Try reviewing a teammate's pull request to gain new insights",
+  "Opening an issue can help spark new discussions and ideas"
  ],
- "next_step": "Consider adding a review to one of your open pull requests or opening a new issue in blt-pages or blt-sizzle on…",
+ "next_step": "Pick an open issue in blt-pages or blt-sizzle and leave a comment or open a new issue to get the conversation started",
  "stats": {
   "commits": 0,
   "pulls_merged": 0,

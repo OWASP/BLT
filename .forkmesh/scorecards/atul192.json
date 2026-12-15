@@ -1,9 +1,9 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "atul192",
- "generated": "2026-12-01",
+ "generated": "2026-12-15",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "f33618ee9d899ab1",
+ "inputs": "2456cc80b3648117",
  "score": 33,
  "level": "Rising star",
  "areas": [
@@ -30,19 +30,19 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 99
   }
  ],
- "headline": "You made a strong start with BLT this month.",
+ "headline": "You're making waves in the BLT community.",
  "strengths": [
   "3 pull requests opened in blt-ketchup",
-  "6 reviews given on others' pull requests"
+  "6 approvals given on pull requests"
  ],
  "grow": [
-  "Sharing your bio and expertise on your profile can help others find you",
+  "Sharing your bio and expertise can help others find you",
   "Exploring other projects like blt-leaf can broaden your impact"
  ],
- "next_step": "Consider adding a bio to your profile and reviewing an open issue in blt-ketchup this week on git.owaspblt.org",
+ "next_step": "Consider adding a bio to your profile and reviewing an open pull request in blt-ketchup this week on git.owaspblt.org",
  "stats": {
   "commits": 0,
   "pulls_merged": 0,

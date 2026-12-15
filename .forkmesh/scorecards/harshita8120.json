@@ -1,9 +1,9 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "harshita8120",
- "generated": "2026-12-01",
+ "generated": "2026-12-15",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "8f81bcec7b8e3c65",
+ "inputs": "0dc34ec42ff83914",
  "score": 20,
  "level": "Getting started",
  "areas": [
@@ -30,20 +30,20 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 98
+   "score": 91
   }
  ],
- "headline": "You started strong with a pull request this month.",
+ "headline": "You started strong with BLT this month.",
  "strengths": [
-  "1 opened pull request on the forge",
-  "1 comment on a pull request",
+  "1 open pull request on the forge",
+  "1 helpful comment on a pull request",
   "1 comment on an issue"
  ],
  "grow": [
-  "Exploring other projects on git.owaspblt.org can help you find a good fit",
-  "Adding a bio to your profile can help others get to know you"
+  "Try reviewing a teammate's pull request to get familiar with the codebase",
+  "Add a bio to your profile to connect with other contributors"
  ],
- "next_step": "Try reviewing an open pull request on the forge or opening an issue on a project that interests you this week",
+ "next_step": "Explore the open issues on the forge and consider opening a new issue or commenting on an existing one to get involved",
  "stats": {
   "commits": 0,
   "pulls_merged": 0,

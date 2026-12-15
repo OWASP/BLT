@@ -1,10 +1,10 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "dahahanish",
- "generated": "2026-12-01",
+ "generated": "2026-12-15",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "ccf9b6c1a5e66cf8",
- "score": 26,
+ "inputs": "a35030a2402d5522",
+ "score": 25,
  "level": "Getting started",
  "areas": [
   {
@@ -30,21 +30,20 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 94
+   "score": 87
   }
  ],
- "headline": "You got started with 1 merged pull request in blt-toasty.",
+ "headline": "You made a great start with blt-toasty this month.",
  "strengths": [
   "1 merged pull request in blt-toasty",
-  "5 comments on pull requests",
-  "1 issue opened"
+  "5 thoughtful comments on pull requests",
+  "1 issue opened to help improve blt-toasty"
  ],
  "grow": [
-  "Review a teammate's pull request to learn from their code",
-  "Add a bio to your profile to connect with others",
-  "Explore other projects like blt-leaf for new opportunities"
+  "Reviewing a teammate's pull request can help you learn more about blt-toasty",
+  "Adding a bio to your profile can help others find you for collaboration"
  ],
- "next_step": "Leave a comment on an open issue in blt-toasty or try opening a new pull request on git.owaspblt.org",
+ "next_step": "Consider leaving a comment on an open issue in blt-toasty or opening a new one to continue the conversation",
  "stats": {
   "commits": 0,
   "pulls_merged": 1,
