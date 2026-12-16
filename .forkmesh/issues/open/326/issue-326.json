@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "1h3n2s-cLgD15PZxKRPrRfj3EdT1pOLbGPRLqnoQ0jQ",
+    "authorName": "medhanshk",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797450653002,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "1h3n2s-cLgD15PZxKRPrRfj3EdT1pOLbGPRLqnoQ0jQ",
+            "authorName": "medhanshk",
+            "authorVerified": true,
+            "body": "pages.owaspblt.org has an \"Anonymous route\" link to the report form on next.owaspblt.org, and owaspblt.org's \"Report a bug\" button goes to the same form. A report sent there never appears back on pages.owaspblt.org.\n\nToday (2026-12-17) https://next.owaspblt.org/api/bugs says there are 14 reports (some look like tests). pages.owaspblt.org says 1 bug reported.\n\nFrom the code (main at e527e00):\n\n- the form posts to `/api/bugs`, which saves through blt-api `POST /bugs` (`blt-next/workers/main.py`, line 626 on)\n- blt-api stores it in D1 (`blt-api/src/handlers/bugs.py`, line 397)\n- pages only reads forge issues labelled `bug` + `blt-pages` (`blt-pages/scripts/generate_leaderboard.py`, lines 97-99 and 748)\n\nI couldn't find anything that copies one into the other. I didn't send a test report, since it would be public.\n\nExpected: a report sent from the form shows up in the recent reports and counts on pages.owaspblt.org.\n\nI have a fix: pages also reads the report form's public list (`/api/bugs`, no key needed). PR to follow.",
+            "id": "open-web-1797450653002",
+            "sig": "MRYcnWb5zDUDhKEzExVHDId9qXF9yG8qJYIXac9YmIcMEVlLaZyI0t1c5mxnhhYq_mN6utvOyLp5oAiVxdJoCg",
+            "title": "blt-pages: reports sent from the report form never show up on pages.owaspblt.org",
+            "ts": 1797450653002,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 326,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-pages: reports sent from the report form never show up on pages.owaspblt.org",
+    "updatedAt": 1797450653002,
+    "votes": 0
+}
