@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "medhanshk"
+    ],
     "author": "1h3n2s-cLgD15PZxKRPrRfj3EdT1pOLbGPRLqnoQ0jQ",
     "authorName": "medhanshk",
     "bountyAddress": "",
@@ -41,6 +43,17 @@
             "triage": "accepted",
             "ts": 1797450715199,
             "type": "comment"
+        },
+        {
+            "assignee": "medhanshk",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1797450724405-_wOrVNuk",
+            "sig": "Tp_uQv-gzuv9pcyX9baNN9SkrOgwDeg5U_bC6aAOmbeR7-r2j8mqaCWOf2IzJz45kRp00Xqb1UaVRF48Z_TTDQ",
+            "ts": 1797450724405,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -52,6 +65,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-pages: reports sent from the report form never show up on pages.owaspblt.org",
-    "updatedAt": 1797450715199,
+    "updatedAt": 1797450724405,
     "votes": 0
 }
