@@ -30,6 +30,17 @@
             "sig": "MuifNkAu7OTzLD0gDBvfvf7lHuWIioiyAAiTxYsHnt0RL1gfmqjDbYes5sL2wYQEVRAt0KAjLlx63VHFytWjBg",
             "ts": 1797450676117,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes a missing integration between the bug report API and the pages site, includes steps to reproduce, expected behavior, and even a proposed fix, making it ready for work.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-326-1797450715199",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797450715199,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-pages: reports sent from the report form never show up on pages.owaspblt.org",
-    "updatedAt": 1797450676117,
+    "updatedAt": 1797450715199,
     "votes": 0
 }
