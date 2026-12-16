@@ -66,6 +66,16 @@
             "sig": "9n_9Cv-GEpfQh7tUXP2tCMQF6oODHJCVlPEOpx8l3ZXwk1sD_GryO2NmlkJSRQtiQ8zTmcwpViyniZ1DzBWMCw",
             "ts": 1797431115394,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@cherrybowcharm opened pull request #360 for this issue.",
+            "id": "forkbot-pull-360-issue-131",
+            "sig": "",
+            "ts": 1797439735543,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -81,6 +91,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-newsletter: fix README local-dev steps and complete .env.example",
-    "updatedAt": 1797431115394,
+    "updatedAt": 1797439735543,
     "votes": 0
 }
