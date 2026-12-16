@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "cherrybowcharm"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -42,6 +44,17 @@
             "sig": "GsBcUctqkG7JkF7zMFcr8Y8VTaaDufqehsqxNURUSv0Bp0fG4RbP5bICCWsaeTTT-9rhVJiSCDuq5awIEyYzCg",
             "ts": 1797431025222,
             "type": "comment"
+        },
+        {
+            "assignee": "cherrybowcharm",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1797431115124-04XVL0Xq",
+            "sig": "TPxUNmPwYtyPOZTZJ4nQ5B8GmJcKz_z47HyZBc_GnGsUIPjBvRxzAdNJLkKe_PAjxyfNmleJnsYpzC_kX8JcDQ",
+            "ts": 1797431115124,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -57,6 +70,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-newsletter: fix README local-dev steps and complete .env.example",
-    "updatedAt": 1797431025222,
+    "updatedAt": 1797431115124,
     "votes": 0
 }
