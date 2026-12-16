@@ -162,6 +162,17 @@
             "sig": "64Kxb0DvScFfdoXrJA-qJwWUWsNVcxb6xcxIRWuCos8r3GlxupcFdXwBMCIttaYF5CB2uKU-gRVUruQhPHmdAQ",
             "ts": 1797353619161,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "UDv9nAjIkE5N_EyB6LKLz0kOtsABIGTgkck7vk5qcBw",
+            "authorName": "shishir",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1797399913584",
+            "sig": "x7wmemcxM5dNYjWS-u0nnwDau3KIkSfdgJkER-JUxExWm-STLXYrUZDwTuStDPAx3-C322KQ3VCSLHtIzWiaCw",
+            "ts": 1797399913584,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -177,6 +188,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: add unit tests for generate_page.py and a CI entry",
-    "updatedAt": 1797353619161,
+    "updatedAt": 1797399913584,
     "votes": 0
 }
