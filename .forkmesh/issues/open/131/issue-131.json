@@ -55,6 +55,17 @@
             "sig": "TPxUNmPwYtyPOZTZJ4nQ5B8GmJcKz_z47HyZBc_GnGsUIPjBvRxzAdNJLkKe_PAjxyfNmleJnsYpzC_kX8JcDQ",
             "ts": 1797431115124,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@cherrybowcharm you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #131` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:567e528da82b417906b8 --\u003e",
+            "id": "actions-1797431115394-5xzW7pC8",
+            "sig": "9n_9Cv-GEpfQh7tUXP2tCMQF6oODHJCVlPEOpx8l3ZXwk1sD_GryO2NmlkJSRQtiQ8zTmcwpViyniZ1DzBWMCw",
+            "ts": 1797431115394,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -70,6 +81,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-newsletter: fix README local-dev steps and complete .env.example",
-    "updatedAt": 1797431115124,
+    "updatedAt": 1797431115394,
     "votes": 0
 }
