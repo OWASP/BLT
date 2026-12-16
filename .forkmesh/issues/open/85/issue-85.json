@@ -219,6 +219,17 @@
             "sig": "sCsRCk9Pb1GsB4VFLRS07fx75A31rxIzOMzPXLxawSwWlSEsGYJc9yB4_FUI0_T0ac1Hf5DpnCtahgpttSLiBw",
             "ts": 1797399980473,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@shishir you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #85` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:1a256487e607e909a5e1 --\u003e",
+            "id": "actions-1797399980823-KmwxO1wR",
+            "sig": "iMvi40a-X9G-d9xRCVkcNKCNbC8VFyjvCmuHjCAUi265xuDFGNXp0aSOugo8FkvnVBIBhz940ZmWsaN1K_zdCg",
+            "ts": 1797399980823,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -234,6 +245,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: add unit tests for generate_page.py and a CI entry",
-    "updatedAt": 1797399980473,
+    "updatedAt": 1797399980823,
     "votes": 0
 }
