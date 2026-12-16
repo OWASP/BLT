@@ -241,6 +241,16 @@
             "sig": "7w_Uw8Rhw_qQFy8Mtsf_4XnBN9q6g-p8ZzBDWGcXp0EuuaJ882SbwXTERugm4Tlozgq9Zu9lopwcIy7V68X9Cw",
             "ts": 1797400002399,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@shishir opened pull request #361 for this issue.",
+            "id": "forkbot-pull-361-issue-85",
+            "sig": "",
+            "ts": 1797441237763,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -256,6 +266,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: add unit tests for generate_page.py and a CI entry",
-    "updatedAt": 1797400002399,
+    "updatedAt": 1797441237763,
     "votes": 0
 }
