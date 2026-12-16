@@ -397,6 +397,17 @@
             "sig": "kqUr1pIs5z4fxF6PrtZzMyhwMt6RHuBzPjDW5g9jztgL5V150qMy3p-fT-kpy_lk7f6z1oSTtHJwQYk3WEZjAA",
             "ts": 1797318875508,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@shivangi there's been no pull request or comment from you here for 18 hours. If you're still working on this issue, please comment with an update or open a pull request; otherwise you'll be unassigned in about 6 hours so someone else can pick it up. \u003c!-- blt-assign-stale-warning:shivangi:1797318875508 --\u003e",
+            "id": "actions-1797386002108-rkry6dcH",
+            "sig": "11I9rh369NfAElEcZCvTTm6h3DXDUyERjM7qR0X9koG2tox9aE-HyQWe1boFmBJL5KVHDZFZgGqRK7qR1YBRAQ",
+            "ts": 1797386002108,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -413,6 +424,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-web: make the landing-page mobile menu toggle accessible",
-    "updatedAt": 1797318875508,
+    "updatedAt": 1797386002108,
     "votes": 0
 }
