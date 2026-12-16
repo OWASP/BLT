@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+    "authorName": "namrata",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797424428905,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+            "authorName": "namrata",
+            "authorVerified": true,
+            "body": "## Description\n- `OwaspComplianceChecker` (`blt-legacy/website/api/views.py`) calls `requests.get(safe_url, timeout=10)` with redirects enabled, so redirect targets are not re-validated by `rebuild_safe_url`.\n- `rebuild_safe_url` and `is_dns_safe` (`blt-legacy/website/utils.py`) allow some non-public/special-use IPs (such as multicast `224.0.0.1` and CGNAT `100.64.0.1`).\n- additional:-  `trademark_search_api` (`blt-legacy/website/api/views.py`) inserts raw `query` into the RapidAPI URL path without `quote(..., safe=\"\")`.\n\n## Fix\n- Re-validate every redirect hop with `allow_redirects=False` and a hop limit.\n- Block non-global, multicast, unspecified, and IPv4-mapped unsafe IPs in `rebuild_safe_url` / `is_dns_safe`.\n- URL-encode `query` in `trademark_search_api` and add unit tests in `website/tests/test_api.py`.",
+            "id": "open-web-1797424428905",
+            "sig": "mlUVZW98gS3HtXxxVZToUZHsF_IJCPyEBl-MgBL_FRPj5cbZKaJIS1bOdWnoYqDtDPepu1J6ZNLjpuZSAKqJBA",
+            "title": "blt-legacy: validate redirects and non-global IPs in compliance URL checks",
+            "ts": 1797424428905,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 325,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-legacy: validate redirects and non-global IPs in compliance URL checks",
+    "updatedAt": 1797424428905,
+    "votes": 0
+}
