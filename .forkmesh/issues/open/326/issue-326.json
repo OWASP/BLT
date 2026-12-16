@@ -19,6 +19,17 @@
             "title": "blt-pages: reports sent from the report form never show up on pages.owaspblt.org",
             "ts": 1797450653002,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "1h3n2s-cLgD15PZxKRPrRfj3EdT1pOLbGPRLqnoQ0jQ",
+            "authorName": "medhanshk",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1797450676117",
+            "sig": "MuifNkAu7OTzLD0gDBvfvf7lHuWIioiyAAiTxYsHnt0RL1gfmqjDbYes5sL2wYQEVRAt0KAjLlx63VHFytWjBg",
+            "ts": 1797450676117,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-pages: reports sent from the report form never show up on pages.owaspblt.org",
-    "updatedAt": 1797450653002,
+    "updatedAt": 1797450676117,
     "votes": 0
 }
