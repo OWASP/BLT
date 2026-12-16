@@ -31,6 +31,17 @@
             "sig": "HixAwDdcL1wJ4uDQS0r9w2_zkkyiDqvw7cyzb8yoDZyFc5r-ej0lNPlnSesEeKsWRtNcslImWjJVTeyIKpwNAQ",
             "ts": 1792547524170,
             "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1797431025222",
+            "sig": "GsBcUctqkG7JkF7zMFcr8Y8VTaaDufqehsqxNURUSv0Bp0fG4RbP5bICCWsaeTTT-9rhVJiSCDuq5awIEyYzCg",
+            "ts": 1797431025222,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -46,6 +57,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-newsletter: fix README local-dev steps and complete .env.example",
-    "updatedAt": 1792547524170,
+    "updatedAt": 1797431025222,
     "votes": 0
 }
