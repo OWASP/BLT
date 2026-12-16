@@ -19,6 +19,17 @@
             "title": "blt-legacy: validate redirects and non-global IPs in compliance URL checks",
             "ts": 1797424428905,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes a security problem with redirect handling and unsafe IP validation, provides concrete locations in the code, and suggests specific fixes and tests, making it actionable.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-325-1797424503766",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797424503766,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-legacy: validate redirects and non-global IPs in compliance URL checks",
-    "updatedAt": 1797424428905,
+    "updatedAt": 1797424503766,
     "votes": 0
 }
