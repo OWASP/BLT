@@ -41,6 +41,16 @@
             "sig": "NiTcfdVO54NxI4Ysxwez63nSVgKV5-MPZLclfPF-SFJ9TgvLXI6rhd7KXOnDa06zTI0ZL8L9vT_H5FUj-fBlBQ",
             "ts": 1797319775404,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@preetam opened pull request #358 for this issue.",
+            "id": "forkbot-pull-358-issue-272",
+            "sig": "",
+            "ts": 1797411229664,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -56,6 +66,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: load companies from blt-api's /organizations",
-    "updatedAt": 1797319775404,
+    "updatedAt": 1797411229664,
     "votes": 0
 }
