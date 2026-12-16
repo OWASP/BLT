@@ -208,6 +208,17 @@
             "sig": "8EaeXX-VAzBnTJEDd5cxS36CgAXouDeNOP4QR1m1FEQBcXPpaGv8e9DZOVc5RyrKrRCbl8WNWggVoari6_OkBw",
             "ts": 1797399942071,
             "type": "comment"
+        },
+        {
+            "assignee": "shishir",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1797399980473-HxduKvxp",
+            "sig": "sCsRCk9Pb1GsB4VFLRS07fx75A31rxIzOMzPXLxawSwWlSEsGYJc9yB4_FUI0_T0ac1Hf5DpnCtahgpttSLiBw",
+            "ts": 1797399980473,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -223,6 +234,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: add unit tests for generate_page.py and a CI entry",
-    "updatedAt": 1797399942071,
+    "updatedAt": 1797399980473,
     "votes": 0
 }
