@@ -75,6 +75,17 @@
             "sig": "",
             "ts": 1797453188873,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "1h3n2s-cLgD15PZxKRPrRfj3EdT1pOLbGPRLqnoQ0jQ",
+            "authorName": "medhanshk",
+            "authorVerified": true,
+            "body": "@DonnieBLT opened #362 for this. It reads the form's public list on the pages side, so no new secret is needed.",
+            "id": "comment-web-1797453280237",
+            "sig": "nHjXqleXt8P8yolpM6H6EM4SMINSnF2yx9O53Ls4c8yKImLzvTyqPZdWhfh5Tcivnj-BqTTDNC5apVQA7UtLCg",
+            "ts": 1797453280237,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -86,6 +97,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-pages: reports sent from the report form never show up on pages.owaspblt.org",
-    "updatedAt": 1797453188873,
+    "updatedAt": 1797453280237,
     "votes": 0
 }
