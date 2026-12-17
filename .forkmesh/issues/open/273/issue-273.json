@@ -43,6 +43,17 @@
             "sig": "3UOU0GDDimLgpKK2yHKIEHd7Bcno93z2HEJIWHsD9W5hhQLGS_TwCDiB_UoWu07DVgyS13xQdPiEIBjLKrvJDA",
             "ts": 1797501599320,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@shishir you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #273` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:3c35cd47270a919e31f0 --\u003e",
+            "id": "actions-1797501599415-8YX8k-ST",
+            "sig": "W5_fDImqWJMuWlIA_YIUYB8WCIWUv6HoAGztxzZ2_PZ5gU8ek9WlN2tFTWov_1ed9qc79C2yewnF0ixXhdMmDg",
+            "ts": 1797501599415,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -57,6 +68,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: show public profiles and a user's bugs from blt-api",
-    "updatedAt": 1797501599320,
+    "updatedAt": 1797501599415,
     "votes": 0
 }
