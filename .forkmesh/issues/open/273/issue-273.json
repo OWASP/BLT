@@ -65,6 +65,17 @@
             "sig": "lUfptEkcx8zBeACVJtAAsKiYrEkN_j0-2GB9Hg-q_FCjs68sWgXvz37iC2NDURhihbery_r23G89osYpDj-cDQ",
             "ts": 1797501663376,
             "type": "claim"
+        },
+        {
+            "assignee": "shishir",
+            "author": "3loXUBopvesAL4FoRJYZmGc8qcUxx7GNcgaRXru-6Fc",
+            "authorName": "shishir",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797501666513-1qhk9jn",
+            "sig": "5CPhFjUUOj-KzT1vjOmYmHr7MgEL4ALKkF0UFvWI1rgfmy_tSYjNkkc8nQIm9_NHzeYvWADqidqrJB963MN-DA",
+            "ts": 1797501666513,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -79,6 +90,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: show public profiles and a user's bugs from blt-api",
-    "updatedAt": 1797501663376,
+    "updatedAt": 1797501666513,
     "votes": 0
 }
