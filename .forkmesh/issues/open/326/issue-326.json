@@ -86,6 +86,18 @@
             "sig": "nHjXqleXt8P8yolpM6H6EM4SMINSnF2yx9O53Ls4c8yKImLzvTyqPZdWhfh5Tcivnj-BqTTDNC5apVQA7UtLCg",
             "ts": 1797453280237,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "hU0h0gjxIfYto66OIApam5_gWIRq2xb_Mp5hHWLvnTo",
+            "authorName": "medhanshk",
+            "authorVerified": true,
+            "body": "@DonnieBLT opened https://git.owaspblt.org/BLT/pull/362 for this. It reads the form's public list on the pages side, so no new secret is needed.",
+            "id": "edit-web-1797505314867-uv8vs3",
+            "sig": "WPvCz1pGD43hiRxZ6EHhdXwrtXNsirzA1MaRKvlcYKXK0TqF1o7_wCbfWaXszGkNswk4yWiwNWf0IO-9cWulBQ",
+            "target": "comment-web-1797453280237",
+            "ts": 1797505314867,
+            "type": "edit"
         }
     ],
     "labels": [],
@@ -97,6 +109,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-pages: reports sent from the report form never show up on pages.owaspblt.org",
-    "updatedAt": 1797453280237,
+    "updatedAt": 1797505314867,
     "votes": 0
 }
