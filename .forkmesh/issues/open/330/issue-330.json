@@ -32,6 +32,17 @@
             "sig": "kzMI5gTM3k9ej94fGTj_8Y_5YHqnVINmOgH6qBEmY7u60HOSdEuZtyWdDkcgniO9N-r5AFZ-MhYZ9kmj1L_sAw",
             "ts": 1797503258297,
             "type": "claim"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797503258675-14un1i3",
+            "sig": "Un0qYDQzMn7yV_73Wq7kylu1KHH6mH4v_RKIyzINsXN90YUgOun4RbMqWF1e4ZeasaE6r6SM-9L1n9BIDWSqBQ",
+            "ts": 1797503258675,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: add global search endpoint (GET /search and GET /v2/search)",
-    "updatedAt": 1797503258297,
+    "updatedAt": 1797503258675,
     "votes": 0
 }
