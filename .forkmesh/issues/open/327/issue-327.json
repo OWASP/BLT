@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "hiralmodi"
+    ],
     "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
     "authorName": "hiralmodi",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-waypoint: screenshot job trusts remote forge_data.json — SSRF via live_url and path traversal on folder write",
             "ts": 1797493105972,
             "type": "open"
+        },
+        {
+            "assignee": "hiralmodi",
+            "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
+            "authorName": "hiralmodi",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797493113199-11roidf",
+            "sig": "rB3-uAFyXUW185ANV7yvMoOElV_L36FqGpsJolNl_popQuvyU09fudVIiiBIV8gYLdhBH4TJW7f06h6RA52ZCg",
+            "ts": 1797493113199,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-waypoint: screenshot job trusts remote forge_data.json — SSRF via live_url and path traversal on folder write",
-    "updatedAt": 1797493105972,
+    "updatedAt": 1797493113199,
     "votes": 0
 }
