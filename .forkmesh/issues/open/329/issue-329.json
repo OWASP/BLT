@@ -43,6 +43,16 @@
             "sig": "KyVCNlhhQRu-Itm2aeI8i3b0yvDeas6HOHZs9gpM12N5xza7G1YEw-Oa5_DH4mPoR2nvdZBvEGZf-DCIkUm4BA",
             "ts": 1797498521456,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #364 for this issue.",
+            "id": "forkbot-pull-364-issue-329",
+            "sig": "",
+            "ts": 1797498556586,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: handle_health and handle_routes omit CORS headers by returning Response.json",
-    "updatedAt": 1797498521456,
+    "updatedAt": 1797498556586,
     "votes": 0
 }
