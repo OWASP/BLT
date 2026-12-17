@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+    "authorName": "himanshu-pandey",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797497528117,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "body": "## Summary\n`blt-api/src/handlers/bugs.py` has two medium-impact issues on `main`:\n\n1. **Internal Exception Disclosure (CWE-209):** Three HTTP 500 `error_response(...)` calls return raw `str(e)` to clients (lines 90, 444, and 530), which can expose internal database or runtime details.\n2. **Missing CORS Headers:** Seven `Response.json(...)` calls (lines 134, 232, 431, 437, 517, 621, and 663) bypass `utils.json_response(...)`, omitting `cors_headers()` on `/bugs` responses.\n\n## Proposed Fix\n- Log exceptions server-side with `logger.exception(...)` and return generic 500 error messages.\n- Replace `Response.json(...)` with `utils.json_response(...)` so CORS headers are included consistently across `/bugs` endpoints.\n- Add unit tests covering CORS headers and exception redaction in `blt-api/tests/`.",
+            "id": "open-web-1797497528117",
+            "sig": "fObOS03kQnVg-xIyKJDPjcp4oosrQC127I558R7bW05BptPu8_NUWaXEBOqZNk4vN8ZllCfmb7f6mzkkxqelCA",
+            "title": "blt-api: handle_bugs leaks internal exception details in 500 responses and omits CORS headers",
+            "ts": 1797497528117,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 328,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: handle_bugs leaks internal exception details in 500 responses and omits CORS headers",
+    "updatedAt": 1797497528117,
+    "votes": 0
+}
