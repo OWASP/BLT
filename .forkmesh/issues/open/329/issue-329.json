@@ -19,6 +19,17 @@
             "title": "blt-api: handle_health and handle_routes omit CORS headers by returning Response.json",
             "ts": 1797497683711,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear bug report with specific files and lines, describing missing CORS headers and a concrete fix. Ready for implementation.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-329-1797497756963",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797497756963,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: handle_health and handle_routes omit CORS headers by returning Response.json",
-    "updatedAt": 1797497683711,
+    "updatedAt": 1797497756963,
     "votes": 0
 }
