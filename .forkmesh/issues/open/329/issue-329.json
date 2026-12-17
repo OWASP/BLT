@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+    "authorName": "himanshu-pandey",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797497683711,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "body": "## Summary\nBoth `blt-api/src/handlers/health.py` (`GET /health`, line 21) and `blt-api/src/handlers/routes.py` (`GET /routes`, line 40) return `Response.json(...)` directly instead of `utils.json_response(...)`.\n\nAs a result, responses from `/health` and `/routes` omit `cors_headers()`, causing browser-based clients and status dashboards making cross-origin requests to fail CORS checks.\n\n## Proposed Fix\n- Replace `Response.json(...)` with `utils.json_response(...)` in `blt-api/src/handlers/health.py` and `blt-api/src/handlers/routes.py` (and remove the unused `Response` imports).\n- Add/update unit tests in `blt-api/tests/` asserting `Access-Control-Allow-Origin` and other CORS headers on `/health` and `/routes`.",
+            "id": "open-web-1797497683711",
+            "sig": "LPQC1nzjFT7UwAhqJWWMo8kDD9RXFx3LkzAFKklsS1J7BygCrJ0gOKfF0OkL4-KB1MZPDDrJEJ-yiC-a2d5kCA",
+            "title": "blt-api: handle_health and handle_routes omit CORS headers by returning Response.json",
+            "ts": 1797497683711,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 329,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: handle_health and handle_routes omit CORS headers by returning Response.json",
+    "updatedAt": 1797497683711,
+    "votes": 0
+}
