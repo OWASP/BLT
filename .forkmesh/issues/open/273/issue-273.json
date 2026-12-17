@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "shishir"
-    ],
+    "assignees": [],
     "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
     "authorName": "donnieblt",
     "bountyAddress": "",
@@ -98,6 +96,17 @@
             "sig": "8X9918U7f_c-yES2yFrZkkHYJ8cUBAbUms3Ho_8trREK6uNt0uY9QoIwvg9BgLkA1E-0OAHbUisT7uquPWghCA",
             "ts": 1797502911522,
             "type": "comment"
+        },
+        {
+            "assignee": "shishir",
+            "author": "3loXUBopvesAL4FoRJYZmGc8qcUxx7GNcgaRXru-6Fc",
+            "authorName": "shishir",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1797502920184-1e71xcx",
+            "sig": "Yz5CdZs0amF2z1xxOH6VO5MiPBC1XP1T7aIkVRw9TIIoemCDIv1Prdrb5TTz-7xIUnV4SvIPqI29w3XVzcYjAA",
+            "ts": 1797502920184,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -112,6 +121,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: show public profiles and a user's bugs from blt-api",
-    "updatedAt": 1797502911522,
+    "updatedAt": 1797502920184,
     "votes": 0
 }
