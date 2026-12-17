@@ -16,13 +16,15 @@ void showMigrationNoticeOnce(BuildContext context) {
   if (_migrationNoticeShown) return;
   _migrationNoticeShown = true;
 
-  ScaffoldMessenger.of(context).showMaterialBanner(
+  final messenger = ScaffoldMessenger.of(context);
+
+  messenger.showMaterialBanner(
     MaterialBanner(
       content: const Text(migrationNotice),
       actions: [
         TextButton(
           onPressed: () {
-            ScaffoldMessenger.of(context).hideCurrentMaterialBanner();
+            messenger.hideCurrentMaterialBanner();
           },
           child: const Text('Dismiss'),
         ),
