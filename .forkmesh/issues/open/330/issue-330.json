@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+    "authorName": "himanshu-pandey",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797503240845,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "body": "Part of #283 (global search roadmap: *\"Each needs blt-api work first; open a separate issue before starting one.\"*).\n\n## Summary\n`blt-api` currently only has bug-specific search (`GET /bugs/search`), with no unified search endpoint across the platform's public entities (bugs, domains, organizations, projects, and hunts).\n\n## Proposed Implementation\n- Add `handle_search` in `blt-api/src/handlers/search.py` and register `GET /search` and `GET /v2/search` in `blt-api/src/main.py`, `blt-api/src/handlers/__init__.py`, and `blt-api/src/route_metadata.py`.\n- Support query parameters:\n  - `q` (required, non-empty string up to 200 chars)\n  - `types` (optional comma-separated filter from `bugs,domains,organizations,projects,hunts`)\n  - `limit` (optional integer `1..50`, default `10` per category)\n- Escape SQL `LIKE` wildcards (`%`, `_`, `\\`), exclude hidden bugs (`COALESCE(is_hidden, 0) = 0`) and inactive hunts, omit private fields, include CORS headers via `json_response`, and redact internal exceptions on 500/503.\n- Add unit tests in `blt-api/tests/test_search.py`.",
+            "id": "open-web-1797503240845",
+            "sig": "p85tRSsmW_N6XRBllqM8-yB_AD-pR8LoBstoAinkAwHLHOWBLdnhZFhDrntE4xVAcmVYVNh52rmr2ans0cjrCg",
+            "title": "blt-api: add global search endpoint (GET /search and GET /v2/search)",
+            "ts": 1797503240845,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 330,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: add global search endpoint (GET /search and GET /v2/search)",
+    "updatedAt": 1797503240845,
+    "votes": 0
+}
