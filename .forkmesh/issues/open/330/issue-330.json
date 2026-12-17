@@ -54,6 +54,16 @@
             "triage": "accepted",
             "ts": 1797503293430,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #365 for this issue.",
+            "id": "forkbot-pull-365-issue-330",
+            "sig": "",
+            "ts": 1797503384681,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -65,6 +75,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: add global search endpoint (GET /search and GET /v2/search)",
-    "updatedAt": 1797503293430,
+    "updatedAt": 1797503384681,
     "votes": 0
 }
