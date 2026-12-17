@@ -54,6 +54,16 @@
             "sig": "jmbSoLAcPCXlyHjUtALTQLRfMoBXwDGVl0SJP1aD0_h9gbBx-tofMBXLdzDZAoCCo67mHV082t5b7K8aJ2a5AA",
             "ts": 1797498265457,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #363 for this issue.",
+            "id": "forkbot-pull-363-issue-328",
+            "sig": "",
+            "ts": 1797498362962,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -65,6 +75,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: handle_bugs leaks internal exception details in 500 responses and omits CORS headers",
-    "updatedAt": 1797498265457,
+    "updatedAt": 1797498362962,
     "votes": 0
 }
