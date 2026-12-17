@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
     "authorName": "himanshu-pandey",
     "bountyAddress": "",
@@ -30,6 +32,17 @@
             "triage": "accepted",
             "ts": 1797497756963,
             "type": "comment"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797498521456-1x9dnqt",
+            "sig": "KyVCNlhhQRu-Itm2aeI8i3b0yvDeas6HOHZs9gpM12N5xza7G1YEw-Oa5_DH4mPoR2nvdZBvEGZf-DCIkUm4BA",
+            "ts": 1797498521456,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -41,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: handle_health and handle_routes omit CORS headers by returning Response.json",
-    "updatedAt": 1797497756963,
+    "updatedAt": 1797498521456,
     "votes": 0
 }
