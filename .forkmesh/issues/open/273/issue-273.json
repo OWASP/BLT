@@ -19,6 +19,17 @@
             "title": "blt-flutter: show public profiles and a user's bugs from blt-api",
             "ts": 1796349433516,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "3loXUBopvesAL4FoRJYZmGc8qcUxx7GNcgaRXru-6Fc",
+            "authorName": "shishir",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1797501578856",
+            "sig": "wZBmBxhV1r2BfH_NFp5zDtv2RFEtiirEBcqeDLan7xfc2dVKddVxFvtDTXdeLl9nV81WIJRIn_8pDV_1XfT3Dw",
+            "ts": 1797501578856,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -33,6 +44,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: show public profiles and a user's bugs from blt-api",
-    "updatedAt": 1796349433516,
+    "updatedAt": 1797501578856,
     "votes": 0
 }
