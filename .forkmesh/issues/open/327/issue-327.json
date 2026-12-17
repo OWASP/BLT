@@ -32,6 +32,17 @@
             "sig": "rB3-uAFyXUW185ANV7yvMoOElV_L36FqGpsJolNl_popQuvyU09fudVIiiBIV8gYLdhBH4TJW7f06h6RA52ZCg",
             "ts": 1797493113199,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe report provides a clear description of SSRF and path‑traversal vulnerabilities with specific code locations, enabling contributors to investigate and fix the issue.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-327-1797493144918",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797493144918,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-waypoint: screenshot job trusts remote forge_data.json — SSRF via live_url and path traversal on folder write",
-    "updatedAt": 1797493113199,
+    "updatedAt": 1797493144918,
     "votes": 0
 }
