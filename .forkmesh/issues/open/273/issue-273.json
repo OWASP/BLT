@@ -87,6 +87,17 @@
             "sig": "9ge8FCQqhaAfjoyzqB1X_s5fd_2SuEEFjaW9FVifvJSSaiEB_hGfNXzbgZQxUpg1p_Nw943ImMncjVwbELvwDA",
             "ts": 1797501666532,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "3loXUBopvesAL4FoRJYZmGc8qcUxx7GNcgaRXru-6Fc",
+            "authorName": "shishir",
+            "authorVerified": true,
+            "body": "/unassign",
+            "id": "comment-web-1797502911522",
+            "sig": "8X9918U7f_c-yES2yFrZkkHYJ8cUBAbUms3Ho_8trREK6uNt0uY9QoIwvg9BgLkA1E-0OAHbUisT7uquPWghCA",
+            "ts": 1797502911522,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -101,6 +112,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: show public profiles and a user's bugs from blt-api",
-    "updatedAt": 1797501666532,
+    "updatedAt": 1797502911522,
     "votes": 0
 }
