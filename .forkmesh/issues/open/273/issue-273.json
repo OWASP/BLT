@@ -118,6 +118,17 @@
             "sig": "Amu7rbqdLW_EEPYk9wKKx_9AiEm6ICmdAl-KCYXCzYbR-1w2wQrhMkKzLqtvsJ3wZEDOgLwilsism-DVD6OoCw",
             "ts": 1797502935647,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@shishir you're unassigned from this issue. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign:e8c8698fcd55a9862dc9 --\u003e",
+            "id": "actions-1797502935781-xfF1Y8wX",
+            "sig": "Fu7MTYxV-r3s4ogCUwJbGdSV3I8WBaTRCUAyLvTdrl8C-SaE5s247oVRhN88bwZbV8knq23c22bME5OTB2_xBg",
+            "ts": 1797502935781,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -132,6 +143,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: show public profiles and a user's bugs from blt-api",
-    "updatedAt": 1797502935647,
+    "updatedAt": 1797502935781,
     "votes": 0
 }
