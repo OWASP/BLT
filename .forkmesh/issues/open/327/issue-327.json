@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
+    "authorName": "hiralmodi",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797493105972,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
+            "authorName": "hiralmodi",
+            "authorVerified": true,
+            "body": "# Summary\n\nThe daily screenshot job (`scripts/capture_screenshots.py`), run by `.forkmesh/blt-waypoint--screenshots.yml`, treats `forge_data.json` as trusted input.\n\n### Security Issues\n\n1. **SSRF (Server-Side Request Forgery):**\n   - `live_url` is passed to Cloudflare Browser Rendering as long as it starts with `https://`.\n   - `generate_forge_data.py:272` falls back to `\u003cfolder\u003e/.forkmesh/info.json` website — a contributor-editable file.\n   - Any URL, including private, loopback, link-local, and internal hosts, can become a target.\n   - The captured JPEG is then published at `/screenshots/\u003cfolder\u003e.jpg`.\n\n2. **Unvalidated File Write / Path Traversal:**\n   - `repo[\"folder\"]` from the same JSON is joined directly into the output path at `capture_screenshots.py:115` (`os.path.join(folder_dir, f\"{folder}.jpg\")`).\n   - A folder containing `../` or an absolute path can write outside `screenshots/`.\n\n3. **Remote Data Source:**\n   - `.forkmesh/blt-waypoint--screenshots.yml:25` downloads `forge_data.json` from `https://waypoint.owaspblt.org/` instead of using data generated in the checkout.\n\n### Affected Code\n\n- `blt-waypoint/scripts/capture_screenshots.py:40-47` (targets) — accepts any `https://` URL and any folder.\n- `blt-waypoint/scripts/capture_screenshots.py:114-118` (run) — writes to an unvalidated path.\n- `.forkmesh/blt-waypoint--screenshots.yml:22-33` — downloads remote JSON and passes it via `FORGE_DATA_OUT`.\n- `blt-waypoint/scripts/generate_forge_data.py:272` — `live_url` falls back to `.forkmesh/info.json` website.\n\n### Impact\n\n- **Server-Side Request Forgery (SSRF):** Cloudflare Browser Rendering can be targeted against private, loopback, link-local, and internal hosts. The results are published publicly as an image, making this a non-blind SSRF vulnerability.\n- **Open Screenshot Proxy Abuse:** Arbitrary third-party URLs can be hosted as screenshots under `owaspblt.org`.\n- **Arbitrary File Write:** Attacker-influenced JSON can cause files to be written outside `screenshots/` on the runner checkout, with a `.jpg` suffix and attacker-controlled bytes.\n- **Unintended Path References:** The published `screenshots/index.json` can reference unintended paths.",
+            "id": "open-web-1797493105972",
+            "sig": "DLSpxHmCS2laALtTkqrcamYJlIcv4bTn2XNZJcntWwif-suSqwMxspQctz5dASriM9WFkocM8O3dd8O6eNxuDA",
+            "title": "blt-waypoint: screenshot job trusts remote forge_data.json — SSRF via live_url and path traversal on folder write",
+            "ts": 1797493105972,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 327,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-waypoint: screenshot job trusts remote forge_data.json — SSRF via live_url and path traversal on folder write",
+    "updatedAt": 1797493105972,
+    "votes": 0
+}
