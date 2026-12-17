@@ -43,6 +43,17 @@
             "sig": "EfuivgZUa1GMGRN7DDI3hscGHdgXNL65JLMq7MKvMiAhbi6Xrxd0YapLb4W9ZoNNyNcZzNfsTdgY-Dh0HjVIBg",
             "ts": 1797334184763,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "F0VcY1hvFHIBkelVcRFIwskLKbzFZj-ctJi_i_dUCdk",
+            "authorName": "aniketh04",
+            "authorVerified": true,
+            "body": "Hi maintainers and @akti-tech,\n\nSince @akti-tech already has an active assignment (#111), I'd be happy to take on this issue in the meantime—I don't have any active assignments right now.\n\nI've gone through the acceptance criteria and can handle the README updates (live site link, stub notes, test/coverage commands, and Source Code link), add the contributing guide, and verify with the Waypoint rating script and scripts/ci/test.sh blt-mayo.\n\nCould you please confirm:\n\nIf it's okay to assign this to me (if @akti-tech doesn't mind).\n\nWhich license should be used for blt-mayo/LICENSE (AGPL-3.0 or MIT, as @akti-tech asked above)?\n\nThanks!",
+            "id": "comment-web-1797526468138",
+            "sig": "H-SqFrw-KyiGuNIas1TH55GgvziSUBY9tZq4MgOtxwmq4t58linM-OO1nKB8zj8ofCEyL4g4TucumYmvSjZQCA",
+            "ts": 1797526468138,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -59,6 +70,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mayo: reach the gold standard (bronze today, 3 steps)",
-    "updatedAt": 1797334184763,
+    "updatedAt": 1797526468138,
     "votes": 0
 }
