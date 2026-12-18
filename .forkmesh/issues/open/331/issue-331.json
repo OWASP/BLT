@@ -54,6 +54,17 @@
             "sig": "Nz0AsIcyVUnHsJMJPpwRGGfY1YdH7ESKPArlk_A5jouaCSBTxeQ__futKpYye6Z31VxC_c_WVDPYp05P2aCUCw",
             "ts": 1797607603645,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@souvikvos you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #331` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:5d3104b20d72d148db64 --\u003e",
+            "id": "actions-1797607604370-1K7GM4PC",
+            "sig": "7RH5KbsTk1HUxMh-AxKtoH7mUhyTP6y_TdUc35meKFm87d9f2HHWVQJIkm0DFCxmxtFMPfZrXprVJxL5E6wNBg",
+            "ts": 1797607604370,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -65,6 +76,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: View on the OWASP BLT program card leaves visitors on the project list",
-    "updatedAt": 1797607603645,
+    "updatedAt": 1797607604370,
     "votes": 0
 }
