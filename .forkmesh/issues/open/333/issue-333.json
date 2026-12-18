@@ -19,6 +19,17 @@
             "title": "blt-owasp-metadata: initial result count includes archived repositories hidden from the table and CSV",
             "ts": 1797622116534,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear bug report with reproducible steps; the results badge count is incorrect on initial load when the archive filter is set to Active only.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-333-1797622148168",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797622148168,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-metadata: initial result count includes archived repositories hidden from the table and CSV",
-    "updatedAt": 1797622116534,
+    "updatedAt": 1797622148168,
     "votes": 0
 }
