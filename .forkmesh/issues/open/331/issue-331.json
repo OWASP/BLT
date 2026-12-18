@@ -19,6 +19,17 @@
             "title": "blt-next: View on the OWASP BLT program card leaves visitors on the project list",
             "ts": 1797604616409,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear reproducible UI bug with steps and expected behavior; developers can investigate and fix the broken View link.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-331-1797604660020",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797604660020,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: View on the OWASP BLT program card leaves visitors on the project list",
-    "updatedAt": 1797604616409,
+    "updatedAt": 1797604660020,
     "votes": 0
 }
