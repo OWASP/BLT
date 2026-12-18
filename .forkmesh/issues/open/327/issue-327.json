@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "hiralmodi"
-    ],
+    "assignees": [],
     "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
     "authorName": "hiralmodi",
     "bountyAddress": "",
@@ -54,6 +52,17 @@
             "sig": "LiZuR8t5IWyF2YW3iQuhi_Jgw8zQ_X08xzacSMK_aAAWLIOxkRZojmlAPkkdAuTaLgRhB7aSapbOhc68su7-BA",
             "ts": 1797558805945,
             "type": "comment"
+        },
+        {
+            "assignee": "hiralmodi",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1797580407717-ZOOUwIdx",
+            "sig": "4b1mfqiTElFcYSMyComkdx5vEQJ8W1TreRqS_Lysfwj3WKlUet8PTZUtf3D3R91J8ZWrVPmgIK9amEi7YLcIAQ",
+            "ts": 1797580407717,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -65,6 +74,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-waypoint: screenshot job trusts remote forge_data.json — SSRF via live_url and path traversal on folder write",
-    "updatedAt": 1797558805945,
+    "updatedAt": 1797580407717,
     "votes": 0
 }
