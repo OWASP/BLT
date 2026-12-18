@@ -30,6 +30,17 @@
             "triage": "accepted",
             "ts": 1797604660020,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "goUkoO_St0Z_MD7BEUO7nO2g1xqnjpITndxOn0-GEJ0",
+            "authorName": "souvikvos",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1797607569072",
+            "sig": "0TRSML4GeMDtHrpjIvH1ORLgb90puSCvsQ_XJSbrcdLc89hMrOPlaMUWOapUNZR3E6okpfrC9taJ8CIqIFxuDA",
+            "ts": 1797607569072,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: View on the OWASP BLT program card leaves visitors on the project list",
-    "updatedAt": 1797604660020,
+    "updatedAt": 1797607569072,
     "votes": 0
 }
