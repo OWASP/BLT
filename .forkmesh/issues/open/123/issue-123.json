@@ -428,6 +428,17 @@
             "sig": "nrKPFfh6hP-LtkmC64lWZYEsposN5ysWZddGKEs25gsG-uW2YRHRN-jyZsondnae8KPpjcqee2nVSziy42JaCw",
             "ts": 1797407599584,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "l6k8cOl8CJTINHOyEZG8VOoiJd814AtlBHhBb-Q6P5o",
+            "authorName": "krithi338",
+            "authorVerified": true,
+            "body": "Hi! I'm interested in contributing to this issue.\n\nI noticed the previous discussion mentioned a possible mismatch between the issue description and the current repository structure.\n\nCould you please confirm the correct file paths or branch to work with? I'd like to verify everything before starting.\n\nThank you!",
+            "id": "comment-web-1797600603086",
+            "sig": "4CIRiqW-fzw3NocYYSkhnAbO_ylVcTfRWH6XFCi7E1IeS6zdFkx21x0CFBm1Wk2NGAsDm36Gx9mgJqJNoml7Cw",
+            "ts": 1797600603086,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -444,6 +455,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-web: make the landing-page mobile menu toggle accessible",
-    "updatedAt": 1797407599584,
+    "updatedAt": 1797600603086,
     "votes": 0
 }
