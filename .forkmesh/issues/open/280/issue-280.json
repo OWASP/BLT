@@ -109,6 +109,16 @@
             "sig": "mF_QvNicwmgBfHvdoPefek78R4rzvaC3Poafm-OYJSr3hDwOwEMQerClT7yMWNo04VWWDANTVA-GwxVxtl7dCw",
             "ts": 1797573252068,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@bk17 opened pull request #367 for this issue.",
+            "id": "forkbot-pull-367-issue-280",
+            "sig": "",
+            "ts": 1797577824812,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -124,6 +134,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api + blt-flutter: like and flag bugs",
-    "updatedAt": 1797573252068,
+    "updatedAt": 1797577824812,
     "votes": 0
 }
