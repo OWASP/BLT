@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "souvikvos"
+    ],
     "author": "VcP62NQ9zb5HyBAJYVQYklFjLT6-lp1evlfz-Mr7-pE",
     "authorName": "sanju-qa4937",
     "bountyAddress": "",
@@ -41,6 +43,17 @@
             "sig": "0TRSML4GeMDtHrpjIvH1ORLgb90puSCvsQ_XJSbrcdLc89hMrOPlaMUWOapUNZR3E6okpfrC9taJ8CIqIFxuDA",
             "ts": 1797607569072,
             "type": "comment"
+        },
+        {
+            "assignee": "souvikvos",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1797607603645-iHHDWer4",
+            "sig": "Nz0AsIcyVUnHsJMJPpwRGGfY1YdH7ESKPArlk_A5jouaCSBTxeQ__futKpYye6Z31VxC_c_WVDPYp05P2aCUCw",
+            "ts": 1797607603645,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -52,6 +65,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: View on the OWASP BLT program card leaves visitors on the project list",
-    "updatedAt": 1797607569072,
+    "updatedAt": 1797607603645,
     "votes": 0
 }
