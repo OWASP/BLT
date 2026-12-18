@@ -87,6 +87,17 @@
             "sig": "HnfH78kQLA2N52QshzLYa1KsSa8hhEt4g9TUl9LNjusiHjMXK0yz4_MmKep86pPbGrnZLCltth_W8_ft9ls1CA",
             "ts": 1797573251759,
             "type": "claim"
+        },
+        {
+            "assignee": "bk17",
+            "author": "bnLYW8nA3MhzLSpJzxGNCu5KCYL_4PDkSju3jNwbX5Y",
+            "authorName": "bk17",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797573252047-l7ma7r",
+            "sig": "65mQo3grdAaCLt0upD88DVz9kE37KukQ6h8i5YSNMWjnGptKbC9Y7IUtO1r3yIshnuuSn8d_dFE-p8CtuPMpBg",
+            "ts": 1797573252047,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -102,6 +113,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api + blt-flutter: like and flag bugs",
-    "updatedAt": 1797573251759,
+    "updatedAt": 1797573252047,
     "votes": 0
 }
