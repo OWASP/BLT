@@ -439,6 +439,17 @@
             "sig": "4CIRiqW-fzw3NocYYSkhnAbO_ylVcTfRWH6XFCi7E1IeS6zdFkx21x0CFBm1Wk2NGAsDm36Gx9mgJqJNoml7Cw",
             "ts": 1797600603086,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "l6k8cOl8CJTINHOyEZG8VOoiJd814AtlBHhBb-Q6P5o",
+            "authorName": "krithi338",
+            "authorVerified": true,
+            "body": "Hi! I tried investigating this issue using the current BLT repository.\nI couldn't find a `blt-timer-web` directory. The only timer-related project I could locate is `blt-timer`, whose current structure appears different from the files mentioned in this issue.\n\nCould a maintainer confirm whether `blt-timer-web` has been renamed, removed, or merged into `blt-timer`? It would be helpful to clarify this so we can work on the correct codebase.\n\nThank you!",
+            "id": "comment-web-1797603344743",
+            "sig": "vhfggzy9Edz4t76FTsczteJkB4NKwhgKmLBrZjdq9eXXvkSd8TR0_sPruFxEdlQzgrO4If0WdT9fFkZ23TsICQ",
+            "ts": 1797603344743,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -455,6 +466,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-web: make the landing-page mobile menu toggle accessible",
-    "updatedAt": 1797600603086,
+    "updatedAt": 1797603344743,
     "votes": 0
 }
