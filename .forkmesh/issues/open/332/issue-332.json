@@ -19,6 +19,17 @@
             "title": "[BLT-Flutter] Fix broken footer navigation links",
             "ts": 1797604830727,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes broken footer links and provides concrete acceptance criteria, making it actionable for a contributor.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-332-1797604892261",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797604892261,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[BLT-Flutter] Fix broken footer navigation links",
-    "updatedAt": 1797604830727,
+    "updatedAt": 1797604892261,
     "votes": 0
 }
