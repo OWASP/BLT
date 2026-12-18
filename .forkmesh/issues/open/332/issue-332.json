@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1797604892261,
             "type": "comment"
+        },
+        {
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "id": "title-web-1797613006717-4foeuc",
+            "sig": "4RhNirnVr-HbDVM7aEdFVwmHJNdYvAMJJXv0ywBv-XkJ3TNQyLQacNPw2KOEjH0VOTuvTQPAOCvjDR3O7jzNAA",
+            "title": "[BLT-Flutter] Footer \"BLT Core\" link points to GitHub read-only mirror",
+            "ts": 1797613006717,
+            "type": "title"
         }
     ],
     "labels": [],
@@ -40,7 +50,7 @@
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
     "status": "open",
-    "title": "[BLT-Flutter] Fix broken footer navigation links",
-    "updatedAt": 1797604892261,
+    "title": "[BLT-Flutter] Footer \"BLT Core\" link points to GitHub read-only mirror",
+    "updatedAt": 1797613006717,
     "votes": 0
 }
