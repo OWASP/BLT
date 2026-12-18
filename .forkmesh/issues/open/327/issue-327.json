@@ -63,6 +63,17 @@
             "sig": "4b1mfqiTElFcYSMyComkdx5vEQJ8W1TreRqS_Lysfwj3WKlUet8PTZUtf3D3R91J8ZWrVPmgIK9amEi7YLcIAQ",
             "ts": 1797580407717,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@hiralmodi you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:hiralmodi:1797493113199 --\u003e",
+            "id": "actions-1797580407915-fZvpBbgy",
+            "sig": "98h2Xv9A9SdN2SMw0K9OiDjagEJUn1CvkFr9l583PUmR72T2SJniRz7ItR3DIXvW8eEpWOuTxHg9WF-AT29BDw",
+            "ts": 1797580407915,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -74,6 +85,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-waypoint: screenshot job trusts remote forge_data.json — SSRF via live_url and path traversal on folder write",
-    "updatedAt": 1797580407717,
+    "updatedAt": 1797580407915,
     "votes": 0
 }
