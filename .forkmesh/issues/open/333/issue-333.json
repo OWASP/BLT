@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "VcP62NQ9zb5HyBAJYVQYklFjLT6-lp1evlfz-Mr7-pE",
+    "authorName": "sanju-qa4937",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797622116534,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "VcP62NQ9zb5HyBAJYVQYklFjLT6-lp1evlfz-Mr7-pE",
+            "authorName": "sanju-qa4937",
+            "authorVerified": true,
+            "body": "On a fresh visit to https://metadata.owaspblt.org/, **Archive status** defaults to **Active only**, but the results badge reports the entire inventory. Someone checking an export against this number would conclude that 252 records were missing. The table and the export agree.\n\n### Reproduce\n1. Open the Explorer in a new tab in desktop Chrome and wait for the table to finish loading. Leave the search empty.\n2. Click **Export CSV**, then expand **Filters** and check the current archive setting. Count records excluding the header.\n3. Change **Archive status** to **All repositories** and export again.\n4. Change it back to **Active only** and repeat the export.\n\n### Observed\n| State | Results badge | Table rows | CSV records |\n| --- | ---: | ---: | ---: |\n| Fresh load, Active only | 1,452 | 1,200 | 1,200 |\n| All repositories | 1,452 | 1,452 | 1,452 |\n| Back to Active only | 1,200 | 1,200 | 1,200 |\n\nThe two active-only files were byte-for-byte identical. All 1,200 distinct repository names were present in the full export, which added 252 names. The figures may change as the inventory updates.\n\n### Expected\nThe initial results badge should count the rows matching the selected filters, exactly as it does after switching back. The separate inventory summary can still show all repositories.\n\nChecked in desktop Chrome on 19 December 2026 (IST). Browser checks, CSV comparison and drafting used OpenAI Codex (GPT-6).",
+            "id": "open-web-1797622116534",
+            "sig": "yWcaeUxmX2VtO-obB56PwENsngVqOBSd1e0lSIQIDG0d8Z-M98i034xlbJMCcrAwQCXdAFBGPh6ijZXZbqHpDg",
+            "title": "blt-owasp-metadata: initial result count includes archived repositories hidden from the table and CSV",
+            "ts": 1797622116534,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 333,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-owasp-metadata: initial result count includes archived repositories hidden from the table and CSV",
+    "updatedAt": 1797622116534,
+    "votes": 0
+}
