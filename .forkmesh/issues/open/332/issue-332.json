@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+    "authorName": "cherrybowcharm",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797604830727,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "### Description\nSome footer navigation links on the BLT-Flutter website may point to incorrect or outdated destinations.\n\nBroken links can make it difficult for users to access important resources such as the OWASP page, contribution guidelines, license information, and issue reporting page.\n\n### Expected Behaviour\nAll footer links should redirect users to their correct and intended destinations.\n\n### Proposed Solution\n- Review all navigation links in the website footer.\n- Verify that each link opens the correct destination.\n- Update any broken or outdated URLs.\n- Ensure external links open correctly.\n\n### Acceptance Criteria\n- [ ] All footer links have valid destinations.\n- [ ] No footer link redirects to an incorrect page.\n- [ ] External links work as expected.\n- [ ] Existing footer styling and layout remain unchanged.\n\n### Type\nBug\n\n### Area\nFrontend\n\n### Project\nBLT-Flutter",
+            "id": "open-web-1797604830727",
+            "sig": "bSR6Z5L3QxM6fM7fcqGhprTc80wZiwu65sn0xHE5Ju2bUXQ-38kMyyiSqdiCOO4FkShDfJ2aGgtdZ4wPn_pvDA",
+            "title": "[BLT-Flutter] Fix broken footer navigation links",
+            "ts": 1797604830727,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 332,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "[BLT-Flutter] Fix broken footer navigation links",
+    "updatedAt": 1797604830727,
+    "votes": 0
+}
