@@ -87,6 +87,16 @@
             "sig": "vex9KjE_U7Qw7kGeKEjqXnQNGnAP1R7Fh501urOBdR5UNrLLfoDP6rAIQzPEI0jIiKR0sr3CDBE5KtH69GmQAA",
             "ts": 1797580678118,
             "type": "claim"
+        },
+        {
+            "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
+            "authorName": "hiralmodi",
+            "authorVerified": true,
+            "id": "title-web-1797593156021-ppo546",
+            "sig": "bRJJRxacE9WelTu-E_a4UmpWeEicUqCqfrEPZAk3RpV5F0VvXrE2dnyUUxbBvu0cZF901S5OLFumoH8ZTdxSCw",
+            "title": "blt-waypoint: screenshot job trusts remote forge_data.json, SSRF via live_url and path traversal on folder write",
+            "ts": 1797593156021,
+            "type": "title"
         }
     ],
     "labels": [],
@@ -97,7 +107,7 @@
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
     "status": "open",
-    "title": "blt-waypoint: screenshot job trusts remote forge_data.json — SSRF via live_url and path traversal on folder write",
-    "updatedAt": 1797580678118,
+    "title": "blt-waypoint: screenshot job trusts remote forge_data.json, SSRF via live_url and path traversal on folder write",
+    "updatedAt": 1797593156021,
     "votes": 0
 }
