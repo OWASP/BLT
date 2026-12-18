@@ -97,6 +97,17 @@
             "title": "blt-waypoint: screenshot job trusts remote forge_data.json, SSRF via live_url and path traversal on folder write",
             "ts": 1797593156021,
             "type": "title"
+        },
+        {
+            "attachments": [],
+            "author": "w5H8MR9mrR3nKiCCdbQoJaWxX2mbwNJgNrNIzSrJhV4",
+            "authorName": "hiralmodi",
+            "authorVerified": true,
+            "body": "im working on it...",
+            "id": "comment-web-1797599205582",
+            "sig": "2nfQkUpB68mLzKwTUh_JBfm__py29dYnzBaHWe0Y2cFtXBJzcBa7WrRVXcL10JLWruU2cvR89BgC8PKJzloCBA",
+            "ts": 1797599205582,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -108,6 +119,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-waypoint: screenshot job trusts remote forge_data.json, SSRF via live_url and path traversal on folder write",
-    "updatedAt": 1797593156021,
+    "updatedAt": 1797599205582,
     "votes": 0
 }
