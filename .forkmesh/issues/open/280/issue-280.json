@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "bk17"
+    ],
     "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
     "authorName": "donnieblt",
     "bountyAddress": "",
@@ -74,6 +76,17 @@
             "sig": "k_CeX9uU2JeCnaHw4WvsBwRA_EnYkWicYE-AlkOHHQKbMaN0Pe77MChg-yx7c0-oURc0krzn9gR_SFHYUhn6Cg",
             "ts": 1797215192626,
             "type": "claim"
+        },
+        {
+            "assignee": "bk17",
+            "author": "bnLYW8nA3MhzLSpJzxGNCu5KCYL_4PDkSju3jNwbX5Y",
+            "authorName": "bk17",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797573251759-1ykycqt",
+            "sig": "HnfH78kQLA2N52QshzLYa1KsSa8hhEt4g9TUl9LNjusiHjMXK0yz4_MmKep86pPbGrnZLCltth_W8_ft9ls1CA",
+            "ts": 1797573251759,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -89,6 +102,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api + blt-flutter: like and flag bugs",
-    "updatedAt": 1797215192626,
+    "updatedAt": 1797573251759,
     "votes": 0
 }
