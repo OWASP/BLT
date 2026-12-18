@@ -88,6 +88,18 @@
             "target": "open-web-1797604830727",
             "ts": 1797613143598,
             "type": "edit"
+        },
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "## Description\n\nIn the footer of [OWASP BLT Flutter](https://flutter.owaspblt.org/), under the **Related** section, the **BLT Core** link points to `https://github.com/OWASP/BLT`.\n\nHowever, GitHub is a read-only mirror of the official BLT repository. The official source of truth is hosted at `https://git.owaspblt.org/BLT`, where issues and pull requests are handled.\n\nThe **BLT Extension** and **BLT Action** links already point to `git.owaspblt.org`, making the BLT Core link inconsistent with the other footer links.\n\n## Steps to Reproduce\n\n1. Open https://flutter.owaspblt.org/.\n2. Scroll down to the footer.\n3. Locate the **Related** section.\n4. Click on **BLT Core**.\n5. Observe that it redirects to the GitHub mirror.\n\n## Expected Behaviour\n\nThe **BLT Core** link should redirect users to its canonical project page on `git.owaspblt.org`, rather than the read-only GitHub mirror.\n\nThe exact destination path should be confirmed with the maintainers before updating the link.\n\n## Actual Behaviour\n\nThe link redirects to `https://github.com/OWASP/BLT`, which is a read-only mirror and not the official place for contributions.\n\n## Proposed Solution\n\nUpdate the BLT Core footer link to point to the correct canonical destination on `git.owaspblt.org`, consistent with the other project links.\n\n## Acceptance Criteria\n\n- [ ] The BLT Core footer link points to the official destination on `git.owaspblt.org`.\n- [ ] The destination loads correctly.\n- [ ] The existing footer styling and layout remain unchanged.\n\n## Evidence\n\nI will attach screenshots showing:\n- The footer and its BLT Core link.\n- The GitHub repository page identifying itself as a read-only mirror.\n\n## Additional Observation\n\nThe footer currently displays `© 2024 OWASP BLT`. This copyright year may need to be updated to reflect the current year.",
+            "id": "edit-web-1797613147146-181wflg",
+            "sig": "fhJ5aaFaPTtsY9EP3UglMUiZSFU_5GM4i_qIG6XmWop127ydoPzpWYm73fDU6zEIsHLHBJhnGBwgyXWz7noHCQ",
+            "target": "open-web-1797604830727",
+            "ts": 1797613147146,
+            "type": "edit"
         }
     ],
     "labels": [],
@@ -99,6 +111,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[BLT-Flutter] Footer \"BLT Core\" link points to GitHub read-only mirror",
-    "updatedAt": 1797613143598,
+    "updatedAt": 1797613147146,
     "votes": 0
 }
