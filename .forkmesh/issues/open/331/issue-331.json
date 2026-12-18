@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "VcP62NQ9zb5HyBAJYVQYklFjLT6-lp1evlfz-Mr7-pE",
+    "authorName": "sanju-qa4937",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797604616409,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "VcP62NQ9zb5HyBAJYVQYklFjLT6-lp1evlfz-Mr7-pE",
+            "authorName": "sanju-qa4937",
+            "authorVerified": true,
+            "body": "The Projects page presents OWASP BLT as an active program, but a visitor cannot open its rules or participation details from the card.\n\n### Steps to reproduce\n1. Open https://next.owaspblt.org/pages/projects in desktop Chrome while signed out of BLT-Next.\n2. Select **New**, then find the **OWASP BLT** card marked **Active**.\n3. Click **View** on that card.\n\n### Actual result\nThe address changes to `https://next.owaspblt.org/pages/projects#`. The project list stays visible. No details, dialog, sign-in prompt, or new tab appear. The View links on all three visible cards have `href=\"#\"`. I reproduced the click on the OWASP BLT card.\n\n### Expected result\nView should open that program’s details or explain how to access them. If the listings are examples, please label them as examples and disable the inactive links so visitors can tell which programs they can join.\n\nReproduced in Chrome on 18 December 2026. Browser checks and report drafting were done with OpenAI Codex (GPT-6).",
+            "id": "open-web-1797604616409",
+            "sig": "2itEUWIGwg_GABOpiC4Ai0TpeyG794IDmIKpEbZ_rAsQCcdGYVTsXMP-GLVE3D5_-cupaConyoRmgLIEBECkBw",
+            "title": "blt-next: View on the OWASP BLT program card leaves visitors on the project list",
+            "ts": 1797604616409,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 331,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-next: View on the OWASP BLT program card leaves visitors on the project list",
+    "updatedAt": 1797604616409,
+    "votes": 0
+}
