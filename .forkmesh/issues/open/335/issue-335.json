@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
     "authorName": "himanshu-pandey",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-api: add GET /users/{id}/stats and /v2/users/{id}/stats endpoint",
             "ts": 1797657216340,
             "type": "open"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797657220813-gabbc9",
+            "sig": "rb9J1e0cz3AL4IOYJBMSrFUL-aY_hR-v02kBMV1BfMAljqa1rPzafkOv6LWjCrrNj1ZJdnqZzc2sRMV58rqODA",
+            "ts": 1797657220813,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: add GET /users/{id}/stats and /v2/users/{id}/stats endpoint",
-    "updatedAt": 1797657216340,
+    "updatedAt": 1797657220813,
     "votes": 0
 }
