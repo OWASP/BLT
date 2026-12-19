@@ -43,6 +43,16 @@
             "sig": "-HzKx3dQ5Ht5SohdTj8TNeARlFYsZPmbEtXxkZ2SB8AqFlNj0Le7iqp63YwLuwAS_nNIeDRUB6EpmGDYeBb2Ag",
             "ts": 1797670168799,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@souvikvos opened pull request #374 for this issue.",
+            "id": "forkbot-pull-374-issue-333",
+            "sig": "",
+            "ts": 1797673798131,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-metadata: initial result count includes archived repositories hidden from the table and CSV",
-    "updatedAt": 1797670168799,
+    "updatedAt": 1797673798131,
     "votes": 0
 }
