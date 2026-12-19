@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+    "authorName": "hrinkar01",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797693457671,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "# Summary:\n\nSeveral blt-mcp tools, resources, and prompts interpolate values directly into BLT API URL paths or query strings without encoding or validation. \nValues containing .., /, ?, \u0026, or # can change the URL that httpx sends.\nThis can redirect a request to a different API route than the tool or resource advertises, and can inject query parameters.\n\n# Impact:\n-  A tool can send a request to a different API route than its name/docs imply.\n- A resource URI can resolve to a different endpoint.\n- Query parameters can be injected into requests.\n- summarize_issue_context_impl blocks most URL separators but still allows .., which can normalize to another path.\n\n# Affected code:\nblt-mcp/blt_mcp/v2_tools.py\n- update_bug: f\"/v2/bugs/{id}\"\n- update_job: f\"/v2/jobs/{id}\"\n- record_job_view: f\"/v2/jobs/{id}/view\"\n- update_hackathon: f\"/v2/hackathons/{id}\"\n- register_hackathon_participant: f\"/v2/hackathons/{id}/register\"\nblt-mcp/blt_mcp/v2_resources.py\n- Resource handlers interpolating {id}, {slug}, and {token} directly into URLs, e.g. f\"/v2/bugs/{id}\", f\"/v2/users/{id}\", f\"/v2/hackathons/{slug}\"\nblt-mcp/blt_mcp/server.py\n- list_repo_issues: f\"/bugs?repo_id={repo_id}\"\n- get_issue: f\"/bugs/{issue_id}\"\nblt-mcp/blt_mcp/prompts.py\n- plan_remediation: f\"/bugs/{issue_id}\"\n- review_contribution: f\"/bugs/{contribution_id}\"\nblt-mcp/blt_mcp/tools.py\n- summarize_issue_context_impl rejects /, ?, #, and \u0026, but still accepts ..",
+            "id": "open-web-1797693457671",
+            "sig": "1SZjDoLneO5kBkzWEd23r2oiinJG__KlzlV72ffOu5Q9kgSACdSzqLVB521l4q-cS8qLXPxa5gndngWQ86GcDg",
+            "title": "blt-mcp: URL-encode path parameters to prevent unintended API routes and query injection",
+            "ts": 1797693457671,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 336,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-mcp: URL-encode path parameters to prevent unintended API routes and query injection",
+    "updatedAt": 1797693457671,
+    "votes": 0
+}
