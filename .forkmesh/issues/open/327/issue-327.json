@@ -119,6 +119,16 @@
             "sig": "LbuszZNkf4Fy29v4oiT3csTKeHNcKPa5qTaPBVLwNoSBYAbStuvXbcRrGEFDQqH9HcyfFCpEIauHXPRx0SDVAA",
             "ts": 1797666800715,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@hiralmodi opened pull request #373 for this issue.",
+            "id": "forkbot-pull-373-issue-327",
+            "sig": "",
+            "ts": 1797669865142,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -130,6 +140,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-waypoint: screenshot job trusts remote forge_data.json, SSRF via live_url and path traversal on folder write",
-    "updatedAt": 1797666800715,
+    "updatedAt": 1797669865142,
     "votes": 0
 }
