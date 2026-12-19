@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "souvikvos"
+    ],
     "author": "VcP62NQ9zb5HyBAJYVQYklFjLT6-lp1evlfz-Mr7-pE",
     "authorName": "sanju-qa4937",
     "bountyAddress": "",
@@ -30,6 +32,17 @@
             "triage": "accepted",
             "ts": 1797622148168,
             "type": "comment"
+        },
+        {
+            "assignee": "souvikvos",
+            "author": "goUkoO_St0Z_MD7BEUO7nO2g1xqnjpITndxOn0-GEJ0",
+            "authorName": "souvikvos",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797670168799-8s4mxo",
+            "sig": "-HzKx3dQ5Ht5SohdTj8TNeARlFYsZPmbEtXxkZ2SB8AqFlNj0Le7iqp63YwLuwAS_nNIeDRUB6EpmGDYeBb2Ag",
+            "ts": 1797670168799,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -41,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-metadata: initial result count includes archived repositories hidden from the table and CSV",
-    "updatedAt": 1797622148168,
+    "updatedAt": 1797670168799,
     "votes": 0
 }
