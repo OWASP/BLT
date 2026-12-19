@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+    "authorName": "himanshu-pandey",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797644098586,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "body": "Part of #283 (activity feed/global search roadmap: *\"Each needs blt-api work first; open a separate issue before starting one.\"*).\n\n## Summary\n`blt-api` currently has no unified chronological activity feed endpoint for recent public platform activity (new bugs, active bug hunts, new projects, and organizations).\n\n## Proposed Implementation\n- Add `handle_activity` in `blt-api/src/handlers/activity.py` and register `GET /activity` and `GET /v2/activity` in `blt-api/src/main.py`, `blt-api/src/handlers/__init__.py`, and `blt-api/src/route_metadata.py`.\n- Support query parameters:\n  - `types` (optional comma-separated filter from `bugs,hunts,projects,organizations`)\n  - `limit` (optional integer `1..50`, default `20`)\n- Exclude hidden bugs (`COALESCE(is_hidden, 0) = 0`) and inactive hunts, omit private fields, merge and sort items chronologically (`created DESC`), include CORS headers via `json_response`, and redact internal exceptions on 500/503.\n- Add unit tests in `blt-api/tests/test_activity.py`.",
+            "id": "open-web-1797644098586",
+            "sig": "2waKj7XT5PkahwOV8ygKq-IAaUQT_6CNMkwFWu3mgfE0Pz3Pg3gefN09I2C6uFEmL_Qmic8_z9H6czLi-kwqBw",
+            "title": "blt-api: add public activity feed endpoint (GET /activity and GET /v2/activity)",
+            "ts": 1797644098586,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 334,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: add public activity feed endpoint (GET /activity and GET /v2/activity)",
+    "updatedAt": 1797644098586,
+    "votes": 0
+}
