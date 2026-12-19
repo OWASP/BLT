@@ -29,6 +29,7 @@ from handlers import (
     handle_repos,
     handle_jobs,
     handle_hackathons,
+    handle_activity,
     handle_health,
     handle_blt_api_logo,
     handle_blt_api_logo_svg,
@@ -67,6 +68,7 @@ _add_route("GET", "/llm.txt", handle_llm_txt)
 _add_route("GET", "/dashboard", handle_dashboard)
 _add_route("GET", "/auth", handle_auth_page)
 _add_route("GET", "/health", handle_health)
+_add_route("GET", "/activity", handle_activity)
 
 # Bugs API
 _add_route("GET", "/bugs/search", handle_bugs)
@@ -230,6 +232,7 @@ _add_v2_route("POST", "/hackathons/{id}/register", handle_hackathons)
 _add_v2_route("GET", "/hackathons/{slug}", handle_hackathons)
 _add_v2_route("PATCH", "/hackathons/{id}", handle_hackathons)
 # v2 API discoverability
+_add_v2_route("GET", "/activity", handle_activity)
 _add_v2_route("GET", "/routes", make_routes_handler(router))
 
 class Default(WorkerEntrypoint):

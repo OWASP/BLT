@@ -17,6 +17,7 @@ from .contributors import handle_contributors
 from .repos import handle_repos
 from .jobs import handle_jobs
 from .hackathons import handle_hackathons
+from .activity import handle_activity
 from .health import handle_health
 from .homepage import handle_blt_api_logo, handle_blt_api_logo_svg, handle_dashboard, handle_homepage, handle_llm_txt
 from .auth_page import handle_auth_page
@@ -36,6 +37,7 @@ __all__ = [
     "handle_repos",
     "handle_jobs",
     "handle_hackathons",
+    "handle_activity",
     "handle_health",
     "handle_blt_api_logo",
     "handle_blt_api_logo_svg",
