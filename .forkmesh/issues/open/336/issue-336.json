@@ -43,6 +43,16 @@
             "triage": "accepted",
             "ts": 1797693527804,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@hrinkar01 opened pull request #377 for this issue.",
+            "id": "forkbot-pull-377-issue-336",
+            "sig": "",
+            "ts": 1797698513415,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: URL-encode path parameters to prevent unintended API routes and query injection",
-    "updatedAt": 1797693527804,
+    "updatedAt": 1797698513415,
     "votes": 0
 }
