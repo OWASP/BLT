@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "hrinkar01"
+    ],
     "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
     "authorName": "hrinkar01",
     "bountyAddress": "",
@@ -30,6 +32,17 @@
             "triage": "accepted",
             "ts": 1797699712385,
             "type": "comment"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797699780447-w2x09z",
+            "sig": "aH3kD6Rz-s_zb3lskljvX1XWmNcPjVPIQG__1TEdl2gNTvAPnTuSIxA716rgl0odCYN8qkslqeIGTYj39fUHBA",
+            "ts": 1797699780447,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -41,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: escape untrusted content in prompt templates to prevent tag breakout and prompt injection",
-    "updatedAt": 1797699712385,
+    "updatedAt": 1797699780447,
     "votes": 0
 }
