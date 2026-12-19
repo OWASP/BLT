@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "hrinkar01"
+    ],
     "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
     "authorName": "hrinkar01",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-mcp: URL-encode path parameters to prevent unintended API routes and query injection",
             "ts": 1797693457671,
             "type": "open"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797693468345-1cp5ymj",
+            "sig": "jpm3n99kMS0ZIXQRFkF79VBD9YLs3Fp34EKFPoHJwHcoUIPZtHOaUfZzEXnnHo5t8IMNMxueQebL0AOnFd4PBw",
+            "ts": 1797693468345,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: URL-encode path parameters to prevent unintended API routes and query injection",
-    "updatedAt": 1797693457671,
+    "updatedAt": 1797693468345,
     "votes": 0
 }
