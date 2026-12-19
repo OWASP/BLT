@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+    "authorName": "hrinkar01",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797699609089,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "### **Summary**\n\nblt-mcp/blt_mcp/prompts.py inserts untrusted values directly into XML-like isolation tags using raw f-string interpolation. Values containing closing tags such as , , or  break out of the intended data block and appear as model instructions.\n\nThe module currently documents these tags as prompt-injection safeguards, but the tags and the [CRITICAL INSTRUCTION] sentence are plain prompt text and are not enforced.\n\n### Impact\n\n- plan_remediation and review_contribution pull third-party issue content from BLT. Any BLT reporter can store prompt-injection payloads in an issue title, description, or other returned field, which are then embedded in review/remediation prompts shown to maintainers or AI assistants.\n- This can bias severity or bacon-point recommendations and inject instructions into the model context.\n- triage_vulnerability arguments come directly from the caller, so that path is mostly self-injection, but it still breaks the documented isolation design.\n- This is a prompt-integrity issue; it is not a direct auth bypass or remote code execution vulnerability.\n\n### Affected code\n- blt-mcp/blt_mcp/prompts.py\n   - triage_vulnerability (lines 50–57): interpolates affected_component and vulnerability_description raw inside \u003caffected_component\u003e and \u003cvulnerability_description\u003e.\n   - plan_remediation (lines 102–116, 122):\n      - embeds raw BLT API issue JSON inside \u003craw_issue_data\u003e\n      - embeds context raw inside \u003cadditional_context\u003e\n      - interpolates issue_id in the surrounding prompt\n  - review_contribution (lines 169–186):\n      - embeds raw BLT API contribution JSON inside \u003ccontribution_data\u003e\n      - interpolates contribution_id and contribution_type in the surrounding prompt",
+            "id": "open-web-1797699609089",
+            "sig": "cTem17gRfhChV2na3lsf_WCMTdm6TrCQd2X9ai3Ss6aVy667JWUR93I3BLPRHGZxQkwpP0mNRSoNgNha_0ELDA",
+            "title": "blt-mcp: escape untrusted content in prompt templates to prevent tag breakout and prompt injection",
+            "ts": 1797699609089,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 337,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-mcp: escape untrusted content in prompt templates to prevent tag breakout and prompt injection",
+    "updatedAt": 1797699609089,
+    "votes": 0
+}
