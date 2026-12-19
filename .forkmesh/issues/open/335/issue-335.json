@@ -43,6 +43,16 @@
             "triage": "accepted",
             "ts": 1797657236402,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #371 for this issue.",
+            "id": "forkbot-pull-371-issue-335",
+            "sig": "",
+            "ts": 1797657287416,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: add GET /users/{id}/stats and /v2/users/{id}/stats endpoint",
-    "updatedAt": 1797657236402,
+    "updatedAt": 1797657287416,
     "votes": 0
 }
