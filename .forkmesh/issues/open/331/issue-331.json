@@ -87,6 +87,16 @@
             "sig": "kv86gD3syU5RdH1jVJNg2s-F9V2Mp6zClfuCJ5AMt4je8D2TzniSxYh01d80mhaL7ashztBXs-dojUvBD4p4Aw",
             "ts": 1797607778587,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@souvikvos opened pull request #372 for this issue.",
+            "id": "forkbot-pull-372-issue-331",
+            "sig": "",
+            "ts": 1797667057370,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -98,6 +108,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: View on the OWASP BLT program card leaves visitors on the project list",
-    "updatedAt": 1797607778587,
+    "updatedAt": 1797667057370,
     "votes": 0
 }
