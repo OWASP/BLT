@@ -43,6 +43,16 @@
             "triage": "accepted",
             "ts": 1797644127969,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #370 for this issue.",
+            "id": "forkbot-pull-370-issue-334",
+            "sig": "",
+            "ts": 1797644169407,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: add public activity feed endpoint (GET /activity and GET /v2/activity)",
-    "updatedAt": 1797644127969,
+    "updatedAt": 1797644169407,
     "votes": 0
 }
