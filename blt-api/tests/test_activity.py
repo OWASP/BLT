@@ -134,6 +134,31 @@ async def test_activity_merges_sorts_chronologically_and_limits(monkeypatch):
     }
     assert "COALESCE(is_hidden, 0) = 0" in fake_db.queries[0][0]
     assert "is_active = 1" in fake_db.queries[1][0]
+    assert "COALESCE(status, 'active') = 'active'" in fake_db.queries[2][0]
+    assert "is_active = 1" in fake_db.queries[3][0]
+
+
+@pytest.mark.asyncio
+async def test_activity_defaults_when_no_query_params(monkeypatch):
+    fake_db = _FakeDB()
+
+    async def _fake_get_db(_env):
+        return fake_db
+
+    monkeypatch.setattr(activity_handler, "get_db_safe", _fake_get_db)
+
+    resp = await activity_handler.handle_activity(
+        _MockRequest(), _MockEnv(), {}, {}, "/activity"
+    )
+
+    assert resp.status == 200
+    payload = json.loads(resp.body)
+    assert payload["limit"] == 20
+    assert payload["types"] == ["bugs", "hunts", "projects", "organizations"]
+    assert len(fake_db.queries) == 4
+    assert all(params == (20,) for _, params in fake_db.queries)
+    assert "COALESCE(status, 'active') = 'active'" in fake_db.queries[2][0]
+    assert "is_active = 1" in fake_db.queries[3][0]
 
 
 @pytest.mark.asyncio

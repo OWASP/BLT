@@ -1,6 +1,7 @@
 """Public activity feed handler for the BLT API."""
 
 import logging
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Tuple
 
 from libs.db import get_db_safe
@@ -28,14 +29,31 @@ _ACTIVITY_SOURCES: Dict[str, Tuple[str, str]] = {
     "projects": (
         "project",
         "SELECT id, organization_id, name, description, status, created FROM projects "
+        "WHERE COALESCE(status, 'active') = 'active' "
         "ORDER BY created DESC LIMIT ?",
     ),
     "organizations": (
         "organization",
         "SELECT id, name, slug, tagline, url, created FROM organization "
+        "WHERE is_active = 1 "
         "ORDER BY created DESC LIMIT ?",
     ),
 }
+
+
+def _sort_key(entry: Dict[str, Any]) -> Tuple[float, str]:
+    """Parse ISO/SQLite timestamps into a UTC epoch key with string fallback."""
+    raw = str(entry.get("created") or "").strip()
+    if not raw:
+        return (0.0, "")
+    normalized = raw[:-1] + "+00:00" if raw.endswith("Z") else raw
+    try:
+        dt = datetime.fromisoformat(normalized)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return (dt.timestamp(), raw)
+    except ValueError:
+        return (0.0, raw)
 
 
 def _parse_limit(raw_limit: Any) -> Tuple[int | None, str | None]:
@@ -86,6 +104,9 @@ async def handle_activity(
     Endpoints:
         GET /activity?types=bugs,hunts,projects,organizations&limit=20
         GET /v2/activity?types=bugs,hunts,projects,organizations&limit=20
+
+    The `/v2/activity` route intentionally shares this handler and its base
+    `ROUTE_METADATA` entry via `_add_v2_route`.
     """
     selected_types, types_err = _parse_types(query_params.get("types"))
     if types_err or selected_types is None:
@@ -120,7 +141,7 @@ async def handle_activity(
                     }
                 )
 
-        items.sort(key=lambda entry: str(entry.get("created") or ""), reverse=True)
+        items.sort(key=_sort_key, reverse=True)
         sliced = items[:limit]
 
         for category in selected_types:
