@@ -32,6 +32,17 @@
             "sig": "eyyeAOPee4rUhzW8DhZHH__CwzC9ouu3w9WsaargWtfBHFWs-nkUAPKS0j80CoFQZxcIZMQLtXGlKX4TQIJFBA",
             "ts": 1797644105480,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear, well‑specified feature request for a public activity feed endpoint with concrete implementation details, suitable for a contributor to start work.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-334-1797644127969",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797644127969,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: add public activity feed endpoint (GET /activity and GET /v2/activity)",
-    "updatedAt": 1797644105480,
+    "updatedAt": 1797644127969,
     "votes": 0
 }
