@@ -19,6 +19,17 @@
             "title": "blt-mcp: escape untrusted content in prompt templates to prevent tag breakout and prompt injection",
             "ts": 1797699609089,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of a security problem with specific code locations and a concrete mitigation need; contributors can start fixing by escaping or sanitizing untrusted inputs.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-337-1797699712385",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797699712385,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: escape untrusted content in prompt templates to prevent tag breakout and prompt injection",
-    "updatedAt": 1797699609089,
+    "updatedAt": 1797699712385,
     "votes": 0
 }
