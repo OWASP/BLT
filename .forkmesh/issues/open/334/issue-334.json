@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
     "authorName": "himanshu-pandey",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-api: add public activity feed endpoint (GET /activity and GET /v2/activity)",
             "ts": 1797644098586,
             "type": "open"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797644105480-1fz7347",
+            "sig": "eyyeAOPee4rUhzW8DhZHH__CwzC9ouu3w9WsaargWtfBHFWs-nkUAPKS0j80CoFQZxcIZMQLtXGlKX4TQIJFBA",
+            "ts": 1797644105480,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: add public activity feed endpoint (GET /activity and GET /v2/activity)",
-    "updatedAt": 1797644098586,
+    "updatedAt": 1797644105480,
     "votes": 0
 }
