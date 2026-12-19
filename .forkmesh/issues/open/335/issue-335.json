@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+    "authorName": "himanshu-pandey",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797657216340,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "body": "Part of #283 (user profile/points/badges summary roadmap: *\"Each needs blt-api work first; open a separate issue before starting one.\"*).\n\n## Summary\n`blt-api` exposes `GET /users/{id}/profile`, `/bugs`, `/domains`, `/followers`, and `/following`, but has no aggregated stats endpoint returning a user's bug counts, verified/rewarded counts, follower/following counts, and score/winnings summary for mobile/web profile screens.\n\n## Proposed Implementation\n- Add `GET /users/{id}/stats` and `GET /v2/users/{id}/stats` in `blt-api/src/main.py`, `blt-api/src/handlers/users.py`, and `blt-api/src/route_metadata.py`.\n- Validate `id` (`400` on non-integer, `404` if user not found or inactive), return aggregated counts (`total_bugs`, `verified_bugs`, `rewarded_bugs`, `followers_count`, `following_count`, `total_score`, `winnings`), exclude hidden bugs (`COALESCE(is_hidden, 0) = 0`), include CORS headers via `json_response(...)`, and redact internal exceptions with `logger.exception(...)`.\n- Add unit tests in `blt-api/tests/test_user_stats.py`.",
+            "id": "open-web-1797657216340",
+            "sig": "Enh5rUAU5eVPFeTU2x0fYnBO-Iy8mFSCekkC2R79uYyvCTQnhOqRTy6e5Znk8659IIgr2fatr-TiOPZB0WXfCQ",
+            "title": "blt-api: add GET /users/{id}/stats and /v2/users/{id}/stats endpoint",
+            "ts": 1797657216340,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 335,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: add GET /users/{id}/stats and /v2/users/{id}/stats endpoint",
+    "updatedAt": 1797657216340,
+    "votes": 0
+}
