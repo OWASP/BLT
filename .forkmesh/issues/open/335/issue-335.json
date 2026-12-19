@@ -32,6 +32,17 @@
             "sig": "rb9J1e0cz3AL4IOYJBMSrFUL-aY_hR-v02kBMV1BfMAljqa1rPzafkOv6LWjCrrNj1ZJdnqZzc2sRMV58rqODA",
             "ts": 1797657220813,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThis is a clear, concrete feature request for new API endpoints with implementation details and test plan, suitable for a contributor to start work on.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-335-1797657236402",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797657236402,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: add GET /users/{id}/stats and /v2/users/{id}/stats endpoint",
-    "updatedAt": 1797657220813,
+    "updatedAt": 1797657236402,
     "votes": 0
 }
