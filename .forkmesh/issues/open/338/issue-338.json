@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+    "authorName": "himanshu-pandey",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797755658029,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "body": "Part of #283 (duplicate detection / AI triage roadmap: *\"Each needs blt-api work first; open a separate issue before starting one.\"*).\n\n## Summary\n`blt-api` currently has keyword search (`GET /bugs/search`), but no endpoint to detect likely duplicate submissions before creation or surface similar existing bugs for triage.\n\n## Proposed Implementation\n- Add `handle_bug_similarity` in `blt-api/src/handlers/bug_similarity.py` and register:\n  - `GET /bugs/{id}/similar` \u0026 `GET /v2/bugs/{id}/similar`\n  - `POST /bugs/check-duplicate` \u0026 `POST /v2/bugs/check-duplicate`\n  in `blt-api/src/main.py`, `blt-api/src/handlers/__init__.py`, and `blt-api/src/route_metadata.py`.\n- Compute deterministic similarity using normalized URL/host matching and tokenized description Jaccard similarity against recent non-hidden bugs (`COALESCE(is_hidden, 0) = 0`), omitting private fields (`reporter_ip_address`).\n- Validate `id`, `url`/`description`, `limit` (`1..20`), and `min_score` (`0.0..1.0`), include CORS headers via `json_response(...)`, and redact internal exceptions on 500/503.\n- Add unit tests in `blt-api/tests/test_bug_similarity.py`.",
+            "id": "open-web-1797755658029",
+            "sig": "50Pq7QvgzCMn7J-vDRHPV4TzhUMAABVfdymGu2EC-eIhe1qr6FYnzHCHlyB6gP-28nXeUiJEu_N2ZOjoSw-nBA",
+            "title": "blt-api: add duplicate and similar bug detection endpoints",
+            "ts": 1797755658029,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 338,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: add duplicate and similar bug detection endpoints",
+    "updatedAt": 1797755658029,
+    "votes": 0
+}
