@@ -19,6 +19,17 @@
             "title": "blt-api: add duplicate and similar bug detection endpoints",
             "ts": 1797755658029,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear, detailed feature request for duplicate and similarity detection endpoints in blt‑api; sufficient information to start implementation.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-338-1797755701938",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797755701938,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: add duplicate and similar bug detection endpoints",
-    "updatedAt": 1797755658029,
+    "updatedAt": 1797755701938,
     "votes": 0
 }
