@@ -43,6 +43,16 @@
             "sig": "rYdO9qsneYNWZuXBiI_cX6PClL24JZj9uzSSGRQXmYEuR8790_qgguHXscujH_KtRIhzGeociuslaL-PdM8yBQ",
             "ts": 1797755716593,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #379 for this issue.",
+            "id": "forkbot-pull-379-issue-338",
+            "sig": "",
+            "ts": 1797755859580,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: add duplicate and similar bug detection endpoints",
-    "updatedAt": 1797755716593,
+    "updatedAt": 1797755859580,
     "votes": 0
 }
