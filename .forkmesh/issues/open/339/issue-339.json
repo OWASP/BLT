@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+    "authorName": "namrata",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797767262408,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+            "authorName": "namrata",
+            "authorVerified": true,
+            "body": "### Problem\n\nSeveral write tools in `blt-mcp` send field names that `blt-api` rejects with HTTP `400`:\n\n- `create_bug` sends `repo_id`, `labels`, `assignee`, and `metadata` (not allowed by `blt-api`; `title` is also optional).\n- `create_job` sends `company` and `metadata` (`blt-api` expects optional `company_name`).\n- `update_job` sends `title`, `company`, and `metadata` (`blt-api` expects `company_name` and does not allow updating `title`).\n- `record_job_view` sends `metadata` (unused by `blt-api`).\n- `create_hackathon` sends `name`, `start_date`, `end_date`, and `metadata` (`blt-api` requires `title`, `slug`, `starts_at`, `ends_at`, with optional `description`).\n- `update_hackathon` sends `name` and `metadata` (`blt-api` expects `title`).\n- `register_hackathon_participant` sends `user_id` and `metadata` (`blt-api` requires `email`, with optional `name`).\n\n### Fix\n\n- Update those 7 tools in `blt-mcp/blt_mcp/v2_tools.py` to match `blt-api`'s real fields (keep the `X-AI-*` headers).\n- Sync `blt-mcp/blt_mcp/validation.py` and `blt-mcp/AGENT.md`.\n- Update tests in `blt-mcp/tests/` to check exact payloads and make sure removed keys are not sent.",
+            "id": "open-web-1797767262408",
+            "sig": "3K-yL3JNrz1G-j-Hw2oeI4mJkh9JNeNkbljb0pMA8s5Li45xrUHbGQuSKZGkztRhWlEFqHPpv73QkIeFirTNDw",
+            "title": "blt-mcp: fix mismatched bug, job, and hackathon write payloads",
+            "ts": 1797767262408,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 339,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-mcp: fix mismatched bug, job, and hackathon write payloads",
+    "updatedAt": 1797767262408,
+    "votes": 0
+}
