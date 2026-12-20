@@ -19,6 +19,17 @@
             "title": "blt-mcp: fix mismatched bug, job, and hackathon write payloads",
             "ts": 1797767262408,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of mismatched payload fields and specific files to update; a concrete bug that can be fixed.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-339-1797767349072",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797767349072,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: fix mismatched bug, job, and hackathon write payloads",
-    "updatedAt": 1797767262408,
+    "updatedAt": 1797767349072,
     "votes": 0
 }
