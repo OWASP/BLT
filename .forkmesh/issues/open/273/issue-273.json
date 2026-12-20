@@ -129,6 +129,16 @@
             "sig": "Fu7MTYxV-r3s4ogCUwJbGdSV3I8WBaTRCUAyLvTdrl8C-SaE5s247oVRhN88bwZbV8knq23c22bME5OTB2_xBg",
             "ts": 1797502935781,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@maxmeet opened pull request #384 for this issue.",
+            "id": "forkbot-pull-384-issue-273",
+            "sig": "",
+            "ts": 1797791063071,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -143,6 +153,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: show public profiles and a user's bugs from blt-api",
-    "updatedAt": 1797502935781,
+    "updatedAt": 1797791063071,
     "votes": 0
 }
