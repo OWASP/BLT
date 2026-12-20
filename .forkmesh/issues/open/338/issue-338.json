@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "himanshu-pandey"
+    ],
     "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
     "authorName": "himanshu-pandey",
     "bountyAddress": "",
@@ -30,6 +32,17 @@
             "triage": "accepted",
             "ts": 1797755701938,
             "type": "comment"
+        },
+        {
+            "assignee": "himanshu-pandey",
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797755716593-1qdo8xi",
+            "sig": "rYdO9qsneYNWZuXBiI_cX6PClL24JZj9uzSSGRQXmYEuR8790_qgguHXscujH_KtRIhzGeociuslaL-PdM8yBQ",
+            "ts": 1797755716593,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -41,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: add duplicate and similar bug detection endpoints",
-    "updatedAt": 1797755701938,
+    "updatedAt": 1797755716593,
     "votes": 0
 }
