@@ -77,6 +77,16 @@
             "sig": "kfNh1vQi7Qu_9_ND3ck-UPnkD--kb_Wh99y6KCfL899W4PyVswgNQ2hQ18j_pIVZnoOMeJNqxIzIFK455e-XBA",
             "ts": 1797845509494,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@shy-kan opened pull request #389 for this issue.",
+            "id": "forkbot-pull-389-issue-126",
+            "sig": "",
+            "ts": 1797853847548,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -92,6 +102,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-flutter: fix README references to missing files, removed dependencies and the wrong endpoint",
-    "updatedAt": 1797845509494,
+    "updatedAt": 1797853847548,
     "votes": 0
 }
