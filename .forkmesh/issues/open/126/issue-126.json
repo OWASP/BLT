@@ -55,6 +55,17 @@
             "sig": "vF0JJlf3_sezSlnUgQlYPHQFZxEgYH2zkckWMyKfoHsFKf8SA_zqwOuBVOsTZb2j32Qs2Qx9ewxyR30TNLxNDw",
             "ts": 1797845504078,
             "type": "claim"
+        },
+        {
+            "assignee": "shy-kan",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1797845509412-o0I8e6ph",
+            "sig": "CRcBBLBtxRunhrmAU42IYhLnQeJhe2iDc-14dDhuTx7nWPSw44Oe4SdMR1X7wUuq4Hp9xM4ZrunzG_v5Ns_XAw",
+            "ts": 1797845509412,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -70,6 +81,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-flutter: fix README references to missing files, removed dependencies and the wrong endpoint",
-    "updatedAt": 1797845504078,
+    "updatedAt": 1797845509412,
     "votes": 0
 }
