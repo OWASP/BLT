@@ -66,6 +66,17 @@
             "sig": "CRcBBLBtxRunhrmAU42IYhLnQeJhe2iDc-14dDhuTx7nWPSw44Oe4SdMR1X7wUuq4Hp9xM4ZrunzG_v5Ns_XAw",
             "ts": 1797845509412,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@shy-kan you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #126` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:195161d489f4f88db5d3 --\u003e",
+            "id": "actions-1797845509494-9FFX5Iah",
+            "sig": "kfNh1vQi7Qu_9_ND3ck-UPnkD--kb_Wh99y6KCfL899W4PyVswgNQ2hQ18j_pIVZnoOMeJNqxIzIFK455e-XBA",
+            "ts": 1797845509494,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -81,6 +92,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-flutter: fix README references to missing files, removed dependencies and the wrong endpoint",
-    "updatedAt": 1797845509412,
+    "updatedAt": 1797845509494,
     "votes": 0
 }
