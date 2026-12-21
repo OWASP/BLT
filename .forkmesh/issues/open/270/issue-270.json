@@ -30,6 +30,17 @@
             "sig": "M_YdCKhg6BkHkRdFCb6ubBGnQhCz06XsLT4xqJ1lXsH4GxamHT1F-v-JnF9EldthYfQN_TJ8QpRABSrsXBZTCQ",
             "ts": 1796679821852,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "8XNxmPdYMfkKX7Yk-DYeSke44OCDTKIT4wf1-EDGHJQ",
+            "authorName": "ayush-shft",
+            "authorVerified": true,
+            "body": "/claim",
+            "id": "comment-web-1797833790381",
+            "sig": "EDJiR5gJKS07-nk-mu2UYUpwL3ec9GeWRUQLw427SC_pwk4lFNwG3QL78Z3rAP1d1Dbn-6f57j99j6bHuCkUAA",
+            "ts": 1797833790381,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -45,6 +56,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: load the leaderboards from blt-api",
-    "updatedAt": 1796679821852,
+    "updatedAt": 1797833790381,
     "votes": 0
 }
