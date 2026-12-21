@@ -44,6 +44,16 @@
             "sig": "BaneSL1ZXlWM2Hy6RLtwzOgPBMUNrAKzcy_A4H6uOXQmJhXbMcfTEaQ8qOf50FrqAmFUGPjJnwg8lzYlFiclDQ",
             "ts": 1797836074839,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@bk17 opened pull request #393 for this issue.",
+            "id": "forkbot-pull-393-issue-190",
+            "sig": "",
+            "ts": 1797867322106,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -59,6 +69,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-action: reach the gold standard (bronze today, 3 steps)",
-    "updatedAt": 1797836074839,
+    "updatedAt": 1797867322106,
     "votes": 0
 }
