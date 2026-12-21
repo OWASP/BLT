@@ -78,6 +78,17 @@
             "sig": "LLZi1z0dYxkyhUby0WmC04WsromUysCr_46dDa7oy_whtJn7SDPMsdCjvk4DvpOdfja1VrBXupR0GEFZdJnSAw",
             "ts": 1797833879604,
             "type": "claim"
+        },
+        {
+            "assignee": "ayush-shft",
+            "author": "8XNxmPdYMfkKX7Yk-DYeSke44OCDTKIT4wf1-EDGHJQ",
+            "authorName": "ayush-shft",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797833880078-q4rs4h",
+            "sig": "VIm0ouyOlfTkhIiqz18_m0d0lTMbSh8JzmjJvUgYsCe0bx22vWqatdE8kRyL9WHhayGtOlqxuWk13FDLVjHtCg",
+            "ts": 1797833880078,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -94,6 +105,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian-client: fix README and CONTRIBUTING install steps",
-    "updatedAt": 1797833879604,
+    "updatedAt": 1797833880078,
     "votes": 0
 }
