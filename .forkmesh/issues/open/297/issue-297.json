@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "nevus"
-    ],
+    "assignees": [],
     "author": "Ns7s3e6VzZyIn5B0E7maANATuOgEsHfbQksHHZHzavg",
     "authorName": "aaudhkumar",
     "bountyAddress": "",
@@ -97,6 +95,17 @@
             "sig": "qE6g58aNfs_AWV4Ynq76ZykMr0-RizrYg-f8uKPEBz1KtBx3EPNuH07kbT_4NJjX4SwDX8881TiKtbpzjTdMBw",
             "ts": 1797895524314,
             "type": "claim"
+        },
+        {
+            "assignee": "nevus",
+            "author": "RM1lSqsrim7jUqATvJzK9Pv-JqhRm7F-SW2wZCV-e8I",
+            "authorName": "nevus",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1797897264509-1l3mq1j",
+            "sig": "vc1Iqwf56xILF-9FrA-ijvZhjgqgCskJf1ckiCGerY8EQ9_ZCYzPRYYYKmj75EQFyTR5jufVEQZD6VkkMtW7DA",
+            "ts": 1797897264509,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -108,6 +117,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: make flutter test compile on current Flutter (flutter_gen imports and font_awesome_flutter)",
-    "updatedAt": 1797895524314,
+    "updatedAt": 1797897264509,
     "votes": 0
 }
