@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+    "authorName": "granger",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797849397689,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "body": "## Problem\nOn current stable Flutter (`3.47.8` / `\u003e= 3.44`), `blt-flutter` fails to compile during `flutter test` and `flutter analyze`:\n\n1. **Removed `package:flutter_gen` synthetic package**: Six files still import/export `package:flutter_gen/gen_l10n/app_localizations.dart` instead of `package:blt/l10n/app_localizations.dart` generated into `lib/l10n/`.\n2. **`font_awesome_flutter` 10.x incompatibility**: `IconData` became a `final` class in Flutter 3.44, breaking `font_awesome_flutter ^10.4.0`. Upgrading to `^11.0.0` exposes `FaIconData`, so `Icon(FontAwesomeIcons.*)` calls must be updated to `FaIcon(FontAwesomeIcons.*)`.\n3. **Missing Flutter minimum version**: `pubspec.yaml`, `CONTRIBUTING.md`, and `.github/instructions/.instructions.md` do not specify the minimum Flutter SDK (`\u003e= 3.35.0`) / Dart SDK (`\u003e= 3.9.0 \u003c4.0.0`) required.\n\n## Acceptance Criteria\n- Replace `package:flutter_gen/gen_l10n/app_localizations.dart` with `package:blt/l10n/app_localizations.dart`.\n- Bump `font_awesome_flutter` to `^11.0.0` and update `Icon(FontAwesomeIcons.*)` to `FaIcon(FontAwesomeIcons.*)` on About and Social pages.\n- Declare `flutter: \"\u003e=3.35.0\"` and `sdk: \"\u003e=3.9.0 \u003c4.0.0\"` in `pubspec.yaml` and update docs.\n- `flutter analyze` has 0 errors and `flutter test` passes.",
+            "id": "open-web-1797849397689",
+            "sig": "CRvPshQay15NKIwgLZGaF_7wzgDAXc2owuH8zog4DYpY4SC6FriHbfJxi5sXgnMxEGopZLtnUTfNsV4lqKtNAA",
+            "title": "blt-flutter: fix flutter_gen imports and font_awesome_flutter compilation on current Flutter",
+            "ts": 1797849397689,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 340,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: fix flutter_gen imports and font_awesome_flutter compilation on current Flutter",
+    "updatedAt": 1797849397689,
+    "votes": 0
+}
