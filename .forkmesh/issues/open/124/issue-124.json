@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "ayush-shft"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -12,7 +14,7 @@
             "attachments": [],
             "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
             "authorName": "blt-tasks[bot]",
-            "body": "## Context\n\nREADME and `docs/SETUP.md` say `npx wrangler d1 create blt-timer-web`, but `wrangler.toml` now binds the shared `blt-apps` database with `migrations_table = \"d1_migrations_timer\"` (shared with blt-toasty since 55c8485acd).\n\n## What to do\n\n1. Explain the shared database and the custom migrations table, and how to run migrations locally (`./migrate.sh dev`).\n\n## Acceptance criteria\n\n- [ ] Docs match `wrangler.toml`\n\n## How to test locally\n\n```bash\ncd blt-timer-web && ./migrate.sh dev && npx wrangler dev\n```\n\n---\nSize: **S** · good first issue. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
+            "body": "## Context\n\nREADME and `docs/SETUP.md` say `npx wrangler d1 create blt-timer-web`, but `wrangler.toml` now binds the shared `blt-apps` database with `migrations_table = \"d1_migrations_timer\"` (shared with blt-toasty since 55c8485acd).\n\n## What to do\n\n1. Explain the shared database and the custom migrations table, and how to run migrations locally (`./migrate.sh dev`).\n\n## Acceptance criteria\n\n- [ ] Docs match `wrangler.toml`\n\n## How to test locally\n\n```bash\ncd blt-timer-web \u0026\u0026 ./migrate.sh dev \u0026\u0026 npx wrangler dev\n```\n\n---\nSize: **S** · good first issue. Comment `/assign` to claim this issue; claims with no activity are released after 7 days. Clone from https://git.owaspblt.org/BLT.git and open your pull request there.\n",
             "id": "blt-tasks-issue-124",
             "sig": "qXIHBSP25qAr4ONtbAO6_ZbIlcYgfoUGAcW9sBhM1mcsY3cjwnJXHfCxayDfnMHKrVxfCcLOd_TJH-IayZlbBQ",
             "title": "blt-timer-web: update README and SETUP for the shared blt-apps D1 database",
@@ -32,6 +34,17 @@
             "sig": "ylIHgVESn3lxIbiQl1N60tNtwzTpQ4rbjEKjFb8uGHA9_yay4a4EoJtf0h_MV42vyIjuSnBxrFUtJwNjO8NOBQ",
             "ts": 1792547524100,
             "type": "labels"
+        },
+        {
+            "assignee": "ayush-shft",
+            "author": "8XNxmPdYMfkKX7Yk-DYeSke44OCDTKIT4wf1-EDGHJQ",
+            "authorName": "ayush-shft",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797835297790-fdpwf4",
+            "sig": "gmDDBquEHrDDcr3KteikEoqay_pI5B8dtCVdsHCdJYzArZ6G9isMNW_JiRLpCRcy5cqSTL57m1e95qcoTyQeCA",
+            "ts": 1797835297790,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -48,6 +61,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-web: update README and SETUP for the shared blt-apps D1 database",
-    "updatedAt": 1792547524100,
+    "updatedAt": 1797835297790,
     "votes": 0
 }
