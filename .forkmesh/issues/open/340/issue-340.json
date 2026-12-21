@@ -19,6 +19,17 @@
             "title": "blt-flutter: fix flutter_gen imports and font_awesome_flutter compilation on current Flutter",
             "ts": 1797849397689,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes the compilation problems, provides concrete changes needed, and includes acceptance criteria, making it ready for implementation.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-340-1797849452238",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797849452238,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: fix flutter_gen imports and font_awesome_flutter compilation on current Flutter",
-    "updatedAt": 1797849397689,
+    "updatedAt": 1797849452238,
     "votes": 0
 }
