@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "ojaswa"
+    ],
     "author": "s_63h0z_rn9tGX5c93aI9sgKHb1iJO4JwP9NvPMuXsE",
     "authorName": "gitlab-import[bot]",
     "bountyAddress": "",
@@ -92,6 +94,17 @@
             "sig": "bYi6GglkSIqalKWQgDvurGJHUUGt7feSNfciUyzbgyjdM4DXM3CSHnN_s6Adzq-rDGNqSVdpIAeF6K9WCbYjBA",
             "ts": 1792778539914,
             "type": "comment"
+        },
+        {
+            "assignee": "ojaswa",
+            "author": "xP8W3X91Iym28V8rRGc5g9kJmYCRBUiCSI1sKA7ZQvM",
+            "authorName": "ojaswa",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797878227695-1yx2fkc",
+            "sig": "6FXd8Mj8UYHahFw9XO8e4L81lFtXCheUCg96OFhTnw5eeAMm3iu_XnCjzmZv2SBSrw1ETbTY5WC9dpkobSYrBw",
+            "ts": 1797878227695,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -106,6 +119,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-toasty: Decouple Webhook Ingress via Cloudflare Queues",
-    "updatedAt": 1792778539914,
+    "updatedAt": 1797878227695,
     "votes": 0
 }
