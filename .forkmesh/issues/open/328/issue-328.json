@@ -1,7 +1,6 @@
 {
     "assignees": [
-        "himanshu-pandey",
-        "divergent190407"
+        "himanshu-pandey"
     ],
     "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
     "authorName": "himanshu-pandey",
@@ -76,6 +75,17 @@
             "sig": "fvmBiby7H8CX3oNh8GuZFGu-mIt5qDjgMozK6wGQDGBbUafg5ejlTbRExRsa1CvtpySfP0WN70eS30JeiAgsDw",
             "ts": 1797884454747,
             "type": "claim"
+        },
+        {
+            "assignee": "divergent190407",
+            "author": "0LF5g2w04yAvtt438Y3VOGrNPHJTci7lsfAi0Pw7awA",
+            "authorName": "divergent190407",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1797884949501-dwg599",
+            "sig": "beux38LmhyqbMSOjMLHBOjyG2Vf7jsfWHf9f2pSnTB1UuJu4Gf9sMkNRJeKJhwTm1q7xz3F0kiEZcoGs0qtGCA",
+            "ts": 1797884949501,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -87,6 +97,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: handle_bugs leaks internal exception details in 500 responses and omits CORS headers",
-    "updatedAt": 1797884454747,
+    "updatedAt": 1797884949501,
     "votes": 0
 }
