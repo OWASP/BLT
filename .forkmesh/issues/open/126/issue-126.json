@@ -31,6 +31,17 @@
             "sig": "4T0jxUjSR6r1RazlVriEVf2NLVZeaMyPQLBF8lxSL5LYsqT0NkFJPSmXtowW2oni9NkrLG79GBTKSfacNmTsCg",
             "ts": 1792547524120,
             "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "eFifE4uza68arSXdDaEyMHjg5KinsOP8ha63UKvXIok",
+            "authorName": "shy-kan",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1797845488342",
+            "sig": "eHsX-bRs3m8mBkCKsaHlYPtXK7-ZSeQbJxUUgi2GidqVnqj3y9pMXaOxAjeitzui-iTaiubQMFuEagkkd0pnAg",
+            "ts": 1797845488342,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -46,6 +57,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-flutter: fix README references to missing files, removed dependencies and the wrong endpoint",
-    "updatedAt": 1792547524120,
+    "updatedAt": 1797845488342,
     "votes": 0
 }
