@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "shy-kan"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -42,6 +44,17 @@
             "sig": "eHsX-bRs3m8mBkCKsaHlYPtXK7-ZSeQbJxUUgi2GidqVnqj3y9pMXaOxAjeitzui-iTaiubQMFuEagkkd0pnAg",
             "ts": 1797845488342,
             "type": "comment"
+        },
+        {
+            "assignee": "shy-kan",
+            "author": "eFifE4uza68arSXdDaEyMHjg5KinsOP8ha63UKvXIok",
+            "authorName": "shy-kan",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797845504078-5enfqq",
+            "sig": "vF0JJlf3_sezSlnUgQlYPHQFZxEgYH2zkckWMyKfoHsFKf8SA_zqwOuBVOsTZb2j32Qs2Qx9ewxyR30TNLxNDw",
+            "ts": 1797845504078,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -57,6 +70,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-flutter: fix README references to missing files, removed dependencies and the wrong endpoint",
-    "updatedAt": 1797845488342,
+    "updatedAt": 1797845504078,
     "votes": 0
 }
