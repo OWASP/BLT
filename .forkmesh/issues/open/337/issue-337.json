@@ -185,6 +185,17 @@
             "target": "open-web-1797699609089",
             "ts": 1797699907062,
             "type": "edit"
+        },
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "On it!",
+            "id": "comment-web-1797870325690",
+            "sig": "EzsReXWA2Tlbqj5daCSaGTb27O13MoG437Y8ux3sfDpOGHISbWlVTsuJ1XIHHgsUSPW_yONCzEwT0cw5alNvDA",
+            "ts": 1797870325690,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -196,6 +207,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: escape untrusted content in prompt templates to prevent tag breakout and prompt injection",
-    "updatedAt": 1797699907062,
+    "updatedAt": 1797870325690,
     "votes": 0
 }
