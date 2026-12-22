@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "bk17"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -76,6 +78,17 @@
             "sig": "owUyEwz_fb2b2Bwez5v_LCd8L_AgvGgsCncltxuGn9uDpKZqusb1hYsqJu0tOuFZI_fUwQuA5oVma1xT2gJuBg",
             "ts": 1797922415511,
             "type": "comment"
+        },
+        {
+            "assignee": "bk17",
+            "author": "bnLYW8nA3MhzLSpJzxGNCu5KCYL_4PDkSju3jNwbX5Y",
+            "authorName": "bk17",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797931592930-26khzd",
+            "sig": "4nR-sa2IPMKMWVm8TMbG04EsUqeNgIJd0UJtjEZz8cRp__ELNy68jgme5VsRoSdnFRYvyPQJJ_CYR5zngsHwAg",
+            "ts": 1797931592930,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -92,6 +105,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-web: update README and SETUP for the shared blt-apps D1 database",
-    "updatedAt": 1797922415511,
+    "updatedAt": 1797931592930,
     "votes": 0
 }
