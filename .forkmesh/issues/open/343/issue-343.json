@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "KUxXZJXqETj4URNTBqVH3WcY1CzinrlXuXtSinRoExM",
+    "authorName": "aruhis20",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797942421388,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "KUxXZJXqETj4URNTBqVH3WcY1CzinrlXuXtSinRoExM",
+            "authorName": "aruhis20",
+            "authorVerified": true,
+            "body": "An OPTIONS request to next.owaspblt.org/api/* with Origin: https://owaspblt.org returns 500 with Cloudflare error code: 1101. The same request from a site that isn't allowed returns 204. So the origins in ALLOWED_ORIGINS are the only ones that can't make cross-origin calls to the API.\n\nTo reproduce:\ncurl -i -X OPTIONS https://next.owaspblt.org/api/bugs -H \"Origin: https://owaspblt.org\" -H \"Access-Control-Request-Method: POST\"\n\nCause: handle_cors_preflight in blt-next/workers/main.py passes a Python dict to Headers.new(), which the Workers runtime can't take. The test fake for Headers accepts dicts, so the tests didn't catch it.",
+            "id": "open-web-1797942421388",
+            "sig": "jp2IkVx-X6Jo3SdQyy6pGnll7R8Vy50wGMTxrTkEv6I-yMT6crRblo4hf-0jhuv5gmOc-2tZfAlLOfj_-cmEDA",
+            "title": "blt-next: CORS preflight crashes with error 1101 for every allowed origin",
+            "ts": 1797942421388,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 343,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-next: CORS preflight crashes with error 1101 for every allowed origin",
+    "updatedAt": 1797942421388,
+    "votes": 0
+}
