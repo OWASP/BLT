@@ -77,6 +77,16 @@
             "sig": "fC0kDrvzt59gm_m-gSAvA33ZFrRWzPwIUdERnCa9jpgT45zR_b3uMWbdLpj3RCnsbF7U2URqydRDI-Ps220HCQ",
             "ts": 1797944799877,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@shy-kan opened pull request #400 for this issue.",
+            "id": "forkbot-pull-400-issue-133",
+            "sig": "",
+            "ts": 1797955909310,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -92,6 +102,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: rewrite README sections that describe a KV/Flask setup that no longer exists",
-    "updatedAt": 1797944799877,
+    "updatedAt": 1797955909310,
     "votes": 0
 }
