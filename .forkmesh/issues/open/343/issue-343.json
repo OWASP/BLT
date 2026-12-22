@@ -65,6 +65,16 @@
             "sig": "TEyNHXun0mUe9xPvGaP_Bj51Om9iFb4LZyMcPt8HfrbSOYn3_gEEW20eyjyV18uRFBYa_UrEEdvCGx7FmOq0DQ",
             "ts": 1797942585485,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aruhis20 opened pull request #397 for this issue.",
+            "id": "forkbot-pull-397-issue-343",
+            "sig": "",
+            "ts": 1797942648727,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -76,6 +86,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: CORS preflight crashes with error 1101 for every allowed origin",
-    "updatedAt": 1797942585485,
+    "updatedAt": 1797942648727,
     "votes": 0
 }
