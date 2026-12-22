@@ -32,6 +32,17 @@
             "sig": "R6yPSnmFjM_bkYxhvIj0KlREmpYyHzSXeqd-yEL-HS0W2hYKrpFYNNZ-qXxgw2IUVYYT6FSGiX8sqcLzAsFDDw",
             "ts": 1797925046534,
             "type": "claim"
+        },
+        {
+            "assignee": "hiralmodi",
+            "author": "w5H8MR9mrR3nKiCCdbQoJaWxX2mbwNJgNrNIzSrJhV4",
+            "authorName": "hiralmodi",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797925046549-m49t4c",
+            "sig": "9JFrJe_7sXWiOQYTvWP2QXzQqA-8gRTrdn450uboKnjFRIxy-BJA7TNKhR4fsgUNUYVjgqNOQFuVhioP-3TfBQ",
+            "ts": 1797925046549,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: send live updates to subscribed clients when BLT data changes",
-    "updatedAt": 1797925046534,
+    "updatedAt": 1797925046549,
     "votes": 0
 }
