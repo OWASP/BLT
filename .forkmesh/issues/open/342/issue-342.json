@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "w5H8MR9mrR3nKiCCdbQoJaWxX2mbwNJgNrNIzSrJhV4",
+    "authorName": "hiralmodi",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797925033184,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "w5H8MR9mrR3nKiCCdbQoJaWxX2mbwNJgNrNIzSrJhV4",
+            "authorName": "hiralmodi",
+            "authorVerified": true,
+            "body": "### Summary\nCurrently, blt-mcp operates strictly in request/response mode: clients must re-fetch resources to see updates, and the server advertises resource subscriptions as unsupported\n\nThis issue proposes adding live updates using MCP-native resource subscriptions (resources/subscribe, resources/unsubscribe, and notifications/resources/updated) across existing transports (stdio, SSE, and streamable-http). A standalone WebSocket endpoint (/ws) for non-MCP clients can be added in a separate follow-up.\n\n### MVP:\n- Advertise resource subscription capability and support subscribe/unsubscribe lifecycle for allowlisted public resources.\n- Initial subscribed resources: good-first issues from the forge ledger and the public bugs list from the BLT API.\n- Revision tracking: compare the forge ledger commit OID for good-first issues, and hash the JSON payload for BLT API resources (since blt-api does not currently return ETag or Last-Modified headers).\n- Unified cache/revision layer shared between normal resource reads and subscription polling.\n- Single poller per resource shared across all subscribers, active only while at least one client is subscribed, with jitter and exponential backoff.\n- Security: restrict subscriptions to an explicit allowlist of public resources; never stream private/authenticated endpoints or user emails.",
+            "id": "open-web-1797925033184",
+            "sig": "54_CK36NJK8T6IP3a_0QtkcZUhb22DNW4jjAcQBuiAS9GsoAgtRpJbewaonxtDvmoc9DnaxczM4t4VNhrsujDw",
+            "title": "blt-mcp: send live updates to subscribed clients when BLT data changes",
+            "ts": 1797925033184,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 342,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-mcp: send live updates to subscribed clients when BLT data changes",
+    "updatedAt": 1797925033184,
+    "votes": 0
+}
