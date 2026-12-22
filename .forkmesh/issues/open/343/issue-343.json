@@ -19,6 +19,17 @@
             "title": "blt-next: CORS preflight crashes with error 1101 for every allowed origin",
             "ts": 1797942421388,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "KUxXZJXqETj4URNTBqVH3WcY1CzinrlXuXtSinRoExM",
+            "authorName": "aruhis20",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1797942434353",
+            "sig": "Z-dxYwBEm4k7bG5w-8tEMUs72b5_hPAr6RwZW6GmNR8j8HdhclqNFj4-ANi8T-Gu8gJoQVCKfkn5YE0QQA3VDg",
+            "ts": 1797942434353,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: CORS preflight crashes with error 1101 for every allowed origin",
-    "updatedAt": 1797942421388,
+    "updatedAt": 1797942434353,
     "votes": 0
 }
