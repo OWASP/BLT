@@ -73,6 +73,17 @@
             "sig": "DrtwaCZ6vhKUyChvisIkVxzKwC-v7HBCGXgh9V2Id9ykrLDgeipR5-gAW05mkFgQyOsac4dXq99oQuIDMQRnDg",
             "ts": 1797948818237,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+            "authorName": "namrata",
+            "authorVerified": true,
+            "body": "I'll be working on the legacy GitHub Issues subscriber migration helper!!",
+            "id": "comment-web-1797950565482",
+            "sig": "lNwPDZYAZXF1kqNOe9SXD1S_e9oze0hu7I4_w61wa6jgWLXhwXukywdHoZQJuAxmrRel1mltw4WzZ2xOgQASDg",
+            "ts": 1797950565482,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -86,6 +97,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-newsletter: Slice 4: Privacy hardening, migration, QA, and legacy sender cleanup",
-    "updatedAt": 1797948818237,
+    "updatedAt": 1797950565482,
     "votes": 0
 }
