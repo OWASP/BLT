@@ -30,6 +30,17 @@
             "sig": "Z-dxYwBEm4k7bG5w-8tEMUs72b5_hPAr6RwZW6GmNR8j8HdhclqNFj4-ANi8T-Gu8gJoQVCKfkn5YE0QQA3VDg",
             "ts": 1797942434353,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear bug report with reproduction steps and identified cause; a contributor can fix the Headers handling.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-343-1797942523060",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1797942523060,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: CORS preflight crashes with error 1101 for every allowed origin",
-    "updatedAt": 1797942434353,
+    "updatedAt": 1797942523060,
     "votes": 0
 }
