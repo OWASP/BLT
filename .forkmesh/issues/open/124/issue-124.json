@@ -65,6 +65,17 @@
             "sig": "h3IlR7x1mvq1ECzOVdxfb-j8viK9HG2GSG3KYggkX53EhaMLZMvVCzDbWzID2WtfREdRobl0ZvEQgdCxb1bXDA",
             "ts": 1797922415012,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@ayush-shft you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:ayush-shft:1797835297790 --\u003e",
+            "id": "actions-1797922415511-IVrCSlUJ",
+            "sig": "owUyEwz_fb2b2Bwez5v_LCd8L_AgvGgsCncltxuGn9uDpKZqusb1hYsqJu0tOuFZI_fUwQuA5oVma1xT2gJuBg",
+            "ts": 1797922415511,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -81,6 +92,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-web: update README and SETUP for the shared blt-apps D1 database",
-    "updatedAt": 1797922415012,
+    "updatedAt": 1797922415511,
     "votes": 0
 }
