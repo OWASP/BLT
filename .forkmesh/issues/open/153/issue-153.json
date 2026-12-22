@@ -129,6 +129,17 @@
             "target": "comment-web-1793717775707",
             "ts": 1794004813232,
             "type": "delete"
+        },
+        {
+            "attachments": [],
+            "author": "eFifE4uza68arSXdDaEyMHjg5KinsOP8ha63UKvXIok",
+            "authorName": "shy-kan",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1797959477926",
+            "sig": "COHdKXSLTdHEC8KF-HrNNuwT9y40QSsSZ6_gXtu3cZgUBD0KChNlcBtTaVqT8kYFzWjNg1I54SWM1CYNpNSKDQ",
+            "ts": 1797959477926,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -144,6 +155,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-tomato: turn FUNDING.yml platform entries into real donate URLs",
-    "updatedAt": 1794004813232,
+    "updatedAt": 1797959477926,
     "votes": 0
 }
