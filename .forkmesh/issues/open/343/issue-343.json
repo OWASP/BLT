@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "aruhis20"
+    ],
     "author": "KUxXZJXqETj4URNTBqVH3WcY1CzinrlXuXtSinRoExM",
     "authorName": "aruhis20",
     "bountyAddress": "",
@@ -41,6 +43,17 @@
             "triage": "accepted",
             "ts": 1797942523060,
             "type": "comment"
+        },
+        {
+            "assignee": "aruhis20",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1797942584919-fwhgvk7C",
+            "sig": "aUxTFxZj19SUkgjptofvABOt0ma9cmx1-UrkbRXM3ebQ7LJDbHeE0Bi8Ub2nXgliYpT8_VpSikyq2wDGpyQBCQ",
+            "ts": 1797942584919,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -52,6 +65,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: CORS preflight crashes with error 1101 for every allowed origin",
-    "updatedAt": 1797942523060,
+    "updatedAt": 1797942584919,
     "votes": 0
 }
