@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "IGHram6SDEenViA6Iesu2b9AraIdxVUnx7va68fUPW0",
+    "authorName": "hrshjswni",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1797920835777,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "IGHram6SDEenViA6Iesu2b9AraIdxVUnx7va68fUPW0",
+            "authorName": "hrshjswni",
+            "authorVerified": true,
+            "body": "\nThe `/mainnet/send-bacon-tokens` endpoint checks that `yaml_content` is present, but it doesn’t verify that the value is a string before writing it to a file. A request with a truthy non-string value, such as a number or object, can cause `file.write()` to raise a `TypeError` and return a server error.\n\nValidate that `yaml_content` is a non-empty string before writing it. Return HTTP 400 with a clear validation message for values of the wrong type, and add tests for a numeric value and a JSON object.",
+            "id": "open-web-1797920835777",
+            "sig": "GXKka_pZVcVN_o3aro3HwOCqtIIUX0qmtiVLBekzkXszQl9P1_bmATYZhEkiUxS9y9mJ485EJI1wJpNhQ8GDAw",
+            "title": "[blt-rewards] : Validate `yaml_content` type in the mainnet token endpoint",
+            "ts": 1797920835777,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 341,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "[blt-rewards] : Validate `yaml_content` type in the mainnet token endpoint",
+    "updatedAt": 1797920835777,
+    "votes": 0
+}
