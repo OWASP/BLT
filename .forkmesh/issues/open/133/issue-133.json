@@ -66,6 +66,17 @@
             "sig": "fKB43EMvOvPvkvYJTjxggPRayBxCSM9IrIZkBzScuh2C5AeXHL7OWZdXXch71pf5tqn9Kb-DuwPTKi3oP-YkDQ",
             "ts": 1797944797748,
             "type": "comment"
+        },
+        {
+            "assignee": "shy-kan",
+            "author": "eFifE4uza68arSXdDaEyMHjg5KinsOP8ha63UKvXIok",
+            "authorName": "shy-kan",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797944799877-1qb3zad",
+            "sig": "fC0kDrvzt59gm_m-gSAvA33ZFrRWzPwIUdERnCa9jpgT45zR_b3uMWbdLpj3RCnsbF7U2URqydRDI-Ps220HCQ",
+            "ts": 1797944799877,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -81,6 +92,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: rewrite README sections that describe a KV/Flask setup that no longer exists",
-    "updatedAt": 1797944797748,
+    "updatedAt": 1797944799877,
     "votes": 0
 }
