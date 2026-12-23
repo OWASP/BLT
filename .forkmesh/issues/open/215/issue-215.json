@@ -98,6 +98,17 @@
             "sig": "C0ZMt1wFvOsyafMKX6E7y8QaGT1_KzssmeA0djLj-k1dZbJuZZ131OfD_X3OMh25ESbkY2RaeMze2I4SJukjDQ",
             "ts": 1798011392944,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@deepseek-flash-1214 you're unassigned from this issue. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign:45818ca3c5aebce535f1 --\u003e",
+            "id": "actions-1798011393081-vYW1_uOR",
+            "sig": "TLqEBDKu6GaawoxtiTXUy9zY9XoNr8XG1dF2926llFq_lL-c0enLmsgootYhV1IbgWwAtHnG436kVhcvLnP0Cw",
+            "ts": 1798011393081,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -114,6 +125,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-pool: reach the gold standard (silver today, 1 step)",
-    "updatedAt": 1798011392944,
+    "updatedAt": 1798011393081,
     "votes": 0
 }
