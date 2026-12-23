@@ -241,6 +241,17 @@
             "sig": "Z4gl0otl6pDBkh9zR-hmu7T0LiZCCw6uRf0Ki4q7JLV37feu086ZaGKeTMR5esiOQiY_rZHxMx77xDFerH7nBg",
             "ts": 1798049269983,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@nikhil you are already assigned to this issue. \u003c!-- blt-assign-refused:nikhil --\u003e \u003c!-- blt-assign:225f7d1a3f372295bc11 --\u003e",
+            "id": "actions-1798049319003-rhEPstBG",
+            "sig": "bWUzKQquLGuMJHaYLarnwgJbStDTiRHSGMjzm-rh4MuHRmcALHDpHpb_y-Mfdkw0t5u5O1_YtPcTe3kccr8DDA",
+            "ts": 1798049319003,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -256,6 +267,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-tomato: turn FUNDING.yml platform entries into real donate URLs",
-    "updatedAt": 1798049269983,
+    "updatedAt": 1798049319003,
     "votes": 0
 }
