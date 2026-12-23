@@ -461,6 +461,17 @@
             "sig": "Ye1Jhna5_7J36hgAxy-sQ-GpoqKhteoHyh3mbR-nxr-yVScKmep7pdh1aqR15vOKayqFMVFGAT_HcwbCSv-SAQ",
             "ts": 1797932889028,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "zyXewvHEcAUh0WQY-NGYgWVL8kaQCkf17twuRfJYzLg",
+            "authorName": "nikhil",
+            "authorVerified": true,
+            "body": "Hi maintainers,\n\nI investigated issue #123 against the current repository structure and found that blt-timer-web has been replaced by blt-timer.\n\nThe current landing page uses the shared \u003cblt-nav\u003e component from blt-home/public/_shared/blt-nav.js. The shared component already implements aria-expanded, aria-controls, closing the mobile menu after navigation, and Escape-key handling.\n\nHowever, the existing blt-home/test/nav.test.mjs does not appear to cover these mobile-menu interactions.\n\nWould it be acceptable to re-scope this contribution to add regression tests for the shared navigation component in blt-home/test/nav.test.mjs? This would validate the existing accessibility behaviour for all projects using the shared component rather than introducing duplicate navigation logic in blt-timer.\n\nI'd be happy to investigate and implement the tests once the scope is confirmed.\n\nThank you!",
+            "id": "comment-web-1798048479389",
+            "sig": "M5eX_z79kZygyaptRG7OcNWUJKWliUtneC1E6VApD9a2ZWfu6EA3w4VNLCwUBJoRKFkUyktpDuFfZFQAh0n4CQ",
+            "ts": 1798048479389,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -477,6 +488,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer-web: make the landing-page mobile menu toggle accessible",
-    "updatedAt": 1797932889028,
+    "updatedAt": 1798048479389,
     "votes": 0
 }
