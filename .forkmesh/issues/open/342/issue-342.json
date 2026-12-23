@@ -74,6 +74,17 @@
             "sig": "7wCTr569aTmfTk_DN79q9AsN9-NveRODyq1ikSvseiMrq71YOuXjpNCh21CjohndFLtfsl2MbwpuzqVwvp5HBw",
             "ts": 1798012411066,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@hiralmodi you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:hiralmodi:1797925046549 --\u003e",
+            "id": "actions-1798012411285-v2yHiw0B",
+            "sig": "nSJ3gZTdFe8kqcHGp9Dh1V0oAkdxaNs5Z-XgLMqoj-GSrGe00AGQY6QzvBGbZegC3Au0bBUrRWmry6Baqm_QBw",
+            "ts": 1798012411285,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -85,6 +96,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: send live updates to subscribed clients when BLT data changes",
-    "updatedAt": 1798012411066,
+    "updatedAt": 1798012411285,
     "votes": 0
 }
