@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "shy-kan"
-    ],
+    "assignees": [],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -175,6 +173,17 @@
             "sig": "YuomuIuqm0BOVJepW_thog8hDKgVLfqm1YCd9hIgo9ZyRssRkDwWNh4MJ3OP7N4iCx0opXiGfJWm72_idHC6Dw",
             "ts": 1798026803331,
             "type": "comment"
+        },
+        {
+            "assignee": "shy-kan",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1798048401193-F7zHQEcf",
+            "sig": "6I1qq5BKHv-uHaLvklXDOg0eqGWi-nIVjrnwt4mtP2iTEB373GQGDSYOgoerOtoyCpD5XVQ5ptzPbo9dpP9rCg",
+            "ts": 1798048401193,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -190,6 +199,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-tomato: turn FUNDING.yml platform entries into real donate URLs",
-    "updatedAt": 1798026803331,
+    "updatedAt": 1798048401193,
     "votes": 0
 }
