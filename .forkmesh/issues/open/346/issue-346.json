@@ -54,6 +54,16 @@
             "sig": "TTbuX--dQOD-ebYyTN3qJLglJki_W94lZsuON7FgYlTJ5tlxFoDnQYUn7ug39zM_E-DhHlhByfxH2RDPbBEfBQ",
             "ts": 1798052773270,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@maxmeet opened pull request #405 for this issue.",
+            "id": "forkbot-pull-405-issue-346",
+            "sig": "",
+            "ts": 1798055481567,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -65,6 +75,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sizzle: users have no way to sign out, and /api/auth/logout has a response bug",
-    "updatedAt": 1798052773270,
+    "updatedAt": 1798055481567,
     "votes": 0
 }
