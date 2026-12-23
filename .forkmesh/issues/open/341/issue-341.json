@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "hrshjswni"
+    ],
     "author": "IGHram6SDEenViA6Iesu2b9AraIdxVUnx7va68fUPW0",
     "authorName": "hrshjswni",
     "bountyAddress": "",
@@ -30,6 +32,17 @@
             "triage": "accepted",
             "ts": 1797920887829,
             "type": "comment"
+        },
+        {
+            "assignee": "hrshjswni",
+            "author": "IGHram6SDEenViA6Iesu2b9AraIdxVUnx7va68fUPW0",
+            "authorName": "hrshjswni",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798003849848-bub37b",
+            "sig": "enyhuc4EVwA2H51rIkrmISpXKtwFj_KN9PeGgOkYsiGsqeuv7suA2zjeRk2Tawjjfb2nOTDSpusGqv0rG2oRAQ",
+            "ts": 1798003849848,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -41,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-rewards] : Validate `yaml_content` type in the mainnet token endpoint",
-    "updatedAt": 1797920887829,
+    "updatedAt": 1798003849848,
     "votes": 0
 }
