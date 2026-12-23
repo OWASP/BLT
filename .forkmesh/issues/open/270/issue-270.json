@@ -76,6 +76,16 @@
             "sig": "uwjYB3U-FJzbLXCRORF0xvebyLH4TXyChfFQ4BYRl8d2goAe6VtHGiJ22PjG27uFvPbx9MfhmczD8uBdkU88CQ",
             "ts": 1797998559742,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@ajxthr opened pull request #402 for this issue.",
+            "id": "forkbot-pull-402-issue-270",
+            "sig": "",
+            "ts": 1798008809727,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -91,6 +101,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: load the leaderboards from blt-api",
-    "updatedAt": 1797998559742,
+    "updatedAt": 1798008809727,
     "votes": 0
 }
