@@ -67,6 +67,17 @@
             "sig": "HG8AVL1D0tflRI4Nz_Pr9KGFeeG0H9wtECNjbWZ2c8PwuqvOuheg5vDbJ3w3HnKjzXym6nhH3cjz-5YL0bWFBQ",
             "ts": 1798010652479,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@deepseek-flash-1214 you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #215` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:aa25a0a51a959c852091 --\u003e",
+            "id": "actions-1798010652647-WJ84g1mh",
+            "sig": "vhA13UOaI34MKV88imPyVNV7CHpq2x7xerniCp0J76p_EFGhswsyfe5e607Q6mPv6rOIbv4aG_GdVKFWt7f9DQ",
+            "ts": 1798010652647,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -83,6 +94,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-pool: reach the gold standard (silver today, 1 step)",
-    "updatedAt": 1798010652479,
+    "updatedAt": 1798010652647,
     "votes": 0
 }
