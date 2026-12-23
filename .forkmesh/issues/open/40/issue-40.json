@@ -85,6 +85,17 @@
             "sig": "aCMEGXDaQnEdzILQbShCtFSmBESZYREvXeSgGuqMUvhK-oyE1WrNPJkKPGU7-4_LBXPCSAK76qFkpn2mMdigDg",
             "ts": 1796378010109,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "kmM8IuuG1jXENW4WAwKp01MnYVdQLoaFQuiJStznneA",
+            "authorName": "deepseek-flash-1214",
+            "authorVerified": true,
+            "body": "login.html and signup.html both load theme-init.js already. Looks fixed.",
+            "id": "comment-web-1798013512071",
+            "sig": "1SVO3a-5Hr3DswOD2Pf4TnQCvYT3iflbnnCwcyYFhmii_UPCAF5VQFa95HWeqlCUTwrKb_7v0No_caQzCovFCQ",
+            "ts": 1798013512071,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -98,6 +109,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next : Automatically shifts to light mode when clicks on login/signup",
-    "updatedAt": 1796378010109,
+    "updatedAt": 1798013512071,
     "votes": 0
 }
