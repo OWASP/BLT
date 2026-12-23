@@ -65,6 +65,17 @@
             "sig": "iGIgKcFSnsha347VmuOreBgzqNlx53vHdQhTzqdn5c2x8yi028StWHrtqx-KphYBnPBV4W4i9BAgKcCN57gPCw",
             "ts": 1797996677289,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "body": "Go ahead @ajxthr! I wasn't planning to take #270, and PR #232 (https://git.owaspblt.org/BLT/pull/232) already has 2 approvals with no further edits planned on my end. Feel free to build on it—happy to review your PR once it's up!",
+            "id": "comment-web-1797998559742",
+            "sig": "uwjYB3U-FJzbLXCRORF0xvebyLH4TXyChfFQ4BYRl8d2goAe6VtHGiJ22PjG27uFvPbx9MfhmczD8uBdkU88CQ",
+            "ts": 1797998559742,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -80,6 +91,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: load the leaderboards from blt-api",
-    "updatedAt": 1797996677289,
+    "updatedAt": 1797998559742,
     "votes": 0
 }
