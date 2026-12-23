@@ -54,6 +54,17 @@
             "sig": "WWYWS3LiTEKc5npcFQCP5INalcPte5-GfHltFi_tXeSeF4LIsI8_LZMj1wszFIytGaZ1wnhavdkbATdf7xVTDg",
             "ts": 1797996399510,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "lVdgXLLjnvjEDcoIN3axAl8pmHF7BnxjBXGm-3JWgQ4",
+            "authorName": "ajxthr",
+            "authorVerified": true,
+            "body": "Picking this up @himanshu-pandey , I'll base my changes on your LeaderboardApiClient updates in #232!  Let me know if you were planning to take this next or make further edits to #232",
+            "id": "comment-web-1797996677289",
+            "sig": "iGIgKcFSnsha347VmuOreBgzqNlx53vHdQhTzqdn5c2x8yi028StWHrtqx-KphYBnPBV4W4i9BAgKcCN57gPCw",
+            "ts": 1797996677289,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -69,6 +80,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: load the leaderboards from blt-api",
-    "updatedAt": 1797996399510,
+    "updatedAt": 1797996677289,
     "votes": 0
 }
