@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "ygNvzs_WM7VxGsRNrl0TdGJ2Pp1oOyYR8YoSWIKhJTo",
+    "authorName": "sriharsha2209",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798004943508,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "ygNvzs_WM7VxGsRNrl0TdGJ2Pp1oOyYR8YoSWIKhJTo",
+            "authorName": "sriharsha2209",
+            "authorVerified": true,
+            "body": "\n## Description\n\nThe BLT-Next leaderboard briefly displays hardcoded researcher names, points, rankings, and rewards before loading actual API results.\n\nPagination buttons also remain visible when there are zero researchers. Additionally, source code inspection reveals that search and pagination independently modify row visibility, potentially overriding active search filters.\n\n## Steps to Reproduce\n\n1. Visit https://next.owaspblt.org/pages/leaderboard\n2. Refresh the page.\n3. Observe the placeholder researcher entries briefly appearing and then disappearing.\n4. Notice that pagination buttons remain visible despite having zero researchers.\n\n## Expected Behavior\n\n- Display a loading indicator instead of hardcoded researcher data.\n- Hide pagination when there are insufficient results.\n- Display page numbers based on available results.\n- Preserve search filters during page navigation.\n- Display accurate researcher counts.\n\n## Proposed Fix\n\n- Replace hardcoded placeholder rows with an accessible loading state.\n- Implement dynamic pagination controls.\n- Unify search and pagination logic.\n- Add regression tests for loading, empty results, search, and pagination.\n\n## Affected Files\n\n- `blt-next/src/pages/leaderboard.html`\n- `blt-next/src/assets/js/main.js`\n\n## Verification\n\nThe placeholder data and empty pagination issues were reproduced on the live website. The search and pagination conflict was identified through source code inspection and requires local regression testing.\n\nI would like to work on this issue.\n\n![Recording.mp4](/api/repo/donnieblt/BLT/media/e44863d4b06a3d808800aab6362f4acc.mp4)",
+            "id": "open-web-1798004943508",
+            "sig": "NZNi2k4VjFNgT7P4hoPk7MSuX8odyD_6o4IFMGJk00qqk8zgLzpW3Qzbyd0WhBx6rGog0Q7Ms1AZgl-mWlm2AQ",
+            "title": "blt-next: fix misleading leaderboard loading state and inconsistent search and pagination",
+            "ts": 1798004943508,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 344,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-next: fix misleading leaderboard loading state and inconsistent search and pagination",
+    "updatedAt": 1798004943508,
+    "votes": 0
+}
