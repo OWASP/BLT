@@ -19,6 +19,17 @@
             "title": "blt-api: migrations 0006 and 0009 wipe related user data in D1",
             "ts": 1798035433574,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes data loss caused by specific migrations on Cloudflare D1 and proposes concrete steps to fix it, making it actionable for contributors.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-345-1798035492144",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798035492144,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: migrations 0006 and 0009 wipe related user data in D1",
-    "updatedAt": 1798035433574,
+    "updatedAt": 1798035492144,
     "votes": 0
 }
