@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "nikhil"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -206,6 +208,17 @@
             "sig": "yuKDPyVuXeJjovP-_-XIeq0cVfj3iySAprVMHYspxtET8M6IyMEh5k9_uI7b1PZIw9KYJEf92y1QVRilJWc5AQ",
             "ts": 1798049236665,
             "type": "comment"
+        },
+        {
+            "assignee": "nikhil",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1798049257858-h3H4Qwio",
+            "sig": "h6EHX5YDcu0ZmzYHf_0HlujK5jAsuDWjVTIFx2JOI2oCDPaxk8fbk6ZQwc9wI-PBD2fxxWKQrDcoMSKFCld3CA",
+            "ts": 1798049257858,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -221,6 +234,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-tomato: turn FUNDING.yml platform entries into real donate URLs",
-    "updatedAt": 1798049236665,
+    "updatedAt": 1798049257858,
     "votes": 0
 }
