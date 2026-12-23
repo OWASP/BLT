@@ -16,20 +16,25 @@ The short version; the sections below have the details.
    account doesn't carry over; the forge is its own site.
 2. **Pick an issue.** Start with [good first issues](https://git.owaspblt.org/BLT/issues?label=good%20first%20issue).
    Read the issue and its comments; if someone is already assigned, pick another one.
-3. **Claim it.** Comment `/assign` on the issue. The bot replies and assigns you. You can claim another issue once
+3. **Check for existing work.** Before starting implementation, check the issue's linked pull requests
+   and comments for ongoing work. Then search open pull requests using the issue number and relevant
+   keywords from the issue title and description, as a related pull request may not be linked to the issue.
+   If an existing pull request addresses the same functionality, coordinate with its author or a maintainer
+   before starting overlapping work.
+4. **Claim it.** Comment `/assign` on the issue. The bot replies and assigns you. You can claim another issue once
    your pull request for this one says `Fixes #N`. Open it within 24 hours or post an update on the issue, or the
    claim is released after a warning; comment `/unassign` if you change your mind. Want help? Comment `/mentor` to
    ask for a mentor; if none has room the bot says so, and you can ask in `#project-blt` instead.
-4. **Fork and branch.** Press **Fork** on [git.owaspblt.org/BLT](https://git.owaspblt.org/BLT), clone your fork, and
+5. **Fork and branch.** Press **Fork** on [git.owaspblt.org/BLT](https://git.owaspblt.org/BLT), clone your fork, and
    create a branch named after the project folder: `git switch -c blt-leaf/fix-login-redirect`.
-5. **Change one folder, then test it.** Stay inside the project folder the issue is about and run
+6. **Change one folder, then test it.** Stay inside the project folder the issue is about and run
    `scripts/ci/test.sh <folder>`.
-6. **Push and open the pull request.** Push the branch to your fork, then choose **Contribute: Open pull request**
+7. **Push and open the pull request.** Push the branch to your fork, then choose **Contribute: Open pull request**
    on your fork's page. Target `BLT` `main`, fill in the **AI model** field (`None` if you used no AI), and write
    `Fixes #123` in the description so the pull request is linked to its issue (the issue closes after the merge).
-7. **Wait for CI.** On your first pull requests a maintainer has to approve the CI run before it starts. That can
+8. **Wait for CI.** On your first pull requests a maintainer has to approve the CI run before it starts. That can
    take a while; you don't need to ask.
-8. **Get one approval.** A pull request needs passing CI and at least one approval from someone other than you; then
+9. **Get one approval.** A pull request needs passing CI and at least one approval from someone other than you; then
    a maintainer decides and merges (see [Reviews and approval](#reviews-and-approval)). If nobody has reviewed after a
    few days, comment on the pull request mentioning a reviewer (`@name`), or post the link once in `#project-blt` on
    the [OWASP Slack](https://owasp.org/slack/invite). Answer every review comment. Push fixes to the same branch on
