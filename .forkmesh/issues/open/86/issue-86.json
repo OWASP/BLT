@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "aaudhkumar"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -53,6 +55,17 @@
             "sig": "HcLr7RbwEv_CuEvUp3-dtkvrLubE_ui_4Cuw_9njgP71heeYrCa5yIGnz1jBvCDddCYolBd8qLXRRP4FjZG4Aw",
             "ts": 1796265002200,
             "type": "claim"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798024112437-1kih9xp",
+            "sig": "aR3GP2Nt0q7uv9uHymwEoCgUgIKRU_u8t2UHujLxUp_5n4dLrM0ek3DgQ3UCU2JA7mk6vwdJuBX6xUi2E8IVDg",
+            "ts": 1798024112437,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -68,6 +81,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: make the ideas table keyboard-sortable and show a \"no results\" message",
-    "updatedAt": 1796265002200,
+    "updatedAt": 1798024112437,
     "votes": 0
 }
