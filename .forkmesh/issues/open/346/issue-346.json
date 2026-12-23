@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "MsQ3R0hPO9p69JFmSzjysa6GjcRHL5a4pGIy2sIeQ6I",
+    "authorName": "maxmeet",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798052574589,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "MsQ3R0hPO9p69JFmSzjysa6GjcRHL5a4pGIy2sIeQ6I",
+            "authorName": "maxmeet",
+            "authorVerified": true,
+            "body": "### Problem\n\nRight now, if you sign in to BLT Sizzle, there is no real way to log out:\n\n1. **No Sign out button in the app:** Every dashboard page (`dashboard.html`, `app.html`, `organizations.html`, `check-ins.html`, `profile.html`, and `settings.html`) still shows a **Sign in** link at the bottom of the sidebar instead of **Sign out**. Clicking it while logged in takes you to `/login`, which sees your active session and immediately sends you right back to `/dashboard`. Nothing in the frontend ever calls `/api/auth/logout`.\n2. **Logout API response doesn't use the Workers response helper:** In `blt-sizzle/workers/main.py`, `handle_auth_logout` creates its response by passing a plain Python dictionary directly to `Response.new(...)` instead of using `json_response(...)`. In Cloudflare's Python Workers runtime, plain Python dicts aren't converted into JavaScript response options—so the `Set-Cookie` header that clears your `sizzle_session` cookie can get dropped or fail. If something goes wrong during logout, it also returns the raw error details (`str(e)`) instead of a clean generic message.\n   *(A few other fallback 404/500 responses in `blt-sizzle/workers/main.py`—inside `handle_request`, `handle_auth_login`, and `on_fetch`—also pass plain Python dicts to `Response.new(...)` instead of using `response_init(...)` or `json_error(...)`.)*\n\n### What needs to change\n\n- Replace the **Sign in** link in the sidebar of logged-in pages with a working **Sign out** button that calls `POST /api/auth/logout` and sends the user back to `/login`.\n- Update `handle_auth_logout` in `blt-sizzle/workers/main.py` to use `json_response(...)` (so the clear-cookie header is sent properly) and `json_error(\"Logout failed\", 500)` on errors.\n- Switch the remaining plain-dict `Response.new(...)` calls in `blt-sizzle/workers/main.py` to `response_init(...)` / `json_error(...)`.\n- Add tests covering the logout handler (clearing the session in the DB, sending the clear-cookie header, and hiding raw error details) and the Sign out UI.\n\n### How we'll know it's done\n\n- Clicking **Sign out** from any logged-in page logs the user out and takes them to `/login`.\n- `POST /api/auth/logout` deletes the user's session, sends a valid `Set-Cookie` header to clear `sizzle_session`, and returns a clean generic error if something fails.\n- `Response.new(...)` in `blt-sizzle/workers/main.py` no longer receives raw Python dicts as its options argument.\n- All unit tests pass, including new tests for logout.\n\nDrafted with Gemini (Antigravity), checked by me.",
+            "id": "open-web-1798052574589",
+            "sig": "4tnQkN88LkXtUDHnFNXBJPW1izSv44rygZlU3aNqRYhsB4Jyio-Tm3jHVvvzWzQ3qgflg6tmdGaBVLxyjS-qAA",
+            "title": "blt-sizzle: users have no way to sign out, and /api/auth/logout has a response bug",
+            "ts": 1798052574589,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 346,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-sizzle: users have no way to sign out, and /api/auth/logout has a response bug",
+    "updatedAt": 1798052574589,
+    "votes": 0
+}
