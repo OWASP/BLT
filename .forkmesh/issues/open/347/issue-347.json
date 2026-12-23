@@ -30,6 +30,18 @@
             "triage": "accepted",
             "ts": 1798056232244,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "## Problem\n\nThe current contributing guidelines do not explicitly require contributors to check for existing pull requests before starting implementation or submitting a new PR.\n\nAn issue being unassigned or open does not necessarily mean nobody is already working on it. A contributor may have already submitted a solution through a pull request that does not reference the original issue.\n\nThis can result in duplicate implementations, wasted contributor effort, and unnecessary review overhead for maintainers.\n\n## Proposed Improvement\n\nAdd an explicit duplicate-check step to the contribution guidelines asking contributors to:\n\n1. Check the issue comments and linked pull requests before starting implementation.\n2. Search existing open pull requests using the related issue number.\n3. Search using relevant keywords from the issue title and description.\n4. Check whether an existing pull request already addresses the same functionality, even if it is not linked to the issue.\n5. If overlapping work is found, coordinate with the existing contributor or maintainer before proceeding.\n\n## Expected Benefits\n\n- Prevent duplicate pull requests and implementations.\n- Reduce unnecessary review work.\n- Improve contributor coordination.\n- Save time for both contributors and maintainers.\n\nThis is intended as a small documentation improvement to make the contribution process clearer and more efficient.",
+            "id": "edit-web-1798056234986-1k5ebli",
+            "sig": "sZF6j4teYSKQjPSYh3Q2mcluSgOPvUwe0nqebEVWGXYqkmSL6bjcPWErgDS1BbFtwao5WHpQ4LiG4H_f6covCQ",
+            "target": "open-web-1798056205358",
+            "ts": 1798056234986,
+            "type": "edit"
         }
     ],
     "labels": [],
@@ -41,6 +53,6 @@
     "startDate": 0,
     "status": "open",
     "title": "docs: add duplicate pull request checks to contribution guidelines",
-    "updatedAt": 1798056232244,
+    "updatedAt": 1798056234986,
     "votes": 0
 }
