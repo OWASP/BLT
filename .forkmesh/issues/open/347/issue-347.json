@@ -19,6 +19,17 @@
             "title": "docs: add duplicate pull request checks to contribution guidelines",
             "ts": 1798056205358,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThis is a clear, actionable request to update the contribution guidelines documentation, which can be addressed directly.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-347-1798056232244",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798056232244,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "docs: add duplicate pull request checks to contribution guidelines",
-    "updatedAt": 1798056205358,
+    "updatedAt": 1798056232244,
     "votes": 0
 }
