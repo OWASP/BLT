@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "divergent190407"
+    ],
     "author": "AKQCQoddxevBOHlt5obF-Cn4N4Jt52fW_xdV74OZfO4",
     "authorName": "kaifblt",
     "bountyAddress": "",
@@ -40,6 +42,17 @@
             "sig": "",
             "ts": 1797059075754,
             "type": "comment"
+        },
+        {
+            "assignee": "divergent190407",
+            "author": "0LF5g2w04yAvtt438Y3VOGrNPHJTci7lsfAi0Pw7awA",
+            "authorName": "divergent190407",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798056757254-11i5lo1",
+            "sig": "Lw96Miu2M-MNf2GXC72NAY3jlusal0v6JwMgn3JRQ5wYTNTLy3R1aL1D92BVHQ4qfG7vPCP-U1Ikml_oXfRhAA",
+            "ts": 1798056757254,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -51,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sizzle: replace the base64 placeholder with real AES-GCM encryption for stored fields",
-    "updatedAt": 1797059075754,
+    "updatedAt": 1798056757254,
     "votes": 0
 }
