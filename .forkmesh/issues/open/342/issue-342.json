@@ -54,6 +54,17 @@
             "triage": "accepted",
             "ts": 1797925083922,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@hiralmodi there's been no pull request or comment from you here for 18 hours. If you're still working on this issue, please comment with an update or open a pull request; otherwise you'll be unassigned in about 6 hours so someone else can pick it up. \u003c!-- blt-assign-stale-warning:hiralmodi:1797925046549 --\u003e",
+            "id": "actions-1797990803949-zZnBxA2P",
+            "sig": "SLLD4dZ1_us5QSIH04W-JMK91DA_hjz6Q5LknRGSeYWpA6ZBajAiVBc8wReeBeVR8gkli4gxl7FwsraxuqICCQ",
+            "ts": 1797990803949,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -65,6 +76,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: send live updates to subscribed clients when BLT data changes",
-    "updatedAt": 1797925083922,
+    "updatedAt": 1797990803949,
     "votes": 0
 }
