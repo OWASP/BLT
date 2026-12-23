@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+    "authorName": "namrata",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798035433574,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+            "authorName": "namrata",
+            "authorVerified": true,
+            "body": "### Problem\nMigrations `0006` and `0009` rebuild the `users` table by dropping and recreating it. Cloudflare D1 ignores the setting that tries to pause foreign keys, so dropping `users` finishes with no error while silently deleting rows from `organization_managers`, `user_follows`, `user_bug_upvotes`, `user_bug_saves`, and `user_bug_flags`, clearing `organization.admin`, and updating `organization.modified`.\n\n`0006` also uses `CREATE TABLE IF NOT EXISTS users_new` instead of `CREATE TABLE users_new`.\n\n### Solution\nBack up the affected rows before dropping `users`, temporarily drop the `update_organization_modified` trigger so timestamps aren't changed, rebuild `users`, restore the rows, remove the backup tables, and recreate the trigger. Add tests for both migrations, rollback, and local D1.",
+            "id": "open-web-1798035433574",
+            "sig": "RmuuoJDn-uXZ7yHLuwGc79c_4hG3_SAINVuymYTv0ipgxa1UsKsjd7C3WjBIBnHPZU4p6eEKORp5TlIYTaVhDA",
+            "title": "blt-api: migrations 0006 and 0009 wipe related user data in D1",
+            "ts": 1798035433574,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 345,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: migrations 0006 and 0009 wipe related user data in D1",
+    "updatedAt": 1798035433574,
+    "votes": 0
+}
