@@ -19,6 +19,17 @@
             "title": "blt-next: fix misleading leaderboard loading state and inconsistent search and pagination",
             "ts": 1798004943508,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "ygNvzs_WM7VxGsRNrl0TdGJ2Pp1oOyYR8YoSWIKhJTo",
+            "authorName": "sriharsha2209",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798004953583",
+            "sig": "oIfaEICHY_YUlKsbGa0tSExdJkjzzyDGxtlJDwbHUgUay3PdP_1Tim3SJEwP16XRnryelFFnIrYovBttG9EXBg",
+            "ts": 1798004953583,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: fix misleading leaderboard loading state and inconsistent search and pagination",
-    "updatedAt": 1798004943508,
+    "updatedAt": 1798004953583,
     "votes": 0
 }
