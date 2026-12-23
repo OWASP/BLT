@@ -30,6 +30,18 @@
             "triage": "accepted",
             "ts": 1798035492144,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+            "authorName": "namrata",
+            "authorVerified": true,
+            "body": "### Problem\n- `blt-api/migrations/0006_drop_plaintext_user_columns.sql` and `blt-api/migrations/0009_username_nullable.sql` rebuild the `users` table by dropping and recreating it.\n- Cloudflare D1 ignores the setting that tries to pause foreign keys during migrations, so dropping `users` finishes with no error while silently:\n  - deleting rows from `organization_managers`, `user_follows`, `user_bug_upvotes`, `user_bug_saves`, and `user_bug_flags` (foreign keys in `blt-api/migrations/0003_user_schema.sql` and `blt-api/migrations/0004_org_schema.sql`)\n  - clearing `organization.admin` (sets it to `NULL`)\n  - updating `organization.modified`\n- `blt-api/migrations/0006_drop_plaintext_user_columns.sql` also uses `CREATE TABLE IF NOT EXISTS users_new` instead of `CREATE TABLE users_new`.\n\n### Solution\n- Back up the affected rows before dropping `users`.\n- Temporarily drop the `update_organization_modified` trigger so timestamps aren't changed.\n- Rebuild `users`, restore the saved rows, remove the backup tables, and recreate the trigger.\n- Add tests for both migrations, rollback on failure, and local D1.",
+            "id": "edit-web-1798035834827-kwmk3x",
+            "sig": "oGPYOD9ASbNrTmej46ROPn_nMt5qqBLYl4UdyeAMs8dxWDC54SbJnS1a0ykWT4_mirzb8kohRXCbWXAMtkf5Bw",
+            "target": "open-web-1798035433574",
+            "ts": 1798035834827,
+            "type": "edit"
         }
     ],
     "labels": [],
@@ -41,6 +53,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: migrations 0006 and 0009 wipe related user data in D1",
-    "updatedAt": 1798035492144,
+    "updatedAt": 1798035834827,
     "votes": 0
 }
