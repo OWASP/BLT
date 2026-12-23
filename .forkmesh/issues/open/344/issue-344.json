@@ -30,6 +30,17 @@
             "sig": "oIfaEICHY_YUlKsbGa0tSExdJkjzzyDGxtlJDwbHUgUay3PdP_1Tim3SJEwP16XRnryelFFnIrYovBttG9EXBg",
             "ts": 1798004953583,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of a UI bug with reproducible steps and concrete fix suggestions; sufficient detail to start work.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-344-1798005018596",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798005018596,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: fix misleading leaderboard loading state and inconsistent search and pagination",
-    "updatedAt": 1798004953583,
+    "updatedAt": 1798005018596,
     "votes": 0
 }
