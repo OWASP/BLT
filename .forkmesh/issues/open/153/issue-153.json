@@ -164,6 +164,17 @@
             "sig": "FUHkyLUfUZXf2etw1c2sd0LbAZ5i7mfH94fYfSXIYNVrqjEA5qSE6erFBOtEm2Wg9nmjY4gfeABXOOcm4O4WCA",
             "ts": 1797959517754,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@shy-kan there's been no pull request or comment from you here for 18 hours. If you're still working on this issue, please comment with an update or open a pull request; otherwise you'll be unassigned in about 6 hours so someone else can pick it up. \u003c!-- blt-assign-stale-warning:shy-kan:1797959517192 --\u003e",
+            "id": "actions-1798026803331-dbUhD2kJ",
+            "sig": "YuomuIuqm0BOVJepW_thog8hDKgVLfqm1YCd9hIgo9ZyRssRkDwWNh4MJ3OP7N4iCx0opXiGfJWm72_idHC6Dw",
+            "ts": 1798026803331,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -179,6 +190,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-tomato: turn FUNDING.yml platform entries into real donate URLs",
-    "updatedAt": 1797959517754,
+    "updatedAt": 1798026803331,
     "votes": 0
 }
