@@ -42,6 +42,16 @@
             "target": "open-web-1798035433574",
             "ts": 1798035834827,
             "type": "edit"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@namrata opened pull request #404 for this issue.",
+            "id": "forkbot-pull-404-issue-345",
+            "sig": "",
+            "ts": 1798036734749,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -53,6 +63,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: migrations 0006 and 0009 wipe related user data in D1",
-    "updatedAt": 1798035834827,
+    "updatedAt": 1798036734749,
     "votes": 0
 }
