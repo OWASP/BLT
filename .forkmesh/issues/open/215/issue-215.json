@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "deepseek-flash-1214"
-    ],
+    "assignees": [],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -89,6 +87,17 @@
             "sig": "Xsac-O4mxqpolIkPHKPudZle8d-gOuxC8atRMe02rHOjaPI1CAlCx1VNkL38Andew3C_A5rL4WtGH1_f61xpCw",
             "ts": 1798011366994,
             "type": "comment"
+        },
+        {
+            "assignee": "deepseek-flash-1214",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1798011392944-h-Q3P8DX",
+            "sig": "C0ZMt1wFvOsyafMKX6E7y8QaGT1_KzssmeA0djLj-k1dZbJuZZ131OfD_X3OMh25ESbkY2RaeMze2I4SJukjDQ",
+            "ts": 1798011392944,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -105,6 +114,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-pool: reach the gold standard (silver today, 1 step)",
-    "updatedAt": 1798011366994,
+    "updatedAt": 1798011392944,
     "votes": 0
 }
