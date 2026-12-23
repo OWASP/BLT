@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "ajxthr"
+    ],
     "author": "Z5BseoQppmg5L3w4VSMgpqpwn27sQ6t1yPrXlT34mE8",
     "authorName": "donnieblt",
     "bountyAddress": "",
@@ -41,6 +43,17 @@
             "sig": "EDJiR5gJKS07-nk-mu2UYUpwL3ec9GeWRUQLw427SC_pwk4lFNwG3QL78Z3rAP1d1Dbn-6f57j99j6bHuCkUAA",
             "ts": 1797833790381,
             "type": "comment"
+        },
+        {
+            "assignee": "ajxthr",
+            "author": "lVdgXLLjnvjEDcoIN3axAl8pmHF7BnxjBXGm-3JWgQ4",
+            "authorName": "ajxthr",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1797996399510-1il7lor",
+            "sig": "WWYWS3LiTEKc5npcFQCP5INalcPte5-GfHltFi_tXeSeF4LIsI8_LZMj1wszFIytGaZ1wnhavdkbATdf7xVTDg",
+            "ts": 1797996399510,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -56,6 +69,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: load the leaderboards from blt-api",
-    "updatedAt": 1797833790381,
+    "updatedAt": 1797996399510,
     "votes": 0
 }
