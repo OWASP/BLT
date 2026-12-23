@@ -19,6 +19,17 @@
             "title": "blt-sizzle: users have no way to sign out, and /api/auth/logout has a response bug",
             "ts": 1798052574589,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "MsQ3R0hPO9p69JFmSzjysa6GjcRHL5a4pGIy2sIeQ6I",
+            "authorName": "maxmeet",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798052593503",
+            "sig": "L04UHWGYXbNPQgE3ilIFoGwaaYvri1s85Zxb-HPDIHiJIHqcbfHokLCwe0IgV8zxCgOtOtCaif1vEkRwUhR0Cg",
+            "ts": 1798052593503,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sizzle: users have no way to sign out, and /api/auth/logout has a response bug",
-    "updatedAt": 1798052574589,
+    "updatedAt": 1798052593503,
     "votes": 0
 }
