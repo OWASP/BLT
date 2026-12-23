@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+    "authorName": "cherrybowcharm",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798056205358,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "Problem\n\nThe current contributing guidelines do not explicitly require contributors to check for existing pull requests before starting implementation or submitting a new PR.\n\nAn issue being unassigned or open does not necessarily mean nobody is already working on it. A contributor may have already submitted a solution through a pull request that does not reference the original issue.\n\nThis can result in duplicate implementations, wasted contributor effort, and unnecessary review overhead for maintainers.\n\nProposed Improvement\n\nAdd an explicit duplicate-check step to the contribution guidelines asking contributors to:\n\nCheck the issue comments and linked pull requests before starting implementation.\n\nSearch existing open pull requests using the related issue number.\n\nSearch using relevant keywords from the issue title and description.\n\nCheck whether an existing pull request already addresses the same functionality, even if it is not linked to the issue.\n\nIf overlapping work is found, coordinate with the existing contributor or maintainer before proceeding.\n\nExpected Benefits\n\nPrevent duplicate pull requests and implementations.\n\nReduce unnecessary review work.\n\nImprove contributor coordination.\n\nSave time for both contributors and maintainers.\n\nThis is intended as a small documentation improvement to make the contribution process clearer and more efficient.",
+            "id": "open-web-1798056205358",
+            "sig": "s0rUAZPcUm-gByxRgCDoR4lN1bp3sKcRzcYwZGR2ZhuJV4S49FB7_GRJALpHJ9wxNzbZ1Cy6MifuhuCyLwmUCw",
+            "title": "docs: add duplicate pull request checks to contribution guidelines",
+            "ts": 1798056205358,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 347,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "docs: add duplicate pull request checks to contribution guidelines",
+    "updatedAt": 1798056205358,
+    "votes": 0
+}
