@@ -31,6 +31,16 @@
             "sig": "A61pR7KkUDaS9qO7VpMtGWc3zPjP90vlKVeDhF_76-oC0ZMojtBp7Q-LzCmkEP2p_HgIHbj82Gxwj0n6PQDuDA",
             "ts": 1792547523440,
             "type": "labels"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@cherrybowcharm opened pull request #403 for this issue.",
+            "id": "forkbot-pull-403-issue-58",
+            "sig": "",
+            "ts": 1798036529660,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -46,6 +56,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-vanish-flutter: make `flutter test` compile (wrong package import, missing generated files)",
-    "updatedAt": 1792547523440,
+    "updatedAt": 1798036529660,
     "votes": 0
 }
