@@ -78,6 +78,16 @@
             "sig": "XfURi4QEZsfp_YagjNUNR7u_T-b8JXp_DKEPF35OudaQbQrUOnJAHSqOtLb9h56M4wTllP4e1zc798xMOjWaBg",
             "ts": 1798116611641,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@ajxthr opened pull request #410 for this issue.",
+            "id": "forkbot-pull-410-issue-209",
+            "sig": "",
+            "ts": 1798120500538,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -94,6 +104,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mayo: reach the gold standard (bronze today, 3 steps)",
-    "updatedAt": 1798116611641,
+    "updatedAt": 1798120500538,
     "votes": 0
 }
