@@ -30,6 +30,17 @@
             "triage": "accepted",
             "ts": 1798100300607,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "Working on it!",
+            "id": "comment-web-1798100310048",
+            "sig": "OlSEXCykswiehIzTrevc18p2faFWzmXsQp8gfTQHXvawhSImjCAfWBunD3HzV_3YWA1-rpFm_ikSt5LITsAjCw",
+            "ts": 1798100310048,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "feat: add automated duplicate pull request detection",
-    "updatedAt": 1798100300607,
+    "updatedAt": 1798100310048,
     "votes": 0
 }
