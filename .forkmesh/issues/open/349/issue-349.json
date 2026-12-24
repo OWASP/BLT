@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+    "authorName": "cherrybowcharm",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798100251652,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "**Problem**\n\nMultiple PRs can address the same issue, and maintainers have to spot them manually, leading to duplicate review effort.\n\n**Proposal**\n\nA GitHub Actions workflow (`actions/github-script`, `pull_request_target`) that runs when a PR is opened, edited, reopened or marked ready for review. It will:\n\n- Find linked issues using GraphQL `closingIssuesReferences`.\n- Check for other open PRs linked to the same issue.\n- Add a `possible-duplicate` label to the newer PR and post one comment linking the others, noting any overlapping files.\n\n**Safeguards**\n\n- Skip drafts, bots and PRs labelled `not-duplicate`.\n- Remove the flag label if the PRs no longer share an issue on the next check.\n- Avoid posting duplicate comments on repeated runs.\n- Never close PRs or check out/run PR code.\n- Use minimal permissions.\n\nAuto-closing can be discussed later if maintainers want it.",
+            "id": "open-web-1798100251652",
+            "sig": "Orw1wxVFVQqz9GrpaMGxOEVYr_tZJ_h1qeM3A3tuB25PSUWUJV_cgLlCAWtjz0XqmRu4xDu7YJz-O9jLAEM5Dw",
+            "title": "feat: add automated duplicate pull request detection",
+            "ts": 1798100251652,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 349,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "feat: add automated duplicate pull request detection",
+    "updatedAt": 1798100251652,
+    "votes": 0
+}
