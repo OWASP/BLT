@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "hrinkar01"
+    ],
     "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
     "authorName": "hrinkar01",
     "bountyAddress": "",
@@ -41,6 +43,17 @@
             "triage": "accepted",
             "ts": 1798098459745,
             "type": "comment"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798098770742-mrilfd",
+            "sig": "uaQbFJgk0vMTz4AwcugC91mGHdUs5vCgKr4sBxSMAURkvxcJXeVmkYkDXQgVrNEeVd-lLTO0UbH_-TNNsi7ZCA",
+            "ts": 1798098770742,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -52,6 +65,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: load all bug report pages instead of stopping at the first 20",
-    "updatedAt": 1798098459745,
+    "updatedAt": 1798098770742,
     "votes": 0
 }
