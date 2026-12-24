@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "riteshsh25"
+    ],
     "author": "s_63h0z_rn9tGX5c93aI9sgKHb1iJO4JwP9NvPMuXsE",
     "authorName": "gitlab-import[bot]",
     "bountyAddress": "",
@@ -95,6 +97,17 @@
             "sig": "Mfbf69IT2gQqgPZmLW5Dj1rmwnSVfW96CNRLFo6cWF3gbBWNEUczcGnh-Q3jAVcwo7NkUEYLvKmwo2eKTwcZAQ",
             "ts": 1798076309365,
             "type": "comment"
+        },
+        {
+            "assignee": "riteshsh25",
+            "author": "kx1C5bH1KyiWJ7l8sv8D5zY252nmjkKUoVc288xpJdk",
+            "authorName": "riteshsh25",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798086941377-1yo3lbx",
+            "sig": "mnNM6ZsfjwSmrsRR_j8JebYK5u716jqHK2M8DUvEIMzPalq4g7ZUlWeCYmuZT6LfOIAdKMa6CYNIA8_4_uHiCg",
+            "ts": 1798086941377,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -108,6 +121,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-newsletter: Slice 4: Privacy hardening, migration, QA, and legacy sender cleanup",
-    "updatedAt": 1798076309365,
+    "updatedAt": 1798086941377,
     "votes": 0
 }
