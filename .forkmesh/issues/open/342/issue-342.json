@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "hiralmodi"
-    ],
+    "assignees": [],
     "author": "w5H8MR9mrR3nKiCCdbQoJaWxX2mbwNJgNrNIzSrJhV4",
     "authorName": "hiralmodi",
     "bountyAddress": "",
@@ -109,6 +107,17 @@
             "sig": "Jg87drIhz5PX4c73Av8gXrGsiJiCfHXzaZet8PtsMljuy1FvNl1l3mQqad70k3VE9ks5BdyGXxFNdaQBmdKVDw",
             "ts": 1798088096690,
             "type": "comment"
+        },
+        {
+            "assignee": "hiralmodi",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1798109606249-bDBRKJjt",
+            "sig": "7XVJj0Oxayw3KYsfKR99j720soBsOO5IVsMEaa3t74hZZxdahA_k_0Zz4g5rrXKMI0gOHDuJePvstjOzR0LyBw",
+            "ts": 1798109606249,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -120,6 +129,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: send live updates to subscribed clients when BLT data changes",
-    "updatedAt": 1798088096690,
+    "updatedAt": 1798109606249,
     "votes": 0
 }
