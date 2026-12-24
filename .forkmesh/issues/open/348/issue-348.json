@@ -19,6 +19,17 @@
             "title": "blt-cli: load all bug report pages instead of stopping at the first 20",
             "ts": 1798098390797,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "/assgin",
+            "id": "comment-web-1798098434802",
+            "sig": "c-U7jBFyggbjPpLjNFy8lhe7RDJNHtBHPX58QRjRMfE3o29mXxeb71s2wdIfe1dt9LzYFRl59zpTphrWcx_hAw",
+            "ts": 1798098434802,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: load all bug report pages instead of stopping at the first 20",
-    "updatedAt": 1798098390797,
+    "updatedAt": 1798098434802,
     "votes": 0
 }
