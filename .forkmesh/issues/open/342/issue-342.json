@@ -199,6 +199,18 @@
             "target": "comment-web-1798127699208",
             "ts": 1798129509884,
             "type": "edit"
+        },
+        {
+            "attachments": [],
+            "author": "w5H8MR9mrR3nKiCCdbQoJaWxX2mbwNJgNrNIzSrJhV4",
+            "authorName": "hiralmodi",
+            "authorVerified": true,
+            "body": "hi @riteshsh25 i am already worked on this issue, I got unassigned automatically as i have not raised the pr.",
+            "id": "edit-web-1798134691470-94a0q2",
+            "sig": "Uj5PMHIqDewMSP6EF-DVMsiu7IRvj1xs7z6V_hSlt7ZaT0i1GOfvGwplWpXU_rXrq0d82AwHpZ7I_l94FTY7Bg",
+            "target": "comment-web-1798127699208",
+            "ts": 1798134691470,
+            "type": "edit"
         }
     ],
     "labels": [],
@@ -210,6 +222,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: send live updates to subscribed clients when BLT data changes",
-    "updatedAt": 1798129509884,
+    "updatedAt": 1798134691470,
     "votes": 0
 }
