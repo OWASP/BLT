@@ -154,6 +154,17 @@
             "sig": "b6xqCcCJia9qUjbb_T0I6_1qyFCcS3eFAuKp_MGDCLq2doqSUxs4YDiKXcnSbaOwQVS9lh0I60vauKKvd732DQ",
             "ts": 1798127678100,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "w5H8MR9mrR3nKiCCdbQoJaWxX2mbwNJgNrNIzSrJhV4",
+            "authorName": "hiralmodi",
+            "authorVerified": true,
+            "body": "hi @riteshsh25 i am already working on this issue!",
+            "id": "comment-web-1798127699208",
+            "sig": "wPo8Jn4qnFDn8NxCvqJnDEdck432g1ukzgnGXYO70vm585qaUnmY8gT4yxbAMkYyUTqlCl14LouvaYqk6NjhCw",
+            "ts": 1798127699208,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -165,6 +176,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: send live updates to subscribed clients when BLT data changes",
-    "updatedAt": 1798127678100,
+    "updatedAt": 1798127699208,
     "votes": 0
 }
