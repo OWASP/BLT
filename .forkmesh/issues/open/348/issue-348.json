@@ -54,6 +54,16 @@
             "sig": "uaQbFJgk0vMTz4AwcugC91mGHdUs5vCgKr4sBxSMAURkvxcJXeVmkYkDXQgVrNEeVd-lLTO0UbH_-TNNsi7ZCA",
             "ts": 1798098770742,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@hrinkar01 opened pull request #409 for this issue.",
+            "id": "forkbot-pull-409-issue-348",
+            "sig": "",
+            "ts": 1798108240315,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -65,6 +75,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: load all bug report pages instead of stopping at the first 20",
-    "updatedAt": 1798098770742,
+    "updatedAt": 1798108240315,
     "votes": 0
 }
