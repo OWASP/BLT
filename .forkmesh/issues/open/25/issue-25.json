@@ -119,6 +119,17 @@
             "sig": "5FGCy_sETxrDEPg48L0rx62puTh0LMC2DrV3gDyPi0y20SC5rukeEIhCXaw-mTWM8FkGD6aQMVUOYJ6Mt0qgAQ",
             "ts": 1798087233547,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "kx1C5bH1KyiWJ7l8sv8D5zY252nmjkKUoVc288xpJdk",
+            "authorName": "riteshsh25",
+            "authorVerified": true,
+            "body": "Thanks for the guidance, @namrata! I'll review the existing implementation, focusing on unsubscribe handling and email privacy, and identify any gaps before making changes. I'll share my findings here.",
+            "id": "comment-web-1798089041908",
+            "sig": "327tTIn0t2nIr4eHvSPVRWBiHKqY9k0syimZ4GMTGpfTJZUnCp0rOQL2B4Ser7XiXGebv1oJ8SDJiVHEurPKDA",
+            "ts": 1798089041908,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -132,6 +143,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-newsletter: Slice 4: Privacy hardening, migration, QA, and legacy sender cleanup",
-    "updatedAt": 1798087233547,
+    "updatedAt": 1798089041908,
     "votes": 0
 }
