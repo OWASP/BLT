@@ -84,6 +84,17 @@
             "sig": "lNwPDZYAZXF1kqNOe9SXD1S_e9oze0hu7I4_w61wa6jgWLXhwXukywdHoZQJuAxmrRel1mltw4WzZ2xOgQASDg",
             "ts": 1797950565482,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "kx1C5bH1KyiWJ7l8sv8D5zY252nmjkKUoVc288xpJdk",
+            "authorName": "riteshsh25",
+            "authorVerified": true,
+            "body": "Hello! I would like to contribute to the privacy‑hardening portion of this issue. I want to work on privacy‑safe unsubscribe handling, prevention of email exposure and automated regression tests.\n\nI saw that the legacy subscriber migration helper is already being worked on,. I would like to avoid overlapping with that contribution.\n\nIs the privacy‑hardening scope available for me to work on? I would appreciate any guidance from the maintainers.",
+            "id": "comment-web-1798076309365",
+            "sig": "Mfbf69IT2gQqgPZmLW5Dj1rmwnSVfW96CNRLFo6cWF3gbBWNEUczcGnh-Q3jAVcwo7NkUEYLvKmwo2eKTwcZAQ",
+            "ts": 1798076309365,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -97,6 +108,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-newsletter: Slice 4: Privacy hardening, migration, QA, and legacy sender cleanup",
-    "updatedAt": 1797950565482,
+    "updatedAt": 1798076309365,
     "votes": 0
 }
