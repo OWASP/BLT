@@ -177,6 +177,16 @@
             "target": "comment-web-1798127699208",
             "ts": 1798127807675,
             "type": "edit"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@hiralmodi opened pull request #414 for this issue.",
+            "id": "forkbot-pull-414-issue-342",
+            "sig": "",
+            "ts": 1798129199859,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -188,6 +198,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: send live updates to subscribed clients when BLT data changes",
-    "updatedAt": 1798127807675,
+    "updatedAt": 1798129199859,
     "votes": 0
 }
