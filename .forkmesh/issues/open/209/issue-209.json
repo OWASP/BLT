@@ -67,6 +67,17 @@
             "sig": "NzjbfgPpjsRWbGoJ2OMl3CzLHIQ5gjg9pD80SXSpNk_AjT8AmpnuQKj3dFg6_wWhkpjm4iwINYFN-tI91RQhAA",
             "ts": 1798115841772,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "lVdgXLLjnvjEDcoIN3axAl8pmHF7BnxjBXGm-3JWgQ4",
+            "authorName": "ajxthr",
+            "authorVerified": true,
+            "body": "Hi maintainers, @akti-tech, and @aniketh04,\nSince there hasn't been an update here in the past week, I'd like to take this on as I don't have any other issues I'm working on right now. I'll continue with the AGPL-3.0 license—do let me know if any changes need to be made.\nIf any of you have already started working on it, do let me know so I can unassign myself / step back!\nThank you! :)",
+            "id": "comment-web-1798116611641",
+            "sig": "XfURi4QEZsfp_YagjNUNR7u_T-b8JXp_DKEPF35OudaQbQrUOnJAHSqOtLb9h56M4wTllP4e1zc798xMOjWaBg",
+            "ts": 1798116611641,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -83,6 +94,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mayo: reach the gold standard (bronze today, 3 steps)",
-    "updatedAt": 1798115841772,
+    "updatedAt": 1798116611641,
     "votes": 0
 }
