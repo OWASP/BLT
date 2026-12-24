@@ -42,6 +42,16 @@
             "target": "open-web-1798056205358",
             "ts": 1798056234986,
             "type": "edit"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@cherrybowcharm opened pull request #406 for this issue.",
+            "id": "forkbot-pull-406-issue-347",
+            "sig": "",
+            "ts": 1798057234316,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -53,6 +63,6 @@
     "startDate": 0,
     "status": "open",
     "title": "docs: add duplicate pull request checks to contribution guidelines",
-    "updatedAt": 1798056234986,
+    "updatedAt": 1798057234316,
     "votes": 0
 }
