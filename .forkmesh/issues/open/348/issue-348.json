@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+    "authorName": "hrinkar01",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798098390797,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "The Issues tab currently only ever shows the first 20 bug reports. blt-cli calls GET /v2/bugs without any page or per_page query parameters. The BLT API defaults to page 1 and per_page 20 (clamped to 1–100) and returns pagination metadata with total and total_pages, but the CLI ignores that metadata and only parses the data array.\n\nSo if BLT has more than 20 bugs, the rest are invisible. The header count is really just the number loaded, search only searches that first page, and bulk triage can only act on those 20.",
+            "id": "open-web-1798098390797",
+            "sig": "eQEzDrZp_yjiraAqYIjjOmyISv4Yde_BTawKlgOeRJRCFBaFGRDqjdcrk0nAVdVT19nNR7GMgBartyUQYSIRAw",
+            "title": "blt-cli: load all bug report pages instead of stopping at the first 20",
+            "ts": 1798098390797,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 348,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-cli: load all bug report pages instead of stopping at the first 20",
+    "updatedAt": 1798098390797,
+    "votes": 0
+}
