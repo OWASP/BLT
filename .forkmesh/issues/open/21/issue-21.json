@@ -40,6 +40,17 @@
             "target": "gitlab-issue-82715256-6",
             "ts": 1792463360692,
             "type": "edit"
+        },
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "Unlinked pull request #409",
+            "id": "comment-web-1798108415918",
+            "sig": "21SPf9KSCY07hyriMCeckUulPcl45Ghe7U-Nl9e74VJyNEfxnmPCoIY0hIymUrOMYmXl8Yt-f78OTMOpgIVyBQ",
+            "ts": 1798108415918,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -53,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: Fix wording here",
-    "updatedAt": 1792463360692,
+    "updatedAt": 1798108415918,
     "votes": 0
 }
