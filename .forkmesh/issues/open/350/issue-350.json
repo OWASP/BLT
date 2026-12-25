@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "D5bGEyRxdoX2iA6WSCSs78IHdbHBG7539m9F_cFUR7A",
+    "authorName": "ashwinkothavade",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798176682796,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "D5bGEyRxdoX2iA6WSCSs78IHdbHBG7539m9F_cFUR7A",
+            "authorName": "ashwinkothavade",
+            "authorVerified": true,
+            "body": "`test_welcome_text_is_sammichs_current_message` in blt-lettuce fails on main:\n\n    PYTHONPATH=src python -m pytest tests/test_owasp_welcome.py -q\n    FAILED ...::test_welcome_text_is_sammichs_current_message\n\nSince 2be0516e0 (\"blt-sammich: one \"Welcome aboard! :rocket:\" line, beside the wasp\"),blt-sammich's T04T40NHX welcome text no longer ends with \"Welcome aboard! :🚀:\" - the line moved into its footer. blt-lettuce's copy (src/lettuce/messages/T04T40NHX-team_join.txt) still ends with it, so the two copies differ. CI didn't catch it because only blt-sammich changed.\n\nProposed fix (blt-lettuce only): sync the text with blt-sammich and add \"Welcome aboard! :rocket:\" to Lettuce's welcome footer (build_welcome_blocks), as blt-sammich did, with a test. I'd like to work on this.",
+            "id": "open-web-1798176682796",
+            "sig": "BXYoVv2yG8Qico7O39CFpn6aD6udIRnHMnTkjUyIs175JVED7oxQf08zGYQFB-saB0rQLnMTqIfyrNHmJgaqBg",
+            "title": "blt-lettuce: OWASP welcome text drifted from blt-sammich; test fails on main",
+            "ts": 1798176682796,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 350,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-lettuce: OWASP welcome text drifted from blt-sammich; test fails on main",
+    "updatedAt": 1798176682796,
+    "votes": 0
+}
