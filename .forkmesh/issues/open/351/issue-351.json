@@ -19,6 +19,17 @@
             "title": "blt-toasty: clean reports with no PII are blocked from rationale and MCP export",
             "ts": 1798198306360,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "zlX0LbxEZoNuZBOb1kmbcwcyAL0EFt7WHARK9sWwnZY",
+            "authorName": "krxsh007",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798198338078",
+            "sig": "TZ0EuLM6aPBJsiYzMpNsVZez3t3sOVmLzbbGQLoAaGTWEPmAEruBf0u-3cnuyidRvYs9KqEGvbcdfePzoBIPBQ",
+            "ts": 1798198338078,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-toasty: clean reports with no PII are blocked from rationale and MCP export",
-    "updatedAt": 1798198306360,
+    "updatedAt": 1798198338078,
     "votes": 0
 }
