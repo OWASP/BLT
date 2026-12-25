@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "GAmqVMpnoWHHDF_nUpXfDtGcxwx3tgiRw2nNJK9nzNM",
+    "authorName": "aniket866",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798223294953,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "GAmqVMpnoWHHDF_nUpXfDtGcxwx3tgiRw2nNJK9nzNM",
+            "authorName": "aniket866",
+            "authorVerified": true,
+            "body": "Add script to detect duplicate issues automatically",
+            "id": "open-web-1798223294953",
+            "sig": "CByb5ab4sLOuD60bOdJxToalHryDYCUwm-fcz8mrrLu0lgkwRphV1AXjce9TUjRGIPhxWnKQIB8JxFFcYHivDw",
+            "title": "Add script to detect duplicate issues to avoid duplication of work or conflict",
+            "ts": 1798223294953,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 354,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "Add script to detect duplicate issues to avoid duplication of work or conflict",
+    "updatedAt": 1798223294953,
+    "votes": 0
+}
