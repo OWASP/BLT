@@ -54,6 +54,17 @@
             "sig": "s2Q8sySYCmwBm5L7X2Uk8NPJTS6Sccqh2sEtiIwWaWFMtkYwZCnRzm3it5noXq3arL-J77qMoqRm_2UgFxoHBA",
             "ts": 1798224457906,
             "type": "claim"
+        },
+        {
+            "assignee": "luricl",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1798224473285-N1OlXj8c",
+            "sig": "gHXzcuw73gS1Cn3idjIJVblwY1-G1fKXX3SV4KiG5ZKI-xvTFfquakNHN5bJ511-8rgSH3xefyPatt0enu6tCg",
+            "ts": 1798224473285,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -65,6 +76,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: fix broken Terms of Service and Privacy Policy links on signup and footer",
-    "updatedAt": 1798224457906,
+    "updatedAt": 1798224473285,
     "votes": 0
 }
