@@ -30,6 +30,17 @@
             "triage": "accepted",
             "ts": 1798216039905,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "7XmWgFCihzuDTR9h2PO6vwlz3ICHpt6FqZiqconUUow",
+            "authorName": "luricl",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798224443103",
+            "sig": "UmxO3VeD93qaRBe2ga98G509G_uCdJKQ5fa-qEA2ZekTJskX18ZoEnRKM5WDhIULPYAFKiyOtJ-5MXuoeVumCg",
+            "ts": 1798224443103,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: fix broken Terms of Service and Privacy Policy links on signup and footer",
-    "updatedAt": 1798216039905,
+    "updatedAt": 1798224443103,
     "votes": 0
 }
