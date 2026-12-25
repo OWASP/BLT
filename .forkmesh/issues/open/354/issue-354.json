@@ -19,6 +19,17 @@
             "title": "Add script to detect duplicate issues to avoid duplication of work or conflict",
             "ts": 1798223294953,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **needs more information**.\n\nThe request for a duplicate‑issue detection script is vague; we need details on the desired functionality, platform, and implementation approach before work can begin.\n\nAdd the missing details in a comment and ForkBot will look again.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-354-1798223588550",
+            "sig": "",
+            "triage": "needs-info",
+            "ts": 1798223588550,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "Add script to detect duplicate issues to avoid duplication of work or conflict",
-    "updatedAt": 1798223294953,
+    "updatedAt": 1798223588550,
     "votes": 0
 }
