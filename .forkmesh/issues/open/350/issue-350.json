@@ -98,6 +98,17 @@
             "sig": "xXcbwJdxRa6a5XgaUOkKvflqacM5dIy56SThzKvSHA-ia8Asjz9nWkI8rerWu-En6VzlUotgWckEvjiISqLvDw",
             "ts": 1798176839748,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@ashwinkothavade you are already assigned to this issue. \u003c!-- blt-assign-refused:ashwinkothavade --\u003e \u003c!-- blt-assign:e5bad338d44f48326cd8 --\u003e",
+            "id": "actions-1798176915214-e8ZV_dbb",
+            "sig": "-XyrO_Z2CY1_BDAzgeDeqqsL-OQqeOe5-R_IUAEwSi4HV9QehUkZyVno_pUl9cQariaq8E7aUlm167bamky7Cg",
+            "ts": 1798176915214,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -109,6 +120,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: OWASP welcome text drifted from blt-sammich; test fails on main",
-    "updatedAt": 1798176839748,
+    "updatedAt": 1798176915214,
     "votes": 0
 }
