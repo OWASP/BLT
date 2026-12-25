@@ -177,6 +177,16 @@
             "sig": "IiUR_E9tdYWoyA4VfA-LD39N12jceFGqUEt8piqD7TmnpUCP6Ig2CaePpX7TtoqPFYg86dJQdaThbEC9riASCQ",
             "ts": 1798222192734,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aniket866 opened pull request #419 for this issue.",
+            "id": "forkbot-pull-419-issue-73",
+            "sig": "",
+            "ts": 1798223742566,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -193,6 +203,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian-client: fix README and CONTRIBUTING install steps",
-    "updatedAt": 1798222192734,
+    "updatedAt": 1798223742566,
     "votes": 0
 }
