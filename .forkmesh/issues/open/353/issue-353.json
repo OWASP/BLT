@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1798218418697,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@himanshu-pandey opened pull request #417 for this issue.",
+            "id": "forkbot-pull-417-issue-353",
+            "sig": "",
+            "ts": 1798218510095,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +51,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: add public threat intelligence trends endpoint (GET /intelligence/trends and /v2/intelligence/trends)",
-    "updatedAt": 1798218418697,
+    "updatedAt": 1798218510095,
     "votes": 0
 }
