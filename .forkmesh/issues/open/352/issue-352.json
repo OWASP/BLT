@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "eFifE4uza68arSXdDaEyMHjg5KinsOP8ha63UKvXIok",
+    "authorName": "shy-kan",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798215924593,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "eFifE4uza68arSXdDaEyMHjg5KinsOP8ha63UKvXIok",
+            "authorName": "shy-kan",
+            "authorVerified": true,
+            "body": "## Context\nBLT-Next signup links to Terms of Service and Privacy Policy pages that do not exist in the repo.\n\n- `blt-next/src/pages/signup.html:76` links to relative `terms.html` and `privacy.html`.\n- `blt-next/src/pages/` contains no `terms.html` or `privacy.html`.\n- `blt-next/src/components/footer.html:30-31` uses `href=\"#\"` for the same links.\n- `blt-next/src/index.html:205-206` renders them as plain `\u003cspan\u003e` text.\n- `blt-next/workers/main.py:791-805` has no route for these pages; missing static files fall through to `not_found_response` (`workers/main.py:1011-1020`, `:1059-1072`).\n\nLive check (2026-12-24):\n- `https://next.owaspblt.org/pages/signup` -\u003e 200\n- `https://next.owaspblt.org/pages/terms.html` -\u003e 404\n- `https://next.owaspblt.org/pages/privacy.html` -\u003e 404\n\n## Steps to reproduce\n1. Open https://next.owaspblt.org/pages/signup\n2. Click \"Terms of Service\" or \"Privacy Policy\"\n3. Observe the 404 page\n4. Check the footer on any BLT-Next page: both links use `href=\"#\"`\n\n## Expected behavior\nThe Terms of Service and Privacy Policy links should open real destinations, and the footer links should work instead of using `href=\"#\"`.\n\n## Proposed fix\n- Add `blt-next/src/pages/terms.html` and `privacy.html`, or point both signup and footer links to canonical OWASP legal pages.\n- Confirm with maintainers whether they want local pages or existing OWASP policy URLs; do not invent legal copy without approval.\n- Keep the change scoped to `blt-next/`; no backend change needed.\n\n## Acceptance criteria\n- [ ] Signup Terms of Service and Privacy Policy links resolve without 404 (local/live)\n- [ ] Footer Privacy Policy and Terms of Service links point to real destinations, not `href=\"#\"`\n- [ ] Links are consistent across signup, footer, and homepage\n- [ ] Change stays within `blt-next/`\n\n## Notes\n- #241 is about the missing Forgot Password page (`login.html:68`), not these legal links.\n- Please check live issue/PR state before claiming.\n\nAI disclosure: drafted with DeepSeek V4.1 Flash and checked against the repo and live URLs by me.\nOnce a maintainer confirms whether to add local pages under `blt-next/src/pages/` or link to canonical OWASP policy pages, I can open the PR.",
+            "id": "open-web-1798215924593",
+            "sig": "21X8hvMstE46Q34dzv5ihPD8P2pPSUuWoJk_exkqQeJBv1nC7FoNZLvg25GBvFwQxc6f2hWQUHopl2GAnRtfCA",
+            "title": "blt-next: fix broken Terms of Service and Privacy Policy links on signup and footer",
+            "ts": 1798215924593,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 352,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-next: fix broken Terms of Service and Privacy Policy links on signup and footer",
+    "updatedAt": 1798215924593,
+    "votes": 0
+}
