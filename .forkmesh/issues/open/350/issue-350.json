@@ -87,6 +87,17 @@
             "triage": "accepted",
             "ts": 1798176790372,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "D5bGEyRxdoX2iA6WSCSs78IHdbHBG7539m9F_cFUR7A",
+            "authorName": "ashwinkothavade",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798176839748",
+            "sig": "xXcbwJdxRa6a5XgaUOkKvflqacM5dIy56SThzKvSHA-ia8Asjz9nWkI8rerWu-En6VzlUotgWckEvjiISqLvDw",
+            "ts": 1798176839748,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -98,6 +109,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: OWASP welcome text drifted from blt-sammich; test fails on main",
-    "updatedAt": 1798176790372,
+    "updatedAt": 1798176839748,
     "votes": 0
 }
