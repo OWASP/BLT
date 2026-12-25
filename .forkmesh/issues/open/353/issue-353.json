@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+    "authorName": "himanshu-pandey",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798218348292,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "NL_m7VuoiYhGZ3UV7qItNIT3PNxc5lJfAgu7Yt9vADc",
+            "authorName": "himanshu-pandey",
+            "authorVerified": true,
+            "body": "Add a public, non-PII global threat intelligence trends endpoint (`GET /intelligence/trends` and `GET /v2/intelligence/trends`) in `blt-api` to aggregate public vulnerability \u0026 bug activity across tracked domains.\n\n### Scope\n- Aggregate over public bugs (`COALESCE(is_hidden, 0) = 0`) without exposing any PII (`reporter_ip_address`, user emails, or hidden rows):\n  - Summary counts (total public bugs, recent reports in window, verified count, CVE-tagged count, unique domains)\n  - Breakdown by `status` and `label`\n  - Top affected `domains` (non-sensitive domain fields + report counts)\n  - Recent CVE-tagged bugs (`cve_id`, `cve_score`, `status`, `created`)\n  - Daily trend buckets within the requested window\n- Query params:\n  - `window`: `7d` | `30d` (default) | `90d` (return `400` on invalid values)\n  - `limit`: `1`..`20` (default `10`, return `400` on invalid values)\n- Include CORS headers, `405` on non-GET, `Cache-Control` headers, and redacted `500` error handling.\n- Update `blt-api/src/main.py`, `blt-api/src/route_metadata.py`, `blt-api/src/handlers/__init__.py`, `blt-api/README.md`, and add unit tests.",
+            "id": "open-web-1798218348292",
+            "sig": "t2qEYkmHH8GgSVLxOTaOJB3yZ4DD4_O8kccbRi9zUXLixnyzxdd8ZnIa0ssIlpnHkImT74zH5dytuX7ZPUM9AA",
+            "title": "blt-api: add public threat intelligence trends endpoint (GET /intelligence/trends and /v2/intelligence/trends)",
+            "ts": 1798218348292,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 353,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: add public threat intelligence trends endpoint (GET /intelligence/trends and /v2/intelligence/trends)",
+    "updatedAt": 1798218348292,
+    "votes": 0
+}
