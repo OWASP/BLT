@@ -99,6 +99,17 @@
             "sig": "Z4Fq7C4a_8hP27qXGbFw2PEC1GzvLYpHEg9SCxp7imaOQVG329osdl7JbFC7pHP_r8an3TMJ3OdaouCTM3jzCA",
             "ts": 1798178591636,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@poorvansh you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #86` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:28216c04e53ef26866a8 --\u003e",
+            "id": "actions-1798178591812-nO4ZgxPe",
+            "sig": "oJHA_bAfxKxch9u_FuY-h3pSVMuoWA4nBebPbuee6b1BkuEnj5aqrYKGh78xNKkdSiCB7PJCogxjTcFZGAiPAw",
+            "ts": 1798178591812,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -114,6 +125,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: make the ideas table keyboard-sortable and show a \"no results\" message",
-    "updatedAt": 1798178591636,
+    "updatedAt": 1798178591812,
     "votes": 0
 }
