@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "zlX0LbxEZoNuZBOb1kmbcwcyAL0EFt7WHARK9sWwnZY",
+    "authorName": "krxsh007",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798198306360,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "zlX0LbxEZoNuZBOb1kmbcwcyAL0EFt7WHARK9sWwnZY",
+            "authorName": "krxsh007",
+            "authorVerified": true,
+            "body": "### Problem\nVulnerability reports that do not contain any personal data or secrets fail the audit completeness check even after finishing redaction and triage normally.\n\nWhen redaction finds nothing to redact, it marks the report as passed without writing any rows to the redaction audit table. Later, the completeness check assumes that zero rows in that table means redaction never ran, so it flags the report as incomplete.\n\n### Impact\nAny valid report with no PII or secrets cannot be fetched through the rationale endpoint (returns HTTP 424) or the MCP triage export endpoint (fails as incomplete).\n\n### Expected behavior\nA report with zero redacted items should still pass the completeness check as long as its status shows it already passed redaction (for example `redaction_passed`, `summarized`, `embedded`, or `exported`). Reports that are still `pending`, `redaction_failed`, or `quarantined` should continue to be blocked.\n\n### Suggested fix\nIn `blt-toasty/src/rationale_builder.py`, when the redaction audit count is 0, check the event's status in `triage_events` and accept it if it is already in a post-redaction state. This avoids adding dummy audit rows that would skew metrics and requires no database migration.\n\n_Drafted with Antigravity (Gemini); reproduced locally against the blt-toasty migrations before filing._",
+            "id": "open-web-1798198306360",
+            "sig": "cT2ZNI6NoCbucFtlVuP1MBOOiz_EFK3-9L6oLpKewjefI6A0yAB-sQmWDSkSdgGz8lap8IsYqlHUCOGiNea4CA",
+            "title": "blt-toasty: clean reports with no PII are blocked from rationale and MCP export",
+            "ts": 1798198306360,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 351,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-toasty: clean reports with no PII are blocked from rationale and MCP export",
+    "updatedAt": 1798198306360,
+    "votes": 0
+}
