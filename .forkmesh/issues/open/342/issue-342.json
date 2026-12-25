@@ -1,6 +1,5 @@
 {
     "assignees": [
-        "riteshsh25",
         "hiralmodi"
     ],
     "author": "w5H8MR9mrR3nKiCCdbQoJaWxX2mbwNJgNrNIzSrJhV4",
@@ -211,6 +210,17 @@
             "target": "comment-web-1798127699208",
             "ts": 1798134691470,
             "type": "edit"
+        },
+        {
+            "assignee": "riteshsh25",
+            "author": "INUGIRN-nVDdTrLvEwEDwLdyEmUfncFHblLdJrFESms",
+            "authorName": "riteshsh25",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1798180396103-j1o6xn",
+            "sig": "zfUX3ncj7GnvdE6Xb_tT_ofSQ-CpVerlolvQfjJCMLcMuoo2sOB28IsJH9Pr3F9IA9e34VuLzY7uocqJ_-sGAA",
+            "ts": 1798180396103,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -222,6 +232,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: send live updates to subscribed clients when BLT data changes",
-    "updatedAt": 1798134691470,
+    "updatedAt": 1798180396103,
     "votes": 0
 }
