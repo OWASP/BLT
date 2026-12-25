@@ -110,6 +110,16 @@
             "sig": "oJHA_bAfxKxch9u_FuY-h3pSVMuoWA4nBebPbuee6b1BkuEnj5aqrYKGh78xNKkdSiCB7PJCogxjTcFZGAiPAw",
             "ts": 1798178591812,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@poorvansh opened pull request #416 for this issue.",
+            "id": "forkbot-pull-416-issue-86",
+            "sig": "",
+            "ts": 1798180250128,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -125,6 +135,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: make the ideas table keyboard-sortable and show a \"no results\" message",
-    "updatedAt": 1798178591812,
+    "updatedAt": 1798180250128,
     "votes": 0
 }
