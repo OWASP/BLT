@@ -30,6 +30,17 @@
             "sig": "TZ0EuLM6aPBJsiYzMpNsVZez3t3sOVmLzbbGQLoAaGTWEPmAEruBf0u-3cnuyidRvYs9KqEGvbcdfePzoBIPBQ",
             "ts": 1798198338078,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes a reproducible bug with specific component and suggested fix, providing enough detail for a contributor to start working on it.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-351-1798198412701",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798198412701,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-toasty: clean reports with no PII are blocked from rationale and MCP export",
-    "updatedAt": 1798198338078,
+    "updatedAt": 1798198412701,
     "votes": 0
 }
