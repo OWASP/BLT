@@ -19,6 +19,17 @@
             "title": "blt-hackathons: match_members() ignores updated Slack handle overrides",
             "ts": 1798288933360,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of a bug in match_members() with reproducible edge cases and expected behavior, enabling work to begin.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-359-1798288983733",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798288983733,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-hackathons: match_members() ignores updated Slack handle overrides",
-    "updatedAt": 1798288933360,
+    "updatedAt": 1798288983733,
     "votes": 0
 }
