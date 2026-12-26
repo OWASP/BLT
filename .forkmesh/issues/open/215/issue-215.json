@@ -122,6 +122,16 @@
             "sig": "fs1AAen-2yNh2NiDk0Phk_q9kfKFFEBDHI0PEM9vhGjE4rvJpawCtS2Mhv6STFLL9aPGL8mYLYeshAwyhktKCw",
             "ts": 1798280745795,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@ajxthr opened pull request #422 for this issue.",
+            "id": "forkbot-pull-422-issue-215",
+            "sig": "",
+            "ts": 1798281681849,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -138,6 +148,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-pool: reach the gold standard (silver today, 1 step)",
-    "updatedAt": 1798280745795,
+    "updatedAt": 1798281681849,
     "votes": 0
 }
