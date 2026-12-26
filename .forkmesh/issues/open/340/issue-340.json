@@ -30,6 +30,17 @@
             "triage": "accepted",
             "ts": 1797849452238,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "body": "Linked pull request #430",
+            "id": "comment-web-1798290946826",
+            "sig": "mi_d8iJrif93ryl3He-p3h9s-jl8N15XPqA_yOe40lNfu6Bj2meVQhnni9o_7OUliVCZU6OYPphX2PQJGULmCg",
+            "ts": 1798290946826,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: fix flutter_gen imports and font_awesome_flutter compilation on current Flutter",
-    "updatedAt": 1797849452238,
+    "updatedAt": 1798290946826,
     "votes": 0
 }
