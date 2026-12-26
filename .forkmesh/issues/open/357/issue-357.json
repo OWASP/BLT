@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1798289024901,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@sandy191020 opened pull request #426 for this issue.",
+            "id": "forkbot-pull-426-issue-357",
+            "sig": "",
+            "ts": 1798289190125,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +51,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-action: pulls.mjs ignores closed-merged pull request status",
-    "updatedAt": 1798289024901,
+    "updatedAt": 1798289190125,
     "votes": 0
 }
