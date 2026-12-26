@@ -53,6 +53,17 @@
             "sig": "tJsQVEQcVnoCX0oWKNtyPWwI54MQeKvdpOF_1xeU17Kf9CY8Fa3zlAGvNeX7k0GaEC6v5WQqtM7RKLXWFHsxAA",
             "ts": 1798292321242,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "body": "This looks already resolved on `main` (in commit `941da8270e`): `blt-owasp-bumper/SETUP.md` was removed and `blt-owasp-bumper/README.md` was rewritten for the forge, Workers KV (`scripts/refresh-kv.sh`), and `.forkmesh/blt-owasp-bumper--generate-repo-list.yml`, with the stale GitHub Pages / `.github/workflows` / rate-limit / line-number references cleaned up. This issue can be closed.",
+            "id": "comment-web-1798292343321",
+            "sig": "PcL6t7QloYk6-RYVByipgb0YNSXYqqsN9InV0c4yYrPIBuusactdL-b3NWrUvqimY2QlyQLykyhiF41SiuYqBg",
+            "ts": 1798292343321,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -68,6 +79,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-bumper: rewrite SETUP.md and stale README sections for the forge and Workers KV",
-    "updatedAt": 1798292321242,
+    "updatedAt": 1798292343321,
     "votes": 0
 }
