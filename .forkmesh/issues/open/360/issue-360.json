@@ -1,6 +1,7 @@
 {
     "assignees": [
-        "atrijbajpai"
+        "atrijbajpai",
+        "granger"
     ],
     "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
     "authorName": "granger",
@@ -76,6 +77,17 @@
             "sig": "BVtaqSivr5ey2PdtYMBMEBqgS7hlTjNDN0X39-7YxiSxUznHl_GLkvWr9oR9gSrGEzuNc3obSXWUYCt8_tE6AA",
             "ts": 1798297299503,
             "type": "comment"
+        },
+        {
+            "assignee": "granger",
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798297302661-16136jl",
+            "sig": "efE37CmSD5ZJq_-cNAmQhdLbnuV8Z8bZ3L_CkcxvZGWENealRTMCqad-ydd2fp9EYcffpmaLwcHSc1aCs6yADA",
+            "ts": 1798297302661,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -87,6 +99,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: issue search spins forever because searchIssueByKeyWord returns null",
-    "updatedAt": 1798297299503,
+    "updatedAt": 1798297302661,
     "votes": 0
 }
