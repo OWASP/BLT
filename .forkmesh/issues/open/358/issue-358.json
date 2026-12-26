@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "USNmhihdl0pZVE5JImou2lNneGBYnXf82quBDBMy7Jo",
+    "authorName": "sandy191020",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798288896230,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "USNmhihdl0pZVE5JImou2lNneGBYnXf82quBDBMy7Jo",
+            "authorName": "sandy191020",
+            "authorVerified": true,
+            "body": "Newer pull request records in the `forkmesh/pulls` ledger omit `changes.patch` and do not include `derive: branch`. In `blt-hackathons/forkmesh_source.py` (commit `ad98368301`), this was updated to call `compare` whenever a pull has base/head OIDs without a patch, falling back to the title prefix if `compare` fails (for example, HTTP 413 on large diffs).\n\n`blt-pool/src/services/forge_leaderboard.py` still gates the `compare` request on `pull[\"derive\"] == \"branch\"` in `read_pull()` and does not catch `ForgeError` from `compare`. Consequently, newer pulls without `changes.patch` and without a title prefix end up with empty `projects` in `leaderboard_forge_pulls`, and a failing `compare` response can abort the sync batch.\n\nExpected behavior: Call `compare` whenever a pull has no patch, no detected projects, and non-empty `base` and `head` OIDs; fall back to the title prefix if `compare` raises `ForgeError`.\n\nDrafted with Gemini Helium, reviewed locally against the repository.",
+            "id": "open-web-1798288896230",
+            "sig": "qJogww33wteSxwQetPMlEn9YvRpf7y_GFBBr5DZ8AI7Pi-8IyxZqM13SBY6DrE3nsxD58_hI7DjKvd6u2TOrAA",
+            "title": "blt-pool: read_pull() skips compare for pulls without derive: branch",
+            "ts": 1798288896230,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 358,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-pool: read_pull() skips compare for pulls without derive: branch",
+    "updatedAt": 1798288896230,
+    "votes": 0
+}
