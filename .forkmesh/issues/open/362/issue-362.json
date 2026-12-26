@@ -19,6 +19,17 @@
             "title": "blt-flutter: edit and delete your own bug report",
             "ts": 1798302020484,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear, detailed enhancement request with concrete steps and requirements; ready for implementation.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-362-1798302052971",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798302052971,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -33,6 +44,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: edit and delete your own bug report",
-    "updatedAt": 1798302020484,
+    "updatedAt": 1798302052971,
     "votes": 0
 }
