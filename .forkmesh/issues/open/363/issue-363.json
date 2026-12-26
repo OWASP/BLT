@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+    "authorName": "cherrybowcharm",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798305863260,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "Parent issue: #349\n## Problem\n\nContributors may independently work on similar or partially overlapping features without knowing about existing or ongoing contributions.\n\nIdentifying duplicate PRs alone is not enough. Two PRs may address the same problem while implementing different parts of the solution. We need a bot that can understand these relationships, identify what has already been implemented, highlight missing functionality, and help contributors coordinate their work.\n\n## Proposed functionality\n\nBuild a bot that analyzes incoming contributions against existing BLT work, including open and recently merged PRs.\n\nThe bot should:\n\n- Identify exact duplicates, similar contributions and partial overlaps.\n- Compare linked issues, changed files, commits and implementation details.\n- Understand what functionality each contribution implements.\n- Identify common functionality and differences between contributions.\n- Highlight potentially missing or incomplete functionality.\n- Identify contributions that could complement or build upon each other.\n- Suggest practical next steps for contributors and maintainers.\n\n## Expected report\n\nFor every potential overlap, the bot should provide:\n\n1. **Related work:** Links to relevant PRs and issues.\n2. **Overlap analysis:** What the contributions have in common.\n3. **Implementation comparison:** What each contribution already covers and how their approaches differ.\n4. **Missing functionality:** What may still need to be implemented.\n5. **Suggested direction:** Whether the work should continue independently, be coordinated, or build upon existing work.\n6. **Evidence:** References to the actual PRs, issues and files supporting its findings.\n\n## Implementation approach\n\n- Begin with rule-based comparison using available repository and PR information.\n- Introduce AI-assisted analysis to understand partial overlaps, implementation differences and missing pieces.\n- Keep analysis evidence-based and validate generated findings against the actual source material.\n- Treat PR descriptions, comments and code as untrusted input to prevent prompt injection.\n- Keep recommendations advisory, with contributors and maintainers making the final decisions.\n- Avoid automatically closing, merging, approving or modifying PRs.\n\n## Validation\n\n- Test against approximately 20 manually reviewed BLT PR pairs.\n- Compare bot findings with human assessments.\n- Evaluate false positives, missed overlaps and the usefulness of its recommendations.\n- Verify that every reported finding is supported by the supplied repository evidence.\n\n## Expected outcome\n\nA contribution intelligence bot that helps BLT contributors discover related work, understand existing implementations, identify remaining tasks and coordinate contributions instead of unknowingly duplicating effort.",
+            "id": "open-web-1798305863260",
+            "sig": "SWPA_s2eeUYHI2aeX7zGV2EVkOqTECjnCvMFmq1M9Ajm9odVrfBPLaSGG0C3p4vYXiSowJedTSFcHkbgCgErCg",
+            "title": "feat: build an intelligent contribution overlap analysis bot",
+            "ts": 1798305863260,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 363,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "feat: build an intelligent contribution overlap analysis bot",
+    "updatedAt": 1798305863260,
+    "votes": 0
+}
