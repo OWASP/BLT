@@ -87,6 +87,16 @@
             "sig": "Yb8Hf4-FU1WcCEYhKL67ukD6ZhqKYIorIKiTUpyUWYUxnrP11lYhKxynrDAu4bjt325HbWpv-zcBZ8xIm_YuDg",
             "ts": 1798293405927,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@luricl opened pull request #433 for this issue.",
+            "id": "forkbot-pull-433-issue-352",
+            "sig": "",
+            "ts": 1798298093764,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -98,6 +108,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: fix broken Terms of Service and Privacy Policy links on signup and footer",
-    "updatedAt": 1798293405927,
+    "updatedAt": 1798298093764,
     "votes": 0
 }
