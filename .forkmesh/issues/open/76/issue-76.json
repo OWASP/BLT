@@ -65,6 +65,16 @@
             "target": "comment-web-1792951967004",
             "ts": 1798264228892,
             "type": "delete"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@owasp-marquina opened pull request #421 for this issue.",
+            "id": "forkbot-pull-421-issue-76",
+            "sig": "",
+            "ts": 1798267249512,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -80,6 +90,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: remove the GitHub Pages deploy docs and the dead Deploy button",
-    "updatedAt": 1798264228892,
+    "updatedAt": 1798267249512,
     "votes": 0
 }
