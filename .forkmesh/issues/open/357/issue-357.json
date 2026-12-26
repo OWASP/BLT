@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "USNmhihdl0pZVE5JImou2lNneGBYnXf82quBDBMy7Jo",
+    "authorName": "sandy191020",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798288850866,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "USNmhihdl0pZVE5JImou2lNneGBYnXf82quBDBMy7Jo",
+            "authorName": "sandy191020",
+            "authorVerified": true,
+            "body": "Every other forge ledger reader in the repository (`blt-hackathons/forkmesh_source.py`, `blt-hackerhouse/backend/src/normalization/forge.py`, `blt-pool/src/services/forge_leaderboard.py`, `blt-sammich/src/worker.py`, `blt-waypoint/scripts/generate_forge_data.py`) treats both `merged` and `closed-merged` as merged.\n\n`blt-action/forge/pulls.mjs` only checks `status === \"merged\"` in `readPulls()` and `mergedFix()`. As a result, a `closed-merged` pull request that references `Fixes #N`:\n- records `merged: 0` instead of its `mergedAt` timestamp,\n- is ignored by `mergedFix()`, so `stale.mjs` does not close the fixed issue or release its claim,\n- continues to count against the contributor's `MAX_OPEN_ASSIGNMENTS` limit in `assign.mjs`.\n\nExpected behavior: `closed-merged` should be handled the same as `merged` in `blt-action/forge/pulls.mjs`.\n\nDrafted with Gemini Helium, reviewed locally against the repository.",
+            "id": "open-web-1798288850866",
+            "sig": "4y30RPeIO8UxyPYwgML1LuOx1Q_BwOi98xkEA6Ep1M2n9rWEqJSsrfogP49Jdi1uUSjchhlmgDNRQXOs9W25AA",
+            "title": "blt-action: pulls.mjs ignores closed-merged pull request status",
+            "ts": 1798288850866,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 357,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-action: pulls.mjs ignores closed-merged pull request status",
+    "updatedAt": 1798288850866,
+    "votes": 0
+}
