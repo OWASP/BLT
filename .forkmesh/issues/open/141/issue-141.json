@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "granger"
-    ],
+    "assignees": [],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -44,6 +42,17 @@
             "sig": "7IOfur5PHdZ0MOJTalvUeVjzMHd8alj5cEponn72iA1qaDyFeSEGQPiVO_unPZIbMg_TV53fHpSVQ4kwO1O5AA",
             "ts": 1795983061188,
             "type": "claim"
+        },
+        {
+            "assignee": "granger",
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1798292321242-1vgwz3x",
+            "sig": "tJsQVEQcVnoCX0oWKNtyPWwI54MQeKvdpOF_1xeU17Kf9CY8Fa3zlAGvNeX7k0GaEC6v5WQqtM7RKLXWFHsxAA",
+            "ts": 1798292321242,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -59,6 +68,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-bumper: rewrite SETUP.md and stale README sections for the forge and Workers KV",
-    "updatedAt": 1795983061188,
+    "updatedAt": 1798292321242,
     "votes": 0
 }
