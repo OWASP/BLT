@@ -30,6 +30,17 @@
             "triage": "accepted",
             "ts": 1798291983980,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "SsUI1D6uEjfOYK5kmrlsql5n85TYFgOEQpLd4qNDPbA",
+            "authorName": "atrijbajpai",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798294264521",
+            "sig": "Ab59evxHCV2Qomy-ZLubthW7fxYyd9jilRo-Sknpi0FHdyHgiTII54nXD76r5X-ZLhJajBCcuN4xB9DQIa8lAg",
+            "ts": 1798294264521,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: issue search spins forever because searchIssueByKeyWord returns null",
-    "updatedAt": 1798291983980,
+    "updatedAt": 1798294264521,
     "votes": 0
 }
