@@ -1,0 +1,38 @@
+{
+    "assignees": [],
+    "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+    "authorName": "aaudhkumar",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798283496378,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Part of [#283](https://git.owaspblt.org/BLT/issues/283) (\"OAuth sign-in (GitHub / Google), profile edit, API keys\").\n\n## Why\n\nAfter sign-in the app knows only the username. It has no user id, so it can't load your profile, tell which bugs are yours, or let you change your description and picture.\n\n## API and code to build on\n\n- [PR 325](https://git.owaspblt.org/BLT/pull/325) makes `User(username, token)` at sign-in. The sign-in answer has no id, so `currentUser.id` stays empty.\n- `lib/src/pages/home/profile.dart` can only change the picture, and `UserApiClient.updatePfp` still sends it to the old site. [PR 384](https://git.owaspblt.org/BLT/pull/384) ([#273](https://git.owaspblt.org/BLT/issues/273)) adds public profiles to that page and `User.fromBltApi` to the model.\n- `User.fromJson` expects the old API's field names, so don't use it for `/v2/me`.\n- [PR 259](https://git.owaspblt.org/BLT/pull/259) adds the API:\n\n| Route | Notes |\n|---|---|\n| `GET /v2/me` | `id`, `username`, `email`, `description`, `user_avatar`, `title`, `total_score`, `winnings`, and `stats` with `bugs_reported`, `followers`, `following` |\n| `PATCH /v2/me` | `description` (up to 500) and `user_avatar` (an address, up to 200). Unknown fields get 400. `null` or `\"\"` clears a field |\n| `GET /v2/me/bugs` | Your bugs, paginated, hidden ones included |\n\nThe answer to `PATCH` has no `stats`.\n\n## What to build\n\n- After sign-in and after a remembered start, call `GET /v2/me` and fill `currentUser` (id, description, avatar, points). If it fails, keep the person signed in and let them retry.\n- Show your own profile from this data: picture, description, points, followers and following, and a paged list of your bugs. Mark hidden bugs as hidden.\n- An \"Edit profile\" screen with the description, a character counter, and the picture address with a preview. Use `https://` addresses only.\n- Send only changed fields. Keep the old `stats` after saving.\n- Show the API's message on 400, and keep the text the person typed.\n- The API has no picture upload, so remove the gallery picker from this flow.\n\n## Depends on\n\n[PR 259](https://git.owaspblt.org/BLT/pull/259), [PR 325](https://git.owaspblt.org/BLT/pull/325) and [PR 384](https://git.owaspblt.org/BLT/pull/384).\n\n## Done when\n\n- [ ] `currentUser.id` is set after sign-in and after a restart\n- [ ] Changes show at once and are still there after a restart\n- [ ] Guests see a sign-in prompt instead of an empty profile\n- [ ] A failed load shows an error with a retry button\n\n## Tests\n\nUnit tests for the three calls (200, 400, 401, bad JSON). Widget tests for the profile, the edit form's limits, and the error state.\n\n## Not in this issue\n\nChanging username, e-mail or password ([#281](https://git.owaspblt.org/BLT/issues/281) covers the password), and uploading a picture file.\n\n## Working in blt-flutter\n\n- Paths are inside `blt-flutter/`. Addresses go in `lib/src/util/endpoints/`, API calls in `lib/src/util/api/`, models in `lib/src/models/`, state in `lib/src/providers/` (Riverpod 1, `StateNotifier`), screens in `lib/src/pages/`, and routes in `lib/src/routes/routing.dart`.\n- The API is `https://api.owaspblt.org` (list of routes at `/routes`, try them at `/dashboard`). Use `GeneralEndPoints.bltApiHeaders` for public calls and `authenticatedHeaders` ([PR 325](https://git.owaspblt.org/BLT/pull/325)) for signed-in ones.\n- A failed call must throw a typed error that the screen shows. Don't `print` it and return an empty list. [PR 232](https://git.owaspblt.org/BLT/pull/232) shows the pattern. Use a 20-second timeout.\n- Guests have a made-up id and token (`guestUser`). Check `currentUser == guestUser` before showing anything meant for a signed-in user.\n- Every screen needs loading, empty, and error-with-retry states, and must work in dark mode.\n- Put texts in `lib/l10n/app_en.arb`. Missing translations fall back to English.\n- Tests: `MockClient` in `test/unit_tests/`, widgets in `test/integration_tests/`.\n- The app needs [PR 294](https://git.owaspblt.org/BLT/pull/294) to compile on current Flutter. CI skips Flutter, so run `flutter analyze` (no new problems) and `flutter test`, and paste both results and a screenshot in the pull request.\n\n---\nCheck the open issues and pull requests first, so two people don't build the same thing. If something here doesn't match the code, trust the code and say so in a comment.",
+            "id": "open-web-1798283496378",
+            "sig": "vN30bRD8Wh9a9a8cuBNI7YEAd6kVoZqNNAinJRLFJ-NJfVG_bcGmq3W6rf9JikecFFyetFjTRktUdlH9s9xFDg",
+            "title": "blt-flutter: show and edit your own profile",
+            "ts": 1798283496378,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-flutter",
+        "enhancement"
+    ],
+    "milestone": "",
+    "number": 356,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: show and edit your own profile",
+    "updatedAt": 1798283496378,
+    "votes": 0
+}
