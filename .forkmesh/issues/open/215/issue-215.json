@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "ajxthr"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -109,6 +111,17 @@
             "sig": "TLqEBDKu6GaawoxtiTXUy9zY9XoNr8XG1dF2926llFq_lL-c0enLmsgootYhV1IbgWwAtHnG436kVhcvLnP0Cw",
             "ts": 1798011393081,
             "type": "comment"
+        },
+        {
+            "assignee": "ajxthr",
+            "author": "lVdgXLLjnvjEDcoIN3axAl8pmHF7BnxjBXGm-3JWgQ4",
+            "authorName": "ajxthr",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798280745795-y37a3m",
+            "sig": "fs1AAen-2yNh2NiDk0Phk_q9kfKFFEBDHI0PEM9vhGjE4rvJpawCtS2Mhv6STFLL9aPGL8mYLYeshAwyhktKCw",
+            "ts": 1798280745795,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -125,6 +138,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-pool: reach the gold standard (silver today, 1 step)",
-    "updatedAt": 1798011393081,
+    "updatedAt": 1798280745795,
     "votes": 0
 }
