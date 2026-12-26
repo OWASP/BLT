@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+    "authorName": "granger",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798291758403,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "body": "### Summary\nSearching for an issue from the app bar search icon shows an infinite loading spinner and never displays results, an empty state, or an error message.\n\n### Steps to reproduce\n1. Run `blt-flutter` (e.g., `flutter run -d chrome`).\n2. Click the search icon in the top app bar to open `BLTSearchDelegate`.\n3. Enter any query (e.g., `hello`) and submit.\n\n### Expected behaviour\nThe search should query the BLT API (`GET /bugs/search`) and render matching issues, or show a clear empty/error message if nothing is found or the request fails.\n\n### Actual behaviour\nThe screen stays on `CircularProgressIndicator` indefinitely.\n\n### Cause\n- In `blt-flutter/lib/src/util/api/issues_api.dart`, `IssueApiClient.searchIssueByKeyWord` still has its old Django `/api/v1/issues/` call commented out and always returns `null`.\n- In `blt-flutter/lib/src/components/searchbar.dart`, `BLTSearchDelegate.buildResults` only handles `snapshot.hasError` and `snapshot.hasData`, so when `snapshot.connectionState == ConnectionState.done` and `snapshot.data == null`, it falls through to `CircularProgressIndicator()`.\n\n### Proposed fix\n- Wire `IssueApiClient.searchIssueByKeyWord` to `GeneralEndPoints.bugSearch` (`GET /bugs/search` with `GeneralEndPoints.bltApiHeaders` and `Issue.fromBltApi`), matching `getIssueByStatus`.\n- Update `BLTSearchDelegate.buildResults` to handle `null`, error, and empty `issueList` states cleanly instead of falling through to the spinner.\n- Add unit/widget tests for `searchIssueByKeyWord` and `BLTSearchDelegate.buildResults`.",
+            "id": "open-web-1798291758403",
+            "sig": "OUPVczSK2MQOpW9zHDoCnziOnpAXTZFXSdPJvsOL5WZAAACFmwYhXLfbPTW-KdZAttES90c8ZZqntvdQdcD8BA",
+            "title": "blt-flutter: issue search spins forever because searchIssueByKeyWord returns null",
+            "ts": 1798291758403,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 360,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: issue search spins forever because searchIssueByKeyWord returns null",
+    "updatedAt": 1798291758403,
+    "votes": 0
+}
