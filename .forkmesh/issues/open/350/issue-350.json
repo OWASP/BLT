@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "ashwinkothavade"
-    ],
+    "assignees": [],
     "author": "D5bGEyRxdoX2iA6WSCSs78IHdbHBG7539m9F_cFUR7A",
     "authorName": "ashwinkothavade",
     "bountyAddress": "",
@@ -120,6 +118,17 @@
             "sig": "hRv3o6EYLTa09zmPBmPd8Dv61fLjJGbbrVI_6OdCBSuNn7Whi64e8StuFJIOniIk4iI7EichThev3WhyHfFRCg",
             "ts": 1798242804183,
             "type": "comment"
+        },
+        {
+            "assignee": "ashwinkothavade",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1798264422755-kVPmqUxN",
+            "sig": "mEIPpSAgAZCv_-YoqB3IPOjDrW37lejrmYaymMiKkzXesjBYyDcg4v6mzZl2JCXFK5v2av62rswbttOPGZyjDA",
+            "ts": 1798264422755,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -131,6 +140,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: OWASP welcome text drifted from blt-sammich; test fails on main",
-    "updatedAt": 1798242804183,
+    "updatedAt": 1798264422755,
     "votes": 0
 }
