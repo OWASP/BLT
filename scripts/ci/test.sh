@@ -19,9 +19,11 @@ case "${1:-}" in
       echo "base commit $base not found; nothing to test (run with --all or project names)" >&2; exit 0
     fi
     mapfile -t changed < <(git -C "$ROOT" diff --name-only "$base"...HEAD | cut -d/ -f1 | sort -u)
-    for p in $(grep -v '^#' "$TABLE" | cut -f1); do
-      [[ " ${changed[*]} " == *" $p "* ]] && projects+=("$p")
-    done ;;
+    while IFS=$'\t' read -r p _tool _cmd directory; do
+      [[ -z "$p" || "$p" == \#* ]] && continue
+      directory="${directory:-$p}"
+      [[ " ${changed[*]} " == *" $directory "* ]] && projects+=("$p")
+    done < "$TABLE" ;;
   ""|-h|--help) sed -n '2,3p' "${BASH_SOURCE[0]}" | sed 's/^# //'; exit 2 ;;
   *) projects=("$@") ;;
 esac
@@ -38,7 +40,10 @@ passed=(); failed=(); skipped=()
 for p in "${projects[@]}"; do
   line="$(awk -F'\t' -v p="$p" '$1==p' "$TABLE")"
   [[ -z "$line" ]] && { echo "unknown project: $p" >&2; failed+=("$p"); continue; }
-  tool="$(cut -f2 <<<"$line")"; cmd="$(cut -f3- <<<"$line")"
+  tool="$(cut -f2 <<<"$line")"
+  cmd="$(cut -f3 <<<"$line")"
+  directory="$(cut -f4 <<<"$line")"
+  directory="${directory:-$p}"
   if [[ $low_memory -eq 1 && ( "${1:-}" == "--changed" || "${1:-}" == "--all" ) && " ${HEAVY[*]} " == *" $p "* ]]; then
     echo "--- $p: SKIPPED (heavy suite; under 3 GB of memory here)"; skipped+=("$p"); continue
   fi
@@ -48,7 +53,7 @@ for p in "${projects[@]}"; do
   echo "=== $p ($tool): $cmd"
   log="$WORK/$p.log"
   (
-    cd "$ROOT/$p" || exit 1
+    cd "$ROOT/$directory" || exit 1
     npm_install() { if [[ -f package-lock.json ]]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi; }
     export -f npm_install
     if [[ $tool == python ]]; then
