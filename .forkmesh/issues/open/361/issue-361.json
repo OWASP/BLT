@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "granger"
+    ],
     "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
     "authorName": "granger",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-flutter: IssuesPage stays stuck on loading spinner because IssueListProvider never fetches from BLT API",
             "ts": 1798299789880,
             "type": "open"
+        },
+        {
+            "assignee": "granger",
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798299799113-k83jug",
+            "sig": "vJK_mDxL62QhMPquMCW1xKjKcfSQBbLg3pSrsxvMM9TWic__AktKv6bz8fw1HdWOVf8CWMw47nyEMvziiQ-ABw",
+            "ts": 1798299799113,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: IssuesPage stays stuck on loading spinner because IssueListProvider never fetches from BLT API",
-    "updatedAt": 1798299789880,
+    "updatedAt": 1798299799113,
     "votes": 0
 }
