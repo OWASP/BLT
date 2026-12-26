@@ -140,6 +140,17 @@
             "sig": "hFhQbDcR1BemMPvt9UFdyeEPEaEwAIpM1Fe28y7akOrDxm-PfQuh9qsD8UTrF4hlksKdSNRj_7APD1dTHlCLBQ",
             "ts": 1798264423233,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "meIo4pug73zOFtLeyKWwwJIwnAJMNWnoZs8zjpZ8h0k",
+            "authorName": "hdw24",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798268324818",
+            "sig": "j_x0CoY2cX0fnx1C1yPR6EscUzz_EIdlzH0dE_mMQGFMKOReq4V7YS2BRe6Di-eoreme6yyzCoGCpVpXVycbCg",
+            "ts": 1798268324818,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -151,6 +162,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: OWASP welcome text drifted from blt-sammich; test fails on main",
-    "updatedAt": 1798264423233,
+    "updatedAt": 1798268324818,
     "votes": 0
 }
