@@ -43,6 +43,16 @@
             "triage": "accepted",
             "ts": 1798279269437,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aaudhkumar opened pull request #424 for this issue.",
+            "id": "forkbot-pull-424-issue-355",
+            "sig": "",
+            "ts": 1798283219284,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -58,6 +68,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: save the reporter when a signed-in user sends POST /bugs",
-    "updatedAt": 1798279269437,
+    "updatedAt": 1798283219284,
     "votes": 0
 }
