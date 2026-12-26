@@ -65,6 +65,17 @@
             "sig": "lMfD2kKqaCxflL_Kb8egRwwkOuq5r5e47SE_MbtxgajlIBL7a1bQEOCkkvhfY-9q93wsrgw7ACJv7VpTqAHDAg",
             "ts": 1798294303103,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "body": "@atrijbajpai I'm working on this issue",
+            "id": "comment-web-1798297299503",
+            "sig": "BVtaqSivr5ey2PdtYMBMEBqgS7hlTjNDN0X39-7YxiSxUznHl_GLkvWr9oR9gSrGEzuNc3obSXWUYCt8_tE6AA",
+            "ts": 1798297299503,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -76,6 +87,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: issue search spins forever because searchIssueByKeyWord returns null",
-    "updatedAt": 1798294303103,
+    "updatedAt": 1798297299503,
     "votes": 0
 }
