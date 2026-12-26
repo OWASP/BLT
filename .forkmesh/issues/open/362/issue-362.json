@@ -1,0 +1,38 @@
+{
+    "assignees": [],
+    "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+    "authorName": "aaudhkumar",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798302020484,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Part of [#283](https://git.owaspblt.org/BLT/issues/283) (\"Edit, resolve, delete, bookmark your own issue\").\n\n## Why\n\nThe API lets reporters change and delete their own reports, but the app has no button for it. A typo in a report can't be fixed.\n\n## API and code to build on\n\n- `PATCH /bugs/{id}` accepts from the reporter: `title`, `description`, `markdown_description`, `steps_to_reproduce`, `severity`, `bug_type`, `github_url`, and `label` (a number). Staff fields such as `status` and `score` get 403; other unknown fields are ignored.\n- Both routes take the Bearer token.\n- `DELETE /bugs/{id}` hides the bug. The app can't bring it back. Today the public lists still return hidden bugs ([#312](https://git.owaspblt.org/BLT/issues/312)), so a deleted bug comes back after a refresh until [PR 324](https://git.owaspblt.org/BLT/pull/324) is live.\n- Errors: 401 not signed in, 403 not yours, 404 not found.\n- **Send `\"\"` to clear a text field, never `null`.** Today `null` ends in a 500. `description` can't be empty.\n- `GET /bugs/{id}` returns the reporter's id in `user`. [PR 341](https://git.owaspblt.org/BLT/pull/341) loads the detail screen from it, but `Issue.fromBltApiDetail` doesn't read `user` yet. [PR 384](https://git.owaspblt.org/BLT/pull/384) already does this in `Issue.fromBltApi`, so do the same there.\n- That screen shows `markdown_description` when there is one, and `description` otherwise. [PR 342](https://git.owaspblt.org/BLT/pull/342) sends the same text in both when reporting.\n\n## What to build\n\n- On `lib/src/pages/issues/issue_detail.dart`, show a menu with Edit and Delete only when the bug's `user` is `currentUser.id`.\n- **Edit:** a form filled with the current values: title, description, steps to reproduce, and the category from `report_bug.dart`. Send only what changed. Send a changed description in both `description` and `markdown_description`, or the old text stays on the screen. The address and domain can't be changed, so show them as fixed text.\n- **Delete:** ask first, and say it can't be undone from the app. Then go back and remove the bug from the lists already loaded.\n- On an error keep the form open with the text in it.\n\n## Depends on\n\n[#355](https://git.owaspblt.org/BLT/issues/355) (otherwise new reports have no owner), \"blt-flutter: show and edit your own profile\" (for your id), [PR 325](https://git.owaspblt.org/BLT/pull/325), [PR 341](https://git.owaspblt.org/BLT/pull/341), and [PR 324](https://git.owaspblt.org/BLT/pull/324) so deleted bugs stay gone.\n\n## Done when\n\n- [ ] The menu shows on your own bugs only, never for guests\n- [ ] A saved change shows on the detail screen and in the list without a restart\n- [ ] A deleted bug leaves the open and closed lists\n- [ ] Nothing is sent when nothing changed\n\n## Tests\n\nUnit tests: only changed fields are sent, cleared fields are `\"\"`, and 401, 403, 404 and 500. Widget tests: menu for owner, other user and guest, and the delete question.\n\n## Not in this issue\n\nStatus changes (\"blt-flutter: resolve and reopen your own bug\") and screenshots.\n\n## Working in blt-flutter\n\n- Paths are inside `blt-flutter/`. Addresses go in `lib/src/util/endpoints/`, API calls in `lib/src/util/api/`, models in `lib/src/models/`, state in `lib/src/providers/` (Riverpod 1, `StateNotifier`), screens in `lib/src/pages/`, and routes in `lib/src/routes/routing.dart`.\n- The API is `https://api.owaspblt.org` (list of routes at `/routes`, try them at `/dashboard`). Use `GeneralEndPoints.bltApiHeaders` for public calls and `authenticatedHeaders` ([PR 325](https://git.owaspblt.org/BLT/pull/325)) for signed-in ones.\n- A failed call must throw a typed error that the screen shows. Don't `print` it and return an empty list. [PR 232](https://git.owaspblt.org/BLT/pull/232) shows the pattern. Use a 20-second timeout.\n- Guests have a made-up id and token (`guestUser`). Check `currentUser == guestUser` before showing anything meant for a signed-in user.\n- Every screen needs loading, empty, and error-with-retry states, and must work in dark mode.\n- Put texts in `lib/l10n/app_en.arb`. Missing translations fall back to English.\n- Tests: `MockClient` in `test/unit_tests/`, widgets in `test/integration_tests/`.\n- The app needs [PR 294](https://git.owaspblt.org/BLT/pull/294) to compile on current Flutter. CI skips Flutter, so run `flutter analyze` (no new problems) and `flutter test`, and paste both results and a screenshot in the pull request.\n\n---\nCheck the open issues and pull requests first, so two people don't build the same thing. If something here doesn't match the code, trust the code and say so in a comment.",
+            "id": "open-web-1798302020484",
+            "sig": "tWVYgsjYoYO6gapF0YcqMT0pSKAnnGp4JVoUfr_80cP9qYbz31m8f6a6V3Om10UlYHySCvpyN0di1uptEakWBw",
+            "title": "blt-flutter: edit and delete your own bug report",
+            "ts": 1798302020484,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-flutter",
+        "enhancement"
+    ],
+    "milestone": "",
+    "number": 362,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: edit and delete your own bug report",
+    "updatedAt": 1798302020484,
+    "votes": 0
+}
