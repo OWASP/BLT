@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+    "authorName": "granger",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798299789880,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "body": "**Context**\n`blt-flutter/lib/src/pages/home/issues.dart` (`IssuesPage`) watches `issueListProvider`, which initializes with `AsyncValue.loading()`. In `blt-flutter/lib/src/providers/issuelist_provider.dart`, `_retrieveIssueList()` has its old Django `IssueEndPoints.issues` call commented out (L24–31), so `state` is never updated. Both `_retrieveIssueList()` (L33) and `refreshIssueList()` (L61) also construct `AsyncValue.error(e)` without assigning it to `state`, leaving `IssuesPage` on `CircularProgressIndicator` indefinitely.\n\n**What to do**\n1. Wire `IssueListProvider._retrieveIssueList()` to `GeneralEndPoints.bugs` (`GET /bugs` with `GeneralEndPoints.bltApiHeaders` and `Issue.fromBltApi`).\n2. Assign `state = AsyncValue.error(e)` in the `catch` blocks of `_retrieveIssueList()` and `refreshIssueList()`.\n3. Add unit tests for `IssueListProvider` (success, empty list, and error state) in `blt-flutter/test/unit_tests/issue_test.dart`.\n\n**Acceptance criteria**\n- [ ] `IssuesPage` renders fetched issues from `GET /bugs` (or the empty state when none are returned)\n- [ ] Errors transition `issueListProvider` to `AsyncValue.error` instead of spinning forever\n- [ ] `flutter test` passes with new `IssueListProvider` tests\n\n**How to test locally**\n```bash\ncd blt-flutter \u0026\u0026 flutter test\n```",
+            "id": "open-web-1798299789880",
+            "sig": "m3KtfjBadvFpfcXZYtVsMXxfszVDqu6nfbhTkP0Yez5pnAE78WSk3y3LB2J6rojZ3BH0JaSlzFhVViyVAmngBQ",
+            "title": "blt-flutter: IssuesPage stays stuck on loading spinner because IssueListProvider never fetches from BLT API",
+            "ts": 1798299789880,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 361,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: IssuesPage stays stuck on loading spinner because IssueListProvider never fetches from BLT API",
+    "updatedAt": 1798299789880,
+    "votes": 0
+}
