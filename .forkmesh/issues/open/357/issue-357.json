@@ -19,6 +19,17 @@
             "title": "blt-action: pulls.mjs ignores closed-merged pull request status",
             "ts": 1798288850866,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear bug description with specific files and expected behavior; a contributor can implement handling of \"closed-merged\" like \"merged\".\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-357-1798289024901",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798289024901,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-action: pulls.mjs ignores closed-merged pull request status",
-    "updatedAt": 1798288850866,
+    "updatedAt": 1798289024901,
     "votes": 0
 }
