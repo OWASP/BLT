@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1798288983733,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@sandy191020 opened pull request #428 for this issue.",
+            "id": "forkbot-pull-428-issue-359",
+            "sig": "",
+            "ts": 1798289383718,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +51,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-hackathons: match_members() ignores updated Slack handle overrides",
-    "updatedAt": 1798288983733,
+    "updatedAt": 1798289383718,
     "votes": 0
 }
