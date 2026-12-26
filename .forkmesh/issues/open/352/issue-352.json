@@ -76,6 +76,17 @@
             "sig": "rO0-Z7I-j_3mNFnN0BE0JKwNIL62V2ikJwlXp82PqDOTRlCkbWAbK4JRbAwTcpKpoK-DqVx-N5qz91roK3YmAw",
             "ts": 1798224473418,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@luricl there's been no pull request or comment from you here for 18 hours. If you're still working on this issue, please comment with an update or open a pull request; otherwise you'll be unassigned in about 6 hours so someone else can pick it up. \u003c!-- blt-assign-stale-warning:luricl:1798224473285 --\u003e",
+            "id": "actions-1798293405927-XSvl1QzP",
+            "sig": "Yb8Hf4-FU1WcCEYhKL67ukD6ZhqKYIorIKiTUpyUWYUxnrP11lYhKxynrDAu4bjt325HbWpv-zcBZ8xIm_YuDg",
+            "ts": 1798293405927,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -87,6 +98,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: fix broken Terms of Service and Privacy Policy links on signup and footer",
-    "updatedAt": 1798224473418,
+    "updatedAt": 1798293405927,
     "votes": 0
 }
