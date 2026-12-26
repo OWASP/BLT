@@ -55,6 +55,16 @@
             "sig": "5RpitTGBnifDIasWIWfNIY_fZ-t4c8gwYejAWOn1zcoLZvtuW-NIX3YLZjuqI1DWEPsklpoz9KAzHYsrl_JFAg",
             "ts": 1798259481704,
             "type": "claim"
+        },
+        {
+            "author": "rrnBQwtV95mqysLXxmpZgHEsWNSAfyX_05SRH0Dbymg",
+            "authorName": "preetam",
+            "authorVerified": true,
+            "id": "delete-web-1798264228892-1vlp149",
+            "sig": "QxRTJY7rXD34t9daFL1PTaCyrBUgwa8_mbLBpo_5dxf524DTuC3Rfk8Q1H0Uy2wNqaDW1ky89C7iF7DEqkcADg",
+            "target": "comment-web-1792951967004",
+            "ts": 1798264228892,
+            "type": "delete"
         }
     ],
     "labels": [
@@ -70,6 +80,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: remove the GitHub Pages deploy docs and the dead Deploy button",
-    "updatedAt": 1798259481704,
+    "updatedAt": 1798264228892,
     "votes": 0
 }
