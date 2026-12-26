@@ -96,6 +96,17 @@
             "sig": "1SVO3a-5Hr3DswOD2Pf4TnQCvYT3iflbnnCwcyYFhmii_UPCAF5VQFa95HWeqlCUTwrKb_7v0No_caQzCovFCQ",
             "ts": 1798013512071,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "lVdgXLLjnvjEDcoIN3axAl8pmHF7BnxjBXGm-3JWgQ4",
+            "authorName": "ajxthr",
+            "authorVerified": true,
+            "body": "This looks like it's already fixed on `main`. Commits `2395e0285a` and `753de8f368` fixed the problem at hand.\nI couldn't reproduce the switch back to light mode locally when toggling dark mode and navigating between the home/dashboard page and Login/Sign Up. Feel free to close this issue maintainers. :)",
+            "id": "comment-web-1798288688785",
+            "sig": "4MY5F7U9yJf99oP4m1MXoAKxiDNY1Fg-lzrvsCvp5726fQb5QQMIjhx7xh1OjQIZGuqEiZCG2a_-mwUnaAuSDg",
+            "ts": 1798288688785,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -109,6 +120,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next : Automatically shifts to light mode when clicks on login/signup",
-    "updatedAt": 1798013512071,
+    "updatedAt": 1798288688785,
     "votes": 0
 }
