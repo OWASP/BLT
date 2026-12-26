@@ -1,0 +1,39 @@
+{
+    "assignees": [],
+    "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+    "authorName": "aaudhkumar",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798279161096,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Part of [#283](https://git.owaspblt.org/BLT/issues/283) (\"Edit, resolve, delete, bookmark your own issue\").\n\n## Why\n\nThe app sends `Authorization: Bearer \u003ctoken\u003e` with a bug report once sign-in lands ([PR 325](https://git.owaspblt.org/BLT/pull/325)), but `POST /bugs` ignores that header. The report is saved with no owner, so the reporter can't edit, delete or resolve it later and gets no credit for it.\n\n## What exists today\n\n- `blt-api/src/handlers/bugs.py`, in `handle_bugs`, the \"Server-side identity\" block just before the insert: it only reads `request.user_id`, which `validate_api_key_request` sets for personal API keys, or `request.user`. So a valid token, a bad token and no token all get 201 and a report with no owner.\n- `PATCH` and `DELETE /bugs/{id}` in the same file do read the Bearer token, and compare it with `bugs.user`.\n- `get_request_user_id` (`libs/user_context.py`) and `get_authenticated_user_id` (`libs/auth_context.py`) already do this correctly. The second one also refuses e-mail verification tokens.\n\n## What to build\n\n- In the POST branch, use the personal API key's user if there is one, otherwise the Bearer token's user.\n- No `Authorization` header: keep accepting the report as anonymous, with `user` left out of the insert.\n- A Bearer token that is invalid, expired or purpose-scoped: answer 401. Saving it as anonymous would silently lose the owner. `get_authenticated_user_id` returns `None` both for a missing and for a bad token, so check `get_bearer_token` (same file) to tell them apart.\n\n## Depends on\n\nNothing. It can start now.\n\n## Done when\n\n- [ ] A report sent with a valid Bearer token has `user` set to that user\n- [ ] A report with no `Authorization` header is still accepted, with no owner\n- [ ] An invalid or expired token gets 401 and nothing is inserted\n- [ ] A personal API key without `write:bugs` still gets 403\n\n## Tests\n\nExtend `blt-api/tests/test_bugs.py` with the four cases above, plus one token carrying a `purpose` claim. `tests/test_bugs_security.py` already has POST tests with scopes and signed-in users to copy from.\n\n## Not in this issue\n\nRe-assigning old anonymous reports. Hiding deleted bugs ([#312](https://git.owaspblt.org/BLT/issues/312)). The purpose check on PATCH and DELETE ([#307](https://git.owaspblt.org/BLT/issues/307), [PR 316](https://git.owaspblt.org/BLT/pull/316)).\n\n## Working in blt-api\n\n- The signed-in user is `get_request_user_id(request) or get_authenticated_user_id(request, env)`: a personal API key first, then the Bearer token. A write with a personal key must also pass `require_scope`.\n- D1 refuses a bound `None`. The ORM's `create()` and `update()` bind it, so leave the column out or write `NULL` in the SQL. Plain SQLite accepts `None`, so make the test database refuse it (`tests/test_bug_comments.py` in [PR 264](https://git.owaspblt.org/BLT/pull/264) shows how).\n- Answer with `json_response`, `paginated_response` and `error_response` from `utils`. Never put exception text in an answer.\n- Usernames are encrypted: decrypt `username_encrypted` with `decrypt_sensitive`.\n- Run `scripts/ci/test.sh blt-api` and paste the result in the pull request. Behaviour changes need a test.\n\n---\nCheck the open issues and pull requests first, so two people don't build the same thing. If something here doesn't match the code, trust the code and say so in a comment.",
+            "id": "open-web-1798279161096",
+            "sig": "IZFOUwJ6oU_0dZXM6vzuUYmaF3oyFtDXN4pUrmWkLtdfwHdE17CgCTLo-1aO_EPpUzI0Et_9nNFkPOMX3Z77Dg",
+            "title": "blt-api: save the reporter when a signed-in user sends POST /bugs",
+            "ts": 1798279161096,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-api",
+        "bug",
+        "good first issue"
+    ],
+    "milestone": "",
+    "number": 355,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: save the reporter when a signed-in user sends POST /bugs",
+    "updatedAt": 1798279161096,
+    "votes": 0
+}
