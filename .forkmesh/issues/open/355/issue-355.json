@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "aaudhkumar"
+    ],
     "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
     "authorName": "aaudhkumar",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-api: save the reporter when a signed-in user sends POST /bugs",
             "ts": 1798279161096,
             "type": "open"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798279178904-2y4a5m",
+            "sig": "KlsTM8_oRJwrrjNTeOqltBeZDFkR8tYEC5hKPFki5lDVS9Rj5_f13AiB7BuHW9WIHHhzGNNRqT5BW146cnFACg",
+            "ts": 1798279178904,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -34,6 +47,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: save the reporter when a signed-in user sends POST /bugs",
-    "updatedAt": 1798279161096,
+    "updatedAt": 1798279178904,
     "votes": 0
 }
