@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1798289018219,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@sandy191020 opened pull request #427 for this issue.",
+            "id": "forkbot-pull-427-issue-358",
+            "sig": "",
+            "ts": 1798289302123,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +51,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-pool: read_pull() skips compare for pulls without derive: branch",
-    "updatedAt": 1798289018219,
+    "updatedAt": 1798289302123,
     "votes": 0
 }
