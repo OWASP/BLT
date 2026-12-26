@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "USNmhihdl0pZVE5JImou2lNneGBYnXf82quBDBMy7Jo",
+    "authorName": "sandy191020",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798288933360,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "USNmhihdl0pZVE5JImou2lNneGBYnXf82quBDBMy7Jo",
+            "authorName": "sandy191020",
+            "authorVerified": true,
+            "body": "In `blt-hackathons/slack_channels.py`, `match_members()` only adds a user to the directory lookup `todo` list if they are absent from `state[\"ids\"]` or have `ids[username] == \"\"` after the 7-day `UNMATCHED_RETRY` window.\n\nThree related edge cases result:\n1. Adding an explicit handle override in `slackUsersFile` for a previously unmatched user does not take effect until `UNMATCHED_RETRY` (7 days) elapses.\n2. Changing an explicit handle override for a previously matched user is ignored indefinitely because `ids[username]` is non-empty.\n3. Setting an explicit Slack member ID override (`U...`) while a directory pass is in progress (`directory[\"cursor\"]` is set) gets overwritten with the stale lookup result when that pass finishes.\n\nExpected behavior: Track the last handle used per user so handle changes trigger an immediate rematch, and exclude direct member ID overrides from in-flight directory passes.\n\nDrafted with Gemini Helium, reviewed locally against the repository.",
+            "id": "open-web-1798288933360",
+            "sig": "p2OEJXx50qP3qoDUHTj80pwIwuCrrazHPSMEAzrGaqtLsrDST8MgUrQ-5dxf53Hrt5TOFvxYBh6P8IxlU7RNAA",
+            "title": "blt-hackathons: match_members() ignores updated Slack handle overrides",
+            "ts": 1798288933360,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 359,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-hackathons: match_members() ignores updated Slack handle overrides",
+    "updatedAt": 1798288933360,
+    "votes": 0
+}
