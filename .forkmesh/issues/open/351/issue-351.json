@@ -41,6 +41,16 @@
             "triage": "accepted",
             "ts": 1798198412701,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@krxsh007 opened pull request #420 for this issue.",
+            "id": "forkbot-pull-420-issue-351",
+            "sig": "",
+            "ts": 1798257623188,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -52,6 +62,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-toasty: clean reports with no PII are blocked from rationale and MCP export",
-    "updatedAt": 1798198412701,
+    "updatedAt": 1798257623188,
     "votes": 0
 }
