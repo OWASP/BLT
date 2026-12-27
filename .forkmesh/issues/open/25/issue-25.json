@@ -139,6 +139,16 @@
             "sig": "41Fb3k-ENptYD4crPL8cvJNFCz7E8cZv3EgdT3Q38QLjAW2tRM5sY-6gqD3UWuZpoiKXa0g9j_aWsqt1VWLKCQ",
             "ts": 1798337154228,
             "type": "claim"
+        },
+        {
+            "author": "INUGIRN-nVDdTrLvEwEDwLdyEmUfncFHblLdJrFESms",
+            "authorName": "riteshsh25",
+            "authorVerified": true,
+            "id": "delete-web-1798337369652-i8uvpn",
+            "sig": "MXFPFHqW2mGdmAs_VDOtCu5LNNV0aKhumwM3ZKhw1tl3egmBxldxRk0n-gtVi5ElABFQrf35uioNdVAZwxl4AQ",
+            "target": "comment-web-1798076309365",
+            "ts": 1798337369652,
+            "type": "delete"
         }
     ],
     "labels": [
@@ -152,6 +162,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-newsletter: Slice 4: Privacy hardening, migration, QA, and legacy sender cleanup",
-    "updatedAt": 1798337154228,
+    "updatedAt": 1798337369652,
     "votes": 0
 }
