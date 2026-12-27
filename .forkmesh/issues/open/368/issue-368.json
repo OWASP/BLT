@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+    "authorName": "hrinkar01",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798400692488,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "## Summary\n\nApp::export_logs() in blt-cli/src/app.rs (lines 774–787) ends with let _ = std::fs::write(\"blt_export.log\", out);, discarding the std::io::Result. The key handler in blt-cli/src/tui/input.rs (lines 336–340) then unconditionally sets app.status_message to \"Logs exported to blt_export.log\".\n\nIf the write fails (e.g., read-only directory, missing permissions, or full disk), the UI reports success even though no file was written.",
+            "id": "open-web-1798400692488",
+            "sig": "Oze_nbc5e304mXcZd2Q4qy3rl75EcrV6_dd6lY5KhXBwWkSVm1O4d7IkDsEVSS6bKl12w055DTKWnRSLL0LoCg",
+            "title": "blt-cli: export_logs() ignores write errors and UI always reports success",
+            "ts": 1798400692488,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 368,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-cli: export_logs() ignores write errors and UI always reports success",
+    "updatedAt": 1798400692488,
+    "votes": 0
+}
