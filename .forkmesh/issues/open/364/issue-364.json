@@ -41,6 +41,16 @@
             "triage": "accepted",
             "ts": 1798356121737,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@krxsh007 opened pull request #440 for this issue.",
+            "id": "forkbot-pull-440-issue-364",
+            "sig": "",
+            "ts": 1798392479079,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -52,6 +62,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: empty optional fields fail on Cloudflare D1 and drop seed domains or webhook status",
-    "updatedAt": 1798356121737,
+    "updatedAt": 1798392479079,
     "votes": 0
 }
