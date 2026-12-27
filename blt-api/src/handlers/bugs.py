@@ -40,6 +40,9 @@ _VALID_STATUSES = {"open", "closed", "in-progress", "reviewing"}
 # Stored for abuse handling only; never returned by the API (GET /bugs/{id} is public).
 _PRIVATE_FIELDS = ("reporter_ip_address",)
 
+# D1 can't bind integers from 2**53 - 1 up: they reach it as a BigInt, which it rejects.
+_MAX_BUG_ID = 2**53 - 2
+
 # Per-user reactions on a bug: path suffix -> (model, state key, count key).
 _REACTIONS = {
     "upvote": (UserBugUpvote, "upvoted", "upvotes"),
@@ -175,7 +178,7 @@ async def handle_bugs(
             logger.warning(f"Invalid bug id format: {path_params['id']}")
             return error_response("Invalid bug id format", status=400)
 
-        result = await db.prepare('''
+        bug_query = db.prepare('''
             SELECT 
                 b.id,
                 b.url,
@@ -214,7 +217,16 @@ async def handle_bugs(
             FROM bugs b
             LEFT JOIN domains d ON b.domain = d.id
             WHERE b.id = ?
-        ''').bind(bug_id).first()
+        ''').bind(bug_id)
+        try:
+            result = await bug_query.first()
+        except Exception as e:
+            # A missing table (such as user_bug_upvotes) is a 503, not a raw database error.
+            db_error = database_error_response(e)
+            if db_error is None:
+                raise
+            logger.error(f"Error fetching bug: {e}")
+            return db_error
         
         # Convert JsProxy result directly to Python dict
         if result and hasattr(result, 'to_py'):
@@ -711,7 +723,11 @@ async def set_bug_reaction(
     try:
         if not (bug_id_str.isascii() and bug_id_str.isdigit()):
             return error_response("Invalid bug ID", status=400)
-        bug_id = int(bug_id_str)
+        # Check the length first: int() refuses strings of thousands of digits.
+        digits = bug_id_str.lstrip("0")
+        if len(digits) > len(str(_MAX_BUG_ID)) or not 1 <= int(digits or 0) <= _MAX_BUG_ID:
+            return error_response("Invalid bug ID", status=400)
+        bug_id = int(digits)
 
         user_id = get_authenticated_user_id(request, env)
         if user_id is None:

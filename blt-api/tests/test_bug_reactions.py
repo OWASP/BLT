@@ -251,6 +251,27 @@ class TestBugReactions:
         assert reaction_route == [reaction]
         assert db.count(table) == 0
 
+    @pytest.mark.parametrize("method", ["POST", "DELETE"])
+    @pytest.mark.parametrize("bug_id", ["0", str(2**53 - 1), str(2**53), "9" * 20, "9" * 5000])
+    async def test_out_of_range_bug_id_returns_400(self, db, reaction, table, state, count, bug_id, method):
+        resp = await call(method, bug_id, reaction, user_id=1)
+
+        assert resp.status == 400
+        assert error_message(resp) == "Invalid bug ID"
+
+    async def test_largest_bindable_bug_id_is_looked_up(self, db, reaction, table, state, count):
+        resp = await call("POST", 2**53 - 2, reaction, user_id=1)
+
+        assert resp.status == 404
+        assert error_message(resp) == "Bug not found"
+
+    async def test_get_bug_with_missing_table_returns_503(self, db, reaction, table, state, count):
+        db.conn.execute(f"DROP TABLE {table}")
+        resp = await bugs_handler.handle_bugs(Request("GET"), Env(), {"id": "10"}, {}, "/bugs/10")
+
+        assert resp.status == 503
+        assert table not in error_message(resp)
+
     async def test_status_comes_from_the_insert_itself(self, db, reaction, table, state, count):
         # Another request adds the same row just before this one inserts: only one gets 201.
         db.before_insert = lambda: db.conn.execute(
