@@ -263,6 +263,16 @@
             "sig": "R7rU6qRpbmOTIH091FVlGD64k3yDOt57oFrPpFrj60TFUFwFGyt0hKf5zlviFiPmjetARXGnhfBEZgjOozPkBA",
             "ts": 1798373592518,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@ashwinkothavade opened pull request #437 for this issue.",
+            "id": "forkbot-pull-437-issue-350",
+            "sig": "",
+            "ts": 1798373985534,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -274,6 +284,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: OWASP welcome text drifted from blt-sammich; test fails on main",
-    "updatedAt": 1798373592518,
+    "updatedAt": 1798373985534,
     "votes": 0
 }
