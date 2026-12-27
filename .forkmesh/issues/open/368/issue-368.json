@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "hrinkar01"
+    ],
     "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
     "authorName": "hrinkar01",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-cli: export_logs() ignores write errors and UI always reports success",
             "ts": 1798400692488,
             "type": "open"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798400703152-k4g521",
+            "sig": "Ve1i-QgVZPLcL69Wronwieo8YoFOZ-R3TG0P79TJkl9h2p73_0aD1biio3MyUVGw53N0yc_rq8-cKoSpPf_CCg",
+            "ts": 1798400703152,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: export_logs() ignores write errors and UI always reports success",
-    "updatedAt": 1798400692488,
+    "updatedAt": 1798400703152,
     "votes": 0
 }
