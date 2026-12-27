@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+    "authorName": "hrinkar01",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798388253843,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "get_api_key() checks !api_key.trim().is_empty() but returns the original untrimmed string. The credentials file path returns the key even if it is empty or contains whitespace/newlines. A key copied with a trailing newline or spaces becomes an invalid or empty X-BLT-API-Key header, causing request failures or 401s.",
+            "id": "open-web-1798388253843",
+            "sig": "fhj-8_kQRiqnrgvnka5BL3nBSPStuAg31GxL_wGDUgp8bzroL6vb_4WhZkydym4uWcazHeiazcMVVoC70etUDA",
+            "title": "blt-cli: get_api_key() returns untrimmed or empty API keys",
+            "ts": 1798388253843,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 366,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-cli: get_api_key() returns untrimmed or empty API keys",
+    "updatedAt": 1798388253843,
+    "votes": 0
+}
