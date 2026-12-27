@@ -195,6 +195,17 @@
             "sig": "27Q9VrsXxmlJtCL_0G6Sx7aQG3GulrMNY97CeOAFNFLhSS7AnQrof2eNVtrSrrk4d9E_pnF1jSHrvd_ZTvB5Bg",
             "ts": 1798358022926,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@hdw24 you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:hdw24:1798268344462 --\u003e",
+            "id": "actions-1798358023415-IFIICsWc",
+            "sig": "1TFvdIGS-dwaUEU30EHDooJzDphyR2fu7EjexUyLuYYzS5LciyIXJ-06vKBRF6rAj34zBaSN6n_GJA39IlWDBQ",
+            "ts": 1798358023415,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -206,6 +217,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: OWASP welcome text drifted from blt-sammich; test fails on main",
-    "updatedAt": 1798358022926,
+    "updatedAt": 1798358023415,
     "votes": 0
 }
