@@ -252,6 +252,17 @@
             "sig": "EknqJDc4AdH0tIM_z_4yL8IDAZmhAfXQvRO8MmWmq6SxNn2QMzst8Yx6Kv_NB4_JEtThRr4Eek4374Q03cgdBg",
             "ts": 1798373390783,
             "type": "comment"
+        },
+        {
+            "assignee": "ashwinkothavade",
+            "author": "D5bGEyRxdoX2iA6WSCSs78IHdbHBG7539m9F_cFUR7A",
+            "authorName": "ashwinkothavade",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798373592518-4vkzdr",
+            "sig": "R7rU6qRpbmOTIH091FVlGD64k3yDOt57oFrPpFrj60TFUFwFGyt0hKf5zlviFiPmjetARXGnhfBEZgjOozPkBA",
+            "ts": 1798373592518,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -263,6 +274,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: OWASP welcome text drifted from blt-sammich; test fails on main",
-    "updatedAt": 1798373390783,
+    "updatedAt": 1798373592518,
     "votes": 0
 }
