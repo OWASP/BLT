@@ -54,6 +54,16 @@
             "sig": "uLudcIGeXj6iblGoPA6SJxz6L49sC6NkSbKlZSCByK0EmBs0omChxPGo1dzM3sWFRKvoF94ZymiKIDx-Wp69CA",
             "ts": 1798388304204,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@hrinkar01 opened pull request #439 for this issue.",
+            "id": "forkbot-pull-439-issue-366",
+            "sig": "",
+            "ts": 1798392226749,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -65,6 +75,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: get_api_key() returns untrimmed or empty API keys",
-    "updatedAt": 1798388304204,
+    "updatedAt": 1798392226749,
     "votes": 0
 }
