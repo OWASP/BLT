@@ -3,10 +3,12 @@ Bugs handler for the BLT API.
 """
 
 from typing import Any, Dict
-from utils import error_response, parse_pagination_params, parse_json_body, convert_d1_results
+from utils import error_response, json_response, parse_pagination_params, parse_json_body, convert_d1_results
 from libs.db import get_db_safe
+from libs.db_errors import database_error_response
+from libs.auth_context import get_authenticated_user_id
 from libs.jwt_utils import decode_jwt
-from models import Bug, User
+from models import Bug, User, UserBugUpvote, UserBugFlag
 from workers import Response
 from libs.api_key import require_scope, SCOPE_WRITE_BUGS
 import logging
@@ -15,6 +17,10 @@ from libs.rate_limit import get_client_ip, is_rate_limited
 BUG_RATE_LIMIT: Dict[str, list] = {}
 _RATE_LIMIT_WINDOW_SECONDS = 60
 _RATE_LIMIT_MAX_REQUESTS = 10
+
+# Upvote and flag changes, counted together per signed-in user.
+REACTION_RATE_LIMIT: Dict[str, list] = {}
+_REACTION_MAX_REQUESTS = 30
 
 
 _REPORTER_FIELDS = {
@@ -33,6 +39,12 @@ _VALID_STATUSES = {"open", "closed", "in-progress", "reviewing"}
 
 # Stored for abuse handling only; never returned by the API (GET /bugs/{id} is public).
 _PRIVATE_FIELDS = ("reporter_ip_address",)
+
+# Per-user reactions on a bug: path suffix -> (model, state key, count key).
+_REACTIONS = {
+    "upvote": (UserBugUpvote, "upvoted", "upvotes"),
+    "flag": (UserBugFlag, "flagged", "flags"),
+}
 
 
 def _without_private_fields(bug: Dict[str, Any]) -> Dict[str, Any]:
@@ -64,6 +76,8 @@ async def handle_bugs(
         GET /bugs/{id} - Get detailed bug info with screenshots and tags
         POST /bugs - Create a new bug report (requires url and description)
         PATCH /bugs/{id} - Update a bug (auth required; owner can edit content, staff can edit privileged fields)
+        POST/DELETE /bugs/{id}/upvote - Add or remove the signed-in user's upvote
+        POST/DELETE /bugs/{id}/flag - Add or remove the signed-in user's flag
         GET /bugs/search - Search bugs by URL or description text (requires 'q' param)
     
     Query parameters for listing:
@@ -137,6 +151,14 @@ async def handle_bugs(
             "data": response_data
         })
     
+    # Upvote or flag a bug (must be checked before DELETE /bugs/{id}).
+    # The endswith check keeps GET /bugs/upvote (id "upvote") from being treated as a reaction.
+    reaction = path.rsplit("/", 1)[-1]
+    if "id" in path_params and reaction in _REACTIONS and path.endswith(f"/{path_params['id']}/{reaction}"):
+        if method not in ("POST", "DELETE"):
+            return error_response("Method Not Allowed", status=405, headers={"Allow": "POST, DELETE"})
+        return await set_bug_reaction(db, request, env, path_params["id"], reaction, method == "POST", logger)
+
     # Update bug (must be checked before GET /bugs/{id})
     if method == "PATCH" and "id" in path_params:
         return await update_bug(db, request, env, path_params["id"], logger)
@@ -186,7 +208,9 @@ async def handle_bugs(
                 d.id as domain_id,
                 d.name as domain_name,
                 d.url as domain_url,
-                d.logo as domain_logo
+                d.logo as domain_logo,
+                (SELECT COUNT(*) FROM user_bug_upvotes WHERE bug_id = b.id) AS upvotes,
+                (SELECT COUNT(*) FROM user_bug_flags WHERE bug_id = b.id) AS flags
             FROM bugs b
             LEFT JOIN domains d ON b.domain = d.id
             WHERE b.id = ?
@@ -667,3 +691,62 @@ async def delete_bug(db: Any, request: Any, env: Any, bug_id_str: str, logger: A
     except Exception as e:
         logger.error(f"Error deleting bug: {str(e)}")
         return error_response("Internal server error", status=500)
+
+
+async def set_bug_reaction(
+    db: Any, request: Any, env: Any, bug_id_str: str, reaction: str, add: bool, logger: Any
+) -> Any:
+    """Add (POST) or remove (DELETE) the signed-in user's upvote or flag on a bug.
+
+    Requires a JWT Bearer token for an active user, plus the write:bugs scope when a scoped
+    API key is used. Hidden bugs return 404 like unknown ones. Each user has at most one
+    upvote and one flag per bug, so repeating either call changes nothing. Returns the user's
+    new state and the bug's count, with 201 when POST adds a new one and 200 otherwise.
+    A user who makes too many changes in a minute gets 429.
+    """
+    model, state_key, count_key = _REACTIONS[reaction]
+    err = require_scope(request, SCOPE_WRITE_BUGS)
+    if err:
+        return err
+    try:
+        if not (bug_id_str.isascii() and bug_id_str.isdigit()):
+            return error_response("Invalid bug ID", status=400)
+        bug_id = int(bug_id_str)
+
+        user_id = get_authenticated_user_id(request, env)
+        if user_id is None:
+            return error_response("Authentication required", status=401)
+
+        if is_rate_limited(
+            str(user_id), REACTION_RATE_LIMIT, _RATE_LIMIT_WINDOW_SECONDS, _REACTION_MAX_REQUESTS
+        ):
+            return error_response("Too many requests. Please try again later.", status=429)
+
+        user = await User.objects(db).filter(id=user_id).values("is_active").first()
+        if not user or not user.get("is_active"):
+            return error_response("Authentication required", status=401)
+
+        if not await Bug.objects(db).filter(id=bug_id, is_hidden=0).exists():
+            return error_response("Bug not found", status=404)
+
+        status = 200
+        if add:
+            # UNIQUE(user_id, bug_id) keeps it to one per user, even for concurrent requests.
+            # RETURNING gives a row only when this call added one, so only that call gets 201.
+            inserted = await db.prepare(
+                f"INSERT OR IGNORE INTO {model.table_name} (user_id, bug_id) VALUES (?, ?) RETURNING id"
+            ).bind(user_id, bug_id).first()
+            if inserted:
+                status = 201
+        else:
+            await model.objects(db).filter(user_id=user_id, bug_id=bug_id).delete()
+
+        count = await model.objects(db).filter(bug_id=bug_id).count()
+
+        return json_response({
+            "success": True,
+            "data": {"bug_id": bug_id, state_key: add, count_key: count},
+        }, status=status)
+    except Exception as e:
+        logger.error(f"Error updating bug {reaction}: {e}")
+        return database_error_response(e) or error_response("Internal server error", status=500)

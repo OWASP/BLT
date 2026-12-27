@@ -111,3 +111,14 @@ def test_protected_user_creation_route_keeps_api_key_gate_metadata():
 
     assert routes[("POST", "/users")]["auth_type"] == "api_key"
     assert {"username", "email", "password"} <= _names(routes[("POST", "/users")]["body_fields"])
+
+
+def test_bug_upvote_and_flag_routes_require_bearer_jwt():
+    routes = _routes_by_key()
+
+    for prefix in ("", "/v2"):
+        for reaction in ("upvote", "flag"):
+            for method in ("POST", "DELETE"):
+                route = routes[(method, f"{prefix}/bugs/{{id}}/{reaction}")]
+                assert route["auth_type"] == "api_key_and_bearer_jwt"
+                assert _names(route["path_params"]) == {"id"}
