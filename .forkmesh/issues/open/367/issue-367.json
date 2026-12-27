@@ -19,6 +19,17 @@
             "title": "blt-preflight: file pattern matching misses root-level files and top-level directories",
             "ts": 1798395240445,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "zlX0LbxEZoNuZBOb1kmbcwcyAL0EFt7WHARK9sWwnZY",
+            "authorName": "krxsh007",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798395253857",
+            "sig": "FK0v-OJhJYP8HhgH3J1jkkbXuOinmppaibLrACWVHd9UO1E0f4_O08936q4ZXVThbaGEwga3WvF0595GpY--Dg",
+            "ts": 1798395253857,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-preflight: file pattern matching misses root-level files and top-level directories",
-    "updatedAt": 1798395240445,
+    "updatedAt": 1798395253857,
     "votes": 0
 }
