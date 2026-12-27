@@ -241,6 +241,17 @@
             "sig": "HC7bbyWMtXaE3xLevvu-kA5qLoF4b_8_fIIYXjZViAv4jRoyX14dvOt9oX2i_aVfuyLF_XVWXcrLQ-r3b_p3Bg",
             "ts": 1798373132096,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "D5bGEyRxdoX2iA6WSCSs78IHdbHBG7539m9F_cFUR7A",
+            "authorName": "ashwinkothavade",
+            "authorVerified": true,
+            "body": "This overlaps with #277 (fixing #290), which syncs the welcome text but drops \"Welcome aboard! :🚀:\". My PR builds on #277's commit and adds the line to Lettuce's welcome footer, as blt-sammich did in 2be0516e0, so the two can merge in either order.",
+            "id": "comment-web-1798373390783",
+            "sig": "EknqJDc4AdH0tIM_z_4yL8IDAZmhAfXQvRO8MmWmq6SxNn2QMzst8Yx6Kv_NB4_JEtThRr4Eek4374Q03cgdBg",
+            "ts": 1798373390783,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -252,6 +263,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: OWASP welcome text drifted from blt-sammich; test fails on main",
-    "updatedAt": 1798373132096,
+    "updatedAt": 1798373390783,
     "votes": 0
 }
