@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "zlX0LbxEZoNuZBOb1kmbcwcyAL0EFt7WHARK9sWwnZY",
+    "authorName": "krxsh007",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798356062865,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "zlX0LbxEZoNuZBOb1kmbcwcyAL0EFt7WHARK9sWwnZY",
+            "authorName": "krxsh007",
+            "authorVerified": true,
+            "body": "### Problem\nOn Cloudflare Workers, D1 rejects queries when a missing optional value is bound directly as `None` (it arrives as JavaScript `undefined`). Three database helpers in `blt-netguardian` still do this, even though other stores already omit nullable columns when empty:\n\n- Adding a domain without a source URL fails silently and gets reported as a duplicate instead of being saved (`blt-netguardian/src/domain_queue_store.py`).\n- Marking a webhook event as delivered or skipped fails because the error field is empty, which leaves the event pending so it keeps retrying (`blt-netguardian/src/events_store.py`).\n- Creating an auth session without a GitHub user ID fails instead of storing a null value (`blt-netguardian/src/oauth_github.py`).\n\nLocal tests missed this because standard SQLite accepts `None` as SQL `NULL`.\n\n### Impact\n- Submitting a new seed domain from the Flutter client drops it and reports it as already queued.\n- Successfully delivered webhooks (HTTP 200) and skipped events stay stuck in `pending`, causing repeated retries until marked failed.\n\n### Suggested fix\nOmit optional columns or use literal SQL `NULL` when a value is missing in those three stores, narrow the duplicate-error catch in `domain_queue_store.py`, and add a regression test using a D1 stand-in that rejects `None` binds.\n\n_Drafted with Gemini Helium; verified against `main`._",
+            "id": "open-web-1798356062865",
+            "sig": "2dMCArZAM5qDb_C2W4feoFAnsoI502-D5-TMoJQ-uz_PJQOaRLoEDqIBM0ywCcf2owqMSw-ZdJ8bCZJP3xIjAw",
+            "title": "blt-netguardian: empty optional fields fail on Cloudflare D1 and drop seed domains or webhook status",
+            "ts": 1798356062865,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 364,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-netguardian: empty optional fields fail on Cloudflare D1 and drop seed domains or webhook status",
+    "updatedAt": 1798356062865,
+    "votes": 0
+}
