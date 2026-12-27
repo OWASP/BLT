@@ -43,6 +43,16 @@
             "triage": "accepted",
             "ts": 1798378551578,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aaudhkumar opened pull request #438 for this issue.",
+            "id": "forkbot-pull-438-issue-365",
+            "sig": "",
+            "ts": 1798391874304,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -57,6 +67,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: show and write comments on a bug",
-    "updatedAt": 1798378551578,
+    "updatedAt": 1798391874304,
     "votes": 0
 }
