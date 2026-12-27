@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "aaudhkumar"
+    ],
     "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
     "authorName": "aaudhkumar",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-flutter: show and write comments on a bug",
             "ts": 1798378499249,
             "type": "open"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798378520414-zn0cwg",
+            "sig": "XTVSZpJkb4iYjOO3YNMP-5kI8W4b5N0parCFh3VHZu5NWZXgD6k0IqamatvX9NySQB8DQLN52WdHMJgQdFXaBQ",
+            "ts": 1798378520414,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -33,6 +46,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: show and write comments on a bug",
-    "updatedAt": 1798378499249,
+    "updatedAt": 1798378520414,
     "votes": 0
 }
