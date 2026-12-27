@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "hrinkar01"
+    ],
     "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
     "authorName": "hrinkar01",
     "bountyAddress": "",
@@ -30,6 +32,17 @@
             "triage": "accepted",
             "ts": 1798388302177,
             "type": "comment"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798388304098-t16mrj",
+            "sig": "1oqHvGGGAYDZCPxfU3e8_CACx1El-jpG1zhND4peNg7yu7f5ZIIF8tv3d_2Pj7IHRIFpXOHkO20_nv9xeE05Bg",
+            "ts": 1798388304098,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -41,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: get_api_key() returns untrimmed or empty API keys",
-    "updatedAt": 1798388302177,
+    "updatedAt": 1798388304098,
     "votes": 0
 }
