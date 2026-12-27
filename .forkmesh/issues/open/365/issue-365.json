@@ -32,6 +32,17 @@
             "sig": "XTVSZpJkb4iYjOO3YNMP-5kI8W4b5N0parCFh3VHZu5NWZXgD6k0IqamatvX9NySQB8DQLN52WdHMJgQdFXaBQ",
             "ts": 1798378520414,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear, detailed enhancement request with specifications and acceptance criteria; ready for implementation.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-365-1798378551578",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798378551578,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -46,6 +57,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: show and write comments on a bug",
-    "updatedAt": 1798378520414,
+    "updatedAt": 1798378551578,
     "votes": 0
 }
