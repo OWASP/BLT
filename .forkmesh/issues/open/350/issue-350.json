@@ -230,6 +230,17 @@
             "sig": "OPcLKa4jpnytpJJqmln3JzFudI3tmuS1337cSBbEjXodElX1o4BXEi5hiJEV-4CfqalAZhDg4i0LZGFE7c1XBA",
             "ts": 1798373131948,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@ashwinkothavade you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #350` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:e36ed40da7aaff8da1cb --\u003e",
+            "id": "actions-1798373132096-5-rv4GNH",
+            "sig": "HC7bbyWMtXaE3xLevvu-kA5qLoF4b_8_fIIYXjZViAv4jRoyX14dvOt9oX2i_aVfuyLF_XVWXcrLQ-r3b_p3Bg",
+            "ts": 1798373132096,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -241,6 +252,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: OWASP welcome text drifted from blt-sammich; test fails on main",
-    "updatedAt": 1798373131948,
+    "updatedAt": 1798373132096,
     "votes": 0
 }
