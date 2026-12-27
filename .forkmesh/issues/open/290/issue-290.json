@@ -19,6 +19,16 @@
             "title": "blt-lettuce: test suite fails on main (OWASP welcome text out of sync with blt-sammich)",
             "ts": 1796372078510,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@ashwinkothavade opened pull request #437 for this issue.",
+            "id": "forkbot-pull-437-issue-290",
+            "sig": "",
+            "ts": 1798373985549,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +40,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: test suite fails on main (OWASP welcome text out of sync with blt-sammich)",
-    "updatedAt": 1796372078510,
+    "updatedAt": 1798373985549,
     "votes": 0
 }
