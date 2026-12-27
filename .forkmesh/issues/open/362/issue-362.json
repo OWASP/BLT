@@ -54,6 +54,16 @@
             "sig": "oTefQIrM2PMws739WjyYGT1yd7QHUtD5X3lB5zfA0PO5RUnDxE7mZiaAviXPmHWNuN97Q99RFx3GA8AxShvGBA",
             "ts": 1798302076579,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aaudhkumar opened pull request #436 for this issue.",
+            "id": "forkbot-pull-436-issue-362",
+            "sig": "",
+            "ts": 1798345875531,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -68,6 +78,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: edit and delete your own bug report",
-    "updatedAt": 1798302076579,
+    "updatedAt": 1798345875531,
     "votes": 0
 }
