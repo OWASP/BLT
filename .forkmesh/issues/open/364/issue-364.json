@@ -30,6 +30,17 @@
             "sig": "fFQr3rQsCJqPF9ofINFxAV9orAicv-SyKZz9SwE3vUKHCk_Hi74iFQbWYMJps0bizyUITd4PSoSUiB5nzcX9Bg",
             "ts": 1798356076587,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes a reproducible bug on Cloudflare D1 with missing optional fields causing failures, lists affected files, impact, and a concrete fix suggestion.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-364-1798356121737",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798356121737,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: empty optional fields fail on Cloudflare D1 and drop seed domains or webhook status",
-    "updatedAt": 1798356076587,
+    "updatedAt": 1798356121737,
     "votes": 0
 }
