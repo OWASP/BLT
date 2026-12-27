@@ -32,6 +32,17 @@
             "sig": "Ve1i-QgVZPLcL69Wronwieo8YoFOZ-R3TG0P79TJkl9h2p73_0aD1biio3MyUVGw53N0yc_rq8-cKoSpPf_CCg",
             "ts": 1798400703152,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear bug report with reproducible behavior; the function discards errors and UI always reports success, which should be fixed.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-368-1798400749930",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798400749930,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: export_logs() ignores write errors and UI always reports success",
-    "updatedAt": 1798400703152,
+    "updatedAt": 1798400749930,
     "votes": 0
 }
