@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "zlX0LbxEZoNuZBOb1kmbcwcyAL0EFt7WHARK9sWwnZY",
+    "authorName": "krxsh007",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798395240445,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "zlX0LbxEZoNuZBOb1kmbcwcyAL0EFt7WHARK9sWwnZY",
+            "authorName": "krxsh007",
+            "authorVerified": true,
+            "body": "### Problem\nAll file patterns in `blt-preflight/config/security_patterns.json` start with `**/`, but `AdvisoryEngine._matches_pattern()` in `blt-preflight/src/advisory_engine/core.py` uses Python's `fnmatch.fnmatch()`, which does not support recursive `**/` matching.\n\nBecause git reports repo-relative paths without a leading slash (like `.env` or `auth/login.py`), those paths never match `**/` patterns. Single `*` also crosses `/` boundaries, and Windows backslashes are not normalized.\n\n### Impact\nRunning `pf check` on root-level files (such as `.env` or `secrets.json`) or files in top-level folders (such as `auth/login.py`, `config/settings.py`, or `migrations/0001_initial.py`) misses matching rules, reports no critical issues, and exits `0`.\n\n### Expected behavior\nPatterns starting with `**/` should match root-level files and top-level directories as well as nested paths, single `*` should stay within one path segment, and backslashes should be handled consistently.\n\n### Suggested fix\nReplace `fnmatch.fnmatch()` in `_matches_pattern()` with a small stdlib regex-based POSIX glob matcher (supporting `**/`, segment-scoped `*`, `?`, character classes, and `\\` normalization, Python 3.8+ compatible), and add unit tests covering root-level, top-level, nested, Windows, and non-matching paths.\n\n_Drafted with Gemini Helium; verified against `main`._",
+            "id": "open-web-1798395240445",
+            "sig": "ES3Hf5YYQ3ThcHbBsjM2Pphx2ebMsoddizm6xLT1p9GLoF195DiJXv8JiLgEC4YNRTNS_GQW4Yv3l615JzsYAg",
+            "title": "blt-preflight: file pattern matching misses root-level files and top-level directories",
+            "ts": 1798395240445,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 367,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-preflight: file pattern matching misses root-level files and top-level directories",
+    "updatedAt": 1798395240445,
+    "votes": 0
+}
