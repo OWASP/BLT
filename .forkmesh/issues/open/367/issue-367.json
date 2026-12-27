@@ -30,6 +30,17 @@
             "sig": "FK0v-OJhJYP8HhgH3J1jkkbXuOinmppaibLrACWVHd9UO1E0f4_O08936q4ZXVThbaGEwga3WvF0595GpY--Dg",
             "ts": 1798395253857,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of a concrete bug in pattern matching with reproducible impact and a concrete suggested fix, enabling contributors to start work.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-367-1798395365294",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798395365294,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-preflight: file pattern matching misses root-level files and top-level directories",
-    "updatedAt": 1798395253857,
+    "updatedAt": 1798395365294,
     "votes": 0
 }
