@@ -54,6 +54,16 @@
             "triage": "accepted",
             "ts": 1798440455101,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@hiralmodi opened pull request #442 for this issue.",
+            "id": "forkbot-pull-442-issue-371",
+            "sig": "",
+            "ts": 1798446401078,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -65,6 +75,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: disable cross-origin credential forwarding on HTTP redirects",
-    "updatedAt": 1798440455101,
+    "updatedAt": 1798446401078,
     "votes": 0
 }
