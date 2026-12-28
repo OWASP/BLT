@@ -1,0 +1,39 @@
+{
+    "assignees": [],
+    "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+    "authorName": "aaudhkumar",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798433158683,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Part of [#283](https://git.owaspblt.org/BLT/issues/283) (\"Edit, resolve, delete, bookmark your own issue\").\n\n## Why\n\nCloudflare D1 rejects a bound Python `None` (Pyodide converts `None` to JS `undefined`), while plain SQLite accepts `None` silently in local tests. Today `orm.py`'s `create()`, `update()` and `filter(col=None)` all bind `None`, forcing every handler (`bugs.py`, [PR 259](https://git.owaspblt.org/BLT/pull/259), [PR 265](https://git.owaspblt.org/BLT/pull/265) and upcoming issues) to write raw SQL workarounds or store empty strings instead of `NULL`.\n\n## What exists today\n\n- `blt-api/src/libs/orm.py`: `QuerySet.update()` always emits `field = ?` and binds `value`; `Model.create()` always emits `?` for every value in `kwargs`; `QuerySet._build_condition()` emits `field = ?` for `exact` even when `value is None`.\n- `blt-api/tests/mock_helpers.py` (`MockDB`) and local SQLite helpers accept bound `None` silently, hiding D1 failures until deployment. [PR 264](https://git.owaspblt.org/BLT/pull/264) (`tests/test_bug_comments.py`) had to write its own local D1-strict wrapper.\n\n## What to build\n\n- In `QuerySet.update()` (`blt-api/src/libs/orm.py`): when a value is `None`, emit `f\"{field} = NULL\"` in the `SET` clause and leave it out of `set_params`.\n- In `Model.create()`: when a value is `None`, emit literal `NULL` in `VALUES (...)` and leave it out of the bound parameters.\n- In `QuerySet._build_condition()`: when `op == \"exact\"` and `value is None`, emit `f\"{field} IS NULL\"` with no bound parameter.\n- Add a shared D1-strict SQLite wrapper in `blt-api/tests/mock_helpers.py` (or a pytest fixture in `blt-api/tests/conftest.py`) that raises `TypeError` whenever `.bind(...)` receives `None`, so all ORM and handler tests can catch D1 `None` bugs automatically.\n\n## Also handle, each with a test\n\nThese are easy to miss. Handle every point here and add a test for it.\n\n- Mixed payloads with both `None` and non-`None` values keep parameter order exact in `UPDATE ... SET ... WHERE ...` and `INSERT INTO ... VALUES (...)`.\n- `update()` with only `None` values (such as clearing `closed_by=None, closed_date=None`) emits valid SQL with empty `set_params` and still binds `where_params`.\n- Existing tests in `blt-api/tests/test_orm.py` continue to pass.\n\n## Depends on\n\nNothing. It can start now and removes the raw-SQL `NULL` workaround across upcoming blt-api issues.\n\n## Done when\n\n- [ ] `Model.create(db, ...)` with `None` values inserts `NULL` without binding `None`\n- [ ] `QuerySet.update(...)` with `None` values sets columns to `NULL` without binding `None`\n- [ ] `QuerySet.filter(col=None)` emits `col IS NULL` with no bound parameter\n- [ ] A shared D1-strict test helper exists in `blt-api/tests/` and fails whenever a query binds `None`\n\n## Tests\n\nExtend `blt-api/tests/test_orm.py` with SQL/parameter assertions and real SQLite tests running through the D1-strict helper.\n\n**Do this work together with its tests, in the same pull request.** Every point under \"Done when\" and \"Also handle\" needs a test that fails without your change.\n\n## Not in this issue\n\nRefactoring existing handlers that already have raw SQL `NULL` workarounds (they can simplify as they are touched).\n\n## Working in blt-api\n\n- [PR 148](https://git.owaspblt.org/BLT/pull/148) makes `get_authenticated_user_id` async with a `db` argument, removes `get_header` from `libs/auth_context.py`, and requires an integer `session_version` claim. If it is merged, write `await get_authenticated_user_id(request, env, db)` and do not import `get_header` from `auth_context`.\n- D1 refuses a bound `None`. Once \"blt-api: emit SQL NULL for None values in orm.py for D1\" is merged, `orm.py`'s `create()` and `update()` emit SQL `NULL` automatically and the shared D1-strict test helper catches bound `None`. Until then, leave the column out or write `NULL` in the SQL, and make the test database refuse `None` (`tests/test_bug_comments.py` in [PR 264](https://git.owaspblt.org/BLT/pull/264) shows how).\n- Answer with `json_response`, `paginated_response` and `error_response` from `utils`. Never put exception text in an answer.\n- Usernames are encrypted: decrypt `username_encrypted` with `decrypt_sensitive`.\n- Run `scripts/ci/test.sh blt-api` and paste the result in the pull request. Behaviour changes need a test.\n\n---\nCheck the open issues and pull requests first, so two people don't build the same thing. If something here doesn't match the code, trust the code and say so in a comment.",
+            "id": "open-web-1798433158683",
+            "sig": "JwUfN2-s5Dh2GLHNYY_eMOvyg63SygesU21N8QZ4lwnhEiGSN2T0_hdtUAlzhIhO2Iq1A3UfrcTG5HDnO_xDAg",
+            "title": "blt-api: emit SQL NULL for None values in orm.py for D1",
+            "ts": 1798433158683,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-api",
+        "bug",
+        "good first issue"
+    ],
+    "milestone": "",
+    "number": 370,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: emit SQL NULL for None values in orm.py for D1",
+    "updatedAt": 1798433158683,
+    "votes": 0
+}
