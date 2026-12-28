@@ -32,6 +32,17 @@
             "sig": "bZJR1kg1L35Umq_Vdcc-Q3r0S8mhGuA3ugzvn6rzPqy4c5EYWxsnEP8j9HO-BDUezSbyCqTbIPRYEauRTFT1Bg",
             "ts": 1798440386274,
             "type": "claim"
+        },
+        {
+            "assignee": "hiralmodi",
+            "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
+            "authorName": "hiralmodi",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798440387554-6m3g8c",
+            "sig": "iYrS_0uycEToWOxUaUL7NN2W4cJwGNNnZcvSzM_1WcJCsU9DSNz1cgDFTIPQ1_vFGJOlzx9KNiFUYOIsC6B3Bw",
+            "ts": 1798440387554,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: disable cross-origin credential forwarding on HTTP redirects",
-    "updatedAt": 1798440386274,
+    "updatedAt": 1798440387554,
     "votes": 0
 }
