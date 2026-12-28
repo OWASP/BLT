@@ -32,6 +32,17 @@
             "sig": "96UVI3-47h58Fki5APescQG5f-5QuNPthQJZhUeXE_LBy8IBxX49LlRK2ujwptfUWw_bDs6si2nw0SOT1rGhCA",
             "ts": 1798442158426,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe request clearly describes a new feature with concrete UI behavior and implementation details, making it actionable for contributors.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-372-1798442196040",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798442196040,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: add an on-demand issue inspector for full report details",
-    "updatedAt": 1798442158426,
+    "updatedAt": 1798442196040,
     "votes": 0
 }
