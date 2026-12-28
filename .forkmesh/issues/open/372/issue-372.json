@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+    "authorName": "hrinkar01",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798442151855,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "## Summary:\n\nThe Issues tab currently only displays summary fields from GET /v2/bugs (id, url, title, description, status, severity). The CLI discards most other fields returned by the API, and there is no way to view the full vulnerability report from the TUI.\n\nThe backend already exposes GET /v2/bugs/{id} (and MCP exposes blt://v2/bugs/{id}), which returns additional report data such as bug_type, steps_to_reproduce, markdown_description, tags, screenshots, verified, score, views, cve_id, cve_score, domain info, and timestamps.\n\n## Proposed Implementation:\n\nAdd a scrollable issue inspector overlay to the Issues tab (no backend changes required):\n\n- Press d on a selected issue to open the inspector.\n- Fetch GET /v2/bugs/{id} in Live mode, or read blt://v2/bugs/{id} in MCP mode.\n- Show a loading state while fetching and an error status if the request fails.\n- Display the full report: metadata, description, steps to reproduce, tags, screenshot count/metadata, verification/score/CVE details, domain, and timestamps.\n- Support scrolling for long reports and close with [Esc].\n- Cache fetched details per issue ID so reopening the same issue is instant.\n- Update the help modal, footer hints, and README.md keyboard shortcuts.",
+            "id": "open-web-1798442151855",
+            "sig": "yP0Q8MrhuR2ZkgFzTddYa2zvWj7ZhzjYFfwedv5Gig6YipFCl9EJVY8UtS027AQ3LdloTIZFZdxAUluK0WPODA",
+            "title": "blt-cli: add an on-demand issue inspector for full report details",
+            "ts": 1798442151855,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 372,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-cli: add an on-demand issue inspector for full report details",
+    "updatedAt": 1798442151855,
+    "votes": 0
+}
