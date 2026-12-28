@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "hiralmodi"
+    ],
     "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
     "authorName": "hiralmodi",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-mcp: disable cross-origin credential forwarding on HTTP redirects",
             "ts": 1798440376522,
             "type": "open"
+        },
+        {
+            "assignee": "hiralmodi",
+            "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
+            "authorName": "hiralmodi",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798440386274-c8jo9e",
+            "sig": "bZJR1kg1L35Umq_Vdcc-Q3r0S8mhGuA3ugzvn6rzPqy4c5EYWxsnEP8j9HO-BDUezSbyCqTbIPRYEauRTFT1Bg",
+            "ts": 1798440386274,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-mcp: disable cross-origin credential forwarding on HTTP redirects",
-    "updatedAt": 1798440376522,
+    "updatedAt": 1798440386274,
     "votes": 0
 }
