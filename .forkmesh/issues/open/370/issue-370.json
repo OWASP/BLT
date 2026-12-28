@@ -32,6 +32,17 @@
             "sig": "jqDpWMHUg1VSsyU7DFgmPWXzyGAg5aDEhRL9t0HjrwVU_CV7iRRidyiLL1GpZXrGceCE5kj2jRjRVgdfHMSNDw",
             "ts": 1798433194802,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear, actionable bug/feature request with concrete steps and test expectations; ready for implementation.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-370-1798433208873",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798433208873,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -47,6 +58,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: emit SQL NULL for None values in orm.py for D1",
-    "updatedAt": 1798433194802,
+    "updatedAt": 1798433208873,
     "votes": 0
 }
