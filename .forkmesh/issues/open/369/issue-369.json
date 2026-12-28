@@ -1,6 +1,7 @@
 {
     "assignees": [
-        "aniket866"
+        "aniket866",
+        "erevos"
     ],
     "author": "RM1lSqsrim7jUqATvJzK9Pv-JqhRm7F-SW2wZCV-e8I",
     "authorName": "nevus",
@@ -43,6 +44,17 @@
             "sig": "IsPsbVo3QqTvSrhSEKOz7nGOf8yNPpXj8dSwytd5PktGHEvyp1khasiZ7KgMJph-SZeI-FasneCaRzj9ow42BA",
             "ts": 1798473393709,
             "type": "claim"
+        },
+        {
+            "assignee": "erevos",
+            "author": "m-s7t9GqNuitMTSsrmXR3_Q2kSfE0Uf0I0RCFC9Lp1M",
+            "authorName": "erevos",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798485703633-18s29n",
+            "sig": "kpxCVdaUDhkgpeElQKt5KUsTYlu6WfsGcPu3AvOuhNvAcBVoDc7qvZV7YAu5XqvDkE1JEAlO1WSQPwnJIP5RAA",
+            "ts": 1798485703633,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -54,6 +66,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: set hunt and domain when reporting from a bug hunt",
-    "updatedAt": 1798473393709,
+    "updatedAt": 1798485703633,
     "votes": 0
 }
