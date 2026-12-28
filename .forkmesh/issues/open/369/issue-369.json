@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "RM1lSqsrim7jUqATvJzK9Pv-JqhRm7F-SW2wZCV-e8I",
+    "authorName": "nevus",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798418222827,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RM1lSqsrim7jUqATvJzK9Pv-JqhRm7F-SW2wZCV-e8I",
+            "authorName": "nevus",
+            "authorVerified": true,
+            "body": "When a user opens the report page from a bug hunt page, set `hunt` to that hunt, and `domain` when it is known, so the report is linked to them.",
+            "id": "open-web-1798418222827",
+            "sig": "N5P_cpqtYEJLUg9-udrUiRycyBCseGd3H-CFTMIbJq57alGE-H0kBhcxeVAkmP_g6ncp046uXfgbEgxrv2_2AQ",
+            "title": "blt-flutter: set hunt and domain when reporting from a bug hunt",
+            "ts": 1798418222827,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 369,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: set hunt and domain when reporting from a bug hunt",
+    "updatedAt": 1798418222827,
+    "votes": 0
+}
