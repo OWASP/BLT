@@ -19,6 +19,17 @@
             "title": "blt-flutter: set hunt and domain when reporting from a bug hunt",
             "ts": 1798418222827,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nFeature request to prepopulate the `hunt` and `domain` fields when the report page is opened from a bug hunt page, linking the report appropriately.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-369-1798418389932",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798418389932,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: set hunt and domain when reporting from a bug hunt",
-    "updatedAt": 1798418222827,
+    "updatedAt": 1798418389932,
     "votes": 0
 }
