@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "hrinkar01"
+    ],
     "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
     "authorName": "hrinkar01",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-cli: add an on-demand issue inspector for full report details",
             "ts": 1798442151855,
             "type": "open"
+        },
+        {
+            "assignee": "hrinkar01",
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798442158426-oux5mb",
+            "sig": "96UVI3-47h58Fki5APescQG5f-5QuNPthQJZhUeXE_LBy8IBxX49LlRK2ujwptfUWw_bDs6si2nw0SOT1rGhCA",
+            "ts": 1798442158426,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: add an on-demand issue inspector for full report details",
-    "updatedAt": 1798442151855,
+    "updatedAt": 1798442158426,
     "votes": 0
 }
