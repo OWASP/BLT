@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
+    "authorName": "hiralmodi",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798440376522,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
+            "authorName": "hiralmodi",
+            "authorVerified": true,
+            "body": "# Summary\n- In blt-mcp/blt_mcp/server_base.py (lines 232-236), the shared httpx.AsyncClient uses follow_redirects=True with a default X-BLT-API-KEY header. While httpx strips standard Authorization headers on cross-origin redirects, it does not strip custom headers, so X-BLT-API-KEY is forwarded to cross-origin redirect targets.\n- In blt-mcp/blt_mcp/cli.py (lines 67-92), the CLI login client also uses follow_redirects=True. On a cross-origin 307 or 308 redirect, httpx resends the JSON request body containing the user's password to the redirect host.",
+            "id": "open-web-1798440376522",
+            "sig": "H7PxuE0IW5kZCWBVEX6I-031MAlm2C4TGMf2481EGjsEXNrLGRc34FyEQ1BAVJt95jigmpkC8Hsv62xY--dDBw",
+            "title": "blt-mcp: disable cross-origin credential forwarding on HTTP redirects",
+            "ts": 1798440376522,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 371,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-mcp: disable cross-origin credential forwarding on HTTP redirects",
+    "updatedAt": 1798440376522,
+    "votes": 0
+}
