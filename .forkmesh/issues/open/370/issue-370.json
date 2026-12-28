@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "aaudhkumar"
+    ],
     "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
     "authorName": "aaudhkumar",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-api: emit SQL NULL for None values in orm.py for D1",
             "ts": 1798433158683,
             "type": "open"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798433194802-19nh193",
+            "sig": "jqDpWMHUg1VSsyU7DFgmPWXzyGAg5aDEhRL9t0HjrwVU_CV7iRRidyiLL1GpZXrGceCE5kj2jRjRVgdfHMSNDw",
+            "ts": 1798433194802,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -34,6 +47,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: emit SQL NULL for None values in orm.py for D1",
-    "updatedAt": 1798433158683,
+    "updatedAt": 1798433194802,
     "votes": 0
 }
