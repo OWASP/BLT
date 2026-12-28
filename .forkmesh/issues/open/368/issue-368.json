@@ -43,6 +43,16 @@
             "triage": "accepted",
             "ts": 1798400749930,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@hrinkar01 opened pull request #441 for this issue.",
+            "id": "forkbot-pull-441-issue-368",
+            "sig": "",
+            "ts": 1798405225797,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: export_logs() ignores write errors and UI always reports success",
-    "updatedAt": 1798400749930,
+    "updatedAt": 1798405225797,
     "votes": 0
 }
