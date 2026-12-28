@@ -54,6 +54,16 @@
             "sig": "K0iptc_tB7qHsB-ykeLyCcGe4URr61RjVE__UHF8stOtdtm4E3N3Zhwnua0eIV9ie1VOBySxGlBL6mnHgItZCA",
             "ts": 1798433210899,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aaudhkumar opened pull request #444 for this issue.",
+            "id": "forkbot-pull-444-issue-370",
+            "sig": "",
+            "ts": 1798452707482,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -69,6 +79,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: emit SQL NULL for None values in orm.py for D1",
-    "updatedAt": 1798433210899,
+    "updatedAt": 1798452707482,
     "votes": 0
 }
