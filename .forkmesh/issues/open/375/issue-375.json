@@ -32,6 +32,17 @@
             "sig": "YaETb4qKme4rRtpQNopTDEwBSMJr9OjfWzgqXoHyq8aDfnOiaaFPn-U6gGajSHEMHJEn0qVqbJrQa-IUUkfyBQ",
             "ts": 1798566740080,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6ukJzGoRHbO8f-_Mnh5HcEQ7XZhjMOjtmlV9g-iAzC8",
+            "authorName": "atrijbajpai",
+            "authorVerified": true,
+            "body": "I'd like to work on this and submit a PR. Could you please assign this issue to me?",
+            "id": "comment-web-1798566751721",
+            "sig": "KzfzIpHERR8l7RIgi9IEAw87M2IEyVZD_myGsJlmtTzlN27MkQ1sQmEDUmakB9Np4hZVUR_T1SpSGmcPMxqyCQ",
+            "ts": 1798566751721,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[scripts/ci] test.sh crashes with \"unbound variable\" on empty arrays in Bash 3.2 (macOS)",
-    "updatedAt": 1798566740080,
+    "updatedAt": 1798566751721,
     "votes": 0
 }
