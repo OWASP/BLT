@@ -66,6 +66,16 @@
             "sig": "fwumbODLi8cJG7qiVgMRkfBaV3S--uL0RYDfKC060e6Z2byNZacxb6w6YX8yS3A5W_ww1YnXVwlBuII7rWnYDA",
             "ts": 1798541128114,
             "type": "comment"
+        },
+        {
+            "author": "6Qm-t0cI7MFXD2itRd0AF_Qvm9niGpUGOe62V3X6Rf0",
+            "authorName": "ayush54",
+            "authorVerified": true,
+            "id": "delete-web-1798544474772-gionfm",
+            "sig": "lZ74_cdl0mV15EypNfwsAeOsIuM6thDOeCLlK4aDfx75kTj815TfKgjsWOR5zfR6UEQqkNSsZf7QBa2cNlKcCQ",
+            "target": "comment-web-1798541105055",
+            "ts": 1798544474772,
+            "type": "delete"
         }
     ],
     "labels": [
@@ -81,6 +91,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sammich: update README setup, structure and command table for the Cloudflare Worker",
-    "updatedAt": 1798541128114,
+    "updatedAt": 1798544474772,
     "votes": 0
 }
