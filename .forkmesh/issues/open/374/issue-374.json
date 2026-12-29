@@ -65,6 +65,16 @@
             "sig": "5W-wS8mt9mq0eZEjx81SkrW_bwnQzC18YK15gn5KELsWFbMyvfC26biTEY4rCfwpjz0FJlqaYVbL9-AIOL4_AQ",
             "ts": 1798561264698,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@atrijbajpai opened pull request #450 for this issue.",
+            "id": "forkbot-pull-450-issue-374",
+            "sig": "",
+            "ts": 1798562247101,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -76,6 +86,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] GET /bugs/search does not match bug title",
-    "updatedAt": 1798561264698,
+    "updatedAt": 1798562247101,
     "votes": 0
 }
