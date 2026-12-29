@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "atrijbajpai"
+    ],
     "author": "6ukJzGoRHbO8f-_Mnh5HcEQ7XZhjMOjtmlV9g-iAzC8",
     "authorName": "atrijbajpai",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "[scripts/ci] test.sh crashes with \"unbound variable\" on empty arrays in Bash 3.2 (macOS)",
             "ts": 1798566717968,
             "type": "open"
+        },
+        {
+            "assignee": "atrijbajpai",
+            "author": "6ukJzGoRHbO8f-_Mnh5HcEQ7XZhjMOjtmlV9g-iAzC8",
+            "authorName": "atrijbajpai",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798566740080-1hxrvos",
+            "sig": "YaETb4qKme4rRtpQNopTDEwBSMJr9OjfWzgqXoHyq8aDfnOiaaFPn-U6gGajSHEMHJEn0qVqbJrQa-IUUkfyBQ",
+            "ts": 1798566740080,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[scripts/ci] test.sh crashes with \"unbound variable\" on empty arrays in Bash 3.2 (macOS)",
-    "updatedAt": 1798566717968,
+    "updatedAt": 1798566740080,
     "votes": 0
 }
