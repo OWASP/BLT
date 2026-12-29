@@ -32,6 +32,17 @@
             "sig": "zOq9fE1pz0o5TwNql-w92IEDxCZaZdR_9nzqMlU3LDX_8_FY71MVcBwY47cJlFDMUWSMfE3N3It4o-D1woPuAQ",
             "ts": 1798522217708,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear, actionable enhancement to add a shared helper for checking active accounts and wiring it into write handlers, with detailed requirements and tests.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-373-1798522253009",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798522253009,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -46,6 +57,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: refuse writes from closed accounts in one shared check",
-    "updatedAt": 1798522217708,
+    "updatedAt": 1798522253009,
     "votes": 0
 }
