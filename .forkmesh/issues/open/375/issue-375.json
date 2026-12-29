@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "6ukJzGoRHbO8f-_Mnh5HcEQ7XZhjMOjtmlV9g-iAzC8",
+    "authorName": "atrijbajpai",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798566717968,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "6ukJzGoRHbO8f-_Mnh5HcEQ7XZhjMOjtmlV9g-iAzC8",
+            "authorName": "atrijbajpai",
+            "authorVerified": true,
+            "body": "### Summary\n`scripts/ci/test.sh` enables `set -uo pipefail` (line 4) and expands `${passed[*]}`, `${failed[*]}`, `${skipped[*]}` (lines 64–66) and `${changed[*]}` (line 23) without checking for empty arrays. On macOS `/bin/bash` (Bash 3.2), expanding an empty array under `set -u` exits with `unbound variable` even when all tests pass.\n\n### Steps to Reproduce\n1. On macOS (`/bin/bash`), run `scripts/ci/test.sh blt-api`.\n2. Observe that `blt-api` passes (`--- blt-api: PASS`), then the script aborts with:\n   `scripts/ci/test.sh: line 65: failed[*]: unbound variable`\n\n### Expected Behavior\nEmpty arrays (`passed`, `failed`, `skipped`, `changed`) should expand safely under `set -u` on Bash 3.2+, and `scripts/ci/test.sh` should exit `0` when all selected projects pass.\n\n---\n*Found while running `scripts/ci/test.sh blt-api` on macOS and verified with Gemini via Antigravity.*",
+            "id": "open-web-1798566717968",
+            "sig": "EAeRxOMdoqletjcy3bxqp2aT4PHD-4_V6rI5pqnTnnZRgO2-V6D7UgW30MUJG099bYLOZMVDTYao1WRyfOfWCQ",
+            "title": "[scripts/ci] test.sh crashes with \"unbound variable\" on empty arrays in Bash 3.2 (macOS)",
+            "ts": 1798566717968,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 375,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "[scripts/ci] test.sh crashes with \"unbound variable\" on empty arrays in Bash 3.2 (macOS)",
+    "updatedAt": 1798566717968,
+    "votes": 0
+}
