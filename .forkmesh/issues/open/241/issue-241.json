@@ -95,6 +95,16 @@
             "title": "Fix broken Forgot Password page returning 404 / Improve BLT-Next Authentication and Account Recovery",
             "ts": 1794730878644,
             "type": "title"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@preetam opened pull request #445 for this issue.",
+            "id": "forkbot-pull-445-issue-241",
+            "sig": "",
+            "ts": 1798486526540,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -106,6 +116,6 @@
     "startDate": 0,
     "status": "open",
     "title": "Fix broken Forgot Password page returning 404 / Improve BLT-Next Authentication and Account Recovery",
-    "updatedAt": 1794730878644,
+    "updatedAt": 1798486526540,
     "votes": 0
 }
