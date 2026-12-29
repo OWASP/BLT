@@ -43,6 +43,17 @@
             "sig": "-xML6seV0iPzBc-9acRNBHP6TzUYq2Olt2MW7bdxjKPoBqPwL2SdxRCL81ErbaTwbKHDKAUtq5dOi2Z9PZozCg",
             "ts": 1798570497965,
             "type": "claim"
+        },
+        {
+            "assignee": "cherrybowcharm",
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798570498236-ee04k7",
+            "sig": "x2qRmsa44hNq6CcIQ-lUYsX2CkYAtCa2xLFyJy5wkHp1XXEYJsHwK_n8v6QbzzqUrTI10wzdFF89y0ft6NMTAQ",
+            "ts": 1798570498236,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -57,6 +68,6 @@
     "startDate": 0,
     "status": "open",
     "title": "Review: blt-owasp-wich redesign and blt-rewards community links",
-    "updatedAt": 1798570497965,
+    "updatedAt": 1798570498236,
     "votes": 0
 }
