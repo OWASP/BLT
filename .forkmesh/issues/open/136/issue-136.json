@@ -142,6 +142,17 @@
             "sig": "DO1x9t7_dfDimZb-OqQtYuXlitC30J5IsEUf3J5AULd6_iTBkcQ8vcTZabUuwZynukD1Ckv4ldnSW8xI-mb7Cw",
             "ts": 1798550677356,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@shreya-kindalkar you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #136` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:258015b2453ebb2bbe97 --\u003e",
+            "id": "actions-1798550678085-BKEBjSGw",
+            "sig": "tGRincDEfsU7Q8Xd4sOex5TqBt_4T4cPmBs4ge_rFRYrp3fnoqMzWYfgjcFImHZd6UpmxWVFLa9hVrR90CZ5Bg",
+            "ts": 1798550678085,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -157,6 +168,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sammich: update README setup, structure and command table for the Cloudflare Worker",
-    "updatedAt": 1798550677356,
+    "updatedAt": 1798550678085,
     "votes": 0
 }
