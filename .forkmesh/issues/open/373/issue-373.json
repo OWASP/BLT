@@ -1,0 +1,38 @@
+{
+    "assignees": [],
+    "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+    "authorName": "aaudhkumar",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798522180723,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Part of [#283](https://git.owaspblt.org/BLT/issues/283) (\"OAuth sign-in (GitHub / Google), profile edit, API keys\").\n\n## Why\n\nNo route closes an account today, but [PR 259](https://git.owaspblt.org/BLT/pull/259) and [#281](https://git.owaspblt.org/BLT/issues/281) add one. A session token stays valid for 24 hours (`ACCESS_TOKEN_EXPIRES_SECONDS` in `handlers/auth.py`), so handlers need to check that the account is still active, not only that the token is valid. Adding the shared helper early lets every new API handler use it from day one, while existing handlers can be wired once the open PRs touching them merge.\n\n## What exists today\n\n- Sign-in checks `is_active`. `PATCH /bugs/{id}` checks it for staff only.\n- Existing handlers that write for a user: `bugs.py`, `jobs.py`, `hackathons.py`, and `handle_api_keys` in `auth.py`. All four are touched by open pull requests today.\n- Open pull requests add more: [PR 260](https://git.owaspblt.org/BLT/pull/260) (reactions), [PR 261](https://git.owaspblt.org/BLT/pull/261) (follows), [PR 264](https://git.owaspblt.org/BLT/pull/264) (comments), [PR 265](https://git.owaspblt.org/BLT/pull/265) (work logs), [PR 367](https://git.owaspblt.org/BLT/pull/367) (upvote and flag). [PR 259](https://git.owaspblt.org/BLT/pull/259) already does its own check.\n\n## What to build\n\nSplit this into two pull requests so new handlers are not blocked by the open PR queue:\n\n- **PR 1 (add the helper early):** Add `get_active_user_id(request, env, db, *, allow_api_key=True)` to `libs/auth_context.py`. It takes the user from a personal API key (when `allow_api_key=True`) or a Bearer token, reads `users.is_active` once, and returns the id, or `None` if the account is missing or closed. New API handlers can use it right away.\n- **PR 2 (update existing handlers after the open PRs merge):** Wire `get_active_user_id` into every existing write handler (`bugs.py`, `jobs.py`, `hackathons.py`, `auth.py`) and the newly merged handlers from [PR 260](https://git.owaspblt.org/BLT/pull/260), [PR 261](https://git.owaspblt.org/BLT/pull/261), [PR 264](https://git.owaspblt.org/BLT/pull/264), [PR 265](https://git.owaspblt.org/BLT/pull/265) and [PR 367](https://git.owaspblt.org/BLT/pull/367). `None` means 401 with \"Authentication required\". `POST /bugs` with no credentials at all stays anonymous.\n- Keep read-only routes as they are.\n\n## Also handle, each with a test\n\nThese are easy to miss. Handle every point here and add a test for it.\n\n- [PR 148](https://git.owaspblt.org/BLT/pull/148) makes `get_authenticated_user_id` async with a `db` argument, drops `get_header` from `libs/auth_context.py`, and checks an integer `session_version` column on `users`. If it is merged, read `session_version` and `is_active` in that same single query (not two), confirm purpose-scoped tokens are still refused, and don't depend on `auth_context.get_header`.\n- A deleted user id in a valid token gets 401, not a 500.\n\n## Depends on\n\nNothing for PR 1 (adding the helper and its unit tests); coordinate with [PR 148](https://git.owaspblt.org/BLT/pull/148) if it lands first. PR 2 (wiring existing handlers) waits for [#355](https://git.owaspblt.org/BLT/issues/355), [PR 148](https://git.owaspblt.org/BLT/pull/148), [PR 259](https://git.owaspblt.org/BLT/pull/259), [PR 260](https://git.owaspblt.org/BLT/pull/260), [PR 261](https://git.owaspblt.org/BLT/pull/261), [PR 264](https://git.owaspblt.org/BLT/pull/264), [PR 265](https://git.owaspblt.org/BLT/pull/265) and [PR 367](https://git.owaspblt.org/BLT/pull/367) so each handler is updated once.\n\n## Done when\n\n- [ ] `get_active_user_id` is in `libs/auth_context.py` with both `allow_api_key=True` and `allow_api_key=False` modes (PR 1)\n- [ ] A closed account with a still-valid token gets 401 on every write route (PR 2)\n- [ ] An active account sees no change\n- [ ] Each request runs at most one extra query\n\n## Tests\n\nPR 1: unit tests for `get_active_user_id` (Bearer, personal key with `allow_api_key=True` and `False`, closed account, deleted user id, purpose-scoped token, no credentials). PR 2: one closed-account test per wired handler.\n\n**Do this work together with its tests, in the same pull request.** Every point under \"Done when\" and \"Also handle\" needs a test that fails without your change.\n\n## Not in this issue\n\nToken refresh or a revocation list. The routes that close accounts.\n\n## Working in blt-api\n\n- The signed-in user is `get_request_user_id(request) or get_authenticated_user_id(request, env)`: a personal API key first, then the Bearer token. A write with a personal key must also pass `require_scope`.\n- [PR 148](https://git.owaspblt.org/BLT/pull/148) makes `get_authenticated_user_id` async with a `db` argument, removes `get_header` from `libs/auth_context.py`, and requires an integer `session_version` claim. If it is merged, write `await get_authenticated_user_id(request, env, db)` and do not import `get_header` from `auth_context`.\n- D1 refuses a bound `None`. Once [#370](https://git.owaspblt.org/BLT/issues/370) is merged, `orm.py`'s `create()` and `update()` emit SQL `NULL` automatically and the shared D1-strict test helper catches bound `None`. Until then, leave the column out or write `NULL` in the SQL, and make the test database refuse `None` (`tests/test_bug_comments.py` in [PR 264](https://git.owaspblt.org/BLT/pull/264) shows how).\n- Answer with `json_response`, `paginated_response` and `error_response` from `utils`. Never put exception text in an answer.\n- Usernames are encrypted: decrypt `username_encrypted` with `decrypt_sensitive`.\n- Run `scripts/ci/test.sh blt-api` and paste the result in the pull request. Behaviour changes need a test.\n\n---\nCheck the open issues and pull requests first, so two people don't build the same thing. If something here doesn't match the code, trust the code and say so in a comment.",
+            "id": "open-web-1798522180723",
+            "sig": "LtAdd6h_CVB72A8tzYPOeoohgChFF1pKpulzk7HD777P8WBvSMCH8z2sjivIvSB6AS7fVjIUfW1MjXofyhRVBw",
+            "title": "blt-api: refuse writes from closed accounts in one shared check",
+            "ts": 1798522180723,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-api",
+        "enhancement"
+    ],
+    "milestone": "",
+    "number": 373,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: refuse writes from closed accounts in one shared check",
+    "updatedAt": 1798522180723,
+    "votes": 0
+}
