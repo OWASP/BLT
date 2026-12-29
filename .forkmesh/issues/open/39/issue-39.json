@@ -54,6 +54,16 @@
             "sig": "x2qRmsa44hNq6CcIQ-lUYsX2CkYAtCa2xLFyJy5wkHp1XXEYJsHwK_n8v6QbzzqUrTI10wzdFF89y0ft6NMTAQ",
             "ts": 1798570498236,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@cherrybowcharm opened pull request #453 for this issue.",
+            "id": "forkbot-pull-453-issue-39",
+            "sig": "",
+            "ts": 1798574459115,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -68,6 +78,6 @@
     "startDate": 0,
     "status": "open",
     "title": "Review: blt-owasp-wich redesign and blt-rewards community links",
-    "updatedAt": 1798570498236,
+    "updatedAt": 1798574459115,
     "votes": 0
 }
