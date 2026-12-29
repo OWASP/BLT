@@ -151,6 +151,17 @@
             "sig": "gx3PqegbSE3POafAhtFLT6yH0mDGQsL6wFjrlUCZSjw16HSxLzTTEWKvTeeLGfCGqjZU89NBPu9IKlApgWijDw",
             "ts": 1798544541303,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@ayush54 you can't be assigned to this issue because you are already assigned to #136. Please open a pull request for it that says `Fixes #136` in its description, or comment `/unassign` there, before taking another issue. \u003c!-- blt-assign-refused:ayush54 --\u003e \u003c!-- blt-assign:8ca804f579a993056990 --\u003e",
+            "id": "actions-1798544596350-8j58prnu",
+            "sig": "GeayrsisJT9-wtOUsNAsUm0O8frSaNhLiVs7dbpyOTswmnkilhG5l-hL7RjUlQ-VQRleluSDQ5Dau_sTjA5_Dg",
+            "ts": 1798544596350,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -164,6 +175,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[UI] Empty-state icons in Leaderboard cards are misaligned and pushed against the left border",
-    "updatedAt": 1798544541303,
+    "updatedAt": 1798544596350,
     "votes": 0
 }
