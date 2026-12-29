@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "6ukJzGoRHbO8f-_Mnh5HcEQ7XZhjMOjtmlV9g-iAzC8",
+    "authorName": "atrijbajpai",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798560765406,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "6ukJzGoRHbO8f-_Mnh5HcEQ7XZhjMOjtmlV9g-iAzC8",
+            "authorName": "atrijbajpai",
+            "authorVerified": true,
+            "body": "### Summary\n`GET /bugs/search` in `blt-api/src/handlers/bugs.py` selects `b.title` (added in `migrations/0015_add_bug_fields.sql`), but its `WHERE` clause only filters on `b.url` and `b.description`.\n\n### Steps to Reproduce\n1. Create a bug with a distinct `title` (e.g. `\"Header XSS\"`) that does not appear in `url` or `description`.\n2. Call `GET /bugs/search?q=Header`.\n3. Observe that the bug is not matched.\n\n### Expected Behavior\n`GET /bugs/search` should also match against `b.title`.\n\n---\n*Found with Gemini via Antigravity; verified in `blt-api/src/handlers/bugs.py` by me.*",
+            "id": "open-web-1798560765406",
+            "sig": "YB5w00i2YDvpfsxf2oCCtKn-yVCvsY5JPFzTXmvwNBQN7_31Bs4m9_dgBnnRM8t3N1X3u4cF-SerdhBM-m3pBg",
+            "title": "[blt-api] GET /bugs/search does not match bug title",
+            "ts": 1798560765406,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 374,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "[blt-api] GET /bugs/search does not match bug title",
+    "updatedAt": 1798560765406,
+    "votes": 0
+}
