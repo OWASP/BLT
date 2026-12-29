@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "ayush54"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -42,6 +44,17 @@
             "sig": "t-mHSj-9QELAtAsv-Xd8gYRUBOc0JH8S3pR_2xW1acf0uKR56GvlWFId1igqy7b4yNLeAbZuCbBYhVH7A-78CQ",
             "ts": 1798541105055,
             "type": "comment"
+        },
+        {
+            "assignee": "ayush54",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1798541127951-CKPJ4cpV",
+            "sig": "r3S2XtJp6C9e8I1SR63FNMGiZn8ijB6di3SLj_94r6ORSbnu-nXR4nE2S2yvn8pRLVSIP6lFVls2n_6_j6x6DA",
+            "ts": 1798541127951,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -57,6 +70,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sammich: update README setup, structure and command table for the Cloudflare Worker",
-    "updatedAt": 1798541105055,
+    "updatedAt": 1798541127951,
     "votes": 0
 }
