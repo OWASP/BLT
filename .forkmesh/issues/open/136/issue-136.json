@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "shreya-kindalkar"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -118,6 +120,17 @@
             "sig": "mjfJm2B2HmmpYU_b38CqPlFv1zJ5aKFphGm1rGCWONC_ZMIwqQe7XP6Zk9Mn0zO7Wv7xzX5fypet_Y2kry4vDA",
             "ts": 1798550634864,
             "type": "comment"
+        },
+        {
+            "assignee": "shreya-kindalkar",
+            "author": "lrxy3JfADPtWUK9kJZ1LGRYYIbG0SttFLMDDtUNTtIE",
+            "authorName": "shreya-kindalkar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798550642992-161c09z",
+            "sig": "zXVLJdJzZen1dnMvG25eUNy2bsUK_93UzWEi2fyduc9UQYuaWfdnTpH5omVb_5_mg--OHR71DoQltVTQl-fFAA",
+            "ts": 1798550642992,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -133,6 +146,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sammich: update README setup, structure and command table for the Cloudflare Worker",
-    "updatedAt": 1798550634864,
+    "updatedAt": 1798550642992,
     "votes": 0
 }
