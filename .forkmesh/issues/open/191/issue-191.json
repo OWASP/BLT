@@ -75,6 +75,17 @@
             "sig": "ASmFmgBb1a5CCcA1jL-piqDJDvnbOgEVLdvQnUhbqplY2cQZTdI7-KxHzaMgJgNElsJslU3wR-hkDGJB7-3GDg",
             "ts": 1798113213558,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6Qm-t0cI7MFXD2itRd0AF_Qvm9niGpUGOe62V3X6Rf0",
+            "authorName": "ayush54",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798545988752",
+            "sig": "7e9v-amGRLOSy53bhldfQ6ZkLzgGc3P8iVKgJTyIVhdfnf2WZSlQQsP5AvldeDwavvmvQez-rE2njfuPUKf7DQ",
+            "ts": 1798545988752,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -90,6 +101,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-autopatch: reach the gold standard (bronze today, 6 steps)",
-    "updatedAt": 1798113213558,
+    "updatedAt": 1798545988752,
     "votes": 0
 }
