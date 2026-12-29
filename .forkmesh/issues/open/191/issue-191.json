@@ -110,6 +110,17 @@
             "sig": "J2gdb_40CM9EoqJbV22UFkcSkPd6sjo1zxuVR7eb0jxI8vkXpqp-LSMv1z6-CWBr51asse683q7P9Kl_ij8wBA",
             "ts": 1798546009071,
             "type": "claim"
+        },
+        {
+            "assignee": "ayush54",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1798546012435-zDgVpdCo",
+            "sig": "H5-uaFhxQ8b2Jcq8BIRhUt9khczlbxKLNs0rmLA6zmkD0YNwPwhW7d_gDrczFcswUTD1rT6jz6Hoqzi1Yxz0Cg",
+            "ts": 1798546012435,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -125,6 +136,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-autopatch: reach the gold standard (bronze today, 6 steps)",
-    "updatedAt": 1798546009071,
+    "updatedAt": 1798546012435,
     "votes": 0
 }
