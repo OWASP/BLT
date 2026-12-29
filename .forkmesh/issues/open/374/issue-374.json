@@ -30,6 +30,17 @@
             "triage": "accepted",
             "ts": 1798560810429,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6ukJzGoRHbO8f-_Mnh5HcEQ7XZhjMOjtmlV9g-iAzC8",
+            "authorName": "atrijbajpai",
+            "authorVerified": true,
+            "body": "I'd like to work on this and submit a PR with a regression test. Could you please assign this issue to me?",
+            "id": "comment-web-1798560890367",
+            "sig": "-aeU9GmDR1H-zcSi0bF8Sspay91uFtFe2ZdE7odO6bhf_Gro5Bm0Ej45t3IotT91bc3zoaEHWZNiclXlKOPOBg",
+            "ts": 1798560890367,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] GET /bugs/search does not match bug title",
-    "updatedAt": 1798560810429,
+    "updatedAt": 1798560890367,
     "votes": 0
 }
