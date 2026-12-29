@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "aniket866"
-    ],
+    "assignees": [],
     "author": "RM1lSqsrim7jUqATvJzK9Pv-JqhRm7F-SW2wZCV-e8I",
     "authorName": "nevus",
     "bountyAddress": "",
@@ -76,6 +74,17 @@
             "sig": "pI8Z9_iwKggdFaEGss2FH8xvaaLrVb8oEtL6dwIc5zH0sTh7igOLPnDmYQAzgODl328yjvfhVQH7d7ievD5aAw",
             "ts": 1798541602039,
             "type": "comment"
+        },
+        {
+            "assignee": "aniket866",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1798563212332-L2qrqd7c",
+            "sig": "Xi9Sz4kxVUuZy1H6RZ_sQL_KbDmgaZPkr4XgI7MxfoT4wbfhx8fxsgpnUW0E3GMBXTTz7RkyCK8trur5aTGZDQ",
+            "ts": 1798563212332,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -87,6 +96,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: set hunt and domain when reporting from a bug hunt",
-    "updatedAt": 1798541602039,
+    "updatedAt": 1798563212332,
     "votes": 0
 }
