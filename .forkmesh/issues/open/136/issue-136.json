@@ -153,6 +153,16 @@
             "sig": "tGRincDEfsU7Q8Xd4sOex5TqBt_4T4cPmBs4ge_rFRYrp3fnoqMzWYfgjcFImHZd6UpmxWVFLa9hVrR90CZ5Bg",
             "ts": 1798550678085,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@shreya-kindalkar opened pull request #449 for this issue.",
+            "id": "forkbot-pull-449-issue-136",
+            "sig": "",
+            "ts": 1798554850206,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -168,6 +178,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sammich: update README setup, structure and command table for the Cloudflare Worker",
-    "updatedAt": 1798550678085,
+    "updatedAt": 1798554850206,
     "votes": 0
 }
