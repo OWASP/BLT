@@ -107,6 +107,17 @@
             "sig": "Bq3znC5YGwGIKX7a18IFKmBTyEQb19ozM9MH5EaLJxg___LXztp2uvnCaMEpBQTfNaxoL6kAen3byBCfeA-mBw",
             "ts": 1798544517512,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "lrxy3JfADPtWUK9kJZ1LGRYYIbG0SttFLMDDtUNTtIE",
+            "authorName": "shreya-kindalkar",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798550634864",
+            "sig": "mjfJm2B2HmmpYU_b38CqPlFv1zJ5aKFphGm1rGCWONC_ZMIwqQe7XP6Zk9Mn0zO7Wv7xzX5fypet_Y2kry4vDA",
+            "ts": 1798550634864,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -122,6 +133,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-sammich: update README setup, structure and command table for the Cloudflare Worker",
-    "updatedAt": 1798544517512,
+    "updatedAt": 1798550634864,
     "votes": 0
 }
