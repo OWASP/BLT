@@ -152,6 +152,17 @@
             "sig": "avkfDe6gfe6AkoaP90myYnsJWADpRm1hqbuJa47Wq9BOmjYkaPkYwRJaIxugD0OfPbChCTR9HyJPoX9eAQjGCA",
             "ts": 1798635212156,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@ayush54 you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:ayush54:1798546012435 --\u003e",
+            "id": "actions-1798635212452-sW9_V2VY",
+            "sig": "fH5yKHW9_Y12bZNArMv3cE3k2ADPoY-_hMsRkrVV_LYt0wzRCSUq1e1T2fp5xnz9AFQVpfhiwOcOsewvPCIPCw",
+            "ts": 1798635212452,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -167,6 +178,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-autopatch: reach the gold standard (bronze today, 6 steps)",
-    "updatedAt": 1798635212156,
+    "updatedAt": 1798635212452,
     "votes": 0
 }
