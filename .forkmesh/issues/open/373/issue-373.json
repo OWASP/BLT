@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "srinivas-puj"
+    ],
     "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
     "authorName": "aaudhkumar",
     "bountyAddress": "",
@@ -74,6 +76,17 @@
             "sig": "VV6y8HmwpPgmGmPiQIUUKVkOKPlsrZHwr1C6GYwqicE-dKTMMBKM8r5RScuoMpbiktzSWH6snSPqKGhB44dOAw",
             "ts": 1798648448821,
             "type": "comment"
+        },
+        {
+            "assignee": "srinivas-puj",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1798648498605-6-SyxcoI",
+            "sig": "OuDI3PjJFgY0vaeIiB6oHXGOFnx3Cz6jVGDiG_U5kLBtqrclgzInokiT_doDxLizBm6l46DeLHULtzqGjcsdAA",
+            "ts": 1798648498605,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -88,6 +101,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: refuse writes from closed accounts in one shared check",
-    "updatedAt": 1798648448821,
+    "updatedAt": 1798648498605,
     "votes": 0
 }
