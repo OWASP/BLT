@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "SDGRl2pWA4LQfxCX-son7AShrtzI9j9fDXQRG0Duig4",
+    "authorName": "owasp-marquina",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798598298930,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "SDGRl2pWA4LQfxCX-son7AShrtzI9j9fDXQRG0Duig4",
+            "authorName": "owasp-marquina",
+            "authorVerified": true,
+            "body": "Follow-up from #421.\n\n**Code:** `DEFAULT_ALLOWED_ORIGIN` in `src/worker.py` is still `https://owasp-blt.github.io`. When `CORS_ALLOWED_ORIGINS` is unset, the worker accepts that old origin and returns 403 for `https://netguardian.owaspblt.org`. `wrangler.toml` sets the variable, so this only affects deployments without it.\n\n**Docs:** `DEPLOY.md` says all origins are allowed by default, and `API.md` lists `Access-Control-Allow-Origin: *`. The worker actually uses an allowlist and returns 403 to other browser origins.\n\n**Proposed fix:** change the default to `https://netguardian.owaspblt.org`, correct both docs, and add a test for the unset case.",
+            "id": "open-web-1798598298930",
+            "sig": "Y4bCwZkL6ZL2my99w_1b9raFgZE56KHYHenSZDpAdAYijjdeAVri9ZNJVyRDYzk9OQmEhq2kaVwByyeVA9WEDA",
+            "title": "blt-netguardian: outdated DEFAULT_ALLOWED_ORIGIN and inaccurate CORS docs",
+            "ts": 1798598298930,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 376,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-netguardian: outdated DEFAULT_ALLOWED_ORIGIN and inaccurate CORS docs",
+    "updatedAt": 1798598298930,
+    "votes": 0
+}
