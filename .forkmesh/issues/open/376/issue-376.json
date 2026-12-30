@@ -120,6 +120,17 @@
             "sig": "ESg9jeTNGtd4tPXpTUTfzIHAu5S-ghDkyhWP1IRt1q7lgy8FVAtg9ytMBpJHo3APjktWpNjG9pdq1tXiCTDPDQ",
             "ts": 1798600905847,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@owasp-marquina there's been no pull request or comment from you here for 18 hours. If you're still working on this issue, please comment with an update or open a pull request; otherwise you'll be unassigned in about 6 hours so someone else can pick it up. \u003c!-- blt-assign-stale-warning:owasp-marquina:1798600905847 --\u003e",
+            "id": "actions-1798667610902-Q_ckWDP2",
+            "sig": "7HWJUOEwJEAttyNVXUmxeGQHUEMsyVX4M8vNaO324dYD3hX6WcDeYqYs-3_8F197IvLtoy3-8yHS3T38FW_WBg",
+            "ts": 1798667610902,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -131,6 +142,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: outdated DEFAULT_ALLOWED_ORIGIN and inaccurate CORS docs",
-    "updatedAt": 1798600905847,
+    "updatedAt": 1798667610902,
     "votes": 0
 }
