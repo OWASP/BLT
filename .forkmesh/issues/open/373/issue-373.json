@@ -87,6 +87,17 @@
             "sig": "OuDI3PjJFgY0vaeIiB6oHXGOFnx3Cz6jVGDiG_U5kLBtqrclgzInokiT_doDxLizBm6l46DeLHULtzqGjcsdAA",
             "ts": 1798648498605,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@srinivas-puj you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #373` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:1927616a85fee631ea7b --\u003e",
+            "id": "actions-1798648499311--Upwp-Ij",
+            "sig": "p4_D14MK2Qi8rqWeyZdjNE8Mz9-cmZMZrhzR1WG2ixOt9sh7eNp8JHxUEH7x9PnNteMKU6GpnvNd3l8vvgWgBw",
+            "ts": 1798648499311,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -101,6 +112,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: refuse writes from closed accounts in one shared check",
-    "updatedAt": 1798648498605,
+    "updatedAt": 1798648499311,
     "votes": 0
 }
