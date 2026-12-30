@@ -64,6 +64,17 @@
             "sig": "PcL6t7QloYk6-RYVByipgb0YNSXYqqsN9InV0c4yYrPIBuusactdL-b3NWrUvqimY2QlyQLykyhiF41SiuYqBg",
             "ts": 1798292343321,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "mWs0WowY8fLbQs18L2EjUar55iUapNh1f5IJETwns_Y",
+            "authorName": "riya",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798620761954",
+            "sig": "wK8Ae6c3UYblVF9Q1lt0FqjzPM728UEWz4TsRkmYMFGLW0iX1CkwGZoHKVu3W743YABIzVRNPS4WIkCbOgTwAQ",
+            "ts": 1798620761954,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -79,6 +90,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-bumper: rewrite SETUP.md and stale README sections for the forge and Workers KV",
-    "updatedAt": 1798292343321,
+    "updatedAt": 1798620761954,
     "votes": 0
 }
