@@ -63,6 +63,17 @@
             "sig": "T1DvB8RCWnSVuLbYZseo58bgQ64PlGO9qYVKbZTzux0P4UuinENS-1DYGz2chDvw5XiMRWA3R1tOqbtTKX0KDQ",
             "ts": 1798625635178,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "qrFQergcXX-SWPmVUUgPvtpkYfzCVQ1JamcmAw5rmJ4",
+            "authorName": "srinivas-puj",
+            "authorVerified": true,
+            "body": "/assign\n\nI'd like to take PR 1 from this issue: adding `get_active_user_id` to `libs/auth_context.py` with its unit tests. I'll leave wiring the existing handlers for PR 2, once the open PRs it depends on are merged.\n\nOne question: if a request has both a personal API key and a Bearer token, and the key's account is closed, I plan to refuse the request rather than fall back to the token. Does that sound right?",
+            "id": "comment-web-1798648448821",
+            "sig": "VV6y8HmwpPgmGmPiQIUUKVkOKPlsrZHwr1C6GYwqicE-dKTMMBKM8r5RScuoMpbiktzSWH6snSPqKGhB44dOAw",
+            "ts": 1798648448821,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -77,6 +88,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: refuse writes from closed accounts in one shared check",
-    "updatedAt": 1798625635178,
+    "updatedAt": 1798648448821,
     "votes": 0
 }
