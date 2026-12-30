@@ -75,6 +75,17 @@
             "sig": "wK8Ae6c3UYblVF9Q1lt0FqjzPM728UEWz4TsRkmYMFGLW0iX1CkwGZoHKVu3W743YABIzVRNPS4WIkCbOgTwAQ",
             "ts": 1798620761954,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@riya you can't be assigned to this issue because you are already assigned to #225. Please open a pull request for it that says `Fixes #225` in its description, or comment `/unassign` there, before taking another issue. \u003c!-- blt-assign-refused:riya --\u003e \u003c!-- blt-assign:e5e93e3ab0c2db72fb0c --\u003e",
+            "id": "actions-1798620791801-SuS6GteE",
+            "sig": "PhMxlgAns0FjCiziPbB2k8z2EF_Hs6cwZFr-mITzX0PgdQas9g-J2HeVvBTOp6c4g0wXiVxIW8irZTubC4NtDQ",
+            "ts": 1798620791801,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -90,6 +101,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-bumper: rewrite SETUP.md and stale README sections for the forge and Workers KV",
-    "updatedAt": 1798620761954,
+    "updatedAt": 1798620791801,
     "votes": 0
 }
