@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "aaudhkumar"
+    ],
     "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
     "authorName": "aaudhkumar",
     "bountyAddress": "",
@@ -30,6 +32,17 @@
             "triage": "accepted",
             "ts": 1798641136074,
             "type": "comment"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798643404865-ehdcmz",
+            "sig": "-eYfj38SToz51vnc_r38Tq9qfWa4xUO1Ss5l5RVe8S9sp3fO07n8uM__HUQmACWVpedSv0p4ofdpeQ35JHxSBQ",
+            "ts": 1798643404865,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -44,6 +57,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: manage your API keys",
-    "updatedAt": 1798641136074,
+    "updatedAt": 1798643404865,
     "votes": 0
 }
