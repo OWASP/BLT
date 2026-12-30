@@ -19,6 +19,17 @@
             "title": "blt-flutter: manage your API keys",
             "ts": 1798641077794,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear, detailed enhancement request for adding an API‑keys management page to the Flutter app, with specs and test requirements, ready for implementation.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-378-1798641136074",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798641136074,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -33,6 +44,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: manage your API keys",
-    "updatedAt": 1798641077794,
+    "updatedAt": 1798641136074,
     "votes": 0
 }
