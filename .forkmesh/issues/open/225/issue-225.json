@@ -207,6 +207,17 @@
             "sig": "ldagj_B1SG-UbFToUJlEy6l0cUVXReJs36fVPWzDU6aA4wiyLH_ICtGyDrvYKT5zjKPitSQIvz-kWEpAydVyCQ",
             "ts": 1798620575058,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@riya you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #225` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:32fd5af28d22c4bc8150 --\u003e",
+            "id": "actions-1798620575324-Db4mbRUt",
+            "sig": "Z0-yAPEGQFlb3E60P6oIDRMRyQQTLUxZW_T4urHPZkoKiQJsbzi8n83bM4NSUDz-2Lxhv3IoRNW-jeTva0NxBQ",
+            "ts": 1798620575324,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -220,6 +231,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[UI] Empty-state icons in Leaderboard cards are misaligned and pushed against the left border",
-    "updatedAt": 1798620575058,
+    "updatedAt": 1798620575324,
     "votes": 0
 }
