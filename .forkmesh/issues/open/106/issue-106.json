@@ -86,6 +86,17 @@
             "sig": "4zrFLjuxqe5FFucFjUWSjIuZDGFCGQ7Z4gS_8_TRF6GgoakcR3_UEuJ0Y4-ojgZWxBW0VQ6ukkVVMLwTNZD6Bw",
             "ts": 1798620715996,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@riya you can't be assigned to this issue because you are already assigned to #225. Please open a pull request for it that says `Fixes #225` in its description, or comment `/unassign` there, before taking another issue. \u003c!-- blt-assign-refused:riya --\u003e \u003c!-- blt-assign:b5a3b9ada689e7237c95 --\u003e",
+            "id": "actions-1798620759599-odhGsNI8",
+            "sig": "CH4dxXj93M6SqOv22a0lPid8jjb8TW3DpAGwMSZLYNRVFewLv080q20ZvHDA-lZMdDnhw528DbTfxFIr3V1OBQ",
+            "ts": 1798620759599,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -101,6 +112,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: make the Report Bug form send data the worker can parse",
-    "updatedAt": 1798620715996,
+    "updatedAt": 1798620759599,
     "votes": 0
 }
