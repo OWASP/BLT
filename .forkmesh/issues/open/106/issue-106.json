@@ -75,6 +75,17 @@
             "sig": "ooRkrLTp-OArAym4zv_jtwXr33U-QST_8rhYRkSmYd88cKcAwqdkFnnUblEr-mrsS-zmxqKUEMy0m1UFKUpqAQ",
             "ts": 1796109287929,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "mWs0WowY8fLbQs18L2EjUar55iUapNh1f5IJETwns_Y",
+            "authorName": "riya",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798620715996",
+            "sig": "4zrFLjuxqe5FFucFjUWSjIuZDGFCGQ7Z4gS_8_TRF6GgoakcR3_UEuJ0Y4-ojgZWxBW0VQ6ukkVVMLwTNZD6Bw",
+            "ts": 1798620715996,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -90,6 +101,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: make the Report Bug form send data the worker can parse",
-    "updatedAt": 1796109287929,
+    "updatedAt": 1798620715996,
     "votes": 0
 }
