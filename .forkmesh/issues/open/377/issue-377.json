@@ -65,6 +65,16 @@
             "triage": "accepted",
             "ts": 1798625869772,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aaudhkumar opened pull request #456 for this issue.",
+            "id": "forkbot-pull-456-issue-377",
+            "sig": "",
+            "ts": 1798640374824,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -80,6 +90,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: add a repositories list and detail screen",
-    "updatedAt": 1798625869772,
+    "updatedAt": 1798640374824,
     "votes": 0
 }
