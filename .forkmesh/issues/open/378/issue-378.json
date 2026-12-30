@@ -1,0 +1,38 @@
+{
+    "assignees": [],
+    "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+    "authorName": "aaudhkumar",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798641077794,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Part of [#283](https://git.owaspblt.org/BLT/issues/283) (\"OAuth sign-in (GitHub / Google), profile edit, API keys\").\n\n## Why\n\nblt-api already lets people make personal API keys, but only by calling the API by hand. [#283](https://git.owaspblt.org/BLT/issues/283) notes that `/auth/api-keys` exists.\n\n## API and code to build on\n\nAll need the Bearer token; an API key can't manage keys:\n\n| Route | Notes |\n|---|---|\n| `GET /api/auth/api-keys` | Your active keys: `id`, `name`, `key_prefix`, `scopes`, `is_active`, `created`, `last_used`, `revoked_at` |\n| `POST /api/auth/api-keys` | `{\"name\", \"scopes\"}`. 201, and `api_key` holds the full key, **only this once** |\n| `DELETE /api/auth/api-keys/{id}` | Revokes it |\n\n- `name` is 1 to 80 characters.\n- `scopes` goes in as a list but comes back as a JSON string, such as `\"[\\\"read:bugs\\\"]\"`. Decode it.\n- Scopes on main: `read:bugs`, `write:bugs`, `read:jobs`, `write:jobs`. [PR 259](https://git.owaspblt.org/BLT/pull/259) adds `write:profile` and [PR 265](https://git.owaspblt.org/BLT/pull/265) adds `write:worklogs`. After [PR 272](https://git.owaspblt.org/BLT/pull/272), unknown scopes get 400, and `*` means all of them.\n\n## What to build\n\n- An \"API keys\" page, reached from your own profile. Signed-in users only.\n- The list shows name, prefix, scopes, created and last used (\"Never used\" if empty).\n- A form to make a key: the name, and a checkbox for each scope with a plain explanation. Nothing is ticked at the start.\n- After creating, show the full key once, with Copy and \"I have saved it\". Say it won't be shown again.\n- Revoke asks first and names the key.\n- Never store or log the full key, and drop it from memory when the page closes.\n\n## Also handle, each with a test\n\nThese are easy to miss. Handle every point here and add a test for it.\n\n- **Offer only scopes the API accepts.** [PR 272](https://git.owaspblt.org/BLT/pull/272) has a fixed list (`VALID_SCOPES` in `libs/api_key.py`) without `write:profile` and `write:worklogs`, so a key with one of them gets 400. Leave those two checkboxes out until they are in that list.\n- On a 400, show the API's message, which names the valid scopes, and keep the form filled in.\n- A scope the app doesn't know, or `*`, still shows in the list of keys.\n\n## Depends on\n\n[PR 325](https://git.owaspblt.org/BLT/pull/325). The profile and work log scopes also need [PR 259](https://git.owaspblt.org/BLT/pull/259), [PR 265](https://git.owaspblt.org/BLT/pull/265) and a change to the scope list from [PR 272](https://git.owaspblt.org/BLT/pull/272). Like every app issue, also [PR 294](https://git.owaspblt.org/BLT/pull/294) (so the app compiles) and [PR 429](https://git.owaspblt.org/BLT/pull/429) (for `bltApiRequest` and `currentUserProvider`).\n\n## Done when\n\n- [ ] Create, list and revoke work\n- [ ] The full key can't be found again after leaving the page\n- [ ] Leaving before confirming asks first\n- [ ] At least one scope must be picked\n\n## Tests\n\nUnit tests for the three calls, both forms of `scopes`, and 400 and 401. Widget tests for the one-time view, the revoke question and the empty list.\n\n**Do this work together with its tests, in the same pull request.** Every point under \"Done when\" and \"Also handle\" needs a test that fails without your change. If a point can only be checked on a phone, say in the pull request how you checked it.\n\n## Not in this issue\n\nRenaming keys, expiry dates, and using a personal key inside the app.\n\n## Working in blt-flutter\n\n- Paths are inside `blt-flutter/`. Addresses go in `lib/src/util/endpoints/`, API calls in `lib/src/util/api/`, models in `lib/src/models/`, state in `lib/src/providers/` (Riverpod 1, `StateNotifier`), screens in `lib/src/pages/`, and routes in `lib/src/routes/routing.dart`.\n- The API is `https://api.owaspblt.org` (list of routes at `/routes`, try them at `/dashboard`). Make JSON calls to it with `bltApiRequest` in `lib/src/util/api/blt_api.dart` ([PR 429](https://git.owaspblt.org/BLT/pull/429)). It adds the headers and the session token, so never use it for another server. It has a 20-second timeout and throws a `BltApiException` with the API's message.\n- Show that error on the screen. Don't `print` it and return an empty list.\n- Guests have a made-up id and token (`guestUser`). Use `currentUserProvider` and `isSignedIn(user)` ([PR 429](https://git.owaspblt.org/BLT/pull/429)) to tell them from a signed-in user.\n- Every screen needs loading, empty, and error-with-retry states, and must work in dark mode.\n- Put texts in `lib/l10n/app_en.arb`. Missing translations fall back to English.\n- Tests: `MockClient` in `test/unit_tests/`, widgets in `test/integration_tests/`.\n- The app needs [PR 294](https://git.owaspblt.org/BLT/pull/294) to compile on current Flutter. Until [PR 325](https://git.owaspblt.org/BLT/pull/325) or [PR 403](https://git.owaspblt.org/BLT/pull/403) enables Flutter tests in CI, run `flutter analyze` (no new problems) and `flutter test`, and paste both results and a screenshot in the pull request.\n\n---\nCheck the open issues and pull requests first, so two people don't build the same thing. If something here doesn't match the code, trust the code and say so in a comment.",
+            "id": "open-web-1798641077794",
+            "sig": "m5gQSrl-nvP2YSM_gverWgIaB5avaPD26O8h43OZycoMuZeQFrO4A-CcO9n5W42nduYMtPVzyshv1QF7ECqFBA",
+            "title": "blt-flutter: manage your API keys",
+            "ts": 1798641077794,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-flutter",
+        "enhancement"
+    ],
+    "milestone": "",
+    "number": 378,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: manage your API keys",
+    "updatedAt": 1798641077794,
+    "votes": 0
+}
