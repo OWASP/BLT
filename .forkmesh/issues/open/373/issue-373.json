@@ -98,6 +98,17 @@
             "sig": "p4_D14MK2Qi8rqWeyZdjNE8Mz9-cmZMZrhzR1WG2ixOt9sh7eNp8JHxUEH7x9PnNteMKU6GpnvNd3l8vvgWgBw",
             "ts": 1798648499311,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Hi @srinivas-puj, thanks for offering to pick this up! Could you please hold off on this issue for now? It's part of a longer chain of PRs I'm coordinating for the Flutter app, so the implementation details here might still shift depending on how the upcoming PRs land.\nAppreciate your understanding!",
+            "id": "comment-web-1798650082016",
+            "sig": "fLUKbxpcJegaMsYkj1Zdz9zlIpfUAPTpKROFhG1eiOESUD0RGk07-lvUbmzygsJC4zJJJOXTpyiCjVqzZ1yCDw",
+            "ts": 1798650082016,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -112,6 +123,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: refuse writes from closed accounts in one shared check",
-    "updatedAt": 1798648499311,
+    "updatedAt": 1798650082016,
     "votes": 0
 }
