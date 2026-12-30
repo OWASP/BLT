@@ -107,6 +107,18 @@
             "sig": "JP2p135hD-8T3XDNZqoU3F15SwYqsBgeRodIuYUpo19QzJ9rRDRHguJBuiA7VtcTWy8NMrtZ8rNtFwVB7FvCDg",
             "ts": 1798619071194,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "mWs0WowY8fLbQs18L2EjUar55iUapNh1f5IJETwns_Y",
+            "authorName": "riya",
+            "authorVerified": true,
+            "body": "I'd like to work on this issue. I'll first trace how the bug hunt page opens the report form, then look into passing the \"hunt\" and \"domain\" values so they're prepopulated correctly.\n\n\"/assign\"",
+            "id": "edit-web-1798619168396-c0g8wx",
+            "sig": "jxGRoD8B75M7THatAt47dULlKuxMrrIrYGMf-F3gJ68yj8i0U0fRjVCB3pXyA6zQw8V-Z8Lx0ZyBN5js0MZeDw",
+            "target": "comment-web-1798619071194",
+            "ts": 1798619168396,
+            "type": "edit"
         }
     ],
     "labels": [],
@@ -118,6 +130,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: set hunt and domain when reporting from a bug hunt",
-    "updatedAt": 1798619071194,
+    "updatedAt": 1798619168396,
     "votes": 0
 }
