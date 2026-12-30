@@ -218,6 +218,17 @@
             "sig": "Z0-yAPEGQFlb3E60P6oIDRMRyQQTLUxZW_T4urHPZkoKiQJsbzi8n83bM4NSUDz-2Lxhv3IoRNW-jeTva0NxBQ",
             "ts": 1798620575324,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "mWs0WowY8fLbQs18L2EjUar55iUapNh1f5IJETwns_Y",
+            "authorName": "riya",
+            "authorVerified": true,
+            "body": "I went through the previous PRs #55 and #56 to understand the earlier fixes. I noticed that #55 was merged and #56 was closed as a duplicate.\n\nBefore starting a new implementation, could you please confirm whether the issue is fully resolved by the merged PR, or if there are still any cases that need attention? I'd like to avoid duplicating the existing work and focus on what is actually remaining.",
+            "id": "comment-web-1798621705400",
+            "sig": "U2cEb3vZq5nXwHHim88golesI1X242b4hiYegzMeLfZfWvqsNRQR6xIMYGLkfIz65SqQn1QU7nsLCumPrEv_BQ",
+            "ts": 1798621705400,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -231,6 +242,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[UI] Empty-state icons in Leaderboard cards are misaligned and pushed against the left border",
-    "updatedAt": 1798620575324,
+    "updatedAt": 1798621705400,
     "votes": 0
 }
