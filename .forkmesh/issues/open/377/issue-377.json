@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "aaudhkumar"
+    ],
     "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
     "authorName": "aaudhkumar",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-flutter: add a repositories list and detail screen",
             "ts": 1798625728463,
             "type": "open"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798625782514-11obk69",
+            "sig": "snSkhhjPLSBJ1U8BHvc7JdJnH3Gq3LjTdK8p1foT8Oc_sU5mV6-ZHMcG89KTzpRAyBN10dPC07Xcwr8TP5klBQ",
+            "ts": 1798625782514,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -34,6 +47,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: add a repositories list and detail screen",
-    "updatedAt": 1798625728463,
+    "updatedAt": 1798625782514,
     "votes": 0
 }
