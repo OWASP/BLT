@@ -32,6 +32,17 @@
             "sig": "snSkhhjPLSBJ1U8BHvc7JdJnH3Gq3LjTdK8p1foT8Oc_sU5mV6-ZHMcG89KTzpRAyBN10dPC07Xcwr8TP5klBQ",
             "ts": 1798625782514,
             "type": "claim"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798625800885-1qd1zfs",
+            "sig": "0SFZ5tHSIsMeJsImy5GmKf-dsUG3dlvLsskK171xicm7LFF7hxKI4lwLiWAkorW-j-gtX57jGe-0vuOjC4H4Bg",
+            "ts": 1798625800885,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -47,6 +58,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: add a repositories list and detail screen",
-    "updatedAt": 1798625782514,
+    "updatedAt": 1798625800885,
     "votes": 0
 }
