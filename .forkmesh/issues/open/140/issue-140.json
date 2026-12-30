@@ -44,6 +44,16 @@
             "sig": "HiXjDpZfYuMhtbvBV8L9dmpR20JSohXxm3YKXdBC8HRl6E-BIK7v6z3BZZ3Ok3x_R9iBiWy_sAY7t4bAYG1KCQ",
             "ts": 1798304563307,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@ajxthr opened pull request #455 for this issue.",
+            "id": "forkbot-pull-455-issue-140",
+            "sig": "",
+            "ts": 1798639005541,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -59,6 +69,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-bumper: make the dashboard controls keyboard- and screen-reader-accessible",
-    "updatedAt": 1798304563307,
+    "updatedAt": 1798639005541,
     "votes": 0
 }
