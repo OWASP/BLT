@@ -96,6 +96,17 @@
             "sig": "VfvnN3o_1ewyuO1nqHvj7d3fGgd5zTyOIFJkklFmhY9yclMCQE74IyXGDD-NS_wV--ccteQUW1EEiHv8tgT0Dw",
             "ts": 1798563212785,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "mWs0WowY8fLbQs18L2EjUar55iUapNh1f5IJETwns_Y",
+            "authorName": "riya",
+            "authorVerified": true,
+            "body": "I checked the related PR #342 and noticed that it sends \"hunt\" and \"domain\" when those values are available, but the report page doesn't currently set them. That's why I think this issue is still an important part of completing that flow.\n\nI'd like to work on prepopulating these fields when a report is opened from a bug hunt page. Could you assign this issue to me if it's still available?",
+            "id": "comment-web-1798619071194",
+            "sig": "JP2p135hD-8T3XDNZqoU3F15SwYqsBgeRodIuYUpo19QzJ9rRDRHguJBuiA7VtcTWy8NMrtZ8rNtFwVB7FvCDg",
+            "ts": 1798619071194,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -107,6 +118,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: set hunt and domain when reporting from a bug hunt",
-    "updatedAt": 1798563212785,
+    "updatedAt": 1798619071194,
     "votes": 0
 }
