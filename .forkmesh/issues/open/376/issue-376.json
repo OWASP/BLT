@@ -30,6 +30,17 @@
             "triage": "accepted",
             "ts": 1798598358422,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "SDGRl2pWA4LQfxCX-son7AShrtzI9j9fDXQRG0Duig4",
+            "authorName": "owasp-marquina",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798600786460",
+            "sig": "I3hyiAA6epJX8_eUm4Uuv97jMSl3ljvTt2q51LgmQ8MT3cZHBX--xFOBEN8RHKOLsD6r3qMG0w9VfbgVex21Cw",
+            "ts": 1798600786460,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: outdated DEFAULT_ALLOWED_ORIGIN and inaccurate CORS docs",
-    "updatedAt": 1798598358422,
+    "updatedAt": 1798600786460,
     "votes": 0
 }
