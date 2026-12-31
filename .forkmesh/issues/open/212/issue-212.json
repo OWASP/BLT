@@ -66,6 +66,18 @@
             "sig": "kWlsDdUa7JsyKEUQo9za4FW3yYqHwI9WZWjgLulsVWmdU59U45kJuWFDD1hT5mzX06HLU_w87fzJBoNi5h-nAA",
             "ts": 1798747532945,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "5AM2UQmwNJJAMb-oSrupvjzGbDDiRLUYigU1NUDKcI0",
+            "authorName": "aradhya-pawar",
+            "authorVerified": true,
+            "body": "Hi, I would like to work on this.\n/assign",
+            "id": "edit-web-1798747582785-1pqvca6",
+            "sig": "0sF9Kt7t7hYst2ALT_mAjXZOKch_l1PMu9EtjOJ6DZR2Da2_gy3u_P3DCNGU_Slr-UpzUo0AdOO667AMJn_OBQ",
+            "target": "comment-web-1798747511488",
+            "ts": 1798747582785,
+            "type": "edit"
         }
     ],
     "labels": [
@@ -81,6 +93,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-wich: reach the gold standard (bronze today, 1 step)",
-    "updatedAt": 1798747532945,
+    "updatedAt": 1798747582785,
     "votes": 0
 }
