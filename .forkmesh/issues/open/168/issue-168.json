@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "yashraj-32"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -43,6 +45,17 @@
             "sig": "r_bgk9N2oHzFmc60xcY5NtzCxiji2OXfLAblvzBBpKIj2avkQOhqynu_FWUKj6eS2dtPqndkS-VfH5aqKTyxAw",
             "ts": 1798733984310,
             "type": "comment"
+        },
+        {
+            "assignee": "yashraj-32",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1798734166234-R4XscJgM",
+            "sig": "Afbw8M1aV_4NcBa7VZ0l8y51KwFNOB5nOpNzrjJ85HhoLNloZ1I1iAiH30zgvN5d7sCm0YGPnhZ8ZhTWiZ52Cw",
+            "ts": 1798734166234,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -59,6 +72,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-design: fix the syntax error in include.js that stops the shared sidebar loading",
-    "updatedAt": 1798733984310,
+    "updatedAt": 1798734166234,
     "votes": 0
 }
