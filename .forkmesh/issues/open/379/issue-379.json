@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "aaudhkumar"
+    ],
     "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
     "authorName": "aaudhkumar",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-flutter: end the session cleanly when the API answers 401",
             "ts": 1798719333094,
             "type": "open"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798719348635-112ltku",
+            "sig": "NJFCDxBRbqIyOuGhRrF_Mmkp1kW9FBO_TVddiMuhW1OQCDdDE6gCpKhHchcDQxM68a89VeiooCrONO3rW2KIBg",
+            "ts": 1798719348635,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -33,6 +46,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: end the session cleanly when the API answers 401",
-    "updatedAt": 1798719333094,
+    "updatedAt": 1798719348635,
     "votes": 0
 }
