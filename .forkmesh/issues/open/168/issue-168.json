@@ -67,6 +67,17 @@
             "sig": "dR1ivvfdkeD75hiorPRI0J0pzlIxMxrJrJdDleDsMdAAfyUEluUxRkshR8PFJVa-YWa425lWHPaj2W2g4PAaDg",
             "ts": 1798734166556,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "XEQJZa8JIMQbySvPRhmKkDuPMvH2cfRptCQMgN1B6eE",
+            "authorName": "yashraj-32",
+            "authorVerified": true,
+            "body": "/unassignPR #79 already covers this issue, so I'm releasing it.",
+            "id": "comment-web-1798734738269",
+            "sig": "mT267YtNhUeFFZ-8V7p2qHtMad4S2lXbm41OCoPcqpv3nIG7vNwpa6aP55C9AVmD8ioZzSNHW7OkvJNdGEfEDA",
+            "ts": 1798734738269,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -83,6 +94,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-design: fix the syntax error in include.js that stops the shared sidebar loading",
-    "updatedAt": 1798734166556,
+    "updatedAt": 1798734738269,
     "votes": 0
 }
