@@ -78,6 +78,17 @@
             "target": "comment-web-1798747511488",
             "ts": 1798747582785,
             "type": "edit"
+        },
+        {
+            "assignee": "aradhya-pawar",
+            "author": "5AM2UQmwNJJAMb-oSrupvjzGbDDiRLUYigU1NUDKcI0",
+            "authorName": "aradhya-pawar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798747609354-134p6zr",
+            "sig": "TZMteiglbM-Fknu5-NBT-wDdHpREyEBv2CwC0k2FJKoVDxAxcag7ualy68KXk32HWXYsK-zH3niMwSIhvNhoDQ",
+            "ts": 1798747609354,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -93,6 +104,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-wich: reach the gold standard (bronze today, 1 step)",
-    "updatedAt": 1798747582785,
+    "updatedAt": 1798747609354,
     "votes": 0
 }
