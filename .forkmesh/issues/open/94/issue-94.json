@@ -42,6 +42,17 @@
             "sig": "UVjK0qz8Lbd1PN_vhSIypfR-YzX_GLuEPAaMMtcnCPjst5HiGDD-LJVkKblSXzK-BK4B3oZgkmtT6eqwZUSBCQ",
             "ts": 1798734823089,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@yashraj-32 you can't be assigned to this issue because you are already assigned to #168. Please open a pull request for it that says `Fixes #168` in its description, or comment `/unassign` there, before taking another issue. \u003c!-- blt-assign-refused:yashraj-32 --\u003e \u003c!-- blt-assign:47ace2e076a55cef6e8b --\u003e",
+            "id": "actions-1798734855214-pnCYb5-0",
+            "sig": "WmS2tFpG2RNzVDuWcUurgUDFUGSsf1Q6yGWViwxHxeq-rJEggHhEfyRZlVUgCDBWNYbLQc9irJXMQGMM_s3JCQ",
+            "ts": 1798734855214,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -57,6 +68,6 @@
     "startDate": 0,
     "status": "open",
     "title": "my-gsoc-tool: replace dead via.placeholder.com avatars and make blog titles real links",
-    "updatedAt": 1798734823089,
+    "updatedAt": 1798734855214,
     "votes": 0
 }
