@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "aradhya-pawar"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -42,6 +44,17 @@
             "sig": "_QGS9ONhMMblhvMnioLokPRudHHqRvPHMAdB_uVsfQlPR7BeI0gHloR8kIbAMT_7qHRTLzMR67eEJWxles-yBA",
             "ts": 1798747511488,
             "type": "comment"
+        },
+        {
+            "assignee": "aradhya-pawar",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1798747532819-6OF5pJd1",
+            "sig": "GyM6vjpEFVPkO2sY7H7m9L_hDqH1aJWzdNwZGbGAW_5iCKU-ZbmssMX52DW8qsqjngwG9iPcD5Kndl3KOdjaAw",
+            "ts": 1798747532819,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -57,6 +70,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-wich: reach the gold standard (bronze today, 1 step)",
-    "updatedAt": 1798747511488,
+    "updatedAt": 1798747532819,
     "votes": 0
 }
