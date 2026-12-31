@@ -89,6 +89,17 @@
             "sig": "TZMteiglbM-Fknu5-NBT-wDdHpREyEBv2CwC0k2FJKoVDxAxcag7ualy68KXk32HWXYsK-zH3niMwSIhvNhoDQ",
             "ts": 1798747609354,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "--5NNE_Ot_iu5v9xbPPkSyp_yPQY2oVF3vJHc0ixOBE",
+            "authorName": "aradhya-pawar",
+            "authorVerified": true,
+            "body": "Hi, I checked this before starting. The tests and CI row look already done on main: blt-owasp-wich/tests/ has offline tests, and scripts/ci/tests.tsv already has a blt-owasp-wich row. This seems to have come in with #87.\n\nWaypoint now shows blt-owasp-wich as Silver at 93%, with one step left for Gold: \"No issue untouched for 60 days\". Should I help triage the old open issues for that step, or should this issue be closed as already done?",
+            "id": "comment-web-1798748439550",
+            "sig": "3uzfPBUMeXtpWEvFelJ6iTwu_LkHnmclmz4rudseR72MKFo5BTGRyP-av0Ow0S_EHpqd-stQQtSamS4r2ArtBA",
+            "ts": 1798748439550,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -104,6 +115,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-wich: reach the gold standard (bronze today, 1 step)",
-    "updatedAt": 1798747609354,
+    "updatedAt": 1798748439550,
     "votes": 0
 }
