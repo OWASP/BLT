@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "owasp-marquina"
-    ],
+    "assignees": [],
     "author": "SDGRl2pWA4LQfxCX-son7AShrtzI9j9fDXQRG0Duig4",
     "authorName": "owasp-marquina",
     "bountyAddress": "",
@@ -131,6 +129,17 @@
             "sig": "7HWJUOEwJEAttyNVXUmxeGQHUEMsyVX4M8vNaO324dYD3hX6WcDeYqYs-3_8F197IvLtoy3-8yHS3T38FW_WBg",
             "ts": 1798667610902,
             "type": "comment"
+        },
+        {
+            "assignee": "owasp-marquina",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1798689200890-6FSAM_gR",
+            "sig": "KbOn_pyOFWP9TE3ygZ2dpSoPnNMszaImByjqv8Zc0QRxeD-yGl3PpTfmGaZZLCsaEa8TBMZjkOkZAvPB3DIdBA",
+            "ts": 1798689200890,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -142,6 +151,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: outdated DEFAULT_ALLOWED_ORIGIN and inaccurate CORS docs",
-    "updatedAt": 1798667610902,
+    "updatedAt": 1798689200890,
     "votes": 0
 }
