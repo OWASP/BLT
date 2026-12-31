@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "yashraj-32"
-    ],
+    "assignees": [],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -78,6 +76,17 @@
             "sig": "mT267YtNhUeFFZ-8V7p2qHtMad4S2lXbm41OCoPcqpv3nIG7vNwpa6aP55C9AVmD8ioZzSNHW7OkvJNdGEfEDA",
             "ts": 1798734738269,
             "type": "comment"
+        },
+        {
+            "assignee": "yashraj-32",
+            "author": "XEQJZa8JIMQbySvPRhmKkDuPMvH2cfRptCQMgN1B6eE",
+            "authorName": "yashraj-32",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1798734797395-1mvugtf",
+            "sig": "WHpS7iugv4rHqhD9ilyFUPE5rv3IDNrRxtdXWKCeUWrMKFQGm2xwrCCfToKl1aoGk9bCsQ6Xr3Sh64ivm7djDA",
+            "ts": 1798734797395,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -94,6 +103,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-design: fix the syntax error in include.js that stops the shared sidebar loading",
-    "updatedAt": 1798734738269,
+    "updatedAt": 1798734797395,
     "votes": 0
 }
