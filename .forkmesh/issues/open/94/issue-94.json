@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "yashraj-32"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -53,6 +55,17 @@
             "sig": "WmS2tFpG2RNzVDuWcUurgUDFUGSsf1Q6yGWViwxHxeq-rJEggHhEfyRZlVUgCDBWNYbLQc9irJXMQGMM_s3JCQ",
             "ts": 1798734855214,
             "type": "comment"
+        },
+        {
+            "assignee": "yashraj-32",
+            "author": "XEQJZa8JIMQbySvPRhmKkDuPMvH2cfRptCQMgN1B6eE",
+            "authorName": "yashraj-32",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798735031950-1z0df9t",
+            "sig": "UThxre0N-eQu9nxz1J4_4CJeFSA47_6TkwUBoacNhwlCBnLIDEM5M8Xr5_Gb01ti4wiyxTLuzoJJbG50mI6dAw",
+            "ts": 1798735031950,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -68,6 +81,6 @@
     "startDate": 0,
     "status": "open",
     "title": "my-gsoc-tool: replace dead via.placeholder.com avatars and make blog titles real links",
-    "updatedAt": 1798734855214,
+    "updatedAt": 1798735031950,
     "votes": 0
 }
