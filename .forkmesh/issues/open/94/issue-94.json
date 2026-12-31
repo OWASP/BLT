@@ -66,6 +66,16 @@
             "sig": "UThxre0N-eQu9nxz1J4_4CJeFSA47_6TkwUBoacNhwlCBnLIDEM5M8Xr5_Gb01ti4wiyxTLuzoJJbG50mI6dAw",
             "ts": 1798735031950,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@yashraj-32 opened pull request #462 for this issue.",
+            "id": "forkbot-pull-462-issue-94",
+            "sig": "",
+            "ts": 1798736113797,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -81,6 +91,6 @@
     "startDate": 0,
     "status": "open",
     "title": "my-gsoc-tool: replace dead via.placeholder.com avatars and make blog titles real links",
-    "updatedAt": 1798735031950,
+    "updatedAt": 1798736113797,
     "votes": 0
 }
