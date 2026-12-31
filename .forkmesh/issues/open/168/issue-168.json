@@ -56,6 +56,17 @@
             "sig": "Afbw8M1aV_4NcBa7VZ0l8y51KwFNOB5nOpNzrjJ85HhoLNloZ1I1iAiH30zgvN5d7sCm0YGPnhZ8ZhTWiZ52Cw",
             "ts": 1798734166234,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@yashraj-32 you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #168` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:9845b79fb0de89d1890d --\u003e",
+            "id": "actions-1798734166556-fgBJdBrr",
+            "sig": "dR1ivvfdkeD75hiorPRI0J0pzlIxMxrJrJdDleDsMdAAfyUEluUxRkshR8PFJVa-YWa425lWHPaj2W2g4PAaDg",
+            "ts": 1798734166556,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -72,6 +83,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-design: fix the syntax error in include.js that stops the shared sidebar loading",
-    "updatedAt": 1798734166234,
+    "updatedAt": 1798734166556,
     "votes": 0
 }
