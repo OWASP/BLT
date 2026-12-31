@@ -43,6 +43,16 @@
             "triage": "accepted",
             "ts": 1798719390500,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aaudhkumar opened pull request #463 for this issue.",
+            "id": "forkbot-pull-463-issue-379",
+            "sig": "",
+            "ts": 1798738688360,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -57,6 +67,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: end the session cleanly when the API answers 401",
-    "updatedAt": 1798719390500,
+    "updatedAt": 1798738688360,
     "votes": 0
 }
