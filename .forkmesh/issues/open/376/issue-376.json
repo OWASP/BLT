@@ -164,6 +164,16 @@
             "sig": "A5O83Pwo_2XmbL6BeneiIWvrWY6OeC0t2ZE_LdOXlbHtBalLMDIvTeVlJvy1QYAFWlpgFrcMyEe6FOIxS4umCA",
             "ts": 1798692831589,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@owasp-marquina opened pull request #460 for this issue.",
+            "id": "forkbot-pull-460-issue-376",
+            "sig": "",
+            "ts": 1798693110070,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -175,6 +185,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: outdated DEFAULT_ALLOWED_ORIGIN and inaccurate CORS docs",
-    "updatedAt": 1798692831589,
+    "updatedAt": 1798693110070,
     "votes": 0
 }
