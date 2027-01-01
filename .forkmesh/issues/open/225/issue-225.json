@@ -282,6 +282,17 @@
             "sig": "EJYR61zhRvRKi_f9SYrayACIG6CHy3z2oEC8IesDgeZ1kGqXl9qy2kg_blF0YDNOQ_IUt5orABer17GrEMHpDg",
             "ts": 1798782801608,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "c_y27FdYVrFYalK5-x21S7wPj5Em-m72RINcqfGBumI",
+            "authorName": "riya",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798784000483",
+            "sig": "FaWWUQjMztDXKtGAK8cL2MchL3sOoTVGY2a_zEJjoXZVNGKgFG7qkvX3lgkzsowzu2hYOfXPLtm6TlL6BJUzAA",
+            "ts": 1798784000483,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -295,6 +306,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[UI] Empty-state icons in Leaderboard cards are misaligned and pushed against the left border",
-    "updatedAt": 1798782801608,
+    "updatedAt": 1798784000483,
     "votes": 0
 }
