@@ -110,6 +110,16 @@
             "sig": "bEcOlDPh-QTv7ApfnUQIU1poNygvmNrjl1fDgih-hvj30lvwvS0yNCzPxcDTHT0OsUQHK71dAtzrR6KY9RBfDQ",
             "ts": 1798831195478,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@cherrybowcharm opened pull request #467 for this issue.",
+            "id": "forkbot-pull-467-issue-106",
+            "sig": "",
+            "ts": 1798832566888,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -125,6 +135,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: make the Report Bug form send data the worker can parse",
-    "updatedAt": 1798831195478,
+    "updatedAt": 1798832566888,
     "votes": 0
 }
