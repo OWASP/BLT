@@ -42,6 +42,17 @@
             "sig": "ZF0wdVvIbz6uNtzPQF9D00D27zEGhUC_qwfWIXG9a9Lnjh5GGcb83wMBna8DOd-TSdeMugrRCWTQGwVhvRTjBg",
             "ts": 1798748690722,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "qrFQergcXX-SWPmVUUgPvtpkYfzCVQ1JamcmAw5rmJ4",
+            "authorName": "srinivas-puj",
+            "authorVerified": true,
+            "body": "/assign\n\nHi, I'd like to work on this if it's still free. I'll add tests for blt-ideas and a row in scripts/ci/tests.tsv, a \"Run locally\" section in the README, and a CONTRIBUTING.md.",
+            "id": "comment-web-1798792210429",
+            "sig": "cHetOw6vrtytzAnEC_EOtgOfsfrPqEhTDN0UCxAXNqK3rytmbdtaZMflbHlPOZsHJQzlXa8YtnNqQ9UHkx_NAQ",
+            "ts": 1798792210429,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -57,6 +68,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: reach the gold standard (bronze today, 3 steps)",
-    "updatedAt": 1798748690722,
+    "updatedAt": 1798792210429,
     "votes": 0
 }
