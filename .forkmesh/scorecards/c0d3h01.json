@@ -1,10 +1,10 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "c0d3h01",
- "generated": "2026-12-15",
+ "generated": "2027-01-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "6b5a7732938708fd",
- "score": 25,
+ "inputs": "4245dbf1d3c2a7c1",
+ "score": 23,
  "level": "Getting started",
  "areas": [
   {
@@ -30,19 +30,19 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 81
+   "score": 73
   }
  ],
- "headline": "You started strong with 5 commits to BLT projects.",
+ "headline": "You started contributing to OWASP BLT with 5 commits.",
  "strengths": [
-  "5 commits to BLT history",
-  "Worked on 2 projects: blt, blt-jobs"
+  "5 commits to blt and blt-jobs",
+  "Touched 2 projects in your first contributions"
  ],
  "grow": [
-  "Explore opening a pull request to share your work with others",
-  "Adding a bio to your profile can help you connect with the community"
+  "Consider opening a pull request to share your changes with the community",
+  "Adding a bio to your profile can help others get to know you"
  ],
- "next_step": "Update your profile with a bio and consider opening a pull request for one of your recent commits on git.owaspblt.org",
+ "next_step": "Update your profile with a bio and explore open issues in blt or blt-jobs to get involved on git.owaspblt.org",
  "stats": {
   "commits": 5,
   "pulls_merged": 0,

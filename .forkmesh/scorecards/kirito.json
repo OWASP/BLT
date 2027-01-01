@@ -1,10 +1,10 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "kirito",
- "generated": "2026-12-15",
+ "generated": "2027-01-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "81c00cba97d0696c",
- "score": 22,
+ "inputs": "3fbe7eb54cb75ec7",
+ "score": 21,
  "level": "Getting started",
  "areas": [
   {
@@ -30,19 +30,20 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 96
   }
  ],
- "headline": "You started strong with 3 pull requests this week.",
+ "headline": "You started strong with 3 pull requests in December.",
  "strengths": [
-  "3 opened pull requests across blt-newsletter and blt-vanish",
-  "1 thoughtful comment on a pull request"
+  "3 opened pull requests on the forge",
+  "1 comment on a pull request",
+  "Touched 3 projects including blt-newsletter"
  ],
  "grow": [
-  "Exploring other projects like blt-owasp-metadata can help you find new opportunities",
+  "Reviewing others' pull requests can help you learn from the community",
   "Adding a bio to your profile can help others get to know you"
  ],
- "next_step": "Review an open pull request in blt-newsletter or blt-vanish and consider adding a comment to start a discussion on…",
+ "next_step": "Consider adding a comment or review to one of your open pull requests on blt-owasp-metadata or blt-vanish this week on…",
  "stats": {
   "commits": 0,
   "pulls_merged": 0,

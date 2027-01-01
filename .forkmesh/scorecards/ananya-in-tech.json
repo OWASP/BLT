@@ -1,10 +1,10 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "ananya-in-tech",
- "generated": "2026-12-15",
+ "generated": "2027-01-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "b9616818d9ee3aac",
- "score": 38,
+ "inputs": "5880d3fa6be41ad4",
+ "score": 37,
  "level": "Rising star",
  "areas": [
   {
@@ -30,19 +30,19 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 89
+   "score": 82
   }
  ],
- "headline": "You've made a great start with 89 commits to BLT projects.",
+ "headline": "You contributed to 8 projects in BLT this year.",
  "strengths": [
-  "89 commits across BLT projects",
+  "89 commits to BLT projects",
   "Touched 8 different projects including blt-design-contest"
  ],
  "grow": [
-  "Sharing your expertise through pull requests can enhance your impact",
-  "Adding a bio to your profile can help others understand your interests"
+  "Leaving comments on issues can help spark conversations",
+  "Adding a bio to your profile can help others get to know you"
  ],
- "next_step": "Consider opening a pull request for one of your projects, such as my-gsoc-tool, on git.owaspblt.org to share your work…",
+ "next_step": "Update your profile with a bio and consider opening an issue in one of the projects you've contributed to, like…",
  "stats": {
   "commits": 89,
   "pulls_merged": 0,

@@ -1,10 +1,10 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "dahahanish",
- "generated": "2026-12-15",
+ "generated": "2027-01-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "a35030a2402d5522",
- "score": 25,
+ "inputs": "7b9c896531ffefa3",
+ "score": 24,
  "level": "Getting started",
  "areas": [
   {
@@ -30,7 +30,7 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 87
+   "score": 80
   }
  ],
  "headline": "You made a great start with blt-toasty this month.",
@@ -40,10 +40,10 @@
   "1 issue opened to help improve blt-toasty"
  ],
  "grow": [
-  "Reviewing a teammate's pull request can help you learn more about blt-toasty",
-  "Adding a bio to your profile can help others find you for collaboration"
+  "Reviewing a teammate's pull request can help you learn more about the project",
+  "Adding a bio to your profile can help others get to know you"
  ],
- "next_step": "Consider leaving a comment on an open issue in blt-toasty or opening a new one to continue the conversation",
+ "next_step": "Consider opening a new issue or leaving a comment on an open issue in blt-toasty to get involved again",
  "stats": {
   "commits": 0,
   "pulls_merged": 1,

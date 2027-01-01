@@ -1,10 +1,10 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "dolliecoder",
- "generated": "2026-12-15",
+ "generated": "2027-01-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "4bfa8407ea3f2833",
- "score": 23,
+ "inputs": "61f7ab15fb570700",
+ "score": 21,
  "level": "Getting started",
  "areas": [
   {
@@ -30,19 +30,19 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 99
+   "score": 91
   }
  ],
- "headline": "You started strong with reviews on git.owaspblt.org",
+ "headline": "You started strong with approvals on pull requests.",
  "strengths": [
   "5 approvals on pull requests",
-  "Active on the same day you joined"
+  "Active on the first day"
  ],
  "grow": [
-  "Explore projects to find one that sparks your interest",
-  "Completing your profile helps others get to know you"
+  "Exploring projects on git.owaspblt.org can help find a good fit",
+  "Adding a bio to your profile can help others get to know you"
  ],
- "next_step": "Browse open issues across all projects and consider commenting on one that catches your attention this week",
+ "next_step": "Browse open issues on git.owaspblt.org and consider opening your first issue or commenting on a pull request this week",
  "stats": {
   "commits": 0,
   "pulls_merged": 0,

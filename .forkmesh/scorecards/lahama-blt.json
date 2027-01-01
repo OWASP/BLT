@@ -1,9 +1,9 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "lahama-blt",
- "generated": "2026-12-15",
+ "generated": "2027-01-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "952c98f41803e86b",
+ "inputs": "5f4b49433adf79ca",
  "score": 20,
  "level": "Getting started",
  "areas": [
@@ -30,19 +30,19 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 89
+   "score": 81
   }
  ],
- "headline": "You started strong with lahama-blt this month.",
+ "headline": "You started strong with lahama-blt in November.",
  "strengths": [
-  "1 opened pull request on the forge",
-  "6 thoughtful comments on issues"
+  "6 comments on issues",
+  "1 open pull request on the forge"
  ],
  "grow": [
-  "Exploring projects on git.owaspblt.org can help you find a good fit",
+  "Leaving a review on a teammate's pull request can help move it forward",
   "Adding a bio to your profile can help others get to know you"
  ],
- "next_step": "Browse open issues on git.owaspblt.org and consider commenting or opening a new pull request to get involved in a…",
+ "next_step": "Consider opening an issue or commenting on an existing one in a project that interests you on git.owaspblt.org this week",
  "stats": {
   "commits": 0,
   "pulls_merged": 0,

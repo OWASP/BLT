@@ -1,10 +1,10 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "navodit",
- "generated": "2026-12-15",
+ "generated": "2027-01-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "663a0348ab5a0ab8",
- "score": 31,
+ "inputs": "5cca6eab12b2d056",
+ "score": 30,
  "level": "Rising star",
  "areas": [
   {
@@ -30,20 +30,20 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 94
   }
  ],
- "headline": "You made a great start with 5 pull requests in blt-owasp-projects.",
+ "headline": "You made a strong start with blt-owasp-projects this month.",
  "strengths": [
   "3 merged pull requests",
   "14 thoughtful comments on pull requests",
   "1 issue vote cast"
  ],
  "grow": [
-  "Reviewing a teammate's pull request can help you learn more about the project",
-  "Adding a bio to your profile can help others get to know you"
+  "Reviewing a teammate's pull request can help you learn new aspects of BLT",
+  "Adding a bio to your profile can help others find you for collaboration"
  ],
- "next_step": "Pick an open issue in blt-owasp-projects and leave a comment or review on one pull request this week",
+ "next_step": "Pick an open issue in blt-owasp-projects and leave a comment or open a new pull request this week on git.owaspblt.org",
  "stats": {
   "commits": 0,
   "pulls_merged": 3,

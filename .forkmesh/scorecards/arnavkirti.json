@@ -1,7 +1,7 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "arnavkirti",
- "generated": "2026-12-01",
+ "generated": "2027-01-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
  "inputs": "d7f1d53ae4e1586f",
  "score": 24,
@@ -33,16 +33,16 @@
    "score": 20
   }
  ],
- "headline": "You committed 142 times to BLT projects this year.",
+ "headline": "You committed 142 times to BLT projects.",
  "strengths": [
   "142 commits across BLT projects",
   "Touched 4 projects including blt-leaf"
  ],
  "grow": [
-  "Leaving comments on issues can help start conversations",
-  "Filling out your profile can help others get to know you"
+  "Exploring pull requests can help you collaborate with others",
+  "Adding a bio to your profile can help others get to know you"
  ],
- "next_step": "Browse open issues in blt-leaf and consider leaving a comment or opening a new issue on git.owaspblt.org",
+ "next_step": "Browse open issues in blt-leaf and consider opening your first pull request on git.owaspblt.org",
  "stats": {
   "commits": 142,
   "pulls_merged": 0,

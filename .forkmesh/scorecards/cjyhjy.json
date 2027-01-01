@@ -1,10 +1,10 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "cjyhjy",
- "generated": "2026-12-15",
+ "generated": "2027-01-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "35e2cdb98fecde53",
- "score": 25,
+ "inputs": "de3cd6846fc79013",
+ "score": 24,
  "level": "Getting started",
  "areas": [
   {
@@ -30,20 +30,19 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 95
   }
  ],
- "headline": "You started strong with BLT this month.",
+ "headline": "You started strong with blt-owasp-bumper contributions.",
  "strengths": [
   "1 merged pull request in blt-owasp-bumper",
-  "1 commit to BLT history",
-  "1 issue opened"
+  "1 commit to BLT history"
  ],
  "grow": [
-  "Review a teammate's pull request to deepen your BLT knowledge",
-  "Add a bio to your profile to connect with others"
+  "Reviewing a teammate's pull request can help you learn more about BLT",
+  "Adding a bio to your profile can help others get to know you"
  ],
- "next_step": "Browse open issues in blt-owasp-bumper and consider commenting or opening a new pull request this week on…",
+ "next_step": "Try opening an issue or leaving a comment on an open pull request in blt-owasp-bumper this week on git.owaspblt.org",
  "stats": {
   "commits": 1,
   "pulls_merged": 1,

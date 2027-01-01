@@ -1,9 +1,9 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "xnishidh",
- "generated": "2026-12-15",
+ "generated": "2027-01-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "a2b2eacee5b98d5c",
+ "inputs": "91f21009e58baf58",
  "score": 20,
  "level": "Getting started",
  "areas": [
@@ -30,7 +30,7 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 93
   }
  ],
  "headline": "You're getting started with OWASP BLT.",
@@ -40,10 +40,10 @@
   "Complete bio on profile"
  ],
  "grow": [
-  "Try reviewing a teammate's pull request to learn more about the codebase",
-  "Explore different projects to find one that interests you"
+  "Try reviewing a teammate's pull request to learn from their work",
+  "Open an issue to propose a new idea or improvement"
  ],
- "next_step": "Visit the forge and comment on an open issue or pull request in a project that catches your eye",
+ "next_step": "Explore the projects on git.owaspblt.org and consider opening a new issue or commenting on an existing one this week",
  "stats": {
   "commits": 0,
   "pulls_merged": 0,

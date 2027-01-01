@@ -1,9 +1,9 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "prithvi-singh",
- "generated": "2026-12-15",
+ "generated": "2027-01-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "c3d6564c77a80ac8",
+ "inputs": "eabdde40080a707b",
  "score": 22,
  "level": "Getting started",
  "areas": [
@@ -30,20 +30,20 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 97
   }
  ],
- "headline": "You started strong with BLT this week.",
+ "headline": "You started strong with blt-tomato this month.",
  "strengths": [
   "1 open pull request in blt-tomato",
   "1 helpful comment on a pull request",
-  "1 comment on an issue"
+  "Completed bio on your profile"
  ],
  "grow": [
-  "Exploring other projects like blt-leaf can broaden your impact",
-  "Giving a review on a teammate's pull request can deepen your connections"
+  "Try reviewing a teammate's pull request to share your expertise",
+  "Opening an issue can help start a conversation on a project"
  ],
- "next_step": "Leave a review on an open pull request in blt-tomato or another project on git.owaspblt.org this week",
+ "next_step": "Leave a comment on an open issue in blt-tomato or start a new one to get the conversation going on git.owaspblt.org",
  "stats": {
   "commits": 0,
   "pulls_merged": 0,

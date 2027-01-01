@@ -1,10 +1,10 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "arnavghai19",
- "generated": "2026-12-15",
+ "generated": "2027-01-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "3d4d0bc0ad3dac84",
- "score": 38,
+ "inputs": "5f72d3860c36aa06",
+ "score": 37,
  "level": "Rising star",
  "areas": [
   {
@@ -30,20 +30,20 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 94
   }
  ],
- "headline": "You made a great start with 7 pull requests this month.",
+ "headline": "You made a strong start with 7 pull requests this month.",
  "strengths": [
   "3 merged pull requests",
-  "14 thoughtful comments on pull requests",
+  "14 comments on pull requests",
   "6 issues opened"
  ],
  "grow": [
-  "Reviewing a teammate's pull request can help you learn new aspects of BLT",
-  "Adding a bio to your profile can help others find you for collaboration"
+  "Review a teammate's pull request to share your expertise",
+  "Add a bio to your profile to connect with others"
  ],
- "next_step": "Pick an open issue in blt-leaf or blt-legacy and leave a comment or review on one pull request this week on…",
+ "next_step": "Leave a review on an open pull request in blt-leaf or blt-legacy on git.owaspblt.org this week",
  "stats": {
   "commits": 0,
   "pulls_merged": 3,

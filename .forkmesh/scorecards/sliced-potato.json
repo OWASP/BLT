@@ -1,10 +1,10 @@
 {
  "schema": "blt-scorecard-v1",
  "login": "sliced-potato",
- "generated": "2026-12-15",
+ "generated": "2027-01-01",
  "model": "llama-3.3-70b-instruct-fp8-fast",
- "inputs": "cfc1bf9ef056d191",
- "score": 28,
+ "inputs": "418e3538a155527e",
+ "score": 27,
  "level": "Getting started",
  "areas": [
   {
@@ -30,21 +30,20 @@
   {
    "key": "momentum",
    "label": "Momentum",
-   "score": 100
+   "score": 94
   }
  ],
- "headline": "You started strong with 5 pull requests in your first week.",
+ "headline": "You started strong with 5 pull requests in BLT",
  "strengths": [
   "5 opened pull requests on the forge",
-  "4 comments on issues to help others",
-  "2 issues opened to improve blt-netguardian"
+  "4 comments on issues",
+  "2 issues opened in blt-netguardian"
  ],
  "grow": [
-  "Leaving reviews on others' pull requests can help build momentum",
-  "Adding a bio to your profile can help others find you",
-  "Exploring other projects like blt-leaf can broaden your impact"
+  "Reviewing others' pull requests can help you learn from the community",
+  "Adding a bio to your profile can help others get to know you"
  ],
- "next_step": "Pick an open issue in blt-netguardian and leave a comment or review a related pull request this week on git.owaspblt.org",
+ "next_step": "Update your profile with a bio and consider reviewing an open pull request in blt-netguardian or…",
  "stats": {
   "commits": 0,
   "pulls_merged": 0,
