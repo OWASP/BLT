@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "aradhya-pawar"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -75,6 +77,17 @@
             "sig": "6v1KzbtigU4lwm09E2GdasWEkKnbq4sjdmbC0HRSLBUuFPOxkEI8joVVzq50ig-j0I-DmtFKaYn0iiMVG3hhBQ",
             "ts": 1798818721158,
             "type": "comment"
+        },
+        {
+            "assignee": "aradhya-pawar",
+            "author": "--5NNE_Ot_iu5v9xbPPkSyp_yPQY2oVF3vJHc0ixOBE",
+            "authorName": "aradhya-pawar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798818738866-hopnfu",
+            "sig": "oK7Y5dz4XBWhaV3dNsTfEXrY3vNMWqI3eVVL-LpaclzIjl9YYnYVjeqexiN085mIwgY2ArzpzKbsb6vPT9qCDw",
+            "ts": 1798818738866,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -90,6 +103,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: reach the gold standard (bronze today, 3 steps)",
-    "updatedAt": 1798818721158,
+    "updatedAt": 1798818738866,
     "votes": 0
 }
