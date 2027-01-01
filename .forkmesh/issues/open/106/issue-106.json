@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "cherrybowcharm"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -97,6 +99,17 @@
             "sig": "CH4dxXj93M6SqOv22a0lPid8jjb8TW3DpAGwMSZLYNRVFewLv080q20ZvHDA-lZMdDnhw528DbTfxFIr3V1OBQ",
             "ts": 1798620759599,
             "type": "comment"
+        },
+        {
+            "assignee": "cherrybowcharm",
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798831195478-1bbrtrf",
+            "sig": "bEcOlDPh-QTv7ApfnUQIU1poNygvmNrjl1fDgih-hvj30lvwvS0yNCzPxcDTHT0OsUQHK71dAtzrR6KY9RBfDQ",
+            "ts": 1798831195478,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -112,6 +125,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: make the Report Bug form send data the worker can parse",
-    "updatedAt": 1798620759599,
+    "updatedAt": 1798831195478,
     "votes": 0
 }
