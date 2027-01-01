@@ -103,6 +103,18 @@ ROUTE_METADATA: Dict[RouteKey, RouteMetadata] = {
         ],
     ),
     ("GET", "/bugs/{id}"): _meta("Get detailed bug information.", path_params=ID_PATH),
+    ("POST", "/bugs/{id}/upvote"): _meta(
+        "Upvote a bug as the signed-in user (one per user).", "api_key_and_bearer_jwt", path_params=ID_PATH
+    ),
+    ("DELETE", "/bugs/{id}/upvote"): _meta(
+        "Remove the signed-in user's upvote from a bug.", "api_key_and_bearer_jwt", path_params=ID_PATH
+    ),
+    ("POST", "/bugs/{id}/flag"): _meta(
+        "Flag a bug as the signed-in user (one per user).", "api_key_and_bearer_jwt", path_params=ID_PATH
+    ),
+    ("DELETE", "/bugs/{id}/flag"): _meta(
+        "Remove the signed-in user's flag from a bug.", "api_key_and_bearer_jwt", path_params=ID_PATH
+    ),
 
     # Users
     ("GET", "/users"): _meta("List users with pagination.", query_params=PAGINATION),

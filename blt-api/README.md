@@ -161,6 +161,10 @@ Legacy `/auth/*` and `/v2/auth/*` API paths are still accepted during the namesp
 | POST | `/bugs` | Create a new bug |
 | PATCH | `/bugs/{id}` | Update bug details (owner updates report content; staff updates privileged triage fields) |
 | DELETE | `/bugs/{id}` | Delete a bug report |
+| POST | `/bugs/{id}/upvote` | Upvote a bug (signed-in user, one per user) |
+| DELETE | `/bugs/{id}/upvote` | Remove your upvote |
+| POST | `/bugs/{id}/flag` | Flag a bug (signed-in user, one per user) |
+| DELETE | `/bugs/{id}/flag` | Remove your flag |
 | GET | `/bugs/search?q={query}` | Search bugs by URL or description |
 
 #### List Bugs - `GET /bugs`
@@ -254,6 +258,8 @@ curl "http://localhost:8787/bugs/5"
     "domain_name": "Example Corp",
     "domain_url": "https://example.com",
     "domain_logo": "https://cdn.example.com/logo.png",
+    "upvotes": 12,
+    "flags": 0,
     "screenshots": [
       {
         "id": 1,
