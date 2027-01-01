@@ -19,6 +19,17 @@
             "title": "blt-netguardian: POST /bugs payload is rejected by blt-api with HTTP 400",
             "ts": 1798809905338,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes a failing POST /bugs request due to disallowed fields and provides a concrete fix, making it actionable for contributors.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-380-1798809969459",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798809969459,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: POST /bugs payload is rejected by blt-api with HTTP 400",
-    "updatedAt": 1798809905338,
+    "updatedAt": 1798809969459,
     "votes": 0
 }
