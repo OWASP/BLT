@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1798809969459,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@namrata opened pull request #465 for this issue.",
+            "id": "forkbot-pull-465-issue-380",
+            "sig": "",
+            "ts": 1798811148059,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +51,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-netguardian: POST /bugs payload is rejected by blt-api with HTTP 400",
-    "updatedAt": 1798809969459,
+    "updatedAt": 1798811148059,
     "votes": 0
 }
