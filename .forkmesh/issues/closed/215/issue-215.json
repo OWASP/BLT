@@ -132,6 +132,16 @@
             "sig": "",
             "ts": 1798281681849,
             "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1798847058232-qskfrh",
+            "sig": "8zvvIrDb3z0RZaNEtB-OvqyrZb6p2neG23J33PLFEj0ZVZ9p1aWqEBj292o5r6YbvrwOVKSehonWNeV_7MwDDA",
+            "status": "closed",
+            "ts": 1798847058232,
+            "type": "status"
         }
     ],
     "labels": [
@@ -146,8 +156,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-pool: reach the gold standard (silver today, 1 step)",
-    "updatedAt": 1798281681849,
+    "updatedAt": 1798847058232,
     "votes": 0
 }
