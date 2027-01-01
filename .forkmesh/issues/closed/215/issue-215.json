@@ -142,6 +142,17 @@
             "status": "closed",
             "ts": 1798847058232,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #422.",
+            "id": "comment-web-1798847060095",
+            "sig": "r6k686u2RFa37rlQPPqoHEtjPNHU6HAX2Al89eQQeI_sY24Y7bZy7cy4fo_D8a3_sxGiuf65WNw15vpdaUuYBA",
+            "ts": 1798847060095,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -158,6 +169,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-pool: reach the gold standard (silver today, 1 step)",
-    "updatedAt": 1798847058232,
+    "updatedAt": 1798847060095,
     "votes": 0
 }
