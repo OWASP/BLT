@@ -32,6 +32,17 @@
             "sig": "9cuMlbxI7KqGnn0Y76pGtGZ55nBTcZJ0hS1SS7MEWIge8Sds4aOTEer2zm0Z9E-DMfM_3mCS4dzj7QJOnrUhCw",
             "ts": 1798833443621,
             "type": "claim"
+        },
+        {
+            "assignee": "atrijbajpai",
+            "author": "6ukJzGoRHbO8f-_Mnh5HcEQ7XZhjMOjtmlV9g-iAzC8",
+            "authorName": "atrijbajpai",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798833445341-b6je6m",
+            "sig": "g3CyVmPsRYF-1Oo8P8dfyi5sZt8Enr9SRxN43AWr4MPkRh07UZ5ROG9P3PpmXUTMdYfiydqpYDGhBLuIa2zZCw",
+            "ts": 1798833445341,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer: calculate today's statistics using the account timezone",
-    "updatedAt": 1798833443621,
+    "updatedAt": 1798833445341,
     "votes": 0
 }
