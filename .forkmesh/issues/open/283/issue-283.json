@@ -185,6 +185,17 @@
             "sig": "8sq5wxruvi5epdRJreteKLsliv95_RLgJqRjCUrVEVhkngBJsREOHNviJZP4ymwoLA8PAlXb7ZB5UFURqut8CQ",
             "ts": 1798652741341,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Hi @donnieblt  I need a few decisions before I file the next BLT Flutter/API issues (#283). My suggested answers are below. If they look good, just reply \"defaults OK\", or tell me which numbers to change.\n\n*Decisions*\n1. New organizations: hidden until staff approve them\n2. Domain claims: staff approve each one\n3. Bugs closed by staff: the reporter can't reopen them\n4. Points: only verified bugs earn points\n5. Challenges: 1 point each\n6. Badges: start with only \"first bug reported\"\n7. User search: exact username only, because usernames are stored encrypted\n8. Repository activity: read from GitHub first, not our forge\n9. \"Sponsors\" in #283: means hackathon sponsors\n10. Screenshots: signed-in users only",
+            "id": "comment-web-1798829973112",
+            "sig": "55mtapmmPgE9J1zvEyoXNtfUbuNuFvYnwBOoDQ-yy1Iud0IJedVZJAc8OgvWce3fXSjDJ7CufQgticWZGZbQBg",
+            "ts": 1798829973112,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -199,6 +210,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: website features the app doesn't have yet (tracking)",
-    "updatedAt": 1798652741341,
+    "updatedAt": 1798829973112,
     "votes": 0
 }
