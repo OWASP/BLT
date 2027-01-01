@@ -64,6 +64,17 @@
             "sig": "qrMwwYAW_yePfXr_afn9Wh6nYXaTFoM6AW-6h9K53fm2OBDGRvNTx1IuxzIfUnTSHjseap2U3-b9rFIT19EZBQ",
             "ts": 1798792230104,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "--5NNE_Ot_iu5v9xbPPkSyp_yPQY2oVF3vJHc0ixOBE",
+            "authorName": "aradhya-pawar",
+            "authorVerified": true,
+            "body": "Hi, I would like to work on this.\n/assign",
+            "id": "comment-web-1798818721158",
+            "sig": "6v1KzbtigU4lwm09E2GdasWEkKnbq4sjdmbC0HRSLBUuFPOxkEI8joVVzq50ig-j0I-DmtFKaYn0iiMVG3hhBQ",
+            "ts": 1798818721158,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -79,6 +90,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: reach the gold standard (bronze today, 3 steps)",
-    "updatedAt": 1798792230104,
+    "updatedAt": 1798818721158,
     "votes": 0
 }
