@@ -196,6 +196,18 @@
             "sig": "55mtapmmPgE9J1zvEyoXNtfUbuNuFvYnwBOoDQ-yy1Iud0IJedVZJAc8OgvWce3fXSjDJ7CufQgticWZGZbQBg",
             "ts": 1798829973112,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "@donnieblt I need a few decisions before I file the next issues for #283. Each one has a suggested answer. If they all look good, reply \"defaults OK\", or just tell me the numbers you'd change.\n\n**Organizations and bugs**\n1. Do new organizations go live at once? *Suggested: no, they stay hidden until staff approve them.*\n2. How do we know an organization owns a domain? *Suggested: staff approve each claim. DNS proof can come later.*\n3. Can a reporter reopen a bug that staff closed? *Suggested: no, only one they closed themselves.*\n\n**Points and badges**\n\n4. Which actions earn points? *Suggested: verified bugs only, as in PR #272.*\n5. How many points per challenge? *Suggested: 1, as on the old site, counting only verified bugs.*\n6. Which badges do we start with, and who draws the icons? *Suggested: only \"first bug reported\", with a default icon. More can come later.*\n\n**Search, repositories and hackathons**\n\n7. Is exact username match enough for user search? *Suggested: yes for now. Partial match would mean storing usernames unencrypted.*\n8. Should repository activity come from GitHub or git.owaspblt.org? *Suggested: GitHub first.*\n9. Does \"sponsors\" in this issue mean hackathon sponsors? *Suggested: yes, not people who fund BLT.*\n\n**Screenshots, rooms and messages**\n\n10. Can anonymous reporters upload screenshots? *Suggested: no, signed-in users only at first.*\n11. Do we still want discussion rooms, now that we have Slack and Discussions here? If yes, who moderates them? *Suggested: I don't start until you say yes.*\n12. Do we want direct messages? *Suggested: decide after rooms. If yes, encrypt them at rest, not end to end, so staff can check reported messages.*",
+            "id": "edit-web-1798830705977-7evytf",
+            "sig": "gPfY5Bja-vcu0qFUJYs4p_O3k9h2Kh9KzshlDLzsQ6A3nMU6louEzKLEG48-xrqj9-6PdKIq50ax5b8OXts4Dg",
+            "target": "comment-web-1798829973112",
+            "ts": 1798830705977,
+            "type": "edit"
         }
     ],
     "labels": [
@@ -210,6 +222,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: website features the app doesn't have yet (tracking)",
-    "updatedAt": 1798829973112,
+    "updatedAt": 1798830705977,
     "votes": 0
 }
