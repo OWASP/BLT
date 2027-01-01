@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "6ukJzGoRHbO8f-_Mnh5HcEQ7XZhjMOjtmlV9g-iAzC8",
+    "authorName": "atrijbajpai",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798833380970,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "6ukJzGoRHbO8f-_Mnh5HcEQ7XZhjMOjtmlV9g-iAzC8",
+            "authorName": "atrijbajpai",
+            "authorVerified": true,
+            "body": "### Problem\n\nBLT Timer lets users choose a local timezone in their account settings, but the “today” statistics use UTC midnight as their cutoff. This can make the displayed total and session count incorrect for users outside UTC.\n\nFor example, when it is 7 p.m. in Los Angeles, UTC has already rolled over to the next day. The current cutoff can then be 5 p.m. local time, excluding work logs from earlier that same local day.\n\n### Steps to reproduce\n\n1. Set the account timezone to `America/Los_Angeles`.\n2. Save work logs during the local day.\n3. Check “Today's focus time” after 5 p.m. local time.\n\n### Expected behavior\n\n“Today” includes work logs from midnight in the account’s selected timezone.\n\n### Acceptance criteria\n\n- Calculate the `today` statistics cutoff using the account’s timezone.\n- Add regression tests for a non-UTC timezone and a daylight-saving transition.\n- Preserve the existing rolling 7-day and 30-day behavior for `week` and `month`.",
+            "id": "open-web-1798833380970",
+            "sig": "gHU3zPfnU5K4nZobeauKaAO-GXJy21nlAKKXUAEgC228JDjgT3WEEaZqOwflhtiRf01lS63dwGWk2fv7h9Y3Bg",
+            "title": "blt-timer: calculate today's statistics using the account timezone",
+            "ts": 1798833380970,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 381,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-timer: calculate today's statistics using the account timezone",
+    "updatedAt": 1798833380970,
+    "votes": 0
+}
