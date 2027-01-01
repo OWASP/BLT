@@ -40,6 +40,17 @@
             "status": "closed",
             "ts": 1798847344896,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #302.",
+            "id": "comment-web-1798847350860",
+            "sig": "HtYglsqdWmInsbZG_rgWOafa3l4v_GBcXFQcKLVgKMKuXlAfaoynSOpSN8AFpfbnK4tLhsTuVKLy6M7K6dXyAg",
+            "ts": 1798847350860,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -55,6 +66,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-flutter: stop showing dead buttons on Start hunt, Company dashboard and Sizzle",
-    "updatedAt": 1798847344896,
+    "updatedAt": 1798847350860,
     "votes": 0
 }
