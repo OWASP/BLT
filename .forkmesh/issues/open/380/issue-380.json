@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+    "authorName": "namrata",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798809905338,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "asCxHCiy0QGUc6jW42W2W-x8mJsIhQ3dwUwp5okaYYw",
+            "authorName": "namrata",
+            "authorVerified": true,
+            "body": "`build_bug_create_body()` in `blt-netguardian/src/blt_api_client.py` sends `score`, `cve_id`, `cve_score`, and a string `label: \"netguardian\"` to `blt-api`'s `POST /v2/bugs`.\n\n`blt-api` rejects `score`, `cve_id`, and `cve_score` on `POST /bugs` with HTTP 400:\n```json\n{\"error\": true, \"message\": \"The following fields are not allowed: cve_id, cve_score, score\", \"status\": 400}\n```\n\n**Why:** In `blt-api/src/handlers/bugs.py`, `score`, `cve_id`, and `cve_score` are staff-only triage fields (`score` feeds the leaderboards), so `POST /bugs` blocks them using a strict `client_writable_fields` allowlist. Also, `bugs.label` is an `INTEGER` column in `blt-api`, not a string.\n\nBecause of this, every real `convert_to_issue` request fails (returning `502` or falling back to a stub ID).\n\n**Fix:**\n- Only send fields accepted by `POST /bugs` (`url`, `title`, `description`, `markdown_description`, and normalized `severity`).\n- Keep `cve_id` and `cve_score` inside `markdown_description`.\n- Update `blt-netguardian/tests/test_blt_api_client.py` to match.",
+            "id": "open-web-1798809905338",
+            "sig": "x6omaxiYEVEH7W5e4I0U_ccDAcwmrQ45pDCryl3tF9GUJIrfqMRFKG-87dZOToBkeGUDSilFpHH_4tJyebpTAw",
+            "title": "blt-netguardian: POST /bugs payload is rejected by blt-api with HTTP 400",
+            "ts": 1798809905338,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 380,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-netguardian: POST /bugs payload is rejected by blt-api with HTTP 400",
+    "updatedAt": 1798809905338,
+    "votes": 0
+}
