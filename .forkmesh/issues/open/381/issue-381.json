@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "atrijbajpai"
+    ],
     "author": "6ukJzGoRHbO8f-_Mnh5HcEQ7XZhjMOjtmlV9g-iAzC8",
     "authorName": "atrijbajpai",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-timer: calculate today's statistics using the account timezone",
             "ts": 1798833380970,
             "type": "open"
+        },
+        {
+            "assignee": "atrijbajpai",
+            "author": "6ukJzGoRHbO8f-_Mnh5HcEQ7XZhjMOjtmlV9g-iAzC8",
+            "authorName": "atrijbajpai",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798833443621-1ptp0ku",
+            "sig": "9cuMlbxI7KqGnn0Y76pGtGZ55nBTcZJ0hS1SS7MEWIge8Sds4aOTEer2zm0Z9E-DMfM_3mCS4dzj7QJOnrUhCw",
+            "ts": 1798833443621,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-timer: calculate today's statistics using the account timezone",
-    "updatedAt": 1798833380970,
+    "updatedAt": 1798833443621,
     "votes": 0
 }
