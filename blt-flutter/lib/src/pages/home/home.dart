@@ -497,8 +497,8 @@ class _HomeState extends ConsumerState<Home> {
                               ),
                             ),
                             onPressed: () {
-                              Navigator.pushNamed(
-                                  context, RouteManager.sizzleLogin);
+                              showNotAvailableYet(
+                                  context, 'Sizzle time tracking');
                             },
                           )
                         : SizedBox(); // Show nothing if the user is not logged in
