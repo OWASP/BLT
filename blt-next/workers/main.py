@@ -645,7 +645,7 @@ async def create_bug_report(request, env):
     if _wants_json(request):
         return _bug_json({'success': True, 'id': bug_id, 'link': link, 'bug': _pick(bug, BUG_PUBLIC_FIELDS)}, 201, request)
     number = f' as #{bug_id}' if bug_id is not None else ''
-    return _bug_result_html('Report submitted', f'Thank you. Your report was saved{html_escape(number)}.', 201, link)
+    return _bug_result_html('Report Submitted!', f'Thank you. Your report was saved{html_escape(number)}.', 201, link)
 
 
 async def list_bug_reports(request, env):
