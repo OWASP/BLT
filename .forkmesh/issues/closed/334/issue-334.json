@@ -63,6 +63,17 @@
             "status": "closed",
             "ts": 1798851056587,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #370.",
+            "id": "comment-web-1798851058217",
+            "sig": "HCqbieWYd8eqsHjCBq4JLhRW-45axXxxCnokiaQtzVGV4eDTpf-l2y27kYgafnU_g1NoO6AJRooAV5yAv3Z-BQ",
+            "ts": 1798851058217,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -74,6 +85,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-api: add public activity feed endpoint (GET /activity and GET /v2/activity)",
-    "updatedAt": 1798851056587,
+    "updatedAt": 1798851058217,
     "votes": 0
 }
