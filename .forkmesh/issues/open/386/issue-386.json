@@ -65,6 +65,17 @@
             "sig": "YeE5ajgrpLNUAr4BHQ5xPWBIrAA9RIzSILf20wdIVpZ4MdwvanNLxSgJgTQve0AuJGEJIknIMQlA8yIijMgRCA",
             "ts": 1798879861015,
             "type": "comment"
+        },
+        {
+            "assignee": "rohank3",
+            "author": "JQMdEeq98mzirVenkLBJ4HEo_Ng4W4ezxpEFWhSFvi0",
+            "authorName": "rohank3",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798879865057-z0ii32",
+            "sig": "H4e1uxZSRlG2n5CnIi6U0fWJFkFMBsu2gjo4X-wijOepXoGPs3wEu73gbDuUyjncHe1OvBoKlH2bKNn2ZUvNBw",
+            "ts": 1798879865057,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -76,6 +87,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: include PATCH in Access-Control-Allow-Methods in cors_headers()",
-    "updatedAt": 1798879861015,
+    "updatedAt": 1798879865057,
     "votes": 0
 }
