@@ -98,6 +98,17 @@
             "sig": "",
             "ts": 1798870378832,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "--5NNE_Ot_iu5v9xbPPkSyp_yPQY2oVF3vJHc0ixOBE",
+            "authorName": "aradhya-pawar",
+            "authorVerified": true,
+            "body": "Hi, I checked the three steps before starting. Tests already exist in blt-ideas/tests/ (11 tests, all passing), and open PR #226 already adds the CI row in scripts/ci/tests.tsv, while open PR #227 already fixes the README \"Run locally\" commands. So instead of duplicating that work, my PR #469 only adds the missing piece: blt-ideas/CONTRIBUTING.md. Happy to adjust if maintainers prefer a different split.",
+            "id": "comment-web-1798870426810",
+            "sig": "RtHoZOXxFoJZ_Crl-xuvyZ1kZGxUh83B1_gFPjdBmwOIIb2ZQtGxnnbp0Ka-jLj9MNzGoX6Calx7akByNCIaAA",
+            "ts": 1798870426810,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -113,6 +124,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: reach the gold standard (bronze today, 3 steps)",
-    "updatedAt": 1798870378832,
+    "updatedAt": 1798870426810,
     "votes": 0
 }
