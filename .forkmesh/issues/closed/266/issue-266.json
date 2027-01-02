@@ -53,6 +53,16 @@
             "sig": "ddpul-CnOzIQuXc5I7trD6PYVRAHVKXWuaZNCaCHDpum4lBS0R41TybwBnVwAJnEZCIspt73pW0jzjLpfu8gBA",
             "ts": 1798855207299,
             "type": "comment"
+        },
+        {
+            "author": "YmOUKyuQr26DV8WaxYTH3qgwVDvnF2jiVYjA2OSWsUU",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1798855210644-8o3xiccgvaku",
+            "sig": "t_TrHpF19h0B721W6vXVLIo9m83IkcX_Qndm1sqaKdq1nHQeW8fuFGYX3Jc4r10D_6p4nqP5Om-ahPm1HRnWDQ",
+            "status": "closed",
+            "ts": 1798855210644,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -62,8 +72,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "[blt-api] `handle_domains` leaks internal exception details in 500/503 responses and omits CORS headers",
-    "updatedAt": 1798855207299,
+    "updatedAt": 1798855210644,
     "votes": 0
 }
