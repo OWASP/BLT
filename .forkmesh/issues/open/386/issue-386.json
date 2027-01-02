@@ -142,6 +142,16 @@
             "sig": "6RYheFvTbJIB6iJyqWwzm60TL1PEjIDb3ryACsTUZfgAM247R8gOcS11bVV_NR8BZrJiqL5KHG2teHcKRIrNDw",
             "ts": 1798880139687,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aryaman728 opened pull request #479 for this issue.",
+            "id": "forkbot-pull-479-issue-386",
+            "sig": "",
+            "ts": 1798907085866,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -153,6 +163,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: include PATCH in Access-Control-Allow-Methods in cors_headers()",
-    "updatedAt": 1798880139687,
+    "updatedAt": 1798907085866,
     "votes": 0
 }
