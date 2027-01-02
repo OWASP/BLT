@@ -128,6 +128,17 @@
             "sig": "JpwkvQjnd9NOFx_rHvtGli0zBY6Qzf9O9O-zNmenTCnzb6EXaou7hthhkkXXKWO9hioaj95FuKtOjqpsECiuCQ",
             "ts": 1798877943810,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "Ha58hIe6mkAelX5Hl7DG8hPpRDiQXKx-f4IWD5HX1Qo",
+            "authorName": "aryaman728",
+            "authorVerified": true,
+            "body": "@DonnieBLT  Unassigning myself since this is a multi-phase tracking epic—happy to take a single scoped slice once we confirm how it should target .forkmesh/ PR events.",
+            "id": "comment-web-1798878161150",
+            "sig": "GCy--oAzm7m7tSq8Y9Tca4GAeAPvUE8ewVK9Dn3UtudfhafhSdatKqGs238qoV_c_C0OptILjjnjVA9JQvbCBA",
+            "ts": 1798878161150,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -141,6 +152,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-toasty: Internship 2026: AI Quality Gate — Enterprise PR Gatekeeper for BLT-Toasty (350 hrs)",
-    "updatedAt": 1798877943810,
+    "updatedAt": 1798878161150,
     "votes": 0
 }
