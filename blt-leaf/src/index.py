@@ -349,6 +349,15 @@ async def on_fetch(request, env):
             col = str(body.get('col', ''))[:20] or ''
             resource = str(body.get('resource', ''))[:200] or ''
 
+            # A script, stylesheet or image the visitor's browser couldn't load is usually an ad
+            # blocker or a dropped connection: log it, but keep it out of Slack (and its budget).
+            if error_type == 'ResourceError':
+                print(f'Client resource failed to load: {resource!r} on {url_here!r}')
+                response = json_response({'ok': True, 'slack_sent': False, 'deduped': False}, 200)
+                for k, v in cors_headers.items():
+                    response.headers.set(k, v)
+                return response
+
             # Dedupe key: same error signature shouldn't spam Slack
             dedupe_ttl = int(getattr(env, 'CLIENT_ERROR_DEDUPE_TTL', 300) or 300)  # 5 min default
             signature = f"{error_type}|{error_message}|{url_here}|{line}|{col}|{resource}"
