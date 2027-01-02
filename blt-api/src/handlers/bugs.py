@@ -142,10 +142,10 @@ async def handle_bugs(
                 d.url as domain_url 
             FROM bugs b   
             LEFT JOIN domains d ON b.domain = d.id
-            WHERE b.url LIKE ? OR b.description LIKE ?
+            WHERE b.url LIKE ? OR b.description LIKE ? OR b.title LIKE ?
             ORDER BY b.created DESC
             LIMIT ? OFFSET 0
-        ''').bind(f"%{query}%", f"%{query}%", limit_int).all()
+        ''').bind(f"%{query}%", f"%{query}%", f"%{query}%", limit_int).all()
         
         response_data = convert_d1_results(search_result.results if hasattr(search_result, 'results') else [])
         return Response.json({

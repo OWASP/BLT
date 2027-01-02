@@ -172,6 +172,15 @@ class TestSearchBugs:
             resp = await handle_bugs(MockRequest(), MockEnv(), {}, {"q": "test", "limit": "abc"}, "/bugs/search")
         assert 10 in db._last_params
 
+    async def test_search_matches_bug_title_column(self):
+        db = MockDB()
+        db.set_all([{"id": 1, "url": "https://example.com", "title": "Header XSS", "description": "desc"}])
+        with patch("handlers.bugs.get_db_safe", AsyncMock(return_value=db)):
+            resp = await handle_bugs(MockRequest(), MockEnv(), {}, {"q": "Header"}, "/bugs/search")
+        assert resp.data["success"] is True
+        assert "b.title LIKE ?" in db._last_sql
+        assert db._last_params == ("%Header%", "%Header%", "%Header%", 10)
+
 
 class TestGetBugById:
     async def test_non_integer_id_returns_400(self):
