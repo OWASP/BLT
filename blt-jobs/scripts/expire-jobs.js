@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 const fs = require('fs');
 const path = require('path');
-const matter = require('gray-matter');
+const { parseFrontMatter } = require('./front-matter');
 
 const JOBS_DIR = path.join(__dirname, '..', 'jobs');
 const DEFAULT_EXPIRY_DAYS = 60;
 
 function parseDate(value) {
   if (!value) return null;
-  // Handle native Date objects returned by gray-matter for YAML date fields
+  // Handle native Date objects returned by js-yaml for YAML date fields
   if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value;
   if (typeof value !== 'string') return null;
   const d = new Date(value);
@@ -51,7 +51,7 @@ function main() {
   for (const file of files) {
     const filePath = path.join(JOBS_DIR, file);
     const raw = fs.readFileSync(filePath, 'utf8');
-    const { data } = matter(raw);
+    const { data } = parseFrontMatter(raw);
 
     const expiry = resolveExpiry(data);
     if (!expiry) continue;

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 const fs = require("fs");
 const path = require("path");
-const matter = require("gray-matter");
+const { parseFrontMatter } = require("./front-matter");
 
 const JOBS_DIR = path.join(__dirname, "..", "jobs");
 
@@ -20,7 +20,7 @@ function checkDuplicate(newJobPath) {
   }
 
   const newContent = fs.readFileSync(newJobPath, "utf8");
-  const { data: newFm } = matter(newContent);
+  const { data: newFm } = parseFrontMatter(newContent);
   
   const newFingerprint = normalizeFingerprint(
     newFm.title,
@@ -35,7 +35,7 @@ function checkDuplicate(newJobPath) {
   for (const file of existingFiles) {
     const filePath = path.join(JOBS_DIR, file);
     const content = fs.readFileSync(filePath, "utf8");
-    const { data: fm } = matter(content);
+    const { data: fm } = parseFrontMatter(content);
     
     const existingFingerprint = normalizeFingerprint(
       fm.title,

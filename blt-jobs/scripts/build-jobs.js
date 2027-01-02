@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 const fs = require("fs");
 const path = require("path");
-const matter = require("gray-matter");
+const { parseFrontMatter } = require("./front-matter");
 const { extractSalary } = require("./extract-salary");
 const { createProviderConfig } = require("./provider-config");
 
@@ -31,7 +31,7 @@ function defaultOptions(options = {}) {
 
 function parseDate(value) {
   if (!value) return null;
-  // Handle native Date objects (gray-matter parses YAML dates into Date)
+  // Handle native Date objects (js-yaml parses YAML dates into Date)
   if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value;
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? null : date;
@@ -136,7 +136,7 @@ function mdToJob(filePath, options = {}) {
   const provider = options.provider || createProviderConfig();
   const content = fs.readFileSync(filePath, "utf8");
   const stem = path.basename(filePath, ".md");
-  const { data: fm, content: body } = matter(content);
+  const { data: fm, content: body } = parseFrontMatter(content);
   const get = valueFrom(fm);
 
   const description = stripHtmlComments(body || get("description") || "");
@@ -198,7 +198,7 @@ function mdToSeeker(filePath, options = {}) {
   const provider = options.provider || createProviderConfig();
   const content = fs.readFileSync(filePath, "utf8");
   const stem = path.basename(filePath, ".md");
-  const { data: fm, content: body } = matter(content);
+  const { data: fm, content: body } = parseFrontMatter(content);
   const get = valueFrom(fm);
   return {
     id: stem,
