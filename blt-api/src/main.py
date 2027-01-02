@@ -24,6 +24,7 @@ from handlers import (
     handle_projects,
     handle_hunts,
     handle_stats,
+    handle_intelligence,
     handle_leaderboard,
     handle_contributors, 
     handle_repos,
@@ -138,6 +139,9 @@ _add_route("GET", "/hunts/{id}", handle_hunts)
 # Stats API
 _add_route("GET", "/stats", handle_stats)
 
+# Threat Intelligence API
+_add_route("GET", "/intelligence/trends", handle_intelligence)
+
 # Leaderboard API
 _add_route("GET", "/leaderboard", handle_leaderboard)
 _add_route("GET", "/leaderboard/monthly", handle_leaderboard)
@@ -216,6 +220,7 @@ _add_v2_route("GET", "/hunts", handle_hunts)
 _add_v2_route("GET", "/hunts/{id}", handle_hunts)
 
 _add_v2_route("GET", "/stats", handle_stats)
+_add_v2_route("GET", "/intelligence/trends", handle_intelligence)
 
 _add_v2_route("GET", "/leaderboard", handle_leaderboard)
 _add_v2_route("GET", "/leaderboard/monthly", handle_leaderboard)

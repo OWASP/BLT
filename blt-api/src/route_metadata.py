@@ -238,6 +238,13 @@ ROUTE_METADATA: Dict[RouteKey, RouteMetadata] = {
 
     # Stats and rankings
     ("GET", "/stats"): _meta("Get platform statistics."),
+    ("GET", "/intelligence/trends"): _meta(
+        "Get public threat intelligence trends.",
+        query_params=[
+            _param("window", "string", False),
+            _param("limit", "integer", False),
+        ],
+    ),
     ("GET", "/leaderboard"): _meta("List leaderboard entries.", query_params=PAGINATION),
     ("GET", "/leaderboard/monthly"): _meta(
         "List monthly leaderboard entries.",

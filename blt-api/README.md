@@ -441,6 +441,7 @@ Domain endpoints use Cloudflare D1 database. See [docs/DATABASE.md](docs/DATABAS
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | GET | `/stats` | Get platform statistics |
+| GET | `/intelligence/trends` | Get public threat intelligence trends (`window`, `limit`) |
 
 ### Leaderboard
 

@@ -12,6 +12,7 @@ from .organizations import handle_organizations
 from .projects import handle_projects
 from .hunts import handle_hunts
 from .stats import handle_stats
+from .intelligence import handle_intelligence
 from .leaderboard import handle_leaderboard
 from .contributors import handle_contributors
 from .repos import handle_repos
@@ -32,6 +33,7 @@ __all__ = [
     "handle_projects",
     "handle_hunts",
     "handle_stats",
+    "handle_intelligence",
     "handle_leaderboard",
     "handle_contributors",
     "handle_repos",
