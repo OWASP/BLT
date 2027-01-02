@@ -19,6 +19,17 @@
             "title": "blt-api: out-of-range numeric IDs, Unicode digits, and huge pagination `page` values return HTTP 500 across handlers",
             "ts": 1798910733667,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nDetailed bug report with reproducible steps and a clear fix proposal; ready for implementation.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-397-1798910930472",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798910930472,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: out-of-range numeric IDs, Unicode digits, and huge pagination `page` values return HTTP 500 across handlers",
-    "updatedAt": 1798910733667,
+    "updatedAt": 1798910930472,
     "votes": 0
 }
