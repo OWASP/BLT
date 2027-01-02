@@ -41,6 +41,16 @@
             "sig": "d6cQxEDW1rKTYBMDZZ8SMrSERUXaUY91-RCiKmETzOZGN7npopcUukxp_ShYtH_xPytmJOJn3hFquRrNyfztCQ",
             "ts": 1798854395607,
             "type": "comment"
+        },
+        {
+            "author": "YmOUKyuQr26DV8WaxYTH3qgwVDvnF2jiVYjA2OSWsUU",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1798854397675-gkqxcrk9juu5",
+            "sig": "97LeaYrZQ3CL2_GRuGHdpbcw01IhssnM7tItUHJVp52KHa7MnKAuPSVvR--Bltr8sU-grjQfQpq2DOWlssTUDQ",
+            "status": "closed",
+            "ts": 1798854397675,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -50,8 +60,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "Add script to detect duplicate issues to avoid duplication of work or conflict",
-    "updatedAt": 1798854395607,
+    "updatedAt": 1798854397675,
     "votes": 0
 }
