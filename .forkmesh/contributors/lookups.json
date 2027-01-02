@@ -142,6 +142,10 @@
    "checked": "2026-10-18",
    "login": null
   },
+  "39a49ffff14cb5cf": {
+   "checked": "2027-01-02",
+   "login": null
+  },
   "43cfc361a98e8ace": {
    "checked": "2026-10-18",
    "login": null
@@ -177,6 +181,10 @@
   "4eb16188f96eb586": {
    "checked": "2026-11-01",
    "login": "Namk-hub"
+  },
+  "4eb17daf46c75bd2": {
+   "checked": "2027-01-02",
+   "login": null
   },
   "52cb500350a1c290": {
    "checked": "2026-10-18",
@@ -301,6 +309,10 @@
   "b5310f1091384198": {
    "checked": "2026-10-18",
    "login": "krauzX"
+  },
+  "b6b620a2d451185b": {
+   "checked": "2027-01-02",
+   "login": "codex"
   },
   "bac7397c50e0c78c": {
    "checked": "2026-10-18",
@@ -698,6 +710,11 @@
    "checked": "2026-12-19",
    "id": 69814108,
    "login": "CodeWithBishal"
+  },
+  "codex": {
+   "checked": "2027-01-02",
+   "id": 267193182,
+   "login": "codex"
   },
   "codexanu": {
    "checked": "2026-12-19",
@@ -1947,6 +1964,10 @@
    "checked": "2026-12-29",
    "exists": false
   },
+  "atrijbajpai": {
+   "checked": "2027-01-02",
+   "exists": false
+  },
   "azizrebhi": {
    "checked": "2026-12-29",
    "exists": false
@@ -1998,6 +2019,10 @@
   },
   "codewithbishal": {
    "checked": "2026-12-29",
+   "exists": false
+  },
+  "codex": {
+   "checked": "2027-01-02",
    "exists": false
   },
   "codexanu": {
