@@ -19,6 +19,17 @@
             "title": "blt-cli: triage updates fail with 401 because PATCH requires a Bearer JWT",
             "ts": 1798904651839,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "Working On It!",
+            "id": "comment-web-1798904766027",
+            "sig": "K1LaX9dnYp4-2da6AHUsjjVoo1507lf4ii0eLtIhF8C9LzzR5LTe8KbVPy4sPnjPtzqSysVvdob7YZZGg0fPDA",
+            "ts": 1798904766027,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: triage updates fail with 401 because PATCH requires a Bearer JWT",
-    "updatedAt": 1798904651839,
+    "updatedAt": 1798904766027,
     "votes": 0
 }
