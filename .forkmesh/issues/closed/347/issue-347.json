@@ -62,6 +62,17 @@
             "status": "closed",
             "ts": 1798850310394,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #406.",
+            "id": "comment-web-1798850311124",
+            "sig": "v3-AxvrxipawAjm5Ov8GVEbDra4C9ZaNvSfFClWn63n77LUdAxMeFHS1B1wUkylJe3jzkcUwOz39P3B2-pU4Aw",
+            "ts": 1798850311124,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -73,6 +84,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "docs: add duplicate pull request checks to contribution guidelines",
-    "updatedAt": 1798850310394,
+    "updatedAt": 1798850311124,
     "votes": 0
 }
