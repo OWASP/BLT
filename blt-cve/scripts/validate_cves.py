@@ -6,6 +6,7 @@ Checks:
   - Each file validates against public/schema/blt-cve-schema.json
   - The 'id' field matches the filename
   - The year in the 'id' matches the containing folder
+  - 'published' and 'modified' are ISO-8601 date-times and references are http(s) URLs
   - No duplicate IDs across the registry
 """
 
@@ -13,6 +14,8 @@ import json
 import os
 import re
 import sys
+from datetime import datetime
+from urllib.parse import urlparse
 
 try:
     import jsonschema
@@ -26,6 +29,43 @@ SCHEMA_PATH = os.path.join(PUBLIC_DIR, "schema", "blt-cve-schema.json")
 CVES_DIR = os.path.join(PUBLIC_DIR, "cves")
 
 ID_PATTERN = re.compile(r"^BLT-(\d{4})-\d{4}$")
+DATETIME_PATTERN = re.compile(
+    r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})", re.ASCII
+)
+
+
+# jsonschema ignores "format" unless optional packages are installed, so these formats are checked here.
+def valid_datetime(value):
+    if not isinstance(value, str) or not DATETIME_PATTERN.fullmatch(value):
+        return False
+    try:
+        datetime.strptime(value[:19], "%Y-%m-%dT%H:%M:%S")
+    except ValueError:
+        return False
+    return True
+
+
+def valid_url(value):
+    if not isinstance(value, str) or re.search(r"[\s<>\"'`\\]", value):
+        return False
+    try:
+        parsed = urlparse(value)
+        return parsed.scheme in ("http", "https") and bool(parsed.hostname)
+    except ValueError:
+        return False
+
+
+def format_errors(entry):
+    """Messages for date-time and URL fields that are present but malformed."""
+    errors = []
+    for field in ("published", "modified"):
+        if field in entry and not valid_datetime(entry[field]):
+            errors.append(f"'{field}' is not an ISO-8601 date-time")
+    references = entry.get("references")
+    for index, reference in enumerate(references if isinstance(references, list) else []):
+        if not valid_url(reference):
+            errors.append(f"'references.{index}' is not an http(s) URL")
+    return errors
 
 
 def load_schema():
@@ -72,6 +112,10 @@ def validate(cves_dir=CVES_DIR):
         for err in schema_errors:
             path = ".".join(str(p) for p in err.absolute_path) or "(root)"
             errors.append(f"{rel}: schema error at '{path}': {err.message}")
+
+        if not isinstance(entry, dict):
+            continue
+        errors.extend(f"{rel}: {message}" for message in format_errors(entry))
 
         entry_id = entry.get("id", "")
 

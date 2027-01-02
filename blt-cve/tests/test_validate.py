@@ -75,6 +75,29 @@ class TestValidateCVEs(unittest.TestCase):
         errors = validate_cves.validate(cves_dir=self.cves_dir)
         self.assertTrue(any("schema error" in e for e in errors))
 
+    def test_malformed_dates_are_rejected(self):
+        for field in ("published", "modified"):
+            for value in (
+                "2026-02-22T00:00:00Z <img src=x onerror=alert(1)>",
+                "<img src=x onerror=alert(1)>",
+                "2026-02-31T00:00:00Z",
+                "2026-02-22",
+                "2026-02-22T00:00:00Z\n",
+            ):
+                with self.subTest(field=field, value=value):
+                    entry = {**copy.deepcopy(VALID_ENTRY), field: value}
+                    write_cve(self.cves_dir, 2026, "BLT-2026-0001.json", entry)
+                    errors = validate_cves.validate(cves_dir=self.cves_dir)
+                    self.assertTrue(any(f"'{field}' is not an ISO-8601" in e for e in errors), errors)
+
+    def test_non_http_references_are_rejected(self):
+        for value in ("javascript:alert(1)", "not a url", "https://", 'https://x.example/"onclick=1'):
+            with self.subTest(value=value):
+                entry = {**copy.deepcopy(VALID_ENTRY), "references": [value]}
+                write_cve(self.cves_dir, 2026, "BLT-2026-0001.json", entry)
+                errors = validate_cves.validate(cves_dir=self.cves_dir)
+                self.assertTrue(any("references.0" in e for e in errors), errors)
+
     def test_id_filename_mismatch(self):
         entry = copy.deepcopy(VALID_ENTRY)
         entry["id"] = "BLT-2026-0002"

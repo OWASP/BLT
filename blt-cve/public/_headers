@@ -1,0 +1,4 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://owaspblt.org https://git.owaspblt.org; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://owaspblt.org https://git.owaspblt.org; connect-src 'self' https://owaspblt.org https://git.owaspblt.org; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
