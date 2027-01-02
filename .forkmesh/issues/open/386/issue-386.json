@@ -110,6 +110,17 @@
             "sig": "dbHBtXYrz7XAZNpyuwIQLBSyRu2ZJKoq_NKwIkJZvcYNxy-6K73HSACgR-wC5ZeBAT8slu1ahJEHabpF6XQlBg",
             "ts": 1798879965009,
             "type": "claim"
+        },
+        {
+            "assignee": "aryaman728",
+            "author": "Ha58hIe6mkAelX5Hl7DG8hPpRDiQXKx-f4IWD5HX1Qo",
+            "authorName": "aryaman728",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798880032784-b0hz6v",
+            "sig": "4s2RkuFj7q8lLLJfU-vn6jzMbrMQ96qZg90Ardg0B_me5Zb4hGV9MAK20_K9lXbf9ZlzYdZlSAZ_YBvJcr5PCw",
+            "ts": 1798880032784,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -121,6 +132,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: include PATCH in Access-Control-Allow-Methods in cors_headers()",
-    "updatedAt": 1798879965009,
+    "updatedAt": 1798880032784,
     "votes": 0
 }
