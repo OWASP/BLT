@@ -30,6 +30,17 @@
             "sig": "kRPZvQI9FvoXMvxzPDbD_QpAgODEdI-cDrHAivOkNC73ncvH30ntFI_fYYr5Ex4GJj7P7P-2IzFFRZWLQBfkBg",
             "ts": 1798909630958,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue provides a clear description, reproducible steps, and a concrete fix for handling schema constraint violations in the bugs API.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-395-1798909745160",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798909745160,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: POST /bugs and PATCH /bugs/{id} return HTTP 500 on schema constraint violations",
-    "updatedAt": 1798909630958,
+    "updatedAt": 1798909745160,
     "votes": 0
 }
