@@ -131,6 +131,17 @@
             "sig": "KNH9Gjmp-HJmiujB0w3En3wfHJ5xt9NhtMJkvwpm9DuaZ-7Znu8PnStOU2Ut-Srwj9mqZv_NHmzUS_LzCSIPAw",
             "ts": 1798880084780,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "Ha58hIe6mkAelX5Hl7DG8hPpRDiQXKx-f4IWD5HX1Qo",
+            "authorName": "aryaman728",
+            "authorVerified": true,
+            "body": "@rohank3 i am happy to see u are interested but i want to work on it solo as i have raised the issue and replicated it pls claim good 1st issue made by the maintainers",
+            "id": "comment-web-1798880139687",
+            "sig": "6RYheFvTbJIB6iJyqWwzm60TL1PEjIDb3ryACsTUZfgAM247R8gOcS11bVV_NR8BZrJiqL5KHG2teHcKRIrNDw",
+            "ts": 1798880139687,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -142,6 +153,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: include PATCH in Access-Control-Allow-Methods in cors_headers()",
-    "updatedAt": 1798880084780,
+    "updatedAt": 1798880139687,
     "votes": 0
 }
