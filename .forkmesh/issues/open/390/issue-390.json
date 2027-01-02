@@ -43,6 +43,16 @@
             "sig": "uZ1asBmmk_y7BGRoDFaX6ZuPacyJ8oc5mNkfHxcaFOxO-8H2qqQqP1EE9Egw4W-RZbbO-7fUvBuZxKXztwf2AA",
             "ts": 1798897196926,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@hrinkar01 opened pull request #474 for this issue.",
+            "id": "forkbot-pull-474-issue-390",
+            "sig": "",
+            "ts": 1798899960599,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: triage sends UI labels instead of API status values and mis-renders backend statuses",
-    "updatedAt": 1798897196926,
+    "updatedAt": 1798899960599,
     "votes": 0
 }
