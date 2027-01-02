@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "granger"
+    ],
     "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
     "authorName": "granger",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-flutter: LeaderboardApiClient crashes on non-200 responses instead of throwing an HTTP error",
             "ts": 1798901633564,
             "type": "open"
+        },
+        {
+            "assignee": "granger",
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798901749764-wpvs1x",
+            "sig": "TsfT2fRf1Z3WZnK4pSnlSFTV8ngmg3-5s3DnLrh2gu5hyGxKPQFcOKWMIBoWIs7dl4xOh-XLXz59Kg0jXkvTBA",
+            "ts": 1798901749764,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: LeaderboardApiClient crashes on non-200 responses instead of throwing an HTTP error",
-    "updatedAt": 1798901633564,
+    "updatedAt": 1798901749764,
     "votes": 0
 }
