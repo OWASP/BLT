@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+    "authorName": "granger",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798901691606,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "body": "## Summary\n\nThree Node test suites fail on Windows checkouts (`core.autocrlf=true`) because they compare or regex-match LF (`\\n`) strings directly against files read from disk with CRLF (`\\r\\n`).\n\n## Steps to reproduce\n\nOn Windows with `git config core.autocrlf true`:\n1. `cd blt-home \u0026\u0026 node --test 'test/*.test.mjs'`\n2. `cd blt-owasp-projects \u0026\u0026 node --test 'test/*.test.mjs'`\n3. `cd blt-profiles \u0026\u0026 node --test 'test/*.test.mjs'`\n\n## Expected behavior\n\nAll tests pass cross-platform regardless of whether checked-out files use `\\n` or `\\r\\n`.\n\n## Actual behavior\n\n- `blt-home/test/wasp-badges.test.mjs`: `scripts/wasp-badges/build.mjs --check` marks every SVG as `stale` because `cur === want` compares `\\r\\n` on disk against `\\n` in memory.\n- `blt-owasp-projects/test/worker.test.mjs`: `wrangler.toml` fails `/binding = \"DATA\"\\nid = \"[0-9a-f]{32}\"/` due to `\\r\\n`.\n- `blt-profiles/test/add-profile.test.mjs`: `filled()` fails to replace `## GitHub Username\\n` and `## ${k}\\n\\n` in `add-profile.md` when checked out with `\\r\\n`, causing 2 test failures.\n\n## Environment\n\n- OS: Windows\n- Node.js: v22.16.0\n\n## Additional context\n\n- `blt-home/scripts/wasp-badges/build.mjs` (L114–L130)\n- `blt-owasp-projects/test/worker.test.mjs` (L35)\n- `blt-profiles/test/add-profile.test.mjs` (L11–L21)",
+            "id": "open-web-1798901691606",
+            "sig": "Z4F8bL3Judi0u2aw3Dxzb8B9ihD3C9X27Iv5S9YKFWbpjJRYDUbN5Yq5axhX6GLTQmiyszzSryxjU0WzT48nDQ",
+            "title": "ci: normalize CRLF line endings in blt-home, blt-owasp-projects, and blt-profiles Node tests on Windows",
+            "ts": 1798901691606,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 393,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "ci: normalize CRLF line endings in blt-home, blt-owasp-projects, and blt-profiles Node tests on Windows",
+    "updatedAt": 1798901691606,
+    "votes": 0
+}
