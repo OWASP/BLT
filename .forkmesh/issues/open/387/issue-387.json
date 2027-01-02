@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
+    "authorName": "hiralmodi",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798879812348,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "z8umhj46U08jgUGw9mp2y-DMtqQIANQ7fXaMUtEJzEY",
+            "authorName": "hiralmodi",
+            "authorVerified": true,
+            "body": "submit_issue in blt-mcp sends labels and assignee as part of the POST /bugs payload. The BLT API's /bugs endpoint does not accept either field, so any submission that passes labels or assignee fails with HTTP 400. Calls without these optional arguments work normally.",
+            "id": "open-web-1798879812348",
+            "sig": "bYbrZfJapaBq0DTZWT66ATddI4c3WoyNce6mQkP_6RthK1Fb4avUbAVSVqfJqttqvug7SsWY4VRBn1GPsfi9Cw",
+            "title": "blt-mcp: submit_issue sends rejected labels and assignee fields to /bugs",
+            "ts": 1798879812348,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 387,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-mcp: submit_issue sends rejected labels and assignee fields to /bugs",
+    "updatedAt": 1798879812348,
+    "votes": 0
+}
