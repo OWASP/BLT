@@ -32,6 +32,17 @@
             "sig": "Ti5TihzP8VVcdPc_jNBobloJCa-73otgM9xOTHlVC78UDamEh4RNoJp092QUXOCmfKyyrT1nC_4Zk1Js6QdTBw",
             "ts": 1798910714770,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear, detailed enhancement request for adding follow/unfollow UI and related functionality in the Flutter app.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-396-1798910739158",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798910739158,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -46,6 +57,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: follow and unfollow users",
-    "updatedAt": 1798910714770,
+    "updatedAt": 1798910739158,
     "votes": 0
 }
