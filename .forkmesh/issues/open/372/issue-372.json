@@ -54,6 +54,17 @@
             "sig": "pTRPd6MOK9GbpOxo4oDjkllNzWqRCA2YXQ-Cpqu2rPDk5C_D1V1uxAanDxyowt60qYXqM2HKDpHXfN9kBGhCBA",
             "ts": 1798442300617,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "Linked pull request #446",
+            "id": "comment-web-1798896849300",
+            "sig": "j-FNHBnGAaAy3cCeI8F92DrP-iHGhpl3acColKDQZ8iz14thuEoU3ObK1ZPuMvY3urc7tebUP-LsSyWr_iOzDg",
+            "ts": 1798896849300,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -65,6 +76,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: add an on-demand issue inspector for full report details",
-    "updatedAt": 1798442300617,
+    "updatedAt": 1798896849300,
     "votes": 0
 }
