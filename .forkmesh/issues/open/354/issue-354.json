@@ -30,6 +30,17 @@
             "triage": "needs-info",
             "ts": 1798223588550,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "YmOUKyuQr26DV8WaxYTH3qgwVDvnF2jiVYjA2OSWsUU",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Hi @aniket866, thanks for raising this. Spotting duplicate work early really does help a community project like ours.\n\nI'm closing this one because the same idea is already being worked on in more detail: [issue 349](https://git.owaspblt.org/BLT/issues/349) covers duplicate pull request detection and [issue 363](https://git.owaspblt.org/BLT/issues/363) covers the wider overlap analysis, with open pull requests [415](https://git.owaspblt.org/BLT/pull/415) and [461](https://git.owaspblt.org/BLT/pull/461).\n\nThose focus on pull requests, so if you had something specific in mind for duplicate **issues**, please add it on issue 363: what it should compare, where it should run and what it should tell people. Reviews of the two pull requests would be very welcome too.\n\nThanks for being part of BLT!",
+            "id": "comment-web-1798854395607-1pxgcharfxxg",
+            "sig": "d6cQxEDW1rKTYBMDZZ8SMrSERUXaUY91-RCiKmETzOZGN7npopcUukxp_ShYtH_xPytmJOJn3hFquRrNyfztCQ",
+            "ts": 1798854395607,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "Add script to detect duplicate issues to avoid duplication of work or conflict",
-    "updatedAt": 1798223588550,
+    "updatedAt": 1798854395607,
     "votes": 0
 }
