@@ -120,6 +120,16 @@
             "sig": "",
             "ts": 1798832566888,
             "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1798850703705-1vw8o3f",
+            "sig": "VSjCfKdXXElI6nv16cRN-IF6BXT398HLtiN7ifHh-RG5Wi4y_8jxdDznln966NFyHSEfjVEJNFwAwJyFM4LHBQ",
+            "status": "closed",
+            "ts": 1798850703705,
+            "type": "status"
         }
     ],
     "labels": [
@@ -133,8 +143,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-next: make the Report Bug form send data the worker can parse",
-    "updatedAt": 1798832566888,
+    "updatedAt": 1798850703705,
     "votes": 0
 }
