@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "samarthcodes"
+    ],
     "author": "Rr2fFm7anMRbXORepjkRjZsIH1149ReJ_EQDZuSkGfU",
     "authorName": "samarthcodes",
     "bountyAddress": "",
@@ -30,6 +32,17 @@
             "sig": "CEnDrhGjwniaNIK7wmGk1aKVWgwx2ipH3T4VEMEcVfxiqQz6DJUpVKrpJZg0on4Te2C9pFVJJ3pO-_kMm1D-BA",
             "ts": 1798877474795,
             "type": "comment"
+        },
+        {
+            "assignee": "samarthcodes",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1798877520870-gPQpJ7OX",
+            "sig": "EoG95CqcMy2kA-ys-jA3Weu15JO77cbSrFak4WwjcdDokvcX2szaxr5tzMQoCMREU3Rat5K1mJzbkXB6r5tAAg",
+            "ts": 1798877520870,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -41,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "`blt-jobs: Jobs expiring today incorrectly show \"Expires tomorrow\"`",
-    "updatedAt": 1798877474795,
+    "updatedAt": 1798877520870,
     "votes": 0
 }
