@@ -43,6 +43,16 @@
             "sig": "gNau_jmQybJiKAha0tFiKPjVIAVbX9pCirXtrukZZjs5txXLBBKVD3Epn5y1Gl4lEcALP25LBJhuTx3AkYR-Dg",
             "ts": 1798887189469,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aaudhkumar opened pull request #476 for this issue.",
+            "id": "forkbot-pull-476-issue-389",
+            "sig": "",
+            "ts": 1798900705711,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -57,6 +67,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: save bugs and show your saved list",
-    "updatedAt": 1798887189469,
+    "updatedAt": 1798900705711,
     "votes": 0
 }
