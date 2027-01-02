@@ -66,6 +66,17 @@
             "sig": "3TTyxhM6Q1Bxx_gW8SkiR7zC2LS2nK4SB-b18X_ufhjrW8twbng5SyUzVQrgYysGTQfYovgBbE6qZD5TbnEBCA",
             "ts": 1798866275295,
             "type": "comment"
+        },
+        {
+            "assignee": "shishir",
+            "author": "3loXUBopvesAL4FoRJYZmGc8qcUxx7GNcgaRXru-6Fc",
+            "authorName": "shishir",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798866376253-1h1mwww",
+            "sig": "LX7wpTWz87NJv-KJehpSYxlQFlXxodlfSinKRwxjnpS55UrAb7h5O2d4Y7cDYbqIiuCKVKo394pBcCUU4H3ABw",
+            "ts": 1798866376253,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -81,6 +92,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-extension: rewrite stale README sections (upload claim, releases, GitHub links)",
-    "updatedAt": 1798866275295,
+    "updatedAt": 1798866376253,
     "votes": 0
 }
