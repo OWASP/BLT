@@ -85,6 +85,17 @@
             "status": "closed",
             "ts": 1798850978198,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #450.",
+            "id": "comment-web-1798850981975",
+            "sig": "oA8WhL2q-iQUEajwRwProTifrG-6PajcGg4HNYbHbf_kwSp19Peedk7aVKP5Bj_1WPWAhERBPcpKzVhtKPIiCg",
+            "ts": 1798850981975,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -96,6 +107,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "[blt-api] GET /bugs/search does not match bug title",
-    "updatedAt": 1798850978198,
+    "updatedAt": 1798850981975,
     "votes": 0
 }
