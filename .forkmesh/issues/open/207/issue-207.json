@@ -109,6 +109,17 @@
             "sig": "RtHoZOXxFoJZ_Crl-xuvyZ1kZGxUh83B1_gFPjdBmwOIIb2ZQtGxnnbp0Ka-jLj9MNzGoX6Calx7akByNCIaAA",
             "ts": 1798870426810,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "--5NNE_Ot_iu5v9xbPPkSyp_yPQY2oVF3vJHc0ixOBE",
+            "authorName": "aradhya-pawar",
+            "authorVerified": true,
+            "body": "Linked pull request #469",
+            "id": "comment-web-1798870521103",
+            "sig": "_KNLTXJIki_cKdWSSAB6B-ism6FBrKt7kRtwS3Si3WEBDfnUj08ieRgSmxxkW-r16lPHSqBvTxzGr1uEyQBiCg",
+            "ts": 1798870521103,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -124,6 +135,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: reach the gold standard (bronze today, 3 steps)",
-    "updatedAt": 1798870426810,
+    "updatedAt": 1798870521103,
     "votes": 0
 }
