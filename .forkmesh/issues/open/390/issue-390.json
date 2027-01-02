@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+    "authorName": "hrinkar01",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798896787378,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "## Summary\n\n- CLI sends/uses \"Open\", \"In Review\", \"Resolved\" (tui/input.rs:264-272, app.rs:480, ui/modals.rs:238,740).\n- Backend accepts only open, closed, in-progress, reviewing (blt-api/src/handlers/bugs.py:38,627-633).\n- Issue badges only map resolved, in review, triaged, validated, and closed (ui/tabs/issues.rs:168-173), so actual backend values like open, reviewing, and in-- - - progress render as Pending.\n- trigger_triage checks issue.status == \"In Review\" (app.rs:687), which never matches a backend status.",
+            "id": "open-web-1798896787378",
+            "sig": "p4m1ML5TpQH0a52jwLGXsKWb6v6Rxi0IE-KlJ7m2cVBe_PoUs0iE2e4sjeeJv5qV_TpHlKWAuRf2bgcAMGDVCg",
+            "title": "blt-cli: triage sends UI labels instead of API status values and mis-renders backend statuses",
+            "ts": 1798896787378,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 390,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-cli: triage sends UI labels instead of API status values and mis-renders backend statuses",
+    "updatedAt": 1798896787378,
+    "votes": 0
+}
