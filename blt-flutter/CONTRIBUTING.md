@@ -12,7 +12,7 @@ Open Source FTW!
 All of the BLT app's code is in this repository.
 
 ### The BLT repository
-To keep things maintainable, the website's frontend, backend, and the API's code is in The [BLT repository.](https://github.com/OWASP/BLT)
+To keep things maintainable, the website's frontend, backend, and the API's code is in The [BLT repository.](https://git.owaspblt.org/BLT)
 
 ### Time to contribute!
 Too much talkin', let's get to the business, yes? We welcome both developers and designers, so we have something for both of you!
@@ -20,8 +20,8 @@ Too much talkin', let's get to the business, yes? We welcome both developers and
 #### _If you are a developer_
 
 Follow the steps below, and you'll be able to set up the dev environment in no time!
-- Go to the [OWASP/BLT-Flutter](https://github.com/OWASP/BLT-Flutter) repository.
-- Clone the repository, run `git clone https://github.com/OWASP/BLT-Flutter`.
+- Go to the [OWASP/BLT](https://git.owaspblt.org/BLT) repository.
+- Clone the repository, run `git clone https://git.owaspblt.org/BLT.git && cd BLT/blt-flutter`.
 - Open the project in an editor of your choice, and then run `flutter run` from the current working directory. ([Haven't installed flutter?](https://docs.flutter.dev/get-started/install) or are [new to flutter?](https://docs.flutter.dev/get-started/codelab))
 
 If you were able to build the app, then you're all set! Check the next section on what to do next.
@@ -38,7 +38,7 @@ We value a good user experience empowered by good design practices. You can view
 _Figma link: https://www.figma.com/file/NYD5WZzJywnO338lchnece/Design?node-id=7%3A634&t=gjDWzr6qy82jpUQa-1_
 
 ### Dev, Set, GO!
-If you have set up the dev environment, what are you waiting for? You can do so much! Need a good starting point? Go through the list of [issues](https://github.com/OWASP/BLT-Flutter/issues) on the repository! Have a great new idea that you implemented and want it in the app? [Make a PR](https://github.com/OWASP/BLT-Flutter/pulls), and we'll be sure to consider it! One last thing, while suggesting a screen, please follow the design schemes in the above-shared design file, and make sure that &emsp; `flutter analyze` works before submitting that hard-worked pull request of yours!
+If you have set up the dev environment, what are you waiting for? You can do so much! Need a good starting point? Go through the list of [issues](https://git.owaspblt.org/BLT/issues) on the repository! Have a great new idea that you implemented and want it in the app? [Make a PR](https://git.owaspblt.org/BLT/pulls), and we'll be sure to consider it! One last thing, while suggesting a screen, please follow the design schemes in the above-shared design file, and make sure that &emsp; `flutter analyze` works before submitting that hard-worked pull request of yours!
 
 #### _Looking forward to what you do!_
 

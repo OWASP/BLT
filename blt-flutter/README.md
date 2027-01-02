@@ -1,11 +1,11 @@
 # OWASP BLT
 
 **Live Site:** [https://flutter.owaspblt.org/](https://flutter.owaspblt.org/)<br>
-**Source Code:** [https://git.owaspblt.org/BLT/BLT-Flutter](https://git.owaspblt.org/BLT/BLT-Flutter)
+**Source Code:** [https://git.owaspblt.org/BLT](https://git.owaspblt.org/BLT)
 
 `Report Bugs, Secure the Web and Win Points!`
 
-[![Build Status](https://github.com/OWASP/BLT/actions/workflows/auto-merge.yml/badge.svg)](https://github.com/OWASP/BLT/actions)  [![Codemagic build status](https://api.codemagic.io/apps/6431abfbf74e86c5576583d2/6431abfbf74e86c5576583d1/status_badge.svg)](https://codemagic.io/apps/6431abfbf74e86c5576583d2/6431abfbf74e86c5576583d1/latest_build)
+[![Codemagic build status](https://api.codemagic.io/apps/6431abfbf74e86c5576583d2/6431abfbf74e86c5576583d1/status_badge.svg)](https://codemagic.io/apps/6431abfbf74e86c5576583d2/6431abfbf74e86c5576583d1/latest_build)
 
 ### Check exiting issues.
 Find the bugs and issues in current websites, maybe help fixing 'em too?
@@ -56,13 +56,12 @@ The static landing page is served from `public/`. Cloudflare should use `public`
 ### Other BLT Projects
 Also check out other BLT projects!
 
-- [OWASP/BLT](https://www.github.com/OWASP/BLT)
-- [OWASP/BLT-Extension](https://www.github.com/OWASP/BLT-Extension)
-- [OWASP/BLT-Bacon](https://www.github.com/OWASP/BLT-Bacon)
-- [OWASP/BLT-Action](https://www.github.com/OWASP/BLT-Action)<br>
+- [OWASP/BLT](https://git.owaspblt.org/BLT)
+- [OWASP/BLT-Extension](https://git.owaspblt.org/BLT/BLT-Extension)
+- [OWASP/BLT-Action](https://git.owaspblt.org/BLT/BLT-Action)<br>
 
 ### License
-The BLT-Flutter code is released under [BSD 3-Clause "New" or "Revised" License](https://github.com/OWASP/BLT-Flutter/blob/main/LICENSE).
+The BLT-Flutter code is released under [GNU Affero General Public License v3.0 (AGPL-3.0)](https://git.owaspblt.org/BLT/blob/main/blt-flutter/LICENSE).
 
 ## Notes
 - If you find a bug or have an improvement, use BLT to report it!
