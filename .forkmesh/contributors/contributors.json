@@ -1816,6 +1816,30 @@
    "avatar_checked": "2026-12-20"
   },
   {
+   "slug": "nishat30",
+   "name": "nishat30",
+   "login": "Nishat30",
+   "profile": "https://github.com/Nishat30",
+   "source": "github",
+   "github": "Nishat30",
+   "gitlab": null,
+   "commits": 9,
+   "first": "2026-10-20",
+   "last": "2026-11-30",
+   "projects": [
+    "BLT-Jobs",
+    "BLT-Flutter",
+    "BLT",
+    "BLT-Design",
+    "BLT-Hackathons",
+    "BLT-Ideas",
+    "BLT-Pages"
+   ],
+   "avatar": ".forkmesh/contributors/nishat30.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-12-22"
+  },
+  {
    "slug": "dante291",
    "name": "Parag Gupta",
    "login": "Dante291",
@@ -1893,28 +1917,6 @@
    "avatar": ".forkmesh/contributors/14-himanshu.png",
    "avatar_kind": "downloaded",
    "avatar_checked": "2026-12-05"
-  },
-  {
-   "slug": "nishat30",
-   "name": "nishat30",
-   "login": "Nishat30",
-   "profile": "https://github.com/Nishat30",
-   "source": "github",
-   "github": "Nishat30",
-   "gitlab": null,
-   "commits": 8,
-   "first": "2026-10-20",
-   "last": "2026-11-16",
-   "projects": [
-    "BLT-Jobs",
-    "BLT-Flutter",
-    "BLT-Design",
-    "BLT-Hackathons",
-    "BLT-Pages"
-   ],
-   "avatar": ".forkmesh/contributors/nishat30.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-12-22"
   },
   {
    "slug": "snk-git-hub",
@@ -2218,6 +2220,27 @@
    "avatar_checked": "2026-12-20"
   },
   {
+   "slug": "shimonenator",
+   "name": "Gemini via Antigravity",
+   "login": "shimonenator",
+   "profile": "https://github.com/shimonenator",
+   "source": "github",
+   "github": "shimonenator",
+   "gitlab": null,
+   "commits": 5,
+   "first": "2026-11-15",
+   "last": "2026-12-01",
+   "projects": [
+    "BLT-Flutter",
+    "BLT-Legacy",
+    "BLT",
+    "BLT-Ideas"
+   ],
+   "avatar": ".forkmesh/contributors/shimonenator.png",
+   "avatar_kind": "downloaded",
+   "avatar_checked": "2026-12-05"
+  },
+  {
    "slug": "hurrrsh",
    "name": "Harsh Natuskar",
    "login": "hurrrsh",
@@ -2424,25 +2447,6 @@
    "avatar": ".forkmesh/contributors/git-evan-v-turner.png",
    "avatar_kind": "identicon",
    "avatar_checked": null
-  },
-  {
-   "slug": "shimonenator",
-   "name": "Gemini via Antigravity",
-   "login": "shimonenator",
-   "profile": "https://github.com/shimonenator",
-   "source": "github",
-   "github": "shimonenator",
-   "gitlab": null,
-   "commits": 4,
-   "first": "2026-11-15",
-   "last": "2026-12-01",
-   "projects": [
-    "BLT-Flutter",
-    "BLT-Legacy"
-   ],
-   "avatar": ".forkmesh/contributors/shimonenator.png",
-   "avatar_kind": "downloaded",
-   "avatar_checked": "2026-12-05"
   },
   {
    "slug": "happypeepo",
