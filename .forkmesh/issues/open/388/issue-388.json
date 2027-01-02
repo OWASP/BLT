@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "cherrybowcharm"
+    ],
     "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
     "authorName": "cherrybowcharm",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "fix(blt-api): return 400 for non-object JSON request bodies",
             "ts": 1798885777347,
             "type": "open"
+        },
+        {
+            "assignee": "cherrybowcharm",
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798885803327-rb3fcd",
+            "sig": "vENADa6mbqBAEsKsW2_13NMl9Ksx28NffPBIJrHBsjOeTgbteoLy_TewLbTeRfoXxP8hsXwqkqXuJxLxFRyQBg",
+            "ts": 1798885803327,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -30,6 +43,6 @@
     "startDate": 0,
     "status": "open",
     "title": "fix(blt-api): return 400 for non-object JSON request bodies",
-    "updatedAt": 1798885777347,
+    "updatedAt": 1798885803327,
     "votes": 0
 }
