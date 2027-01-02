@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "xP8W3X91Iym28V8rRGc5g9kJmYCRBUiCSI1sKA7ZQvM",
+    "authorName": "ojaswa",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798875495970,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "xP8W3X91Iym28V8rRGc5g9kJmYCRBUiCSI1sKA7ZQvM",
+            "authorName": "ojaswa",
+            "authorVerified": true,
+            "body": "## Summary\n\n`GET /domains`, `GET /domains/{id}`, and `GET /organizations/{id}` still return full table rows via the ORM default `SELECT *` or `SELECT o.*`, and `GET /organizations/{id}/domains` selects `d.email` without matching the other domain endpoints. Unlike `GET /users` and `GET /users/{id}/domains`, any column added to `domains` or `organization` later is exposed automatically.\n\n## Steps to reproduce\n\n1. Call `GET /domains` or `GET /domains/{id}` and inspect the returned domain keys.\n2. Call `GET /organizations/{id}/domains` and compare its domain keys against `GET /users/{id}/domains` (`id`, `name`, `url`, `logo`, `clicks`, `created`, `is_active`).\n3. Call `GET /organizations/{id}` and inspect the returned organization keys against `GET /organizations`.\n\n## Expected behavior\n\nThese endpoints should select only explicit public directory columns so internal metadata and future columns stay private by default:\n\n- Domains (`GET /domains`, `GET /domains/{id}`, `GET /organizations/{id}/domains`): keep `id`, `name`, `url`, `logo`, `clicks`, `twitter`, `facebook`, `github`, `created`, `is_active`, `has_security_txt`, `organization`; drop `email_event`, `user`, `webshot`, `security_txt_checked_at`, `color`, `modified`, `email`.\n- Organization detail (`GET /organizations/{id}`): keep the `GET /organizations` list fields (`id`, `name`, `slug`, `description`, `logo`, `url`, `type`, `is_active`, `team_points`, `created`, `tagline`) plus `license`, social links (`twitter`, `facebook`, `matrix_url`, `slack_url`, `discord_url`, `gitter_url`, `zulipchat_url`, `element_url`), `source_code`, `ideas_link`, `contributor_guidance_url`, `github_org`, `gsoc_years`, `city`, `state`, `country`, `modified`; drop `subscription`, `check_ins_enabled`, `trademark_count`, `trademark_check_date`, `address_line_1`, `address_line_2`, `postal_code`, `latitude`, `longitude`, `repos_updated_at`, `admin`, `email`.\n\n## Actual behavior\n\n- `GET /domains` and `GET /domains/{id}` call `Domain.objects(db)` without `.values(...)`, returning all columns from `domains` (including `email_event`, `user`, `webshot`, `security_txt_checked_at`, `color`, `modified`, `email`, and any future column).\n- `GET /organizations/{id}/domains` selects `d.email` and omits `has_security_txt` and `organization`.\n- `GET /organizations/{id}` uses `SELECT o.*`, returning `subscription`, `check_ins_enabled`, `trademark_count`, `trademark_check_date`, `address_line_1`, `address_line_2`, `postal_code`, `latitude`, `longitude`, `repos_updated_at`, `admin`, `email`, and any future column.\n\n## Environment\n\n`blt-api` on `main` (`6e77d5279e`).\n\n## Additional context\n\n@DonnieBLT Could you confirm whether `domains.email`, `organization.email`, or any of the omitted address/metadata fields are intended to be public directory data?\n\nThis leaves the `admin_email_encrypted` lines in `GET /organizations/{id}` untouched to avoid duplicating PR #141 (only the `SELECT` line overlaps).",
+            "id": "open-web-1798875495970",
+            "sig": "7E5Yi4m0N5NvWJRtDa9UTBZzn0xZCRyVhzsJyK1iSMAVKLF__LQ0mWi4imkndpWMPdIlkO7_rmaRkxnBQJvGCA",
+            "title": "blt-api: use explicit public column allowlists on /domains and /organizations/{id}",
+            "ts": 1798875495970,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 382,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: use explicit public column allowlists on /domains and /organizations/{id}",
+    "updatedAt": 1798875495970,
+    "votes": 0
+}
