@@ -86,6 +86,17 @@
             "sig": "o_w0Y2iqHKo8up2Ihmx6pgJnyIh7cp7vJ1ulnfAsJ7aiJQn-OR4-AIcEe1ZPSXx-sV7dqyh8b5ojtwuszOAkAQ",
             "ts": 1798877128647,
             "type": "claim"
+        },
+        {
+            "assignee": "aryaman728",
+            "author": "Ha58hIe6mkAelX5Hl7DG8hPpRDiQXKx-f4IWD5HX1Qo",
+            "authorName": "aryaman728",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798877132091-16ws8wx",
+            "sig": "ovETLapadHdPbga4fOl-upLFIxay6ALvesWTbnbDO-BoNLrgnIGL02jNGnvz-CW6lTBNF9L6KnMHcdxMtxY8DQ",
+            "ts": 1798877132091,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -99,6 +110,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-toasty: Internship 2026: AI Quality Gate — Enterprise PR Gatekeeper for BLT-Toasty (350 hrs)",
-    "updatedAt": 1798877128647,
+    "updatedAt": 1798877132091,
     "votes": 0
 }
