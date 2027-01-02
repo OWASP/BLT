@@ -19,6 +19,17 @@
             "title": "blt-api: ORM generates invalid SQL when OFFSET is used without LIMIT",
             "ts": 1798912669650,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes a bug in the ORM's SQL generation with a reproducible example and expected behavior, providing enough detail to start fixing it.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-398-1798912734186",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798912734186,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: ORM generates invalid SQL when OFFSET is used without LIMIT",
-    "updatedAt": 1798912669650,
+    "updatedAt": 1798912734186,
     "votes": 0
 }
