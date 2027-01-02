@@ -196,6 +196,16 @@
             "sig": "EzsReXWA2Tlbqj5daCSaGTb27O13MoG437Y8ux3sfDpOGHISbWlVTsuJ1XIHHgsUSPW_yONCzEwT0cw5alNvDA",
             "ts": 1797870325690,
             "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1798854952286-1cwt6nt",
+            "sig": "RX-5fJdK1ULGbHn3DBiqZgKfj2kFpRrwkqhLTysQ5_L5jTks7L8d1AHCDTzJ6U0Pqgsv7RSn0TgyIEbyq8zJDg",
+            "status": "closed",
+            "ts": 1798854952286,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -205,8 +215,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-mcp: escape untrusted content in prompt templates to prevent tag breakout and prompt injection",
-    "updatedAt": 1797870325690,
+    "updatedAt": 1798854952286,
     "votes": 0
 }
