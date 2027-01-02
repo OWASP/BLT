@@ -51,6 +51,23 @@ ROUTE_METADATA: Dict[RouteKey, RouteMetadata] = {
     ("GET", "/dashboard"): _meta("Serve the interactive BLT API explorer and documentation UI.", "public"),
     ("GET", "/auth"): _meta("Serve the legacy browser auth/dashboard entry page.", "public"),
     ("GET", "/health"): _meta("Return API health status.", "public"),
+    ("GET", "/activity"): _meta(
+        "Return public platform activity ordered chronologically (newest first).",
+        query_params=[
+            _param(
+                "types",
+                "string",
+                False,
+                "Comma-separated activity types: bugs, hunts, projects, organizations.",
+            ),
+            _param(
+                "limit",
+                "integer",
+                False,
+                "Maximum activity items returned (1-50, defaults to 20).",
+            ),
+        ],
+    ),
     ("GET", "/routes"): _meta("List registered API routes with discovery metadata."),
 
     # Bugs
