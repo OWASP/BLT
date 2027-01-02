@@ -77,6 +77,16 @@
             "sig": "LX7wpTWz87NJv-KJehpSYxlQFlXxodlfSinKRwxjnpS55UrAb7h5O2d4Y7cDYbqIiuCKVKo394pBcCUU4H3ABw",
             "ts": 1798866376253,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@shishir opened pull request #470 for this issue.",
+            "id": "forkbot-pull-470-issue-180",
+            "sig": "",
+            "ts": 1798876260150,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -92,6 +102,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-extension: rewrite stale README sections (upload claim, releases, GitHub links)",
-    "updatedAt": 1798866376253,
+    "updatedAt": 1798876260150,
     "votes": 0
 }
