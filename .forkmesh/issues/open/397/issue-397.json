@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "Ha58hIe6mkAelX5Hl7DG8hPpRDiQXKx-f4IWD5HX1Qo",
+    "authorName": "aryaman728",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798910733667,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Ha58hIe6mkAelX5Hl7DG8hPpRDiQXKx-f4IWD5HX1Qo",
+            "authorName": "aryaman728",
+            "authorVerified": true,
+            "body": "### Summary\nPath/query ID parsing across 11 `blt-api` handlers uses bare `.isdigit()` + unbounded `int(...)`, and `parse_pagination_params()` in `blt-api/src/utils.py` leaves `page` unbounded. As a result, Unicode superscript digits (e.g. `\\u00b2`), \u003e4,300-digit strings, out-of-range 64-bit/D1 integers (`\u003e= 2**53 - 1`), and huge `page` offsets crash with `ValueError`, `OverflowError`, or Cloudflare D1 BigInt errors, returning `HTTP 500` instead of `400 Bad Request` (or `404`).\n\nNote: `set_bug_reaction()` in `blt-api/src/handlers/bugs.py` (lines 42–43, 724–728) already uses `isascii() and isdigit()` with an upper bound of `2**53 - 2`, but this hardening has not been shared across the remaining handlers or `parse_pagination_params()`.\n\n### Affected Files\n- `blt-api/src/utils.py` — `parse_pagination_params()` (lines 206–219): clamps `per_page` to `[1, 100]` but leaves `page` unbounded, allowing `(page - 1) * per_page` to overflow SQLite 64-bit `INTEGER` and D1's `2**53 - 1` JS BigInt limit.\n- Bare `.isdigit()` + unbounded `int(...)` across 11 handlers:\n  - `blt-api/src/handlers/bugs.py` (lines 163, 503, 572, 670)\n  - `blt-api/src/handlers/domains.py` (line 52)\n  - `blt-api/src/handlers/users.py` (line 264)\n  - `blt-api/src/handlers/organizations.py` (line 46)\n  - `blt-api/src/handlers/projects.py` (lines 35, 72, 103)\n  - `blt-api/src/handlers/repos.py` (lines 35, 68, 74)\n  - `blt-api/src/handlers/hunts.py` (line 39)\n  - `blt-api/src/handlers/contributors.py` (line 35)\n  - `blt-api/src/handlers/jobs.py` (lines 154, 186)\n  - `blt-api/src/handlers/hackathons.py` (lines 209, 230)\n  - `blt-api/src/handlers/auth.py` (line 719)\n\n### Reproduction \u0026 Observed Output\nRunning `handle_domains()` and `handle_bugs()` against an in-memory SQLite database initialized with `blt-api/migrations/*.sql`:\n\n```text\nGET /domains/²                  -\u003e HTTP 500 | {\"error\": true, \"message\": \"Failed to fetch domain\", \"status\": 500}\nGET /domains/99999999999999999999 -\u003e HTTP 500 | {\"error\": true, \"message\": \"Failed to fetch domain\", \"status\": 500}\nGET /bugs?page=99999999999999999999 -\u003e HTTP 500 | {\"error\": true, \"message\": \"Failed to fetch bugs\", \"status\": 500}\n```\n\n\u003cdetails\u003e\n\u003csummary\u003eMinimal reproduction script (run from repo root)\u003c/summary\u003e\n\n```python\nimport asyncio, sqlite3, sys\nfrom pathlib import Path\nfrom types import SimpleNamespace\n\nsys.path.insert(0, \"blt-api\")\nimport tests.conftest\nfrom handlers import bugs, domains\n\nconn = sqlite3.connect(\":memory:\")\nconn.row_factory = sqlite3.Row\nfor m in sorted(Path(\"blt-api/migrations\").glob(\"*.sql\")):\n    conn.executescript(m.read_text(encoding=\"utf-8\"))\n\nclass Stmt:\n    def __init__(self, q, p=()): self.q, self.p = q, p\n    def bind(self, *p): return Stmt(self.q, p)\n    async def first(self):\n        r = conn.execute(self.q, self.p).fetchone()\n        return dict(r) if r else None\n    async def all(self):\n        return SimpleNamespace(results=[dict(r) for r in conn.execute(self.q, self.p).fetchall()])\n\nclass DB:\n    def prepare(self, q): return Stmt(q)\n\nbugs.get_db_safe = domains.get_db_safe = lambda _e: asyncio.sleep(0, DB())\nreq = SimpleNamespace(method=\"GET\", headers={})\n\nasync def main():\n    r1 = await domains.handle_domains(req, None, {\"id\": \"\\u00b2\"}, {}, \"/domains/\\u00b2\")\n    r2 = await domains.handle_domains(req, None, {\"id\": \"99999999999999999999\"}, {}, \"/domains/99999999999999999999\")\n    r3 = await bugs.handle_bugs(req, None, {}, {\"page\": \"99999999999999999999\"}, \"/bugs\")\n    for label, r in [(\"GET /domains/²\", r1), (\"GET /domains/huge\", r2), (\"GET /bugs?page=huge\", r3)]:\n        print(f\"{label} -\u003e HTTP {r.status} | {r.body}\")\n\nasyncio.run(main())\n```\n\n\u003c/details\u003e\n\n### Expected Behavior\n- Invalid or out-of-range numeric IDs (Unicode digits like `\\u00b2`, \u003e4,300-digit strings, or values outside `1..2**53 - 2`) should be rejected cleanly with `HTTP 400` (or `404` where appropriate) instead of crashing with `HTTP 500`.\n- `parse_pagination_params()` should reject or cap `page` so `(page - 1) * per_page` stays safely within SQLite/D1 integer bounds.\n\n### Suggested Fix\n1. Add a shared helper in `blt-api/src/utils.py` (e.g., `parse_positive_int_id(value, max_value=2**53 - 2)`) that checks `isascii() and isdigit()`, rejects overly long strings before `int()`, and enforces `1 \u003c= id \u003c= max_value`.\n2. Replace bare `.isdigit()` + `int(...)` calls across the 11 handlers with the shared helper.\n3. Bound `page` in `parse_pagination_params()` in `blt-api/src/utils.py` so `offset` cannot overflow SQLite/D1 integer limits.\n4. Add unit tests covering Unicode digits (`\\u00b2`), huge numeric IDs, and huge `page` values.",
+            "id": "open-web-1798910733667",
+            "sig": "YcIeePYGAUMH1VlBsrZmn7JgHGYrwQoATEvMZyBJhAngRzsNCeq10MMAmOTS1rl2HnxxbIsKxwv8ZuyIzGJyDQ",
+            "title": "blt-api: out-of-range numeric IDs, Unicode digits, and huge pagination `page` values return HTTP 500 across handlers",
+            "ts": 1798910733667,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 397,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: out-of-range numeric IDs, Unicode digits, and huge pagination `page` values return HTTP 500 across handlers",
+    "updatedAt": 1798910733667,
+    "votes": 0
+}
