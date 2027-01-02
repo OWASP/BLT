@@ -390,9 +390,21 @@ class HackathonDashboard {
             count(row.issuesAccepted || 0, 'accepted issue', 'accepted issues'),
             count(row.issuesClosed || 0, 'issue closed', 'issues closed'),
         ].filter(Boolean).join(', ');
+        const certificate = this.certificateUrl(row);
         const points = row.points || 0;
         return `<strong>${points.toLocaleString()} point${points === 1 ? '' : 's'}</strong>`
-            + `${row.pendingPoints ? ` · +${row.pendingPoints.toLocaleString()} pending` : ''} · ${this.escapeHtml(work)}`;
+            + `${row.pendingPoints ? ` · +${row.pendingPoints.toLocaleString()} pending` : ''} · ${this.escapeHtml(work)}`
+            + (certificate ? ` · <a href="${this.escapeAttribute(certificate)}" target="_blank" rel="noopener">Certificate</a>` : '');
+    }
+
+    /**
+     * Where scripts/generate_certificates.py put this person's certificate, once the event says
+     * `certificates: true`. Maintainers and people outside the list have none.
+     */
+    certificateUrl(row) {
+        const size = Number(this.season?.size) || 50;
+        if (!this.config.season?.certificates || row.maintainer || !row.points || !(row.rank <= size)) return '';
+        return `certificates/${this.config.slug}/${encodeURIComponent(String(row.username).toLowerCase())}.jpg`;
     }
 
     renderLeaderboardResults(leaderboard, query = '') {

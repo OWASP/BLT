@@ -264,6 +264,14 @@ Point values come from the forge's Activity weights. The caps (`mergedPerDay`, `
 `smallPullLines`, `smallPullPoints`, `stayMergedDays`, `reviewsPerPull`, `acceptedPerDay`) have
 defaults in `season_score.py` and can be set here too. If you change one, update the event's `rules` text.
 
+**Certificates.** After `finalAt`, `python3 scripts/generate_certificates.py <slug>` (needs Pillow and the
+DejaVu fonts) writes one for each person on the final list to `public/certificates/<slug>/`. It prints the
+forge username unless `--names names.json` maps it to another name. Then add `certificates: true` to the
+`season` block and the leaderboard links to them. `--sample --out /tmp/sample` shows the design at any time.
+
+**Profile badge.** A forge administrator grants `blt_top_50` to each person on the final list:
+`POST https://git.owaspblt.org/api/badges/<username>` with `{"slug": "blt_top_50"}`.
+
 ### GitLab Configuration
 
 New hackathons can track GitLab projects and groups. Set `provider: "gitlab"` and use a `gitlab` block:
