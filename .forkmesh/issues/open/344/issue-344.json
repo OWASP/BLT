@@ -52,6 +52,16 @@
             "sig": "stQJlcxubldyX8z5LeLRs1SIT9EAhk51heK-SO5U-zUOSmGZAnOoTO7WAJQsOg-UER8Ad1-jJvllq3hMgSjsBw",
             "ts": 1798895293595,
             "type": "comment"
+        },
+        {
+            "author": "l6k8cOl8CJTINHOyEZG8VOoiJd814AtlBHhBb-Q6P5o",
+            "authorName": "krithi338",
+            "authorVerified": true,
+            "id": "delete-web-1798896073052-1cfnwmy",
+            "sig": "vcy6T22qUxLbMwjQiv6_CHNBaB97J2anQi9z-61qsAQXWL8HdqfDvoJPT5gD_LNjHpD2z0Y8AVAazegaoq_6DA",
+            "target": "comment-web-1798895293595",
+            "ts": 1798896073052,
+            "type": "delete"
         }
     ],
     "labels": [],
@@ -63,6 +73,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: fix misleading leaderboard loading state and inconsistent search and pagination",
-    "updatedAt": 1798895293595,
+    "updatedAt": 1798896073052,
     "votes": 0
 }
