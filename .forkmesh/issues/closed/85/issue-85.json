@@ -282,6 +282,16 @@
             "sig": "ODwaLWwpu3ON3LdJc120bIcyH0VP7Ff5GpR2WWwFRwRCgxkCBYtqlongU9uG9EHkx4_lP5JhzoCc4mRSt4xEAw",
             "ts": 1798864354472,
             "type": "claim"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1798913605244-148o3ki",
+            "sig": "b6rx6-Chcyaoptg1-Q18PygRr9A7Bjth2z93ugkFWVOxWanReAzky3GCII4dshL_wlEPOUXzz0miaLvXWQCDDw",
+            "status": "closed",
+            "ts": 1798913605244,
+            "type": "status"
         }
     ],
     "labels": [
@@ -295,8 +305,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-ideas: add unit tests for generate_page.py and a CI entry",
-    "updatedAt": 1798864354472,
+    "updatedAt": 1798913605244,
     "votes": 0
 }
