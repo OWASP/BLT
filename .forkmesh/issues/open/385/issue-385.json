@@ -109,6 +109,17 @@
             "sig": "Dwlb4EE_12FogqmHkfsqm8e2ff_Vg_QcFS9DbBwkiAr7HFaowqHtETGH_C8DODhH22GkJXd_3Dhn9tLan818Bw",
             "ts": 1798877753923,
             "type": "comment"
+        },
+        {
+            "assignee": "samarthcodes",
+            "author": "Rr2fFm7anMRbXORepjkRjZsIH1149ReJ_EQDZuSkGfU",
+            "authorName": "samarthcodes",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798877776779-1h1y7dm",
+            "sig": "g7ZvU45loHts2xZpn1VMDZtYcaUwzF9PnDZ3-7Opz2eO2P8d8KJn8dlIlTAWkxngZpelh_tJv9v4MOlI37BJBw",
+            "ts": 1798877776779,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -120,6 +131,6 @@
     "startDate": 0,
     "status": "open",
     "title": "`blt-jobs: Jobs expiring today incorrectly show \"Expires tomorrow\"`",
-    "updatedAt": 1798877753923,
+    "updatedAt": 1798877776779,
     "votes": 0
 }
