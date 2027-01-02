@@ -29,6 +29,7 @@ from django.http import (
     Http404,
     HttpResponse,
     HttpResponseBadRequest,
+    HttpResponseForbidden,
     HttpResponseRedirect,
     JsonResponse,
     StreamingHttpResponse,
@@ -74,6 +75,7 @@ from website.models import (
 )
 from website.services.blue_sky_service import BlueSkyService
 from website.utils import format_timedelta, get_client_ip, get_github_issue_title, rebuild_safe_url, validate_file_type
+from website.views.company import can_manage_hunt
 
 logger = logging.getLogger(__name__)
 
@@ -305,6 +307,10 @@ def organization_hunt_results(request, pk, template="organization_hunt_results.h
         Issue.objects.filter(hunt=hunt).exclude(Q(is_hidden=True) & ~Q(user_id=request.user.id)).order_by("-created")
     )
 
+    # Published results are public; scoring and publishing them is for the people who run the hunt.
+    if not can_manage_hunt(request.user, hunt) and (request.method != "GET" or not hunt.result_published):
+        return HttpResponseForbidden("You do not manage this bug hunt.")
+
     context = {}
     if request.method == "GET":
         context["hunt"] = hunt
@@ -313,33 +319,18 @@ def organization_hunt_results(request, pk, template="organization_hunt_results.h
             context["winner"] = Winner.objects.filter(hunt=hunt).first()
         return render(request, template, context)
     else:
+        # Only this hunt's issues are written, whatever IDs the form holds.
+        check_all = bool(request.POST.get("checkAll"))
         for issue in issues:
-            issue.verified = False
-            issue.score = 0
+            issue.verified = check_all or request.POST.get(f"item_{issue.pk}") == "on"
+            try:
+                issue.score = int(request.POST.get(f"value_{issue.pk}") or 0)
+            except ValueError:
+                return HttpResponseBadRequest("Scores must be whole numbers.")
         if issues:
             Issue.objects.bulk_update(issues, ["verified", "score"])
 
-        for key, value in request.POST.items():
-            if key != "csrfmiddlewaretoken" and key != "submit" and key != "checkAll":
-                submit_type = key.split("_")[0]
-                issue_id = key.split("_")[1]
-                issue = Issue.objects.get(pk=issue_id)
-                if issue.hunt == hunt and submit_type == "item":
-                    if value == "on":
-                        issue.verified = True
-                elif issue.hunt == hunt and submit_type == "value":
-                    if value != "":
-                        issue.score = int(value)
-                try:
-                    if request.POST["checkAll"]:
-                        issue.verified = True
-                except KeyError:
-                    pass
-                issue.save()
-
-        if request.POST["submit"] == "save":
-            pass
-        elif request.POST["submit"] == "publish":
+        if request.POST.get("submit") == "publish":
             with transaction.atomic():
                 issue_with_score = (
                     Issue.objects.filter(hunt=hunt, verified=True)

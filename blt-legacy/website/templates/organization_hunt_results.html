@@ -1,5 +1,6 @@
 {% extends "base_dashboard.html" %}
 {% load static %}
+{% load custom_tags %}
 {% block title %}
     Hunt Results - {{ hunt.domain.organization.name }} - {% env 'PROJECT_NAME' %} Dashboard
 {% endblock title %}

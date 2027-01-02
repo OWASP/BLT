@@ -16,7 +16,13 @@ from django.core.files.storage import default_storage
 from django.db import DatabaseError, IntegrityError, transaction
 from django.db.models import Avg, Count, F, OuterRef, Q, Subquery, Sum
 from django.db.models.functions import ExtractHour, ExtractMonth, TruncDay
-from django.http import Http404, HttpResponseBadRequest, HttpResponseServerError, JsonResponse
+from django.http import (
+    Http404,
+    HttpResponseBadRequest,
+    HttpResponseForbidden,
+    HttpResponseServerError,
+    JsonResponse,
+)
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -81,6 +87,14 @@ def check_organization_or_manager(func):
         return func(self, request, *args, **kwargs)
 
     return wrapper
+
+
+def can_manage_hunt(user, hunt):
+    """True when the user is a manager of the hunt's domain or the admin of its organization."""
+    if not user.is_authenticated:
+        return False
+    organization = hunt.domain.organization
+    return hunt.domain.managers.filter(id=user.id).exists() or bool(organization and organization.admin_id == user.id)
 
 
 def _get_user_organization(user):
@@ -2388,16 +2402,8 @@ class EndBughuntView(View):
     def get(self, request, pk, *args, **kwargs):
         hunt = get_object_or_404(Hunt, pk=pk)
 
-        # Get the organization associated with the domain of the hunt
-        organization = hunt.domain.organization
-
-        # Check if the user is either a manager of the domain or the admin of the organization
-        is_hunt_manager = hunt.domain.managers.filter(id=request.user.id).exists() or (
-            organization and organization.admin == request.user
-        )
-
-        if not is_hunt_manager:
-            return Http404("User not allowed")
+        if not can_manage_hunt(request.user, hunt):
+            raise Http404("User not allowed")
 
         hunt.result_published = True
         hunt.save()
@@ -2604,27 +2610,32 @@ class OrganizationDashboardManageBughuntView(View):
         return render(request, "organization/bughunt/organization_manage_bughunts.html", context)
 
 
+def _get_organization_prize(request, prize_id, organization_id):
+    """Return (prize, None) for a prize in one of the admin's own organization's hunts, else (None, error response)."""
+    if not request.user.organization_set.filter(id=organization_id).exists():
+        return None, JsonResponse({"success": False, "error": "User not allowed"}, status=403)
+    prize = HuntPrize.objects.filter(id=prize_id, hunt__domain__organization_id=organization_id).first()
+    if prize is None:
+        return None, JsonResponse({"success": False, "error": "Prize not found"}, status=404)
+    return prize, None
+
+
+@login_required
 @require_http_methods(["DELETE"])
 def delete_prize(request, prize_id, organization_id):
-    if not request.user.organization_set.filter(id=organization_id).exists():
-        return JsonResponse({"success": False, "error": "User not allowed"})
-    try:
-        prize = HuntPrize.objects.get(id=prize_id)
-        prize.delete()
-        return JsonResponse({"success": True})
-    except HuntPrize.DoesNotExist:
-        return JsonResponse({"success": False, "error": "Prize not found"})
+    prize, error = _get_organization_prize(request, prize_id, organization_id)
+    if error:
+        return error
+    prize.delete()
+    return JsonResponse({"success": True})
 
 
+@login_required
 @require_http_methods(["PUT"])
 def edit_prize(request, prize_id, organization_id):
-    if not request.user.organization_set.filter(id=organization_id).exists():
-        return JsonResponse({"success": False, "error": "User not allowed"})
-
-    try:
-        prize = HuntPrize.objects.get(id=prize_id)
-    except HuntPrize.DoesNotExist:
-        return JsonResponse({"success": False, "error": "Prize not found"})
+    prize, error = _get_organization_prize(request, prize_id, organization_id)
+    if error:
+        return error
 
     data = json.loads(request.body)
     prize.name = data.get("prize_name", prize.name)
@@ -2637,33 +2648,33 @@ def edit_prize(request, prize_id, organization_id):
     return JsonResponse({"success": True})
 
 
+@login_required
+@require_http_methods(["POST"])
 def accept_bug(request, issue_id, reward_id=None):
     with transaction.atomic():
-        issue = get_object_or_404(Issue, id=issue_id)
+        # Lock the row so two clicks cannot both create a Winner.
+        issue = get_object_or_404(Issue.objects.select_for_update(), id=issue_id, hunt__isnull=False)
+        hunt = issue.hunt
+        if not can_manage_hunt(request.user, hunt):
+            return HttpResponseForbidden("You do not manage this bug hunt.")
 
-        if reward_id == "no_reward":
-            issue.verified = True
-            issue.rewarded = 0
-            issue.save()
-            Winner(
-                hunt_id=issue.hunt.id,
-                prize_id=None,
-                winner_id=issue.user.id,
-                prize_amount=0,
-            ).save()
-        else:
-            reward = get_object_or_404(HuntPrize, id=reward_id)
-            issue.verified = True
-            issue.rewarded = reward.value
-            issue.save()
-            Winner(
-                hunt_id=issue.hunt.id,
-                prize_id=reward.id,
-                winner_id=issue.user.id,
-                prize_amount=reward.value,
-            ).save()
+        prize = None
+        if reward_id != "no_reward":
+            if not str(reward_id).isdecimal():
+                raise Http404("Prize not found")
+            prize = get_object_or_404(HuntPrize, id=reward_id, hunt=hunt)
 
-        return redirect("show_bughunt", pk=issue.hunt.id)
+        if issue.verified:
+            messages.info(request, "This bug was already accepted.")
+            return redirect("show_bughunt", pk=hunt.id)
+
+        amount = prize.value if prize else 0
+        issue.verified = True
+        issue.rewarded = amount
+        issue.save()
+        Winner.objects.create(hunt=hunt, prize=prize, winner_id=issue.user_id, prize_amount=amount)
+
+        return redirect("show_bughunt", pk=hunt.id)
 
 
 @require_http_methods(["DELETE"])

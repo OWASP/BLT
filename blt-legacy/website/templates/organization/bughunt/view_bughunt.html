@@ -527,17 +527,26 @@
                                                     onclick="toggleDropdown({{ issue.id }})">Accept Bug</button>
                                             <div id="dropdown-{{ issue.id }}"
                                                  class="dropdown border hidden absolute bg-white dark:bg-gray-800 shadow-lg rounded mt-2">
-                                                <a href="{% url 'accept_bug' issue.id 'no_reward' %}"
-                                                   class="block px-4 py-2 text-gray-800 dark:text-gray-200 hover:bg-red-500 hover:text-white">Accept without reward</a>
+                                                <form method="post" action="{% url 'accept_bug' issue.id 'no_reward' %}">
+                                                    {% csrf_token %}
+                                                    <button type="submit"
+                                                            class="w-full text-left block px-4 py-2 text-gray-800 dark:text-gray-200 hover:bg-red-500 hover:text-white">Accept without reward</button>
+                                                </form>
                                                 {% if rewards|length > 0 %}
                                                     {% for reward in rewards %}
                                                         {% if reward.valid_submissions_eligible %}
-                                                            <a href="{% url 'accept_bug' issue.id reward.id %}"
-                                                               class="block px-4 py-2 text-gray-800 dark:text-gray-200 hover:bg-red-500 hover:text-white">Reward: {{ reward.name }} - ${{ reward.value }}</a>
+                                                            <form method="post" action="{% url 'accept_bug' issue.id reward.id %}">
+                                                                {% csrf_token %}
+                                                                <button type="submit"
+                                                                        class="w-full text-left block px-4 py-2 text-gray-800 dark:text-gray-200 hover:bg-red-500 hover:text-white">Reward: {{ reward.name }} - ${{ reward.value }}</button>
+                                                            </form>
                                                         {% else %}
                                                             {% if winners_count|get_item:reward.id < reward.no_of_eligible_projects %}
-                                                                <a href="{% url 'accept_bug' issue.id reward.id %}"
-                                                                   class="block px-4 py-2 text-gray-800 dark:text-gray-200 hover:bg-red-500 hover:text-white">Reward: {{ reward.name }} - ${{ reward.value }}</a>
+                                                                <form method="post" action="{% url 'accept_bug' issue.id reward.id %}">
+                                                                    {% csrf_token %}
+                                                                    <button type="submit"
+                                                                            class="w-full text-left block px-4 py-2 text-gray-800 dark:text-gray-200 hover:bg-red-500 hover:text-white">Reward: {{ reward.name }} - ${{ reward.value }}</button>
+                                                                </form>
                                                             {% endif %}
                                                         {% endif %}
                                                     {% endfor %}
