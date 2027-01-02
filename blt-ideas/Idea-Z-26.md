@@ -1,4 +1,4 @@
-# Idea Z — BLT-MCP: Model Context Protocol Server for Complete BLT Interface
+# Idea Z-26 — BLT-MCP: Model Context Protocol Server for Complete BLT Interface
 
 ## One line
 
@@ -415,10 +415,10 @@ mcp.subscribe('blt://leaderboards/repos', (updated) => {
 
 ## Related ideas
 
-- **Synergy with Idea N (RAG AI Bot):** BLT-MCP can expose bot capabilities as MCP tools (e.g., `ask_security_question`).
-- **Synergy with Idea H (BLT Growth):** MCP can surface AI-guided recommendations as prompts (`get_next_issue_recommendation`).
-- **Synergy with Idea F (Reputation Graph):** Trust scores accessible via `blt://contributors/{id}/reputation`.
-- **Synergy with Idea B (Gamification):** Rewards/badges/leaderboards as MCP resources; award actions as tools.
+- **Synergy with Idea N-26 (RAG AI Bot):** BLT-MCP can expose bot capabilities as MCP tools (e.g., `ask_security_question`).
+- **Synergy with Idea H-26 (BLT Growth):** MCP can surface AI-guided recommendations as prompts (`get_next_issue_recommendation`).
+- **Synergy with Idea F-26 (Reputation Graph):** Trust scores accessible via `blt://contributors/{id}/reputation`.
+- **Synergy with Idea B-26 (Gamification):** Rewards/badges/leaderboards as MCP resources; award actions as tools.
 
 ---
 

@@ -1,4 +1,4 @@
-# Idea RS — Report Signal Intelligence & Pre-Triage Assistant (175h)
+# Idea RS-26 — Report Signal Intelligence & Pre-Triage Assistant (175h)
 
 ## Overview
 A development effort focused on assisting human triagers by surfacing report quality signals before manual review.

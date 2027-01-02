@@ -1,4 +1,4 @@
-# Idea E — AI-Assisted Security Remediation Triage Platform (350h)
+# Idea E.1-26 — AI-Assisted Security Remediation Triage Platform (350h)
 
 ## Overview
 A 350-hour development effort focused on providing advisory security triage for pull requests, helping contributors and maintainers identify and understand security-relevant changes and recommended remediation actions, without blocking merges or making authoritative vulnerability claims.  

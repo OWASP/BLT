@@ -1,4 +1,4 @@
-# Idea Y — SecureCall: Privacy-First Video Call Note Taker for Bug Disclosure Discussions
+# Idea Y-26 — SecureCall: Privacy-First Video Call Note Taker for Bug Disclosure Discussions
 
 ## One line
 

@@ -12,10 +12,22 @@ from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
-REPO_OWNER = "OWASP-BLT"
+REPO_OWNER = "OWASP-BLT"  # GitHub org, still used for the API calls below
 REPO_NAME = "BLT-Ideas"
-REPO_URL = f"https://github.com/{REPO_OWNER}/{REPO_NAME}"
+FORGE_URL = "https://git.owaspblt.org/BLT"
+REPO_URL = f"{FORGE_URL}/{REPO_NAME}"  # the forge redirects this to the blt-ideas/ folder
+IDEAS_BLOB_URL = f"{FORGE_URL}/blob/blt-ideas"
 ORG = "OWASP-BLT"
+
+# Idea IDs end in a two-digit year: A-26 is idea A of 2026, A-27 idea A of 2027. Letters start
+# again each year. Bump CURRENT_YEAR when a new round of ideas opens.
+CURRENT_YEAR = "27"
+# The year the hand-written IDEA_REPO_MAP and project groups below describe. They list IDs without
+# the year. Ideas from other years name their repo on a "Repository:" line.
+CURATED_YEAR = "26"
+
+IDEA_BASE = r"[A-Z]{1,2}[0-9]*(?:\.[0-9]+)?(?:-[A-Z])?"  # A, RS, L2, E.1, M-S
+IDEA_ID_RE = re.compile(rf"({IDEA_BASE})-([0-9]{{2}})")
 
 # Maximum number of contributors to display per idea row before truncating
 MAX_DISPLAY_CONTRIBUTORS = 10
@@ -64,6 +76,9 @@ IDEA_REPO_MAP = {
     "Y": "OWASP-BLT/BLT-SafeCloak",    # SecureCall: Privacy-First Video Note Taker
     "Z": "OWASP-BLT/BLT-MCP",          # BLT Model Context Protocol Server
 }
+
+# Look repos up by full ID ("A-26"), so a later A-27 doesn't get A-26's repo
+IDEA_REPO_MAP = {f"{base}-{CURATED_YEAR}": repo for base, repo in IDEA_REPO_MAP.items()}
 
 LARGE_PROJECT_GROUPS = [
     {
@@ -259,13 +274,35 @@ def get_pr_participants():
     return result
 
 
+def split_id(idea_id):
+    """Split an idea ID into (base, year): "E.1-26" -> ("E.1", "26"), "A" -> ("A", "")."""
+    match = IDEA_ID_RE.fullmatch(idea_id)
+    return match.groups() if match else (idea_id, "")
+
+
+def find_idea_files(root):
+    """Idea files in page order. Raises ValueError for a file without a year in its name."""
+    paths = list(root.rglob("Idea-*.md"))
+    bad = sorted(
+        str(p.relative_to(root)) for p in paths
+        if p.parent != root or not IDEA_ID_RE.fullmatch(p.stem.removeprefix("Idea-"))
+    )
+    if bad:
+        raise ValueError(
+            f"Idea files must be named Idea-<ID>-<YY>.md in blt-ideas/, "
+            f"for example Idea-A-{CURRENT_YEAR}.md: {', '.join(bad)}"
+        )
+    return sorted(paths, key=lambda p: sort_key(p.stem.removeprefix("Idea-")))
+
+
 def parse_idea_file(path):
     """Parse a single Idea-*.md file and extract metadata."""
     content = path.read_text(encoding="utf-8")
     filename = path.stem  # e.g. "Idea-A"
 
     # Idea ID from filename
-    idea_id = filename.replace("Idea-", "")  # e.g. "A", "B", "E.1", "RS"
+    idea_id = filename.replace("Idea-", "")  # e.g. "A-26", "E.1-26", "RS-26"
+    year = split_id(idea_id)[1]
 
     # Extract title from first heading
     title_match = re.search(r"^#+ (.+)", content, re.MULTILINE)
@@ -274,7 +311,7 @@ def parse_idea_file(path):
     # Clean up title: remove leading "Idea X — " / "Idea X – " / "Idea X - " patterns.
     # The character class intentionally covers em dash (—), en dash (–), and hyphen (-).
     title = re.sub(
-        r"^Idea\s+[A-Z0-9.]+\s*[—–\-]+\s*", "", raw_title, flags=re.IGNORECASE
+        rf"^Idea\s+{IDEA_BASE}(?:-[0-9]{{2}})?\s*[—–\-]+\s*", "", raw_title, flags=re.IGNORECASE
     ).strip()
     # If title still starts with "Idea X" pattern, keep it as-is for short filenames
     if not title:
@@ -310,21 +347,18 @@ def parse_idea_file(path):
     else:
         blt_repo = IDEA_REPO_MAP.get(idea_id, f"{REPO_OWNER}/BLT")
 
-    # Find related ideas — any mention of "Idea X" where X is a known idea ID format:
-    # single letter (A–Z), two-letter compound (RS), digit-suffixed (E.1, E.2, L2).
+    # Find related ideas — any mention of "Idea A-26". A mention without a year ("Idea A")
+    # means the idea of the same year as this file.
     related = set()
-    for m in re.finditer(
-        r"\bIdea\s+([A-Z]{1,2}[0-9]*(?:\.[0-9]+)?(?:\s*\(Extended\))?)\b", content
-    ):
-        other = m.group(1).strip()
-        # Normalise "(Extended)" suffix
-        if "(Extended)" in other:
-            other = other.replace("(Extended)", "").strip() + " (Extended)"
+    for m in re.finditer(rf"\bIdea\s+({IDEA_BASE})(?:-([0-9]{{2}}))?\b", content):
+        other_year = m.group(2) or year
+        other = f"{m.group(1)}-{other_year}" if other_year else m.group(1)
         if other != idea_id:
             related.add(other)
 
     return {
         "id": idea_id,
+        "year": year,
         "filename": path.name,
         "raw_title": raw_title,
         "title": title,
@@ -340,7 +374,8 @@ def parse_idea_file(path):
 
 
 def sort_key(idea_id):
-    """Sort ideas: single letters first, then compound IDs."""
+    """Sort ideas: newest year first, then single letters, then compound IDs."""
+    base_id, year = split_id(idea_id)
     # Map E.1 → E, E.2 → E Extended, RS → after R, L2 → after L, M-S → after M
     mapping = {
         "E.1": ("E", 1),
@@ -349,13 +384,8 @@ def sort_key(idea_id):
         "M-S": ("M", 1),
         "RS": ("RS", 0),
     }
-    if idea_id in mapping:
-        letter, sub = mapping[idea_id]
-    elif len(idea_id) == 1:
-        letter, sub = idea_id, 0
-    else:
-        letter, sub = idea_id, 0
-    return (letter, sub)
+    letter, sub = mapping.get(base_id, (base_id, 0))
+    return (-int(year or 0), letter, sub)
 
 
 def build_overlap_matrix(ideas):
@@ -396,15 +426,42 @@ def render_idea_group_links(idea_ids, ideas_by_id):
         idea = ideas_by_id.get(idea_id)
         if not idea:
             raise ValueError(f"Unknown curated idea ID: {idea_id}")
-        file_url = f"{REPO_URL}/blob/main/{idea['filename']}"
+        file_url = f"{IDEAS_BLOB_URL}/{idea['filename']}"
         links.append(
-            f'<a href="{file_url}" target="_blank" class="badge" title="{html_escape(idea["title"])}">Idea&nbsp;{html_escape(idea_id)}</a>'
+            f'<a href="{file_url}" target="_blank" class="badge" title="{html_escape(idea["title"])}">Idea&nbsp;{html_escape(idea.get("id", idea_id))}</a>'
         )
     return " ".join(links)
 
 
+def render_current_year_section(ideas):
+    """List this year's ideas, or say how to add one while there are none."""
+    current = [idea for idea in ideas if idea["year"] == CURRENT_YEAR]
+    guide = f'<a href="{IDEAS_BLOB_URL}/README.md" target="_blank" class="font-semibold text-primary">How to add an idea</a>'
+    if current:
+        items = "".join(
+            f"""
+            <li class="py-3">
+              <a href="{IDEAS_BLOB_URL}/{idea['filename']}" target="_blank" class="badge">Idea&nbsp;{html_escape(idea['id'])}</a>
+              <span class="ml-2 font-bold text-gray-900">{html_escape(idea['title'])}</span>
+              <p class="mt-1 text-sm text-gray-600">{html_escape(idea['one_liner'])}</p>
+            </li>"""
+            for idea in current
+        )
+        body = f'<ul class="mt-3 divide-y divide-gray-100">{items}\n          </ul>'
+    else:
+        body = f'<p class="mt-3 text-sm text-gray-600">No 20{CURRENT_YEAR} ideas have been added yet.</p>'
+    return f"""
+        <section id="current-ideas" class="rounded-2xl border border-neutral-border bg-white p-5 shadow-sm sm:p-6">
+          <h2 class="text-xl font-extrabold text-gray-900">20{CURRENT_YEAR} Ideas</h2>
+          {body}
+          <p class="mt-3 text-sm text-gray-600">{guide}. Ideas from earlier years stay in the catalog below.</p>
+        </section>
+"""
+
+
 def render_grouped_projects_section(ideas):
-    ideas_by_id = {idea["id"]: idea for idea in ideas}
+    # The curated groups list IDs without the year
+    ideas_by_id = {split_id(idea["id"])[0]: idea for idea in ideas if idea["year"] == CURATED_YEAR}
 
     large_rows = "".join(
         f"""              <tr>
@@ -436,7 +493,7 @@ def render_grouped_projects_section(ideas):
           <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
             <div>
               <p class="text-xs font-bold uppercase tracking-[0.25em] text-gray-500">Updated Idea Packaging</p>
-              <h2 class="mt-2 text-xl font-extrabold text-gray-900">Large, Medium, and Small Projects</h2>
+              <h2 class="mt-2 text-xl font-extrabold text-gray-900">Large, Medium, and Small Projects (20{CURATED_YEAR})</h2>
             </div>
           </div>
 
@@ -507,6 +564,7 @@ def render_grouped_projects_section(ideas):
 
 def generate_html(ideas, overlap_matrix):
     """Generate a complete HTML page with sortable table and overlap analysis."""
+    current_year_html = render_current_year_section(ideas)
     grouped_projects_html = render_grouped_projects_section(ideas)
 
     # Prepare table rows
@@ -519,7 +577,7 @@ def generate_html(ideas, overlap_matrix):
         )
 
         # Idea file link (in this repo)
-        file_url = f"{REPO_URL}/blob/main/{idea['filename']}"
+        file_url = f"{IDEAS_BLOB_URL}/{idea['filename']}"
         idea_link = f'<a href="{file_url}" title="{html_escape(idea["raw_title"])}" target="_blank">Idea&nbsp;{html_escape(idea_id)}</a>'
 
         # BLT org repo link
@@ -539,7 +597,7 @@ def generate_html(ideas, overlap_matrix):
             # Find the idea with this ID to get its file URL
             rel_idea = next((i for i in ideas if i["id"] == rel), None)
             if rel_idea:
-                rel_file_url = f"{REPO_URL}/blob/main/{rel_idea['filename']}"
+                rel_file_url = f"{IDEAS_BLOB_URL}/{rel_idea['filename']}"
                 related_links.append(
                     f'<a href="{rel_file_url}" target="_blank" class="badge">Idea&nbsp;{html_escape(rel)}</a>'
                 )
@@ -577,7 +635,7 @@ def generate_html(ideas, overlap_matrix):
             upvotes_html = '<span class="muted">—</span>'
 
         rows_html.append(
-            f"""      <tr>
+            f"""      <tr data-year="{idea['year']}">
         <td data-label="Idea" data-sort="{html_escape(idea_id)}">{idea_link}</td>
         <td data-label="Title" data-sort="{title}">{title}</td>
         <td data-label="One-Liner" class="oneliner" data-sort="{html_escape(idea["one_liner"])}">{one_liner}</td>
@@ -598,7 +656,7 @@ def generate_html(ideas, overlap_matrix):
     matrix_rows = []
     for row_idea in ideas:
         rid = row_idea["id"]
-        file_url = f"{REPO_URL}/blob/main/{row_idea['filename']}"
+        file_url = f"{IDEAS_BLOB_URL}/{row_idea['filename']}"
         cells = f'<td class="matrix-label"><a href="{file_url}" target="_blank">{html_escape(rid)}</a></td>'
         for col_id in all_ids:
             if col_id == rid:
@@ -612,6 +670,9 @@ def generate_html(ideas, overlap_matrix):
     table_rows = "\n".join(rows_html)
     matrix_rows_html = "\n".join(matrix_rows)
     total_ideas = len(ideas)
+    years = sorted({idea["year"] for idea in ideas}, reverse=True)
+    year_counts = ", ".join(f"{sum(i['year'] == y for i in ideas)} from 20{y}" for y in years)
+    year_options = "".join(f'<option value="{y}">20{y}</option>' for y in years)
 
     html = f"""<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
@@ -863,6 +924,7 @@ def generate_html(ideas, overlap_matrix):
 <body class="font-sans antialiased">
   <blt-nav project="blt-ideas" name="Ideas">
     <a href="#landing">Overview</a>
+    <a href="#current-ideas">20{CURRENT_YEAR} Ideas</a>
     <a href="#project-groups">Project Groups</a>
     <a href="#ideas-overview">Feature Catalog</a>
     <a href="#overlap-matrix">Overlap Matrix</a>
@@ -878,6 +940,7 @@ def generate_html(ideas, overlap_matrix):
             <p class="mb-2 text-xs font-bold uppercase tracking-wide text-gray-500">Navigate</p>
             <ul class="space-y-1 text-sm font-semibold">
               <li><a href="#landing" class="btn-link block rounded-md bg-[#fee2e2] px-3 py-2 text-[#dc2626]">Overview</a></li>
+              <li><a href="#current-ideas" class="btn-link block rounded-md px-3 py-2 text-gray-700 hover:bg-gray-50">20{CURRENT_YEAR} Ideas</a></li>
               <li><a href="#project-groups" class="btn-link block rounded-md px-3 py-2 text-gray-700 hover:bg-gray-50">Project Groups</a></li>
               <li><a href="#ideas-overview" class="btn-link block rounded-md px-3 py-2 text-gray-700 hover:bg-gray-50">Feature Catalog</a></li>
               <li><a href="#overlap-matrix" class="btn-link block rounded-md px-3 py-2 text-gray-700 hover:bg-gray-50">Overlap Matrix</a></li>
@@ -927,7 +990,7 @@ def generate_html(ideas, overlap_matrix):
               <div class="flex min-w-[180px] flex-1 flex-col justify-between rounded-xl border border-neutral-border bg-white p-5 shadow-sm lg:flex-none">
                 <p class="text-xs font-semibold uppercase tracking-widest text-gray-400">Total Ideas</p>
                 <p class="mt-3 text-4xl font-extrabold leading-none text-primary">{total_ideas}</p>
-                <p class="mt-1.5 text-xs text-gray-400">Active proposals</p>
+                <p class="mt-1.5 text-xs text-gray-400">{year_counts}</p>
               </div>
               <div class="flex min-w-[180px] flex-1 flex-col justify-between rounded-xl border border-neutral-border bg-white p-5 shadow-sm lg:flex-none">
                 <p class="text-xs font-semibold uppercase tracking-widest text-gray-400">Repository</p>
@@ -989,6 +1052,7 @@ def generate_html(ideas, overlap_matrix):
           </article>
         </section>
 
+      {current_year_html}
       {grouped_projects_html}
 
         <section id="ideas-overview" class="rounded-2xl border border-neutral-border bg-white p-5 shadow-sm sm:p-6">
@@ -997,7 +1061,7 @@ def generate_html(ideas, overlap_matrix):
               <i class="fa-solid fa-clipboard-list text-primary" aria-hidden="true"></i>
               Ideas Overview
             </h2>
-            <span class="text-sm font-medium text-gray-500">Sortable columns + repo filter</span>
+            <span class="text-sm font-medium text-gray-500">Sortable columns + repo and year filters</span>
           </div>
           <div class="toolbar mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
             <label for="search" class="sr-only">Search ideas</label>
@@ -1015,6 +1079,10 @@ def generate_html(ideas, overlap_matrix):
             <label for="filter-repo" class="text-sm font-semibold text-gray-700">Filter repo</label>
             <select id="filter-repo" class="input-core border-gray-400 text-sm text-gray-900">
               <option value="">All repos</option>
+            </select>
+            <label for="filter-year" class="text-sm font-semibold text-gray-700">Year</label>
+            <select id="filter-year" class="input-core border-gray-400 text-sm text-gray-900">
+              <option value="">All years</option>{year_options}
             </select>
           </div>
           <div class="table-wrap">
@@ -1118,6 +1186,7 @@ def generate_html(ideas, overlap_matrix):
       repoFilter.appendChild(opt);
     }});
 
+    const yearFilter = document.getElementById('filter-year');
     function applyFilter() {{
       const q = searchInput.value.toLowerCase();
       const repo = repoFilter.value.toLowerCase();
@@ -1125,7 +1194,8 @@ def generate_html(ideas, overlap_matrix):
       Array.from(tbody.rows).forEach(row => {{
         const text = row.textContent.toLowerCase();
         const rowRepo = row.cells[{COL_REPO}].textContent.trim().toLowerCase();
-        const show = (!q || text.includes(q)) && (!repo || rowRepo === repo);
+        const show = (!q || text.includes(q)) && (!repo || rowRepo === repo) &&
+          (!yearFilter.value || row.dataset.year === yearFilter.value);
         row.style.display = show ? '' : 'none';
         if (show) visible++;
       }});
@@ -1133,6 +1203,7 @@ def generate_html(ideas, overlap_matrix):
 
     searchInput.addEventListener('input', applyFilter);
     repoFilter.addEventListener('change', applyFilter);
+    yearFilter.addEventListener('change', applyFilter);
 
     // ── Stats ────────────────────────────────────────────────────────────
     const rows = Array.from(tbody.rows);
@@ -1178,7 +1249,7 @@ def main():
         )
 
     print("Parsing idea files…")
-    idea_files = sorted(repo_root.glob("Idea-*.md"), key=lambda p: sort_key(p.stem.replace("Idea-", "")))
+    idea_files = find_idea_files(repo_root)
     ideas = [parse_idea_file(p) for p in idea_files]
     print(f"  Found {len(ideas)} idea files")
 

@@ -1,4 +1,4 @@
-### Idea I — First-Time Contributor Experience & AI-Assisted Security Guide
+### Idea I-26 — First-Time Contributor Experience & AI-Assisted Security Guide
 
 **Idea Type:** Single 350-hour development effort
 

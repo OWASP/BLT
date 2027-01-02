@@ -1,4 +1,4 @@
-## Idea F — Contributor Security Reputation Graph (Quality-First Leaderboards)
+## Idea F-26 — Contributor Security Reputation Graph (Quality-First Leaderboards)
 
 **One line:** A quality-driven contributor reputation and leaderboard system that ranks trust and impact instead of raw activity.
 

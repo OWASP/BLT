@@ -1,4 +1,4 @@
-# Idea L — Automated Bounty & Reward Pipeline System (350h)
+# Idea L-26 — Automated Bounty & Reward Pipeline System (350h)
 
 ## Overview
 

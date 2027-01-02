@@ -1,4 +1,4 @@
-# Idea M-S — Security Knowledge Mining & Pattern Intelligence for BLT (350h)
+# Idea M-S-26 — Security Knowledge Mining & Pattern Intelligence for BLT (350h)
 
 ## Overview
 A 350-hour GSoC project to build a security knowledge mining layer for BLT that extracts recurring security-related review patterns from historical pull requests and issues, structures them into a reusable pattern library, and surfaces insights via dashboards to support maintainers and educate contributors. The system is advisory and retrospective (not a live blocker or scanner), focusing on explainable, data-backed intelligence.

@@ -101,7 +101,7 @@ BLT-NetGuardian is a production-ready, privacy-preserving security scanning work
 - **Verified events for downstream systems**  
   - When a NetGuardian finding is confirmed and converted to Issue (or resolved), emit a verified event carrying:  
     - `cve_id`, `cve_score`, rule id, severity, repo/org, timestamps  
-  - Document how BLT-Rewards (Idea B) and RepoTrust (Idea X) can consume these events
+  - Document how BLT-Rewards (Idea B-26) and RepoTrust (Idea X-26) can consume these events
 
 - Pilot & release  
   - Pilot with 1–2 orgs; polish; docs (user/admin/setup/contrib); tag v1.0
@@ -118,4 +118,4 @@ BLT-NetGuardian is a production-ready, privacy-preserving security scanning work
 - **CVE-aware context out of the box:** NetGuardian reuses BLT’s CVE cache/search so findings carry `cve_id` + `cve_score` and link cleanly into BLT’s CVE explorer.
 - Better disclosure hygiene: security.txt hints streamline responsible outreach.
 - Practical outputs for orgs: professional CSV/PDF remediation reports with CVE metadata support remediation tracking.
-- Trusted signals for other ideas: verified events with CVE metadata feed BLT-Rewards (Idea B) and RepoTrust (Idea X) without duplicating detection work.
+- Trusted signals for other ideas: verified events with CVE metadata feed BLT-Rewards (Idea B-26) and RepoTrust (Idea X-26) without duplicating detection work.

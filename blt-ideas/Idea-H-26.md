@@ -1,4 +1,4 @@
-# Idea H — BLT Growth: Sizzle-First Contributor Progress & AI-Guided Issue Recommendation
+# Idea H-26 — BLT Growth: Sizzle-First Contributor Progress & AI-Guided Issue Recommendation
 moved here https://github.com/orgs/OWASP-BLT/discussions/5711
 
 ## Overview
@@ -101,7 +101,7 @@ When a PR is merged:
 
 ## Differentiation from Other Projects
 
-| Aspect | Idea B (Rewards) | Idea F (Quality Leaderboards) | **Idea H (BLT Growth)** |
+| Aspect | Idea B-26 (Rewards) | Idea F-26 (Quality Leaderboards) | **Idea H-26 (BLT Growth)** |
 |--------|---------------------|----------------------------------|----------------------------|
 | **Focus** | Rewards (BACON, badges) | Ranking by quality | Personal growth + direction |
 | **Question** | "What did you earn?" | "Who's best?" | "What's my progress? What's next?" |

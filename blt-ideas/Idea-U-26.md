@@ -1,4 +1,4 @@
-# Idea L — Pre-Contribution Security Intent & Risk Guidance (350h)
+# Idea U-26 — Pre-Contribution Security Intent & Risk Guidance (350h)
 
 **Organization:** OWASP Bug Logging Tool (BLT)  
 **Program:** Google Summer of Code (development program)  
