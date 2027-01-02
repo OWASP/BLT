@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "granger"
+    ],
     "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
     "authorName": "granger",
     "bountyAddress": "",
@@ -40,6 +42,17 @@
             "sig": "",
             "ts": 1798902956578,
             "type": "comment"
+        },
+        {
+            "assignee": "granger",
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798903050178-wx8883",
+            "sig": "jQI_w257ch4H3iUYyNpSseERJsaC7MWtR8emKpubJyTxnrE-0cDCPR9hNB2RWPESyUVGUKRiE24hoLC7N8dfBA",
+            "ts": 1798903050178,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -51,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "ci: normalize CRLF line endings in blt-home, blt-owasp-projects, and blt-profiles Node tests on Windows",
-    "updatedAt": 1798902956578,
+    "updatedAt": 1798903050178,
     "votes": 0
 }
