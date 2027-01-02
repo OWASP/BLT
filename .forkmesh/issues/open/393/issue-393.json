@@ -19,6 +19,17 @@
             "title": "ci: normalize CRLF line endings in blt-home, blt-owasp-projects, and blt-profiles Node tests on Windows",
             "ts": 1798901691606,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes failing tests on Windows due to CRLF line endings and provides reproducible steps. This is a concrete bug that can be fixed.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-393-1798901853771",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798901853771,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "ci: normalize CRLF line endings in blt-home, blt-owasp-projects, and blt-profiles Node tests on Windows",
-    "updatedAt": 1798901691606,
+    "updatedAt": 1798901853771,
     "votes": 0
 }
