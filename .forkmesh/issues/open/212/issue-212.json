@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "shishir"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -142,6 +144,17 @@
             "sig": "StYF2IzmZcsYkEs51nJ6CnP5hzLPf7rN6x7I0NjurjcgQ65i_cuqUX8o4kYESUxcdnoI6uXPNQUBSuYGEFmYCA",
             "ts": 1798864669043,
             "type": "comment"
+        },
+        {
+            "assignee": "shishir",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1798864717797-AN9aysua",
+            "sig": "UBTZY76IXL4bykdnR5OAXzTixF49AuuDpNtWO8UdFdHUUZ0raq8XAsqoxZ-23P4KxwSnkupYeXuHkYMwPoa_BQ",
+            "ts": 1798864717797,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -157,6 +170,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-wich: reach the gold standard (bronze today, 1 step)",
-    "updatedAt": 1798864669043,
+    "updatedAt": 1798864717797,
     "votes": 0
 }
