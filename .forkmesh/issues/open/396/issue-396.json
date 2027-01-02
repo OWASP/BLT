@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "aaudhkumar"
+    ],
     "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
     "authorName": "aaudhkumar",
     "bountyAddress": "",
@@ -19,6 +21,17 @@
             "title": "blt-flutter: follow and unfollow users",
             "ts": 1798910570515,
             "type": "open"
+        },
+        {
+            "assignee": "aaudhkumar",
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798910714770-1914cb5",
+            "sig": "Ti5TihzP8VVcdPc_jNBobloJCa-73otgM9xOTHlVC78UDamEh4RNoJp092QUXOCmfKyyrT1nC_4Zk1Js6QdTBw",
+            "ts": 1798910714770,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -33,6 +46,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: follow and unfollow users",
-    "updatedAt": 1798910570515,
+    "updatedAt": 1798910714770,
     "votes": 0
 }
