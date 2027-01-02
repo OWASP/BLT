@@ -50,6 +50,17 @@
             "status": "closed",
             "ts": 1798852727759,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #417.",
+            "id": "comment-web-1798852729098",
+            "sig": "rTm_T7zKg5C_gyxHL7-HDTQILJdeYdi4y74Exha5m9YXcJ6A4dZ3J9O3jhZp-LMxRHLpg-1Mp7ujLDSyvj0HDg",
+            "ts": 1798852729098,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -61,6 +72,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-api: add public threat intelligence trends endpoint (GET /intelligence/trends and /v2/intelligence/trends)",
-    "updatedAt": 1798852727759,
+    "updatedAt": 1798852729098,
     "votes": 0
 }
