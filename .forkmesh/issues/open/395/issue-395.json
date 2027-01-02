@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "Ha58hIe6mkAelX5Hl7DG8hPpRDiQXKx-f4IWD5HX1Qo",
+    "authorName": "aryaman728",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798909596130,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Ha58hIe6mkAelX5Hl7DG8hPpRDiQXKx-f4IWD5HX1Qo",
+            "authorName": "aryaman728",
+            "authorVerified": true,
+            "body": "### Summary\n`POST /bugs` and `PATCH /bugs/{id}` in `blt-api/src/handlers/bugs.py` do not validate several `bugs` schema constraints before writing to D1/SQLite, and their `except` blocks return generic `HTTP 500` responses instead of mapping constraint errors via `database_error_response(e)`. As a result, invalid client input triggers `500 Internal server error` / `500 Failed to create bug` instead of `400 Bad Request`.\n\n### Affected Files\n- `blt-api/src/handlers/bugs.py`:\n  - `POST /bugs` (lines 378–468): skips length/FK validation for optional fields (`user_agent`, `github_url`, `cve_id`, `domain`) and returns `500 Failed to create bug` on `IntegrityError`.\n  - `update_bug()` / `PATCH /bugs/{id}` (lines 641–665): permits `description: \"\"` and `description: null`, skips length checks on `github_url` (`\u003c= 200`) and `cve_id` (`\u003c= 16`), and returns `500 Internal server error` on `IntegrityError`.\n- `blt-api/migrations/0002_add_bugs.sql`:\n  - `description TEXT NOT NULL CHECK(LENGTH(description) \u003e= 1)` (line 7)\n  - `user_agent` (`\u003c= 255`, line 15), `github_url` (`\u003c= 200`, line 19), `cve_id` (`\u003c= 16`, line 25)\n  - `FOREIGN KEY (domain) REFERENCES domains(id)` (line 31)\n\n### Reproduction \u0026 Observed Output\nRunning `handle_bugs()` against an in-memory SQLite database initialized with `blt-api/migrations/*.sql` and `PRAGMA foreign_keys = ON`:\n\n```text\nError updating bug: CHECK constraint failed: LENGTH(description) \u003e= 1\nPATCH /bugs/1 (empty description) -\u003e HTTP 500 | {\"error\": true, \"message\": \"Internal server error\", \"status\": 500}\n\nError updating bug: NOT NULL constraint failed: bugs.description\nPATCH /bugs/1 (null description)  -\u003e HTTP 500 | {\"error\": true, \"message\": \"Internal server error\", \"status\": 500}\n\nError updating bug: CHECK constraint failed: cve_id IS NULL OR LENGTH(cve_id) \u003c= 16\nPATCH /bugs/1 (cve_id \u003e 16 chars) -\u003e HTTP 500 | {\"error\": true, \"message\": \"Internal server error\", \"status\": 500}\n\nError creating bug: FOREIGN KEY constraint failed\nPOST  /bugs   (bad domain FK)     -\u003e HTTP 500 | {\"error\": true, \"message\": \"Failed to create bug\", \"status\": 500}\n```\n\n\u003cdetails\u003e\n\u003csummary\u003eMinimal reproduction script (run from repo root)\u003c/summary\u003e\n\n```python\nimport asyncio, json, sqlite3, sys\nfrom pathlib import Path\nfrom types import SimpleNamespace\n\nsys.path.insert(0, \"blt-api\")\nimport tests.conftest\nfrom handlers import bugs\nfrom libs.jwt_utils import encode_jwt\n\nconn = sqlite3.connect(\":memory:\")\nconn.row_factory = sqlite3.Row\nconn.execute(\"PRAGMA foreign_keys = ON\")\nfor m in sorted(Path(\"blt-api/migrations\").glob(\"*.sql\")):\n    conn.executescript(m.read_text(encoding=\"utf-8\"))\n\nconn.execute(\"INSERT INTO users (id, password, email_encrypted, email_hash, is_active, is_staff) VALUES (1, 's$h', 'e', 'eh', 1, 1)\")\nconn.execute(\"INSERT INTO bugs (id, url, description, user, status) VALUES (1, '[https://example.com](https://example.com)', 'ok', 1, 'open')\")\n\nclass Stmt:\n    def __init__(self, q, p=()): self.q, self.p = q, p\n    def bind(self, *p): return Stmt(self.q, p)\n    async def first(self):\n        r = conn.execute(self.q, self.p).fetchone()\n        return dict(r) if r else None\n    async def run(self): conn.execute(self.q, self.p)\n\nclass DB:\n    def prepare(self, q): return Stmt(q)\n\nbugs.get_db_safe = lambda _e: asyncio.sleep(0, DB())\n\nclass Req:\n    def __init__(self, m, b, h=None): self.method, self._b, self.headers = m, b, h or {}\n    async def text(self): return json.dumps(self._b)\n\nenv = SimpleNamespace(JWT_SECRET=\"s\")\nhdr = {\"Authorization\": \"Bearer \" + encode_jwt({\"user_id\": 1}, \"s\")}\n\nasync def main():\n    cases = [\n        (\"PATCH /bugs/1 (empty description)\", Req(\"PATCH\", {\"description\": \"\"}, hdr), {\"id\": \"1\"}, \"/bugs/1\"),\n        (\"PATCH /bugs/1 (null description) \", Req(\"PATCH\", {\"description\": None}, hdr), {\"id\": \"1\"}, \"/bugs/1\"),\n        (\"PATCH /bugs/1 (cve_id \u003e 16 chars)\", Req(\"PATCH\", {\"cve_id\": \"CVE-2026-123456789\"}, hdr), {\"id\": \"1\"}, \"/bugs/1\"),\n        (\"POST  /bugs   (bad domain FK)    \", Req(\"POST\", {\"url\": \"[https://example.com](https://example.com)\", \"description\": \"x\", \"domain\": 999999}), {}, \"/bugs\"),\n    ]\n    for label, req, pp, path in cases:\n        res = await bugs.handle_bugs(req, env, pp, {}, path)\n        print(f\"{label} -\u003e HTTP {res.status} | {res.body}\")\n\nasyncio.run(main())\n```\n\n\u003c/details\u003e\n\n### Expected Behavior\nInvalid field values (empty/null `description`, over-length `user_agent`/`github_url`/`cve_id`, or a non-existent `domain` FK) should return `HTTP 400` with a clear validation error message, consistent with `jobs.py`, `hackathons.py`, and `set_bug_reaction()` using `database_error_response(e)`.\n\n### Suggested Fix\n1. Add explicit field validation in `POST /bugs` and `update_bug()` (`PATCH /bugs/{id}`) matching the `bugs` table constraints (`description` non-empty string, `user_agent \u003c= 255`, `github_url \u003c= 200`, `cve_id \u003c= 16`).\n2. Use `database_error_response(e)` in the `except` blocks for `POST /bugs` and `PATCH /bugs/{id}` so `FOREIGN KEY`, `CHECK`, and `NOT NULL` constraint errors return `400` instead of `500`.\n3. Add schema-backed regression tests covering these cases.",
+            "id": "open-web-1798909596130",
+            "sig": "3EFzUxtHmjfws8xZraqRI2nO1OEiUU5LMkotC0L5iqIUdTmExawTMQjH2g8bSMl7X4jYnRPQtX0SKxCyXYXRDg",
+            "title": "blt-api: POST /bugs and PATCH /bugs/{id} return HTTP 500 on schema constraint violations",
+            "ts": 1798909596130,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 395,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: POST /bugs and PATCH /bugs/{id} return HTTP 500 on schema constraint violations",
+    "updatedAt": 1798909596130,
+    "votes": 0
+}
