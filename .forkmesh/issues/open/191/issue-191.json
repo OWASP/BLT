@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "ayush54"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -174,6 +176,17 @@
             "sig": "uQgdVpDq1ot4T9wU60OceHGBrXaQz4dIxRiOhLWP8q07XCn4zIX2ORyDhOde9xS2iBlvP2At4xT0nb3pq1KtDg",
             "ts": 1798894545383,
             "type": "comment"
+        },
+        {
+            "assignee": "ayush54",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1798894577643-gzOYXpTk",
+            "sig": "qMccR7pF9cgF6S7y5zSM2q_IFTCIgfAXowwGxqOSOy85ryANp5MEY02xTcrENvFySAOxhA7xMiGGwX-5H3wVBw",
+            "ts": 1798894577643,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -189,6 +202,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-autopatch: reach the gold standard (bronze today, 6 steps)",
-    "updatedAt": 1798894545383,
+    "updatedAt": 1798894577643,
     "votes": 0
 }
