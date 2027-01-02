@@ -43,6 +43,17 @@
             "sig": "pHVChioj5ZLOpXaP4h4O5fnYUXaautwlt9yKQsZ0mgG-2P36n1mhokDk8oj-1YCc-LdsYRJaT3x5A4avR1mlCA",
             "ts": 1798885816454,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear bug report with reproducible steps and expected behavior; implement validation to ensure JSON bodies are objects and return 400 for other types.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-388-1798885927104",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798885927104,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -54,6 +65,6 @@
     "startDate": 0,
     "status": "open",
     "title": "fix(blt-api): return 400 for non-object JSON request bodies",
-    "updatedAt": 1798885816454,
+    "updatedAt": 1798885927104,
     "votes": 0
 }
