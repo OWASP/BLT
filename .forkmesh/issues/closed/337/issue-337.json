@@ -206,6 +206,17 @@
             "status": "closed",
             "ts": 1798854952286,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #401.",
+            "id": "comment-web-1798854953911",
+            "sig": "7WW_2yKI85zYvr5zhWDzQftoGVtuRmuwpOYfhw9ajdVCTDwfeavRz9YkAnJAGy5Q-D3skoKYuw_Qu43Z0dMcCg",
+            "ts": 1798854953911,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -217,6 +228,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-mcp: escape untrusted content in prompt templates to prevent tag breakout and prompt injection",
-    "updatedAt": 1798854952286,
+    "updatedAt": 1798854953911,
     "votes": 0
 }
