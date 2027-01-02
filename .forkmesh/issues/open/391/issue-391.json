@@ -32,6 +32,17 @@
             "sig": "qeK8eqqGG2tou9pEuOKpy83w46sPsHQG2IlNMAreP0ad2Z4e7uZyBJBOGFpczt2lkR3TxHIWPSIFc1JtHBS3Cg",
             "ts": 1798899713219,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes a missing CORS header on many JSON responses, which causes browsers to block the API. This is a concrete bug that can be fixed by adding the headers to the relevant response helpers.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-391-1798899744478",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798899744478,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: include CORS headers on handler Response.json responses",
-    "updatedAt": 1798899713219,
+    "updatedAt": 1798899744478,
     "votes": 0
 }
