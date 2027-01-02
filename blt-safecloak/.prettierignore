@@ -25,3 +25,7 @@ Thumbs.db
 
 # Python specific
 *.egg-info/
+
+# Generated and vendored assets
+public/css/tailwind.css
+public/js/vendor/

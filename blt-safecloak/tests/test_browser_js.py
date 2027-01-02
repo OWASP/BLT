@@ -40,14 +40,6 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).parent.parent
 
 # ── CDN-stripping regexes ─────────────────────────────────────────────────────
-_TAILWIND_SCRIPT_RE = re.compile(
-    r'<script\b[^>]*\bsrc="https://cdn\.tailwindcss\.com[^"]*"[^>]*>\s*</script>',
-    re.DOTALL,
-)
-_TAILWIND_CONFIG_RE = re.compile(
-    r'<script>\s*tailwind\.config\s*=\s*\{.*?\};\s*</script>',
-    re.DOTALL,
-)
 _GOOGLE_FONTS_RE = re.compile(
     r'<link\b[^>]*\bhref="https://fonts\.(googleapis|gstatic)\.com[^"]*"[^>]*/?>',
     re.DOTALL,
@@ -85,8 +77,6 @@ _BROWSER_ARGS = [
 
 
 def _strip_cdn(html: str) -> str:
-    html = _TAILWIND_SCRIPT_RE.sub('', html)
-    html = _TAILWIND_CONFIG_RE.sub('', html)
     html = _GOOGLE_FONTS_RE.sub('', html)
     html = _FONT_AWESOME_RE.sub('', html)
     return html

@@ -11,7 +11,7 @@ How it works
 3. The test server patches the served video-chat HTML to inject a thin
    ``window.__PEERJS_CONFIG__`` override that redirects the signaling
    client to ``ws://127.0.0.1:<peerjs_port>`` instead of 0.peerjs.com,
-   and replaces the CDN peerjs.min.js script tag with a locally-served
+   and replaces the vendored peerjs.min.js script tag with a locally-served
    copy sourced from the installed ``peerjs`` npm package.
 4. A single Chromium browser is launched in headless mode; each browser
    context injects a ``getUserMedia`` shim so that no physical camera or
@@ -162,24 +162,14 @@ _PUBLIC_FILES: dict[str, Path] = {
     if f.is_file()
 }
 
-# Regex that matches the peerjs CDN <script> tag (spans multiple lines).
+# Regex that matches the vendored peerjs <script> tag.
 _PEERJS_SCRIPT_RE = re.compile(
-    r'<script\b[^>]*\bsrc="https://unpkg\.com/peerjs[^"]*"[^>]*>.*?</script>',
+    r'<script\b[^>]*\bsrc="js/vendor/peerjs\.min\.js"[^>]*>\s*</script>',
     re.DOTALL,
 )
 
 # External CDN resources that are stripped from video-chat HTML at test-serve
 # time so the E2E test does not hang on blocked / slow external network calls.
-# Tailwind CDN <script> tag (the inline ``tailwind.config`` block that
-# immediately follows it is also removed since it references ``tailwind.*``).
-_TAILWIND_SCRIPT_RE = re.compile(
-    r'<script\b[^>]*\bsrc="https://cdn\.tailwindcss\.com[^"]*"[^>]*>\s*</script>',
-    re.DOTALL,
-)
-_TAILWIND_CONFIG_RE = re.compile(
-    r'<script>\s*tailwind\.config\s*=\s*\{.*?\};\s*</script>',
-    re.DOTALL,
-)
 # Google Fonts <link> tags (preconnect + stylesheet).
 _GOOGLE_FONTS_RE = re.compile(
     r'<link\b[^>]*\bhref="https://fonts\.(googleapis|gstatic)\.com[^"]*"[^>]*/?>',
@@ -289,9 +279,8 @@ class _AppHandler(http.server.BaseHTTPRequestHandler):
 def _patch_video_chat_html(data: bytes, peerjs_port: int) -> bytes:
     """Rewrite video-chat HTML to use the local PeerJS signaling server.
 
-    1. Strips blocking external CDN resources (Tailwind, Google Fonts, Font
-       Awesome) so the test does not depend on external network access.
-    2. Replaces the unpkg.com CDN script tag with a local ``/peerjs.min.js``
+    1. Strips blocking external CDN resources (Google Fonts, Font Awesome) so the test does not depend on external network access.
+    2. Replaces the vendored script tag with a local ``/peerjs.min.js``
        reference, then injects a ``window.__PEERJS_CONFIG__`` block that
        overrides the signaling-server host/port in ``video.js`` at runtime.
 
@@ -308,12 +297,10 @@ def _patch_video_chat_html(data: bytes, peerjs_port: int) -> bytes:
     html = data.decode("utf-8")
 
     # Strip external CDN resources that can block / slow the test.
-    html = _TAILWIND_SCRIPT_RE.sub("", html)
-    html = _TAILWIND_CONFIG_RE.sub("", html)
     html = _GOOGLE_FONTS_RE.sub("", html)
     html = _FONT_AWESOME_RE.sub("", html)
 
-    # Replace PeerJS CDN tag, asserting exactly one replacement.
+    # Replace the PeerJS tag, asserting exactly one replacement.
     html, n_subs = _PEERJS_SCRIPT_RE.subn(config_script, html)
     if n_subs != 1:
         raise RuntimeError(
@@ -1487,19 +1474,6 @@ def test_video_chat_lobby_hides_in_room_controls():
     assert 'id="my-peer-id"' not in html
     assert "Copy Room ID" not in html
     assert "Add Participant" not in html
-
-
-def test_video_room_peerjs_script_has_no_sri_integrity():
-    """PeerJS CDN script should not use stale SRI that can block script execution in production."""
-    html = (ROOT / "src/pages/video-room.html").read_text(encoding="utf-8")
-    match = re.search(
-        r'<script\b[^>]*src="https://unpkg\.com/peerjs@1\.5\.2/dist/peerjs\.min\.js"[^>]*>',
-        html,
-    )
-    assert match, "PeerJS script tag missing in video-room.html"
-    assert "integrity=" not in match.group(0), (
-        "PeerJS script tag should not include integrity attribute; stale SRI breaks production loading"
-    )
 
 
 def test_video_js_enforces_five_participant_video_cap_and_walkie_mode():

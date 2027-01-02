@@ -1585,6 +1585,10 @@ const VideoChat = (() => {
     });
 
     peer.on("call", async (incomingCall) => {
+      if (!isValidRoomId(incomingCall.peer)) {
+        incomingCall.close();
+        return;
+      }
       const existingCall = activeCalls.get(incomingCall.peer);
       if (existingCall) {
         const existingCallIsPending = existingCall.open !== true;
@@ -1635,6 +1639,12 @@ const VideoChat = (() => {
     });
 
     peer.on("connection", (conn) => {
+      // Only people in the call get a data channel. A caller's channel can arrive while the
+      // consent prompt is open; it is dropped, and accepting the call opens a new one.
+      if (!isCallPeer(conn.peer)) {
+        conn.close();
+        return;
+      }
       setupDataConn(conn);
     });
 
@@ -2016,17 +2026,27 @@ const VideoChat = (() => {
   }
 
   /* ── Full-mesh helpers ── */
+  /** True for a peer we called or whose call we accepted after the consent prompt. */
+  function isCallPeer(peerId) {
+    return isValidRoomId(peerId) && activeCalls.has(peerId);
+  }
+
   function setupDataConn(conn) {
     if (!conn || !conn.peer) return;
     activeDataConns.set(conn.peer, conn);
 
     conn.on("open", () => {
+      if (!isCallPeer(conn.peer)) {
+        conn.close();
+        return;
+      }
       sendProfileTo(conn.peer, true);
       // Share the current chat history so late joiners see all prior messages.
       sendChatHistoryTo(conn.peer);
     });
 
     conn.on("data", (data) => {
+      if (!isCallPeer(conn.peer)) return;
       if (data && data.type === "peers" && Array.isArray(data.ids)) {
         data.ids.forEach((id) => {
           const peerId = typeof id === "string" ? id.trim() : "";

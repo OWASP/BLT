@@ -8,6 +8,7 @@
         "deploy": "wrangler deploy",
         "format": "yapf -i -r src/ && prettier --write \"src/**/*.html\" \"public/**/*.{js,css}\"",
         "format:check": "yapf -d -r src/ && prettier --check \"src/**/*.html\" \"public/**/*.{js,css}\"",
+        "build:css": "tailwindcss -i src/tailwind.css -o public/css/tailwind.css --minify",
         "typecheck": "mypy src/",
         "check": "npm run format:check && npm run typecheck",
         "setup": "npm install && python -m  pip install -r requirements-dev.txt",
@@ -21,9 +22,10 @@
     ],
     "license": "AGPL-3.0",
     "devDependencies": {
-        "prettier": "^3.2.5",
         "peer": "^1.0.2",
-        "peerjs": "^1.5.5"
+        "peerjs": "^1.5.5",
+        "prettier": "^3.2.5",
+        "tailwindcss": "^3.4.19"
     },
     "engines": {
         "node": ">=18.0.0",

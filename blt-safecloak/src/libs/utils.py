@@ -25,6 +25,10 @@ SECURITY_HEADERS: Dict[str, str] = {
     'DENY',
     'Referrer-Policy':
     'strict-origin-when-cross-origin',
+    'Content-Security-Policy':
+    ("script-src 'self' 'unsafe-inline' https://owaspblt.org https://git.owaspblt.org; "
+     "base-uri 'self'; object-src 'none'; "
+     "frame-ancestors 'none'; form-action 'self'"),
     'Content-Security-Policy-Report-Only':
     ("default-src 'self'; "
      "script-src 'self' https://owaspblt.org https://git.owaspblt.org; "
@@ -39,8 +43,8 @@ def security_headers() -> Dict[str, str]:
     """
     Return security headers that should be present on every response.
 
-    CSP is report-only here to avoid breaking existing inline assets while
-    still surfacing violations during testing and monitoring. The shared top bar
+    The enforced policy limits which hosts can supply scripts. The stricter one is
+    report-only because the pages still have inline scripts and styles. The shared top bar
     (owaspblt.org/_shared) and the forge's analytics SDK and event endpoint
     (git.owaspblt.org) are allowed, so enforcing it later keeps them working. No reporting
     endpoint is configured, so violations stay local to browser/devtools logs.
