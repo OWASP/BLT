@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "Rr2fFm7anMRbXORepjkRjZsIH1149ReJ_EQDZuSkGfU",
+    "authorName": "samarthcodes",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798877414636,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Rr2fFm7anMRbXORepjkRjZsIH1149ReJ_EQDZuSkGfU",
+            "authorName": "samarthcodes",
+            "authorVerified": true,
+            "body": "## Description\n\nJobs expiring later today incorrectly display \"Expires tomorrow\". This could cause applicants to miss deadlines because they think they have an extra day to apply.\n\nThe issue affects Job Listings, Job Details and Saved Jobs.\n\n## Steps to Reproduce\n\n1. Run `blt-jobs` locally.\n2. Set a job's `expires_at` timestamp to two hours from now, keeping it on the same calendar day.\n3. Open the job listings page and check the expiry badge.\n4. Check the same job on the Job Details and Saved Jobs pages.\n\n## Expected vs Actual Behavior\n\n| Time Remaining | Expected | Actual |\n|---|---|---|\n| 2 hours (same day) | Expires today | Expires tomorrow |\n| 26 hours (next day) | Expires tomorrow | Expires in 2 days |\n\n## Proof\n\nReproduced locally using Node.js with a test listing and the existing job card rendering function.\n\nActual output:\n\n    Local time: Jan 02 2027, 13:34:46 IST\n    Deadline:   Jan 02 2027, 15:34:46 IST\n\n    Frontend Developer On-site Expires tomorrow View Details\n\nThe same behavior was confirmed in all three files:\n\n- `blt-jobs/public/assets/js/app.js`\n- `blt-jobs/public/assets/js/job.js`\n- `blt-jobs/public/assets/js/saved-jobs-page.js`\n\n## Possible Cause\n\nThe `formatExpiryDate()` function uses `Math.ceil()` to calculate remaining days. This rounds even two hours up to one full day, making the \"Expires today\" label effectively unreachable for upcoming deadlines.\n\nTested on commit `6e77d5279e`.",
+            "id": "open-web-1798877414636",
+            "sig": "QXOsDIVSHBZ7m86TEtmBJQE85tJJBOMX77TqGD6eoZiNuD97rWZzo67LLmJatuYf_4RVi_KC6xyaPjb3NIFEDw",
+            "title": "`blt-jobs: Jobs expiring today incorrectly show \"Expires tomorrow\"`",
+            "ts": 1798877414636,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 385,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "`blt-jobs: Jobs expiring today incorrectly show \"Expires tomorrow\"`",
+    "updatedAt": 1798877414636,
+    "votes": 0
+}
