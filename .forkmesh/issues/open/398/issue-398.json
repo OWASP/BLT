@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+    "authorName": "cherrybowcharm",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798912669650,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "## Summary\n\nIn `blt-api/src/libs/orm.py`, `QuerySet._build_select_sql()` appends an `OFFSET` clause whenever an offset is set, even when no limit has been specified.\n\nSQLite requires a `LIMIT` clause when using `OFFSET`. This can cause queries using `.offset()` without `.limit()` to fail with a SQL syntax error when executed against D1.\n\n## Steps to reproduce\n\n1. Create a queryset using the BLT API ORM.\n2. Apply an offset without setting a limit.\n3. Execute the query.\n\nExample:\n\n```python\nqueryset = Bug.objects(db).offset(10)\nqueryset.all()\n```\n\n## Expected behavior\n\nThe ORM should generate valid SQLite SQL when an offset is specified without a limit, preserving the intended offset behaviour.\n\n## Actual behavior\n\nThe query builder generates SQL containing `OFFSET ?` without a preceding `LIMIT` clause, which can result in a SQLite/D1 syntax error.\n\n## Environment\n\n- Repository: OWASP BLT\n- Component: `blt-api`\n- Database: Cloudflare D1 (SQLite)\n\n## Additional context\n\nThe issue is in `QuerySet._build_select_sql()` in `blt-api/src/libs/orm.py`.\n\nRegression tests should cover:\n- Offset without limit.\n- Limit without offset.\n- Limit and offset together.\n- Query execution with offset but no limit.",
+            "id": "open-web-1798912669650",
+            "sig": "CHI2yWfZxl8v6XxZWEFkXv_9e_CTdgc7-OKyO1Px0lRNV2vVhsGtmPSpPPYjUQNrJBLa7z3LLSNPfJSGGqGJCA",
+            "title": "blt-api: ORM generates invalid SQL when OFFSET is used without LIMIT",
+            "ts": 1798912669650,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 398,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: ORM generates invalid SQL when OFFSET is used without LIMIT",
+    "updatedAt": 1798912669650,
+    "votes": 0
+}
