@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1798913116541,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@cherrybowcharm opened pull request #483 for this issue.",
+            "id": "forkbot-pull-483-issue-400",
+            "sig": "",
+            "ts": 1798918714147,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +51,6 @@
     "startDate": 0,
     "status": "open",
     "title": "BLT-Newsletter canceled jobs becoming active again",
-    "updatedAt": 1798913116541,
+    "updatedAt": 1798918714147,
     "votes": 0
 }
