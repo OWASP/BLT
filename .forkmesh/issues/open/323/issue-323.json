@@ -53,6 +53,17 @@
             "sig": "",
             "ts": 1797313499525,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "YmOUKyuQr26DV8WaxYTH3qgwVDvnF2jiVYjA2OSWsUU",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Thanks @himanshu-pandey for the careful write-up! This is the same problem as [issue 302](https://git.owaspblt.org/BLT/issues/302), which was reported earlier, so I'm closing this one and keeping 302 open. The fix is in [pull request 298](https://git.owaspblt.org/BLT/pull/298).\n\nYour logging improvements and tests from [pull request 355](https://git.owaspblt.org/BLT/pull/355) are still welcome as a follow-up once 298 merges.",
+            "id": "comment-web-1798855211445-myvyqweo5xe2",
+            "sig": "5ye-MaeH-VfgHSMmUvgVmDkD67BUyAPokQIkL1tAoXUCNqE1PofBI3-pdLacEfsFNPJr1LLHIV1MVAGbSx5bBw",
+            "ts": 1798855211445,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -64,6 +75,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] users handler leaks internal exception details in 500 responses and omits CORS headers",
-    "updatedAt": 1797313499525,
+    "updatedAt": 1798855211445,
     "votes": 0
 }
