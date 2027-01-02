@@ -32,6 +32,17 @@
             "sig": "vENADa6mbqBAEsKsW2_13NMl9Ksx28NffPBIJrHBsjOeTgbteoLy_TewLbTeRfoXxP8hsXwqkqXuJxLxFRyQBg",
             "ts": 1798885803327,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "wip",
+            "id": "comment-web-1798885816454",
+            "sig": "pHVChioj5ZLOpXaP4h4O5fnYUXaautwlt9yKQsZ0mgG-2P36n1mhokDk8oj-1YCc-LdsYRJaT3x5A4avR1mlCA",
+            "ts": 1798885816454,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -43,6 +54,6 @@
     "startDate": 0,
     "status": "open",
     "title": "fix(blt-api): return 400 for non-object JSON request bodies",
-    "updatedAt": 1798885803327,
+    "updatedAt": 1798885816454,
     "votes": 0
 }
