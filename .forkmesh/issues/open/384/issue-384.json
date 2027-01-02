@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1798877308827,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@ojaswa opened pull request #471 for this issue.",
+            "id": "forkbot-pull-471-issue-384",
+            "sig": "",
+            "ts": 1798877852165,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +51,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-lettuce: minimize webhook logs and events.request_data, add event retention",
-    "updatedAt": 1798877308827,
+    "updatedAt": 1798877852165,
     "votes": 0
 }
