@@ -87,6 +87,17 @@
             "sig": "UPMFAma54xNauiNk9dFWO2Q4v2Ar7hXZXiUeKFcjqrxIPhtz7YbJ16lSMngOBFn09_liUifcr7QCXilV32C8Cw",
             "ts": 1798877715733,
             "type": "comment"
+        },
+        {
+            "assignee": "samarthcodes",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1798877753555-DyF4Ex98",
+            "sig": "GqERp3ezs63Amzi9PjVTIYLbusIUdrL5LF_ZOYwDjhEHC234zP5Fnx8-4dbdIMsng5vP6ArSUuVFkLAwBqmdBQ",
+            "ts": 1798877753555,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -98,6 +109,6 @@
     "startDate": 0,
     "status": "open",
     "title": "`blt-jobs: Jobs expiring today incorrectly show \"Expires tomorrow\"`",
-    "updatedAt": 1798877715733,
+    "updatedAt": 1798877753555,
     "votes": 0
 }
