@@ -163,7 +163,7 @@ class SubmitTests(BugReportTestCase):
         response = post(make_env(FakeBltApi()), accept='text/html')
         self.assertEqual(response.status, 201)
         self.assertIn('text/html', response.headers.get('Content-Type'))
-        self.assertIn('Report Submitted!', response.body)
+        self.assertIn('Report submitted', response.body)
         self.assertIn('/pages/bugs.html?id=42', response.body)
 
     def test_html_error_page_escapes_messages(self):
