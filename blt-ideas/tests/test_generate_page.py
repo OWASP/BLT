@@ -77,7 +77,7 @@ class TestParseIdeaFile(unittest.TestCase):
                 ),
             )
             parsed = generate_page.parse_idea_file(path)
-            self.assertEqual(parsed["blt_repo"], "OWASP-BLT/BLT-CVE")
+            self.assertEqual(parsed["blt_repo"], "BLT-CVE")
             self.assertEqual(parsed["related"], ["B", "E.1"])
 
 

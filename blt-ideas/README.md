@@ -32,6 +32,17 @@ An idea ID is a letter and a two-digit year: `A-26` is idea A of 2026, `A-27` is
 
 When a new year opens, change `CURRENT_YEAR` in `scripts/generate_page.py`. Nothing needs renaming.
 
+## Run locally
+
+You need Python 3.9 or later and nothing else. From the repository root:
+
+```sh
+cd blt-ideas
+python scripts/generate_page.py          # writes dist/index.html
+python -m unittest discover -s tests     # runs the tests
+python -m http.server -d dist 8000       # then open http://localhost:8000
+```
+
 ## Cloudflare Workers deployment
 
 The site is served by a Cloudflare Python Worker. Deploy it with:
