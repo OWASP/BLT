@@ -30,6 +30,17 @@
             "sig": "K1LaX9dnYp4-2da6AHUsjjVoo1507lf4ii0eLtIhF8C9LzzR5LTe8KbVPy4sPnjPtzqSysVvdob7YZZGg0fPDA",
             "ts": 1798904766027,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear bug report with reproduction steps; triage updates failing due to missing JWT authentication is actionable.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-394-1798904794703",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798904794703,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: triage updates fail with 401 because PATCH requires a Bearer JWT",
-    "updatedAt": 1798904766027,
+    "updatedAt": 1798904794703,
     "votes": 0
 }
