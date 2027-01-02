@@ -14,6 +14,7 @@ directory = "./static"
 [vars]
 APP_ORIGIN = "https://zero.owaspblt.org"
 MAIN_BLT_API_URL = "https://api.owaspblt.org" # Base URL for BLT points/BACON sync
+SENDGRID_FROM_EMAIL = "support@owaspblt.org" # Must be a verified sender in SendGrid; the API key is a secret
 POINTS_AWARD = "3" # Default points awarded per successful encrypted submission (used by BLT API)
 
 # ZIP submission constraints
