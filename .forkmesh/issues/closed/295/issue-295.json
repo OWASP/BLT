@@ -19,6 +19,16 @@
             "title": "blt-sizzle: stop org admins from making themselves owners or demoting owners",
             "ts": 1796398002937,
             "type": "open"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1798854996084-4hxrv7",
+            "sig": "QD5ToHIrPxxiI_9o-uFJSWHPD89opQ9CQj49KKcbXxaVORfL-7CR7OW1Ss1SJlbOS1XtA1o7urgFkVmDnhgEAg",
+            "status": "closed",
+            "ts": 1798854996084,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -28,8 +38,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-sizzle: stop org admins from making themselves owners or demoting owners",
-    "updatedAt": 1796398002937,
+    "updatedAt": 1798854996084,
     "votes": 0
 }
