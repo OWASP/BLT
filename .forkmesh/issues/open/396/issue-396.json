@@ -43,6 +43,16 @@
             "triage": "accepted",
             "ts": 1798910739158,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aaudhkumar opened pull request #482 for this issue.",
+            "id": "forkbot-pull-482-issue-396",
+            "sig": "",
+            "ts": 1798917774874,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -57,6 +67,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: follow and unfollow users",
-    "updatedAt": 1798910739158,
+    "updatedAt": 1798917774874,
     "votes": 0
 }
