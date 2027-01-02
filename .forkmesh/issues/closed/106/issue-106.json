@@ -130,6 +130,17 @@
             "status": "closed",
             "ts": 1798850703705,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #467.",
+            "id": "comment-web-1798850708188",
+            "sig": "TLsNhDdBgdqDCOBVCHadIlK0lKfMXoubA6u5EKrhcddtrGR5Z8pXX_It7FbOJMQ1oY-syPtjj1hzWs56o3KMBg",
+            "ts": 1798850708188,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -145,6 +156,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-next: make the Report Bug form send data the worker can parse",
-    "updatedAt": 1798850703705,
+    "updatedAt": 1798850708188,
     "votes": 0
 }
