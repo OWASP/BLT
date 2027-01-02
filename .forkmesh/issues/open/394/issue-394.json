@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+    "authorName": "hrinkar01",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798904651839,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "RstIDDJG6C6U1Pai9khxpJmAfEPyL4aIsmU-ctc0kJM",
+            "authorName": "hrinkar01",
+            "authorVerified": true,
+            "body": "\n### Summary\n\nTriage is unusable against the current API. Both the direct client and the MCP write path authenticate with X-BLT-API-Key, but PATCH /v2/bugs/{id} only accepts Authorization: Bearer .\n\n### Current behavior\n\n* confirm_triage calls api::submit_issue_triage (blt-cli/src/app.rs:695-739).\n* submit_issue_triage sends X-BLT-API-Key (blt-cli/src/api.rs:405-424). No Authorization header is ever set.\n* The backend update_bug handler returns 401 Authentication required unless Authorization: Bearer ... is present and decodes to a valid user (blt-api/src/handlers/bugs.py:570-590). Its docstring explicitly says API key auth is not supported for PATCH.\n* status is in _PRIVILEGED_FIELDS, so the JWT must also belong to an active staff or superuser account.\n* In MCP mode, bulk triage calls the update_bug tool (blt-cli/src/tui/actions.rs:299-306). blt-mcp's update_bug also PATCHes through a shared client configured only with X-BLT-API-Key (blt-mcp/blt_mcp/v2_tools.py:147-185, blt-mcp/blt_mcp/server_base.py:233-234), so it fails the same way.\n\n### Reproduction\n\n1. Run blt-cli in live API mode with a valid BLT_API_KEY (or the fallback public key).\n2. Select an issue, open triage, and confirm a status change.\n3. The request fails with 401 Authentication required.\n\nBulk triage in MCP mode hits the same 401 through update_bug.\n\n### Expected behavior\n\nTriage should work end-to-end. This likely needs either:\n\n* Bearer JWT support in the CLI and MCP client, or\n* API-key auth support for staff on PATCH /v2/bugs/{id}.",
+            "id": "open-web-1798904651839",
+            "sig": "eiPQjqJys6nqGC0s3J7EfjDiY7ZtSZQ4cidyY6uE7QfJ9DuHAg807S9FckmxXnf4HwVKMod6Jo6-71AJz0SmAA",
+            "title": "blt-cli: triage updates fail with 401 because PATCH requires a Bearer JWT",
+            "ts": 1798904651839,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 394,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-cli: triage updates fail with 401 because PATCH requires a Bearer JWT",
+    "updatedAt": 1798904651839,
+    "votes": 0
+}
