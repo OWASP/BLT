@@ -264,4 +264,66 @@ describe('Job tracking dashboard', () => {
             'Page 2 of 3'
         );
     });
+
+    describe('CSV export', () => {
+        let blobs;
+
+        beforeEach(() => {
+            blobs = [];
+            URL.createObjectURL = jest.fn(blob => {
+                blobs.push(blob);
+                return 'blob:test';
+            });
+            URL.revokeObjectURL = jest.fn();
+            jest.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+        });
+
+        afterEach(() => jest.restoreAllMocks());
+
+        const readBlob = blob => new Promise(resolve => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.readAsText(blob);
+        });
+
+        const application = {
+            company: '=1+1',
+            position: 'Dev, "Senior" #1',
+            jobUrl: '',
+            platform: 'LinkedIn',
+            status: 'Applied',
+            appliedDate: '2026-11-01'
+        };
+
+        test.each(['exportBtn', 'exportSelected'])('%s quotes fields and neutralises formulas', async (button) => {
+            loadDashboard([application, { ...application, company: '  @SUM(A1)' }]);
+            document.querySelectorAll('#applicationsBody .row-checkbox')[0].click();
+            document.querySelectorAll('#applicationsBody .row-checkbox')[1].click();
+            document.getElementById(button).click();
+
+            const rows = (await readBlob(blobs[0])).split('\r\n');
+            expect(rows).toEqual([
+                'Company,Position,Applied Date,Platform,Job URL,Status',
+                `"'=1+1","Dev, ""Senior"" #1","2026-11-01","LinkedIn","","Applied"`,
+                `"'  @SUM(A1)","Dev, ""Senior"" #1","2026-11-01","LinkedIn","","Applied"`
+            ]);
+        });
+    });
+
+    test('stored values are never parsed as HTML and only http(s) URLs are linked', () => {
+        const base = { company: 'A', position: 'B', platform: 'Other', appliedDate: '2026-11-01' };
+        loadDashboard([
+            { ...base, jobUrl: 'javascript:alert(1)', status: '<img src=x>' },
+            { ...base, jobUrl: 'https://jobs.example/"><img src=x>', status: 'Applied' }
+        ]);
+
+        const body = document.getElementById('applicationsBody');
+        expect(body.querySelector('img')).toBeNull();
+        const links = body.querySelectorAll('a');
+        expect(links).toHaveLength(1);
+        expect(links[0].protocol).toBe('https:');
+        expect(links[0].rel).toBe('noopener noreferrer');
+        expect(body.querySelector('.status-badge').textContent).toBe('<img src=x>');
+        expect(body.querySelector('.status-applied').textContent).toBe('Applied');
+    });
 });

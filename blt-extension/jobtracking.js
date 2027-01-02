@@ -1,3 +1,59 @@
+const CSV_COLUMNS = ['company', 'position', 'appliedDate', 'platform', 'jobUrl', 'status'];
+const STATUS_CLASSES = new Set(['pending', 'applied', 'interview', 'accepted', 'rejected']);
+
+// Company and position are copied from job pages, so a field that a spreadsheet would read as a
+// formula gets a leading apostrophe, and every field is quoted.
+function csvField(value) {
+    let text = value == null ? '' : String(value);
+    if (/^\s*[=+\-@]|^[\t\r\n]/.test(text)) text = `'${text}`;
+    return `"${text.replace(/"/g, '""')}"`;
+}
+
+function applicationsToCsv(applications) {
+    return [
+        'Company,Position,Applied Date,Platform,Job URL,Status',
+        ...applications.map(app => CSV_COLUMNS.map(column => csvField(app[column])).join(','))
+    ].join('\r\n');
+}
+
+function downloadCsv(applications, filename) {
+    const url = URL.createObjectURL(
+        new Blob([applicationsToCsv(applications)], { type: 'text/csv;charset=utf-8' })
+    );
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function jobLink(jobUrl) {
+    let url;
+    try {
+        url = new URL(jobUrl);
+    } catch {
+        return null;
+    }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+    const link = document.createElement('a');
+    link.href = url.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'View';
+    return link;
+}
+
+function statusBadge(status) {
+    const text = String(status || '');
+    const badge = document.createElement('span');
+    badge.className = 'status-badge';
+    if (STATUS_CLASSES.has(text.toLowerCase())) badge.classList.add(`status-${text.toLowerCase()}`);
+    badge.textContent = text;
+    return badge;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     // Initialize storage
     chrome.storage.local.get('jobApplications', function(result) {
@@ -155,9 +211,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Platform
                     { content: app.platform },
                     // Job URL
-                    { content: app.jobUrl ? `<a href="${app.jobUrl}" target="_blank">View</a>` : '-', isHTML: true },
+                    { content: jobLink(app.jobUrl) || '-' },
                     // Status
-                    { content: `<span class="status-badge status-${app.status.toLowerCase()}">${app.status}</span>`, isHTML: true },
+                    { content: statusBadge(app.status) },
                     // Actions
                     {
                         content: '',
@@ -186,8 +242,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                     if (cellData.setup) {
                         cellData.setup(cell, cellData.content);
-                    } else if (cellData.isHTML) {
-                        cell.innerHTML = cellData.content;
+                    } else if (cellData.content instanceof Node) {
+                        cell.appendChild(cellData.content);
                     } else {
                         cell.textContent = cellData.content;
                     }
@@ -207,19 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ? applications.filter((_, index) => selectedRows.has(index))
                 : applications;
             
-            const csvContent = "data:text/csv;charset=utf-8," 
-                + "Company,Position,Applied Date,Platform,Job URL,Status\n"
-                + selectedApplications.map(app => {
-                    return `${app.company},${app.position},${app.appliedDate},${app.platform},${app.jobUrl || ''},${app.status}`;
-                }).join("\n");
-
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", "job_applications.csv");
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            downloadCsv(selectedApplications, 'job_applications.csv');
         });
     });
 
@@ -351,19 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            const csvContent = "data:text/csv;charset=utf-8," 
-                + "Company,Position,Applied Date,Platform,Job URL,Status\n"
-                + selectedApplications.map(app => {
-                    return `${app.company},${app.position},${app.appliedDate},${app.platform},${app.jobUrl || ''},${app.status}`;
-                }).join("\n");
-
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", "selected_applications.csv");
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            downloadCsv(selectedApplications, 'selected_applications.csv');
         });
     });
 
