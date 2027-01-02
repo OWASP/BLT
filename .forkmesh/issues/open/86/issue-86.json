@@ -140,6 +140,17 @@
             "sig": "9SHJGhU59s5dtLPjppLNzZratVnKjB5pbZnGsJU-zwnRSVNXzr_aKaCioV3KvrN4pgzdNmNw_gwWewTlEcaIDA",
             "ts": 1798876423542,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@poorvansh you've been unassigned from this issue because there was no pull request or update for 24 hours. It's open for others now; comment `/assign` to take it again. \u003c!-- blt-assign-stale:poorvansh:1798180237000 --\u003e",
+            "id": "actions-1798876423861-a71zQU3n",
+            "sig": "UN1w8vDw2XBVidDCLKyzNzbQjG0-x8g4BA8tdWOmzaPN9EdsKGNzWIzZj55OsZjUWenYlipCEsvPRRJGtbGCDA",
+            "ts": 1798876423861,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -155,6 +166,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: make the ideas table keyboard-sortable and show a \"no results\" message",
-    "updatedAt": 1798876423542,
+    "updatedAt": 1798876423861,
     "votes": 0
 }
