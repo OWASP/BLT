@@ -42,6 +42,17 @@
             "sig": "jEjxsEQhq7Ao8bEhkZyCLXrITzOrfLTXrytqAShzeD04oeGDwaAEw_PLIBIlGf-y1GaTQdSB8kvynU3hI4AlBA",
             "ts": 1796579932832,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "YmOUKyuQr26DV8WaxYTH3qgwVDvnF2jiVYjA2OSWsUU",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Thanks @el-psy-congro for the clear report, and @himanshu-pandey for working on it. This has the same title and description as [issue 265](https://git.owaspblt.org/BLT/issues/265), so I'm closing this copy and keeping 265 open. The fix is in [pull request 256](https://git.owaspblt.org/BLT/pull/256).\n\n@himanshu-pandey, your stronger tests from [pull request 308](https://git.owaspblt.org/BLT/pull/308) are still welcome as a follow-up once 256 merges.",
+            "id": "comment-web-1798855207299-vohlh48mqy-j",
+            "sig": "ddpul-CnOzIQuXc5I7trD6PYVRAHVKXWuaZNCaCHDpum4lBS0R41TybwBnVwAJnEZCIspt73pW0jzjLpfu8gBA",
+            "ts": 1798855207299,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -53,6 +64,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] `handle_domains` leaks internal exception details in 500/503 responses and omits CORS headers",
-    "updatedAt": 1796579932832,
+    "updatedAt": 1798855207299,
     "votes": 0
 }
