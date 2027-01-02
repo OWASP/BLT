@@ -1,6 +1,7 @@
 import pytest
 
 from payload_redact import redact_payload, redact_value
+from pdf_report import redact_secret_bearing_text
 
 
 def test_redacts_top_level_sensitive_key():
@@ -67,16 +68,33 @@ def test_redact_value_redacts_top_level_list():
     assert redact_value([{"secret": "s"}, "plain"]) == [{"secret": "[REDACTED]"}, "plain"]
 
 
-# Only exact key names are matched, so these variants currently leak.
-@pytest.mark.xfail(
-    reason="access_token is not an exact match for 'token'", strict=True, raises=AssertionError
+@pytest.mark.parametrize(
+    "key",
+    [
+        "access_token", "refresh-token", "accessToken", "tokens", "api-key", "apiKey", "X-API-Key",
+        "client_secret", "db_password", "private-key", "Proxy-Authorization", "aws_access_key_id",
+        "credentials",
+    ],
 )
-def test_access_token_is_redacted():
-    assert redact_payload({"access_token": "t"}) == {"access_token": "[REDACTED]"}
+def test_key_variants_are_redacted(key):
+    assert redact_payload({key: "v"}) == {key: "[REDACTED]"}
 
 
-@pytest.mark.xfail(
-    reason="api-key uses a hyphen; REDACT_KEYS has api_key", strict=True, raises=AssertionError
+@pytest.mark.parametrize("key", ["key", "host", "keyboard", "author", "pass_count", "public_key", 5])
+def test_unrelated_keys_are_kept(key):
+    assert redact_payload({key: "v"}) == {key: "v"}
+
+
+@pytest.mark.parametrize(
+    "text, secret",
+    [
+        ("sent access_token=abc123 to host", "abc123"),
+        ('{"api-key": "k-9"}', "k-9"),
+        ("clientSecret: s3", "s3"),
+        ("Password = hunter2", "hunter2"),
+    ],
 )
-def test_hyphenated_api_key_is_redacted():
-    assert redact_payload({"api-key": "k"}) == {"api-key": "[REDACTED]"}
+def test_key_variants_in_free_text_are_redacted(text, secret):
+    redacted = redact_secret_bearing_text(text)
+    assert secret not in redacted
+    assert "[REDACTED]" in redacted

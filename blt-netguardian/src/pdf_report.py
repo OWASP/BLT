@@ -19,11 +19,13 @@ MAX_FINDINGS = 200
 MAX_LINE_CHARS = 95
 
 _SECRET_KEY_ALT = "|".join(
-    re.escape(k) for k in sorted(REDACT_KEYS, key=len, reverse=True)
+    re.escape(k).replace("_", "[-_. ]?") for k in sorted(REDACT_KEYS, key=len, reverse=True)
 )
+# Key names may have a prefix or suffix (access_token, clientSecret, token_v2); bounded so matching stays linear.
+_SECRET_KEY = rf"[\w.-]{{0,40}}(?:{_SECRET_KEY_ALT})[\w.-]{{0,40}}"
 # Optional matching quotes around the key; quoted or unquoted values (incl. spaces).
 _SECRET_KV_RE = re.compile(
-    rf'(?i)(?:(["\'])({_SECRET_KEY_ALT})\1|\b({_SECRET_KEY_ALT})\b)\s*[=:]\s*'
+    rf'(?i)(?:(["\'])({_SECRET_KEY})\1|(?<![\w.-])({_SECRET_KEY}))\s*[=:]\s*'
     r'(?:"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|\S+)'
 )
 _URL_IN_TEXT_RE = re.compile(r"(?i)\b[a-z][a-z0-9+.-]*://[^\s<>\"']+")
