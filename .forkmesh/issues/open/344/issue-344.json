@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "krithi338"
+    ],
     "author": "ygNvzs_WM7VxGsRNrl0TdGJ2Pp1oOyYR8YoSWIKhJTo",
     "authorName": "sriharsha2209",
     "bountyAddress": "",
@@ -62,6 +64,17 @@
             "target": "comment-web-1798895293595",
             "ts": 1798896073052,
             "type": "delete"
+        },
+        {
+            "assignee": "krithi338",
+            "author": "l6k8cOl8CJTINHOyEZG8VOoiJd814AtlBHhBb-Q6P5o",
+            "authorName": "krithi338",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798896108485-16d9ebv",
+            "sig": "1ZyAZwmmPllZjm65WpSnfAvofc7znGvZS9yqeMhgl40BAdNeKqL1QbCPZ79TLOJyK5nVIdYeHpLY_wpthvMYDg",
+            "ts": 1798896108485,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -73,6 +86,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: fix misleading leaderboard loading state and inconsistent search and pagination",
-    "updatedAt": 1798896073052,
+    "updatedAt": 1798896108485,
     "votes": 0
 }
