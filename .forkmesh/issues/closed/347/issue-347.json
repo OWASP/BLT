@@ -52,6 +52,16 @@
             "sig": "",
             "ts": 1798057234316,
             "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1798850310394-j490k7",
+            "sig": "Ic3bXseKoFXLc9N-eQJEY5hYTXxhxzGTJVoxogxkkduWG0IOLiXlF-a1bxReRngH5NHWXYLoCsfRXtjXseTWCg",
+            "status": "closed",
+            "ts": 1798850310394,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -61,8 +71,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "docs: add duplicate pull request checks to contribution guidelines",
-    "updatedAt": 1798057234316,
+    "updatedAt": 1798850310394,
     "votes": 0
 }
