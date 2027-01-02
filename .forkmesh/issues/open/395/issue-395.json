@@ -19,6 +19,17 @@
             "title": "blt-api: POST /bugs and PATCH /bugs/{id} return HTTP 500 on schema constraint violations",
             "ts": 1798909596130,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "Ha58hIe6mkAelX5Hl7DG8hPpRDiQXKx-f4IWD5HX1Qo",
+            "authorName": "aryaman728",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798909630958",
+            "sig": "kRPZvQI9FvoXMvxzPDbD_QpAgODEdI-cDrHAivOkNC73ncvH30ntFI_fYYr5Ex4GJj7P7P-2IzFFRZWLQBfkBg",
+            "ts": 1798909630958,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: POST /bugs and PATCH /bugs/{id} return HTTP 500 on schema constraint violations",
-    "updatedAt": 1798909596130,
+    "updatedAt": 1798909630958,
     "votes": 0
 }
