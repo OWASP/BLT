@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "aryaman728"
+    ],
     "author": "Ha58hIe6mkAelX5Hl7DG8hPpRDiQXKx-f4IWD5HX1Qo",
     "authorName": "aryaman728",
     "bountyAddress": "",
@@ -102,6 +104,17 @@
             "target": "open-web-1798876071692",
             "ts": 1798876981090,
             "type": "edit"
+        },
+        {
+            "assignee": "aryaman728",
+            "author": "Ha58hIe6mkAelX5Hl7DG8hPpRDiQXKx-f4IWD5HX1Qo",
+            "authorName": "aryaman728",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798878211418-ce4218",
+            "sig": "Pn3IZMFHUrXT-4Zmz8SjbtmvyC69vEpNuZvARvhvQ0_66M_DyOF7nSBgypkH1qjFu81j88SEUVKBeLLYU8IQCA",
+            "ts": 1798878211418,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -113,6 +126,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: PATCH /bugs/{id} returns 500 when setting status to \"in-progress\"",
-    "updatedAt": 1798876981090,
+    "updatedAt": 1798878211418,
     "votes": 0
 }
