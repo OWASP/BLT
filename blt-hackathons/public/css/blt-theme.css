@@ -981,6 +981,13 @@ body.blt-page {
     padding: 0.875rem;
 }
 
+.dashboard-list-divider {
+    margin: 0.5rem 0 0;
+    color: var(--blt-muted);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
 .dashboard-rank {
     display: inline-flex;
     align-items: center;

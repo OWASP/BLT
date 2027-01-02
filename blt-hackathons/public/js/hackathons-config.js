@@ -194,6 +194,64 @@ const HACKATHONS_CONFIG = {
             bannerImage: "images/How-do-hackathons-work-1024x576.png"
         },
         {
+            slug: "top-50-2027-s1",
+            name: "BLT Top 50 · Season 1",
+            description: `The 50 contributors who did the most for OWASP BLT from January to March 2027. Points come from merged pull requests, reviews and issues across every BLT project. Work on the GSOC 2027 Warmup counts here too.`,
+            organizer: "OWASP BLT",
+            rules: `
+                Points
+                • Merged pull request: 10. Changes of fewer than 10 lines outside docs and lockfiles: 1.
+                • Review with written feedback on someone else's pull request: 4.
+                • Issue accepted by triage: 2, up to 3 a day. Closing an accepted issue: 3.
+                • Opening pull requests or issues, commits and comments: 0.
+
+                Limits
+                • At most 3 merged pull requests a day and 20 a month count.
+                • Merge points are pending for 14 days. A pull request reverted in that time earns nothing.
+                • The first two contributors to review a pull request earn points, and reviewing the same person counts once a week.
+                • Pull requests must fill in the AI model field and follow the AI Policy.
+
+                The list
+                • Maintainers are listed separately, so all 50 places go to contributors. Bots don't count.
+                • One account per person.
+                • Activity from January 1 to March 31, 2027 (UTC) counts. The list is final on April 15, after maintainers review it. Any removal is shown with its reason.
+            `,
+            startTime: "2027-01-01T00:00:00Z",
+            endTime: "2027-03-31T23:59:59Z",
+            provider: "forkmesh",
+            forkmesh: {
+                url: "https://git.owaspblt.org",
+                owner: "owasp-blt",
+                repo: "BLT",
+                webUrl: "https://git.owaspblt.org/BLT",
+                paths: OWASP_BLT_PROJECT_FOLDERS   // for the totals and project list; points cover the whole repository
+            },
+
+            // Ranked by points (season_score.py; rules in docs/top-50-plan.md). Point values come from
+            // the forge's Activity weights; the caps default to the values in the rules above.
+            season: {
+                size: 50,
+                finalAt: "2027-04-15T12:00:00Z",   // refreshes go on until then: the last merges need 14 days
+                maintainers: ["donnieblt"],
+                aliases: {},          // { "second-account": "main-account" }
+                fullPointPulls: [],   // small pulls that deserve full points, such as a security fix
+                excludePulls: {},     // { 123: "reason" }
+                excludePeople: {}     // { "username": "short public reason" }
+            },
+
+            prizes: [
+                { position: 1, title: "All 50", value: "Certificate and profile badge", description: "For everyone on the final list." },
+                { position: 2, title: "Top 10", value: "Named in the announcement", description: "In #project-blt when the list is final." }
+            ],
+            sponsors: [],
+            display: {
+                showRepoStats: true,
+                maxLeaderboardEntries: Infinity,
+                showPRsInLeaderboard: true,
+                showReviewsInLeaderboard: true
+            }
+        },
+        {
             // Unique identifier for URL (no spaces, lowercase recommended)
             slug: "gsoc-2027-warmup",
 

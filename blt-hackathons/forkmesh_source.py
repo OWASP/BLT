@@ -35,9 +35,10 @@ import json
 import logging
 import re
 import time
+from collections import Counter
 from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
 
 logger = logging.getLogger(__name__)
@@ -45,7 +46,7 @@ logger = logging.getLogger(__name__)
 DEFAULT_URL = "https://git.owaspblt.org"
 PULL_LEDGER = "forkmesh/pulls"
 BLOB_BATCH = 50
-CACHE_VERSION = 2  # 2: ts in seconds, compare for every pull without a patch
+CACHE_VERSION = 3  # 3: season fields (diff size, AI model, review kind, issue triage and closer)
 SECONDS_BEFORE = 10 ** 11  # epoch values below this are seconds (ms would be before 1973)
 REVIEW_TYPES = {"review", "comment", "line-comment", "thread-comment"}
 SHARED = "(shared)"
@@ -111,6 +112,31 @@ def diff_paths(text):
         paths.add(old)
         paths.add(new)
     return sorted(paths)
+
+
+NOT_CODE = re.compile(
+    r"(^|/)docs?/|\.(md|mdx|rst|txt|lock)$|(^|/)(package-lock\.json|pnpm-lock\.yaml|npm-shrinkwrap\.json|go\.sum)$",
+    re.IGNORECASE)
+
+
+def code_lines(patch):
+    """Added plus removed lines outside docs and lockfiles, ignoring whitespace-only changes."""
+    total = 0
+    for section in re.split(r"^(?=diff --git )", patch or "", flags=re.MULTILINE):
+        match = DIFF_PATH.match(section)
+        if not match or NOT_CODE.search(match.group(2)):
+            continue
+        sides = {"+": Counter(), "-": Counter()}
+        in_hunk = False
+        for line in section.split("\n"):
+            if line.startswith("@@"):
+                in_hunk = True
+            elif in_hunk and line[:1] in sides:
+                text = re.sub(r"\s+", "", line[1:])
+                if text:
+                    sides[line[0]][text] += 1
+        total += sum((sides["+"] - sides["-"]).values()) + sum((sides["-"] - sides["+"]).values())
+    return total
 
 
 def path_project(path):
@@ -261,7 +287,8 @@ def read_pull(client, web, number, ref):
     status = meta.get("status", "open").lower()
     if status == "deleted":
         return {"deleted": True}
-    paths = diff_paths((files.get(f"{folder}/changes.patch") or "") + (files.get(f"{folder}/commits.mbox") or ""))
+    patch = files.get(f"{folder}/changes.patch") or ""
+    paths = diff_paths(patch + (files.get(f"{folder}/commits.mbox") or ""))
     if not paths:
         # Branch-backed pulls, and pulls the forge keeps as revisions, have no patch file.
         base = meta.get("mergeBase") or meta.get("headBaseOid") or meta.get("creationBaseOid")
@@ -274,6 +301,7 @@ def read_pull(client, web, number, ref):
                     raise
                 compared = {}
             paths = diff_paths(compared.get("commits") or compared.get("patch") or "")
+            patch = compared.get("patch") or ""
     url = f"{web}/pulls/{number}"
     author = user_entry(client.url, meta.get("authorName"), meta.get("author", ""))
     reviews = []
@@ -281,7 +309,7 @@ def read_pull(client, web, number, ref):
     for name in sorted(wanted):
         if name == "pull.md" or not name.endswith(".md"):
             continue
-        event, _ = parse_front_matter(files.get(f"{folder}/{name}") or "")
+        event, body = parse_front_matter(files.get(f"{folder}/{name}") or "")
         kind = event.get("type", "")
         try:
             updated = max(updated, int(event.get("ts") or 0))
@@ -296,7 +324,12 @@ def read_pull(client, web, number, ref):
             "submitted_at": ms_to_iso(event.get("ts")),
             "html_url": url,
             "user": user_entry(client.url, event.get("authorName"), event.get("author", "")),
+            "kind": kind,
+            "substantive": bool(body.strip()),
         })
+    line_commenters = {r["user"]["login"] for r in reviews if r["kind"] == "line-comment"}
+    for review in reviews:
+        review["substantive"] = review["substantive"] or review["user"]["login"] in line_commenters
     merged = status in ("merged", "closed-merged")
     return {
         "number": int(number),
@@ -310,6 +343,10 @@ def read_pull(client, web, number, ref):
         "automated": not meta.get("authorName"),  # forge bots (Renovate's actions key) carry no name
         "pathProjects": sorted({path_project(p) for p in paths}),
         "titleProject": title_project(meta.get("title")),
+        "aiModel": meta.get("aiModel", ""),
+        "codeLines": code_lines(patch) if patch else None,
+        "coAuthors": [a.strip().split("@")[0].lower() for a in meta.get("coAuthors", "").split(",")
+                      if a.strip().lower().endswith("@users.noreply." + urlparse(client.url).netloc)],
         "reviews": reviews,
     }
 
@@ -318,17 +355,26 @@ def normalize_issue(raw, web, base_url):
     if not isinstance(raw, dict) or not raw.get("number"):
         return None
     status = str(raw.get("status") or "open").lower()
-    closed_at = None
+    events = [e for e in raw.get("events") or [] if isinstance(e, dict) and e.get("ts")]
+    closed_at, closed_by = None, None
     if status != "open":
-        closes = [e.get("ts") for e in raw.get("events") or []
-                  if e.get("type") in ("close", "closed") or (e.get("type") == "status" and e.get("state") == "closed")]
-        closed_at = ms_to_iso(max(closes)) if closes else ms_to_iso(raw.get("updatedAt"))
+        closes = [e for e in events if e.get("type") in ("close", "closed")
+                  or (e.get("type") == "status" and "closed" in (e.get("status"), e.get("state")))]
+        last = max(closes, key=lambda e: int(e["ts"])) if closes else {}
+        closed_at = ms_to_iso(last.get("ts") or raw.get("updatedAt"))
+        if last.get("authorName"):
+            closed_by = user_entry(base_url, last["authorName"])
+    # Only ForkBot can accept an issue; the forge refuses the field on anyone else's comment.
+    accepted = [int(e["ts"]) for e in events if e.get("type") == "comment" and e.get("author") == "forkbot"
+                and e.get("authorName") == "ForkBot" and e.get("triage") == "accepted"]
     return {
         "number": int(raw["number"]),
         "title": raw.get("title", ""),
         "state": "open" if status == "open" else "closed",
         "created_at": ms_to_iso(raw.get("createdAt")),
         "closed_at": closed_at,
+        "closed_by": closed_by,
+        "accepted_at": ms_to_iso(min(accepted)) if accepted else None,
         "html_url": f"{web}/issues/{raw['number']}",
         "user": user_entry(base_url, raw.get("authorName"), raw.get("author", "")),
         "labelProjects": label_projects(raw.get("labels")),
@@ -407,7 +453,18 @@ def sync_about(client, cache, folders, max_age_seconds=86400, now=None):
     about["_checked"] = now
 
 
-def sync_repository(client, cache, web, folders=()):
+def sync_weights(client, cache):
+    """The forge's Activity points per kind, for seasons. Keeps the last known ones on any problem."""
+    try:
+        weights = ((client.get("pulse", [("period", "24h")]) or {}).get("scoring") or {}).get("weights")
+    except (HTTPError, URLError, ValueError) as exc:
+        logger.warning("Activity weights could not be read: %s", exc)
+        return
+    if isinstance(weights, dict) and weights:
+        cache["weights"] = weights
+
+
+def sync_repository(client, cache, web, folders=(), weights=False):
     """Bring the cache up to date as far as the deadline allows. Returns (cache, complete)."""
     if not isinstance(cache, dict) or cache.get("version") != CACHE_VERSION:
         cache = new_cache()
@@ -417,6 +474,8 @@ def sync_repository(client, cache, web, folders=()):
         changed_issues = sync_issues(client, cache, web)
         logger.info("ForkMesh sync: %d pull(s) and %d issue(s) re-read, %d request(s)",
                     changed_pulls, changed_issues, client.requests)
+        if weights:
+            sync_weights(client, cache)
         complete = True
         sync_about(client, cache, [f for f in folders if f != "*"])
     except DeadlineExceeded:
@@ -459,7 +518,8 @@ def hackathon_inputs(cache, folders, start_dt, end_dt, web):
         projects = attributed(record.get("pathProjects"), record.get("titleProject"), folders)
         if not projects or not in_window(start_dt, end_dt, record["created_at"], record.get("merged_at")):
             continue
-        pr = {k: v for k, v in record.items() if k not in ("reviews", "pathProjects", "titleProject", "automated")}
+        pr = {k: v for k, v in record.items() if k not in ("reviews", "pathProjects", "titleProject", "automated",
+                                                       "aiModel", "codeLines", "coAuthors")}
         pr.update({"repository": projects[0], "repositories": projects})
         prs.append(pr)
         for review in record.get("reviews") or []:

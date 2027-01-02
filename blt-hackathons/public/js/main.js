@@ -124,6 +124,7 @@ class HackathonDashboard {
                 totalIssues: stats.totalIssues || 0,
                 closedIssues: stats.closedIssues || 0,
             });
+            this.season = stats.season || null;
             this.renderLeaderboard(participants);
             this.renderReviewLeaderBoard(participants);
             this.repositoryStats = stats.repoStats || {};
@@ -333,6 +334,15 @@ class HackathonDashboard {
      * Render the leaderboard
      */
     renderLeaderboard(participants) {
+        if (this.season) {
+            this.renderSeasonIntro();
+            this.rankedLeaderboard = [
+                ...(this.season.standings || []),
+                ...(this.season.maintainers || []).map(row => ({ ...row, maintainer: true })),
+            ];
+            this.renderLeaderboardResults(this.rankedLeaderboard);
+            return;
+        }
         // Keep each entry's overall rank so a filtered view still shows it.
         this.rankedLeaderboard = this.api.generateLeaderboard(
             participants,
@@ -340,6 +350,49 @@ class HackathonDashboard {
         ).map((entry, index) => ({ ...entry, rank: index + 1 }));
 
         this.renderLeaderboardResults(this.rankedLeaderboard);
+    }
+
+    /**
+     * Heading and status line for an event ranked by season points (the Top 50).
+     */
+    renderSeasonIntro() {
+        const size = Number(this.season.size) || 50;
+        this.setText('leaderboard-heading', `Top ${size}`);
+        const heading = document.getElementById('leaderboard-heading');
+        if (!heading) return;
+        let note = document.getElementById('season-note');
+        if (!note) {
+            note = document.createElement('p');
+            note.id = 'season-note';
+            note.className = 'mt-2 text-sm text-gray-600';
+            heading.insertAdjacentElement('afterend', note);
+        }
+        const finalAt = this.season.finalAt ? new Date(this.season.finalAt) : null;
+        const isFinal = finalAt && finalAt <= new Date();
+        const removed = (this.season.removed || []).map(item => `${item.username} (${item.reason})`);
+        note.textContent = [
+            isFinal ? 'Final list.' : `Ranked by points. ${finalAt ? `Final on ${this.formatDate(finalAt)}. ` : ''}`
+                + `Merged ${this.changeLabels.plural} are pending for ${this.season.rules?.stayMergedDays ?? 14} days.`,
+            removed.length ? `Removed: ${removed.join('; ')}.` : '',
+        ].filter(Boolean).join(' ');
+    }
+
+    /**
+     * "24 points · +10 pending · 2 merged pull requests, 1 review" for a season row.
+     */
+    seasonSummary(row) {
+        const count = (value, one, many) => value ? `${value.toLocaleString()} ${value === 1 ? one : many}` : '';
+        const merged = (row.merged || 0) + (row.smallMerged || 0);
+        const work = [
+            count(merged, `merged ${this.changeLabels.singular}`, `merged ${this.changeLabels.plural}`),
+            count(row.pendingMerged || 0, `pending ${this.changeLabels.singular}`, `pending ${this.changeLabels.plural}`),
+            count(row.reviews || 0, 'review', 'reviews'),
+            count(row.issuesAccepted || 0, 'accepted issue', 'accepted issues'),
+            count(row.issuesClosed || 0, 'issue closed', 'issues closed'),
+        ].filter(Boolean).join(', ');
+        const points = row.points || 0;
+        return `<strong>${points.toLocaleString()} point${points === 1 ? '' : 's'}</strong>`
+            + `${row.pendingPoints ? ` · +${row.pendingPoints.toLocaleString()} pending` : ''} · ${this.escapeHtml(work)}`;
     }
 
     renderLeaderboardResults(leaderboard, query = '') {
@@ -350,13 +403,24 @@ class HackathonDashboard {
         if (leaderboard.length === 0) {
             container.innerHTML = this.renderEmptyState(
                 'fa-code-pull-request',
-                query ? 'No matching results found.' : `No merged ${this.changeLabels.plural} yet. Be the first to contribute.`
+                query ? 'No matching results found.'
+                    : this.season ? 'No points yet. Be the first to contribute.'
+                        : `No merged ${this.changeLabels.plural} yet. Be the first to contribute.`
             );
             return;
         }
 
+        const seasonSize = this.season ? Number(this.season.size) || 50 : Infinity;
+        const divider = text => `<p class="dashboard-list-divider">${this.escapeHtml(text)}</p>`;
         container.innerHTML = leaderboard.map((participant, index) => {
-            const position = participant.rank || index + 1;
+            const position = participant.maintainer ? '–' : participant.rank || index + 1;
+            const previous = leaderboard[index - 1];
+            let before = '';
+            if (participant.maintainer && !previous?.maintainer) {
+                before = divider('Maintainers (not ranked)');
+            } else if (position > seasonSize && !(previous?.rank > seasonSize)) {
+                before = divider(`Outside the top ${seasonSize} for now`);
+            }
             let trophyIcon = '';
 
             if (position === 1) {
@@ -373,8 +437,11 @@ class HackathonDashboard {
             const activityUrl = this.safeUrl(this.getContributorActivityUrl(participant), '#');
             const avatarHtml = this.renderAvatar(participant.avatar, username);
             const mergedCount = participant.mergedCount || 0;
+            const summary = this.season
+                ? this.seasonSummary(participant)
+                : `${mergedCount.toLocaleString()} merged ${mergedCount === 1 ? this.changeLabels.singular : this.changeLabels.plural}${this.slackBadge(participant)}`;
 
-            return `
+            return `${before}
                 <div class="dashboard-leaderboard-item">
                     <div class="dashboard-rank">${position}</div>
                     ${avatarHtml}
@@ -383,7 +450,7 @@ class HackathonDashboard {
                             ${safeUsername}
                         </a>
                         ${trophyIcon}
-                        <p>${mergedCount.toLocaleString()} merged ${mergedCount === 1 ? this.changeLabels.singular : this.changeLabels.plural}${this.slackBadge(participant)}</p>
+                        <p>${summary}</p>
                     </div>
                     <a href="${this.escapeAttribute(activityUrl)}"
                        target="_blank"

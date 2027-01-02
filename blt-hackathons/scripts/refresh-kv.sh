@@ -40,7 +40,7 @@ seed() {  # seed <path under public/>
 }
 
 mapfile -t active < <(jq -r --arg now "${NOW:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}" \
-  '.hackathons[] | select((.endTime | sub("\\.[0-9]+"; "") | fromdateiso8601) >= ($now | fromdateiso8601)) | .slug' \
+  '.hackathons[] | select(((.season.finalAt // .endTime) | sub("\\.[0-9]+"; "") | fromdateiso8601) >= ($now | fromdateiso8601)) | .slug' \
   "$work/config.json")
 for slug in "${active[@]}"; do
   seed "hackathon-data/$slug.json"

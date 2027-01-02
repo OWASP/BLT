@@ -29,6 +29,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 import forkmesh_source
+import season_score
 import slack_activity
 from forkmesh_source import Deadline, DeadlineExceeded
 
@@ -48,6 +49,11 @@ DEADLINE = Deadline()
 def public_path(*parts):
     """Return a path inside the static deployment directory."""
     return os.path.join(PUBLIC_DIR, *parts)
+
+
+def refresh_until(hackathon):
+    """When refreshes stop: the end, or a season's ``finalAt`` (pulls still have to stay merged)."""
+    return (hackathon.get("season") or {}).get("finalAt") or hackathon.get("endTime")
 
 
 def is_hackathon_active(start_time, end_time):
@@ -926,7 +932,8 @@ def sync_forkmesh(hackathons, state):
         if key in results:
             continue
         client = forkmesh_source.ForkMeshClient(url, owner, repo, deadline=DEADLINE)
-        caches[key], results[key] = forkmesh_source.sync_repository(client, caches.get(key), web, wanted)
+        caches[key], results[key] = forkmesh_source.sync_repository(
+            client, caches.get(key), web, wanted, weights=any(h.get("season") for h in hackathons))
     return results
 
 
@@ -942,6 +949,9 @@ def process_forkmesh_hackathon(hackathon_config, state):
     stats = process_hackathon_stats(prs, reviews, issues, start_dt, end_dt, repositories,
                                     allowed_participants=allowed)
     stats["repoData"] = repo_data
+    if hackathon_config.get("season"):
+        stats["season"] = season_score.compute(cache, hackathon_config["season"], start_dt, end_dt,
+                                               datetime.now(timezone.utc))
     return {
         "lastUpdated": datetime.now(timezone.utc).isoformat(),
         "slug": hackathon_config["slug"],
@@ -1093,7 +1103,7 @@ def main():
     org_repos_cache = {}
 
     owned = [h for h in hackathons if is_owned_by_workflow(h, starts_after, starts_through)]
-    active = [h for h in owned if is_hackathon_active(h.get("startTime"), h.get("endTime"))]
+    active = [h for h in owned if is_hackathon_active(h.get("startTime"), refresh_until(h))]
     forkmesh_active = [h for h in active if h.get("provider", "github").lower() == "forkmesh"]
     synced = sync_forkmesh(forkmesh_active, state) if forkmesh_active else {}
 
@@ -1115,7 +1125,7 @@ def main():
         output_path = public_path("hackathon-data", f"{slug}.json")
         summary_path = public_path("hackathon-data", f"{slug}-summary.json")
         # Skip ended hackathons (optimization!)
-        if not is_hackathon_active(start_time, end_time):
+        if not is_hackathon_active(start_time, refresh_until(hackathon)):
             logger.info("⏭️  Skipping ended hackathon: %s (ended on %s)", name, end_time)
             # Verify the data file exists
             if not os.path.exists(output_path):

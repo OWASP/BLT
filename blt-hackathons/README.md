@@ -243,6 +243,27 @@ BLT hackathons read the BLT monorepo on git.owaspblt.org, one folder per project
 `OWASP_BLT_PROJECT_FOLDERS` in `public/js/hackathons-config.js` lists every project folder (a test
 keeps it equal to `scripts/routing/projects.tsv`). No token is needed.
 
+### Seasons ranked by points (BLT Top 50)
+
+A ForkMesh hackathon with a `season` block is ranked by points instead of merged pull requests
+(`season_score.py`; the rules are in [docs/top-50-plan.md](../docs/top-50-plan.md)):
+
+```javascript
+season: {
+    size: 50,                            // places on the list
+    finalAt: "2027-04-15T12:00:00Z",     // refreshes continue until then, past endTime
+    maintainers: ["donnieblt"],          // listed apart, not ranked
+    aliases: { "second-account": "main-account" },
+    fullPointPulls: [123],               // small pulls that still earn full points
+    excludePulls: { 124: "reason" },
+    excludePeople: { "username": "short public reason" }  // shown on the page
+}
+```
+
+Point values come from the forge's Activity weights. The caps (`mergedPerDay`, `mergedPerMonth`,
+`smallPullLines`, `smallPullPoints`, `stayMergedDays`, `reviewsPerPull`, `acceptedPerDay`) have
+defaults in `season_score.py` and can be set here too. If you change one, update the event's `rules` text.
+
 ### GitLab Configuration
 
 New hackathons can track GitLab projects and groups. Set `provider: "gitlab"` and use a `gitlab` block:
@@ -426,6 +447,7 @@ BLT-Hackathons/
 ├── scripts/refresh-kv.sh       # Refresh into KV (every 6 hours)
 ├── fetch_stats.py              # Statistics fetcher (git.owaspblt.org, GitHub, GitLab)
 ├── forkmesh_source.py          # git.owaspblt.org pulls/issues, incremental and resumable
+├── season_score.py             # Points and caps for seasons (BLT Top 50)
 ├── slack_activity.py           # Slack message counts (trackSlack)
 └── README.md
 ```
