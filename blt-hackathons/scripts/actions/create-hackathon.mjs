@@ -6,6 +6,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readEvent, comment, closeIssue, commitBack, run } from "../../../scripts/actions/forge.mjs";
+import { requireApproval } from "./approval.mjs";
+import source from "../config-source.cjs";
 
 const PROJECT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const CONFIG = "public/js/hackathons-config.js";
@@ -16,6 +18,18 @@ const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 export function extractField(body, heading) {
   const match = body.match(new RegExp(`###\\s+${escapeRe(heading)}\\s*\\n([\\s\\S]*?)(?=\\n###|$)`, "i"));
   return match ? match[1].trim() : "";
+}
+
+/** True for the https address of a GitLab server: a host name, without credentials, port or query. */
+export function isGitlabUrl(value) {
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
+  return url.protocol === "https:" && !url.username && !url.password && !url.port && !url.search && !url.hash &&
+    /^(?=.*[a-z])[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(url.hostname) && !/\.(local|localhost|internal)$/.test(url.hostname);
 }
 
 /** Validates the form and builds the config entry. Returns {error} or {slug, name, entry, prizesWarning}. */
@@ -76,12 +90,20 @@ export function buildEntry(body) {
   const repositories = reposRaw ? reposRaw.split("\n").map((r) => r.trim()).filter((r) => r.length > 0) : [];
   const provider = providerRaw === "GitLab" ? "gitlab" : "github";
   const gitlabUrl = gitlabUrlRaw && gitlabUrlRaw !== NO_RESPONSE ? gitlabUrlRaw : "https://gitlab.com";
+  if (provider === "gitlab" && !isGitlabUrl(gitlabUrl)) {
+    return {
+      error: "❌ **GitLab URL** must be the `https://` address of a GitLab server, for example `https://gitlab.com`.",
+      reason: "Invalid GitLab URL",
+    };
+  }
 
   let prizes = [];
   let prizesWarning = "";
   if (prizesRaw && prizesRaw !== NO_RESPONSE) {
     try {
-      prizes = JSON.parse(prizesRaw);
+      const parsed = JSON.parse(prizesRaw);
+      if (!Array.isArray(parsed)) throw new Error("it must be a JSON array");
+      prizes = parsed;
     } catch (e) {
       prizesWarning = `\n\n⚠️ The **Prizes JSON** field could not be parsed (${e.message}) — prizes have been set to an empty array. You can edit the config manually to add prizes.`;
       console.warn("Could not parse prizes JSON:", e.message);
@@ -113,8 +135,8 @@ export function buildEntry(body) {
   const rulesValue = rulesRaw && rulesRaw !== NO_RESPONSE ? rulesRaw : "";
 
   // Every value from the issue goes into the config as a JSON string literal. The config is a JS file
-  // that scripts/parse_hackathons_config.js evals (with the update-stats tokens in the environment)
-  // and browsers run, so a template literal here let `${...}` or a `\` before a backtick run code.
+  // that scripts/parse_hackathons_config.js
+  // evaluates and browsers run, so a template literal here let `${...}` or a `\` before a backtick run code.
 
   const entry = `
           {
@@ -146,11 +168,20 @@ export function insertEntry(config, slug, entry) {
       reason: "Duplicate slug: " + slug,
     };
   }
-  const updated = config.replace(/hackathons:\s*\[/, `hackathons: [${entry},`);
-  if (updated === config) {
+  const marker = source.findCode(config, /hackathons:\s*\[/);
+  if (!marker) {
     return {
       error: "❌ Could not insert hackathon into the config file — the expected `hackathons: [` marker was not found. Please check the config file format.",
       reason: "Config file does not contain expected hackathons array marker",
+    };
+  }
+  const updated = `${config.slice(0, marker.end)}${entry},${config.slice(marker.end)}`;
+  const expected = source.parseConfig(config);
+  expected.hackathons.unshift(source.evaluate("", entry.trim()));
+  if (!source.matchesConfig(updated, expected)) {
+    return {
+      error: "❌ Could not add the hackathon: the form changes more of the config than its own entry. Please ask a maintainer to add it.",
+      reason: "The updated config is not the old one plus the new entry",
     };
   }
   return { config: updated };
@@ -160,10 +191,9 @@ async function main() {
   const event = readEvent();
   const issue = event.issue;
   if (!issue) throw new Error("no issue in the event payload");
+  if (!(await requireApproval(event))) return;
   const n = issue.number;
   const body = issue.body || "";
-
-  await comment(n, "👀 Your hackathon request has been received and is being processed. We'll update this issue once it's been added to the platform.");
 
   const fail = async ({ error, reason }) => {
     await comment(n, error);

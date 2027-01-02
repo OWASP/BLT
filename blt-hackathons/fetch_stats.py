@@ -25,7 +25,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta, timezone
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 
 import forkmesh_source
@@ -116,19 +116,28 @@ def make_request(url, token=None, retry_count=3):
     return None
 
 
+def may_send_gitlab_token(url):
+    """True when ``url`` is on the GitLab server ``GITLAB_TOKEN`` belongs to (``GITLAB_TOKEN_URL``)."""
+    target = urlsplit(url)
+    owner = urlsplit(os.environ.get("GITLAB_TOKEN_URL") or DEFAULT_GITLAB_URL)
+    return target.scheme == "https" and (target.scheme, target.netloc) == (owner.scheme, owner.netloc)
+
+
 def make_gitlab_request(url, token=None, retry_count=3):
     """Make a GitLab API request with retry/back-off logic."""
     headers = {
         "Accept": "application/json",
         "User-Agent": "BLT-Hackathons-Stats-Fetcher/1.0",
     }
-    if token:
-        headers["PRIVATE-TOKEN"] = token
+    send_token = bool(token) and may_send_gitlab_token(url)
 
     for attempt in range(retry_count):
         DEADLINE.check()
         try:
             req = Request(url, headers=headers)
+            if send_token:
+                # Not repeated when the server redirects, possibly to another host.
+                req.add_unredirected_header("PRIVATE-TOKEN", token)
             with urlopen(req, timeout=30) as response:
                 return json.loads(response.read().decode("utf-8"))
         except HTTPError as exc:

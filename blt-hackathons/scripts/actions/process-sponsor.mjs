@@ -5,16 +5,18 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import vm from "node:vm";
 import { readEvent, comment, closeIssue, commitBack, run } from "../../../scripts/actions/forge.mjs";
+import { requireApproval } from "./approval.mjs";
+import source from "../config-source.cjs";
 
 const PROJECT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const CONFIG = "public/js/hackathons-config.js";
 const NO_RESPONSE = "_No response_";
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** Value of a `**Label:** value` line of the issue body. */
 export function extractField(body, label) {
-  const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const escaped = escapeRe(label);
   const match = body.match(new RegExp(`\\*\\*${escaped}:\\*\\*\\s*(.+?)(?:\\r?\\n|$)`, "i"));
   return match ? match[1].trim() : "";
 }
@@ -37,9 +39,13 @@ export function addSponsor(config, body) {
     };
   }
 
+  if (website && website !== NO_RESPONSE && !/^https?:\/\/[^\s"'<>]+$/i.test(website)) {
+    return { error: "❌ **Website** must be an `https://` address.", reason: "Invalid website" };
+  }
+
   let HACKATHONS_CONFIG;
   try {
-    HACKATHONS_CONFIG = vm.runInNewContext(config + "\nHACKATHONS_CONFIG", {}, { timeout: 5000 });
+    HACKATHONS_CONFIG = source.parseConfig(config);
   } catch (e) {
     return { error: `❌ Failed to parse \`${CONFIG}\`: ${e.message}`, reason: "Config parse error: " + e.message };
   }
@@ -61,46 +67,41 @@ export function addSponsor(config, body) {
   }
 
   const slug = hackathon.slug;
-  const newSponsorJSON = JSON.stringify({
+  const newSponsor = {
     name: sponsorName,
     website: website && website !== NO_RESPONSE ? website : "",
     amount,
     level: "partner",
     logo: "",
-  });
+  };
+  const newSponsorJSON = JSON.stringify(newSponsor);
 
-  const slugMatches = [];
-  const slugRe = /slug:\s*"([^"]+)"/g;
-  let m;
-  while ((m = slugRe.exec(config)) !== null) slugMatches.push({ slug: m[1], index: m.index });
-  const targetIdx = slugMatches.findIndex((s) => s.slug === slug);
-  if (targetIdx === -1) {
+  // Quotes are escaped inside the config's string literals, so this only matches the slug property.
+  const slugAt = source.findCode(config, new RegExp(`slug:\\s*${escapeRe(JSON.stringify(slug))}`));
+  if (!slugAt) {
     return { error: `❌ Could not locate slug \`${slug}\` in \`${CONFIG}\`.`, reason: "Could not locate slug in config: " + slug };
   }
-  const blockStart = slugMatches[targetIdx].index;
-  const blockEnd = targetIdx + 1 < slugMatches.length ? slugMatches[targetIdx + 1].index : config.length;
-  const block = config.substring(blockStart, blockEnd);
-  const updatedBlock = block.replace(/sponsors:\s*\[([^\]]*)\]/, (match, inner) => {
-    if (!inner.trim()) return `sponsors: [\n                ${newSponsorJSON}\n            ]`;
-    return `sponsors: [${inner.trimEnd()},\n                ${newSponsorJSON}\n            ]`;
-  });
-  if (updatedBlock === block) {
-    return {
-      error: `❌ Could not update the sponsors array in the config for hackathon **"${hackathon.name}"**. Please update \`${CONFIG}\` manually.`,
-      reason: "Sponsors array not found in hackathon block",
-    };
-  }
-  return {
-    config: config.substring(0, blockStart) + updatedBlock + config.substring(blockEnd),
-    hackathon,
-    sponsorName,
-    slug,
+  const notUpdated = {
+    error: `❌ Could not update the sponsors array in the config for hackathon **"${hackathon.name}"**. Please update \`${CONFIG}\` manually.`,
+    reason: "Sponsors array not found in hackathon block",
   };
+  const open = source.findCode(config, /sponsors:\s*\[/, slugAt.end);
+  const close = open ? source.closingBracket(config, open.end) : -1;
+  if (close === -1) return notUpdated;
+  const inner = config.slice(open.end, close).trimEnd();
+  const separator = !hackathon.sponsors?.length || inner.endsWith(",") ? "" : ",";
+  const updated = `${config.slice(0, open.end)}${inner}${separator}\n                ${newSponsorJSON}\n            ${config.slice(close)}`;
+
+  (hackathon.sponsors ||= []).push(newSponsor);
+  if (!source.matchesConfig(updated, HACKATHONS_CONFIG)) return notUpdated;
+  return { config: updated, hackathon, sponsorName, slug };
 }
 
 async function main() {
-  const issue = readEvent().issue;
+  const event = readEvent();
+  const issue = event.issue;
   if (!issue) throw new Error("no issue in the event payload");
+  if (!(await requireApproval(event))) return;
   const n = issue.number;
   const configPath = join(PROJECT, CONFIG);
 

@@ -283,7 +283,7 @@ New hackathons can track GitLab projects and groups. Set `provider: "gitlab"` an
 }
 ```
 
-`group` includes projects from nested subgroups. `projects` can also contain paths such as `group/subgroup/project`. Public projects work without a token; private projects require an Actions secret named `GITLAB_TOKEN`. This is for third-party GitLab groups: gitlab.com/owasp-blt is closed.
+`group` includes projects from nested subgroups. `projects` can also contain paths such as `group/subgroup/project`. Public projects work without a token; private projects require an Actions secret named `GITLAB_TOKEN`, which is only sent to `GITLAB_TOKEN_URL` (default `https://gitlab.com`). This is for third-party GitLab groups: gitlab.com/owasp-blt is closed.
 
 GitLab merge-request notes are counted as review activity. Existing GitHub hackathons and their generated JSON files remain unchanged.
 

@@ -27,7 +27,8 @@ export PUBLIC_DIR="$PUB"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-node scripts/parse_hackathons_config.js public/js/hackathons-config.js "$work/config.json" >/dev/null
+# The config comes partly from issue forms, so it is read without the tokens in the environment.
+env -i PATH="$PATH" node scripts/parse_hackathons_config.js public/js/hackathons-config.js "$work/config.json" >/dev/null
 
 seed() {  # seed <path under public/>
   if curl -fsS --max-time 60 -o "$work/seed" "$SITE_URL/$1" && jq -e . "$work/seed" >/dev/null 2>&1; then

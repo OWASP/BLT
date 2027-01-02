@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Fill in the details below to create a new hackathon.
+        Fill in the details below to create a new hackathon. It is added once a maintainer approves it.
         For the banner image field, drag-and-drop or paste an image and GitHub will upload it automatically.
 
   - type: input

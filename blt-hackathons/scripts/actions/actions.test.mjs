@@ -3,8 +3,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
-import { buildEntry, insertEntry, extractField } from "./create-hackathon.mjs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { buildEntry, insertEntry, extractField, isGitlabUrl } from "./create-hackathon.mjs";
 import { addSponsor } from "./process-sponsor.mjs";
+import { isApproval, requireApproval } from "./approval.mjs";
 
 const CONFIG = readFileSync(new URL("../../public/js/hackathons-config.js", import.meta.url), "utf8");
 const load = (src) => JSON.parse(JSON.stringify(vm.runInNewContext(src + "\nHACKATHONS_CONFIG", {})));
@@ -77,4 +82,81 @@ test("issue text cannot break out of the config's string literals", () => {
     assert.equal(parsed.description, payload);
   }
   assert.equal(globalThis.__pwned, false);
+});
+
+test("replacement patterns in the form stay text", () => {
+  const payload = "$& $` $' $1 $$ ${x}";
+  const built = buildEntry(form({ ...HACKATHON, Description: payload, "Rules (optional)": payload }));
+  const { config } = insertEntry(CONFIG, built.slug, built.entry);
+  const [first, ...rest] = load(config).hackathons;
+  assert.equal(first.description, payload);
+  assert.equal(first.rules, payload);
+  assert.deepEqual(rest, load(CONFIG).hackathons);
+
+  const target = load(CONFIG).hackathons[0];
+  const body = `**Hackathon:** ${target.name}\n**Sponsor Name / Company:** ${payload}\n**Sponsorship Amount:** ${payload}\n`;
+  const expected = load(CONFIG);
+  expected.hackathons[0].sponsors.push({ name: payload, website: "", amount: payload, level: "partner", logo: "" });
+  assert.deepEqual(load(addSponsor(CONFIG, body).config), expected);
+});
+
+test("a sponsor is added next to names with brackets, and only to its own hackathon", () => {
+  const config = `const HACKATHONS_CONFIG = { hackathons: [
+    { slug: "a", name: "A", description: "sponsors: [ slug: 'b' ]", sponsors: [{ name: "x ] y" }] },
+    { slug: "b", name: "B", sponsors: [ /* none ] yet */ ] },
+  ] };`;
+  const add = (src, hackathon, name) => addSponsor(src, `**Hackathon:** ${hackathon}\n**Sponsor Name / Company:** ${name}\n**Sponsorship Amount:** 1\n`).config;
+  const names = (src) => load(src).hackathons.map((h) => h.sponsors.map((s) => s.name));
+  const once = add(config, "A", "] }, {");
+  assert.deepEqual(names(once), [["x ] y", "] }, {"], []]);
+  assert.deepEqual(names(add(add(once, "A", "Z"), "B", "W")), [["x ] y", "] }, {", "Z"], ["W"]]);
+});
+
+test("a sponsor website must be a web address", () => {
+  const body = (website) => `**Hackathon:** ${load(CONFIG).hackathons[0].name}\n**Sponsor Name / Company:** A\n**Website:** ${website}\n**Sponsorship Amount:** 1\n`;
+  assert.match(addSponsor(CONFIG, body("javascript:alert(1)")).error, /Website/);
+  assert.equal(addSponsor(CONFIG, body("https://a.example/x")).error, undefined);
+});
+
+test("an entry that would change anything else is refused", () => {
+  const entry = '{ slug: "x" }, { slug: "second" }';
+  assert.match(insertEntry(CONFIG, "x", entry).error, /more of the config/);
+});
+
+test("the GitLab URL must be an https host name", () => {
+  for (const url of ["https://gitlab.com", "https://gitlab.example.org/", "https://git.example.org/gitlab"]) assert.ok(isGitlabUrl(url), url);
+  for (const url of ["http://gitlab.com", "https://u:p@gitlab.com", "https://127.0.0.1", "https://2130706433", "https://[::1]", "https://localhost",
+    "https://db.internal", "https://gitlab.com:8443", "https://gitlab.com?x=1", "gitlab.com", "javascript:1"]) assert.ok(!isGitlabUrl(url), url);
+  const gitlab = { ...HACKATHON, "Source Control Provider": "GitLab" };
+  assert.match(buildEntry(form({ ...gitlab, "GitLab URL (optional)": "http://evil.example" })).error, /GitLab URL/);
+  assert.match(buildEntry(form(gitlab)).entry, /https:\/\/gitlab\.com/);
+});
+
+test("only a maintainer's approved label starts the change", async () => {
+  const issue = { number: 7, labels: [{ name: "hackathon-creation" }, { name: "approved" }] };
+  const said = [];
+  const say = async (n, text) => said.push([n, text]);
+  assert.equal(await requireApproval({ action: "opened", issue }, say), false);
+  assert.equal(said.length, 1);
+  assert.match(said[0][1], /maintainer will review/);
+  for (const event of [{}, { action: "edited", issue }, { action: "labeled", issue }, { action: "labeled", label: { name: "bug" }, issue }]) {
+    assert.equal(await requireApproval(event, say), false);
+  }
+  assert.equal(said.length, 1);
+  assert.ok(isApproval({ action: "labeled", label: { name: "approved" }, issue }));
+});
+
+test("the config parser gives the config no access to the process", () => {
+  const dir = mkdtempSync(join(tmpdir(), "hackathons-config-"));
+  const parse = (source) => {
+    writeFileSync(join(dir, "in.js"), source);
+    return spawnSync(process.execPath, [new URL("../parse_hackathons_config.js", import.meta.url).pathname, join(dir, "in.js"), join(dir, "out.json")],
+      { encoding: "utf8", env: { PATH: process.env.PATH, GITLAB_TOKEN: "t0ken" } });
+  };
+  assert.equal(parse(CONFIG).status, 0);
+  for (const expression of ["process.env.GITLAB_TOKEN", "require('fs')", "this.constructor.constructor('return process')().env"]) {
+    const result = parse(`const HACKATHONS_CONFIG = { hackathons: [], x: ${expression} };`);
+    assert.notEqual(result.status, 0, expression);
+    assert.doesNotMatch(result.stdout + result.stderr, /t0ken/);
+  }
 });

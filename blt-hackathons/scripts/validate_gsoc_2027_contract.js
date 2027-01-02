@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 const fs = require("fs");
+const { parseConfig } = require("./config-source.cjs");
 
 const configSource = fs.readFileSync("public/js/hackathons-config.js", "utf8");
 const hackathonHtml = fs.readFileSync("public/hackathon.html", "utf8");
@@ -9,7 +10,7 @@ const indexHtml = fs.readFileSync("public/index.html", "utf8");
 const dataPath = "public/hackathon-data/gsoc-2027-warmup.json";
 const summaryPath = "public/hackathon-data/gsoc-2027-warmup-summary.json";
 
-const HACKATHONS_CONFIG = eval(`${configSource}\nHACKATHONS_CONFIG`);
+const HACKATHONS_CONFIG = parseConfig(configSource);
 
 // The gitlab.com/owasp-blt projects the event was announced with, now folders of the BLT
 // monorepo on git.owaspblt.org (owasp-blt/blt is blt-legacy, formerly blt-core). blt-timer-web and
