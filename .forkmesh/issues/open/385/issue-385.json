@@ -98,6 +98,17 @@
             "sig": "GqERp3ezs63Amzi9PjVTIYLbusIUdrL5LF_ZOYwDjhEHC234zP5Fnx8-4dbdIMsng5vP6ArSUuVFkLAwBqmdBQ",
             "ts": 1798877753555,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@samarthcodes you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #385` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:f9850c9467f4aedd7f1e --\u003e",
+            "id": "actions-1798877753923-QDn3jEsg",
+            "sig": "Dwlb4EE_12FogqmHkfsqm8e2ff_Vg_QcFS9DbBwkiAr7HFaowqHtETGH_C8DODhH22GkJXd_3Dhn9tLan818Bw",
+            "ts": 1798877753923,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -109,6 +120,6 @@
     "startDate": 0,
     "status": "open",
     "title": "`blt-jobs: Jobs expiring today incorrectly show \"Expires tomorrow\"`",
-    "updatedAt": 1798877753555,
+    "updatedAt": 1798877753923,
     "votes": 0
 }
