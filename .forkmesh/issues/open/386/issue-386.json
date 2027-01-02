@@ -54,6 +54,17 @@
             "sig": "NLStiV4nmCarIMZu6zlClr90iDlh7EUJh035P4h9OWZuMpIEM_H8I4_SWBcX_cC-pX2jFMngM8PoRnmOF6QHDg",
             "ts": 1798879860864,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@rohank3 you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #386` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:dca21c9f86f4308f7a85 --\u003e",
+            "id": "actions-1798879861015-HlTpdjW2",
+            "sig": "YeE5ajgrpLNUAr4BHQ5xPWBIrAA9RIzSILf20wdIVpZ4MdwvanNLxSgJgTQve0AuJGEJIknIMQlA8yIijMgRCA",
+            "ts": 1798879861015,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -65,6 +76,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: include PATCH in Access-Control-Allow-Methods in cors_headers()",
-    "updatedAt": 1798879860864,
+    "updatedAt": 1798879861015,
     "votes": 0
 }
