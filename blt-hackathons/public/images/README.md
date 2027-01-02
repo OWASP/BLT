@@ -2,18 +2,15 @@
 
 Place your hackathon banner images, sponsor logos, and other graphics in this directory.
 
-## Current Hackathon Banners
+## Hackathon Banners
 
-The following banner images are referenced in the hackathon configuration but need to be added:
-
-- `gsoc-2026-warmup-banner.png` - Banner for GSOC 2026 Warmup hackathon
-- `may-2025-hackathon-banner.png` - Banner for May Hackathon $100 prize
-
-You can obtain these images from https://owaspblt.org/hackathons/ or create custom banners for each hackathon.
+Give every event its own image, named after its slug (`images/<slug>.webp`). A test fails when an
+event has no image, shares one, or names a missing file.
 
 ## Recommended Sizes
 
-- **Banner Image**: 1200x400px (3:1 ratio)
+- **Banner Image**: 1600x800px (2:1). Cards crop a little off the top and bottom and put the status
+  badge in the top right corner, so keep text away from those edges.
 - **Sponsor Logos**: 200x200px (square, transparent background recommended)
 
 ## Example Usage

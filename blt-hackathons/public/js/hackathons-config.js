@@ -133,7 +133,7 @@ const HACKATHONS_CONFIG = {
             participantsFile: "hackathon-participants/blt-mentor-warmup.yml",
 
             // Banner image (optional)
-            bannerImage: "images/How-do-hackathons-work-1024x576.png"
+            bannerImage: "images/blt-mentor-warmup.webp"
         },
         {
             // Unique identifier for URL (no spaces, lowercase recommended)
@@ -191,7 +191,7 @@ const HACKATHONS_CONFIG = {
             },
             
             // Banner image (optional)
-            bannerImage: "images/How-do-hackathons-work-1024x576.png"
+            bannerImage: "images/gsoc-2026-warmup.webp"
         },
         {
             slug: "top-50-2027-s1",
@@ -249,7 +249,9 @@ const HACKATHONS_CONFIG = {
                 maxLeaderboardEntries: Infinity,
                 showPRsInLeaderboard: true,
                 showReviewsInLeaderboard: true
-            }
+            },
+
+            bannerImage: "images/top-50-2027-s1.webp"
         },
         {
             // Unique identifier for URL (no spaces, lowercase recommended)
@@ -353,7 +355,7 @@ const HACKATHONS_CONFIG = {
             },
             
             // Banner image (optional)
-            bannerImage: "images/97137d26-6b7a-44cc-b43e-24229ba60061.png",
+            bannerImage: "images/may-2025-hackathon.webp",
 
             // Number of contributors (optional)
             contributors: 12
