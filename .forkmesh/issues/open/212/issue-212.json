@@ -208,6 +208,17 @@
             "sig": "VZwrX58JIvFWfVuu_uRKjBTIPpHPQ9zrK-ogvqQE4Ze5fAnpd5P3shW9JbuVOc3OPUF51NAgxb211VJmZSPTCA",
             "ts": 1798865571420,
             "type": "comment"
+        },
+        {
+            "assignee": "shishir",
+            "author": "3loXUBopvesAL4FoRJYZmGc8qcUxx7GNcgaRXru-6Fc",
+            "authorName": "shishir",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "claim-web-1798865585790-1c6qx8e",
+            "sig": "DHdwljD3wpVXupTEAjC8DXBGruYgAtwQnMAH6Vug2v-rUPMLc2P-P-vKEauOzGTP0MxI5kkBJYkpaRYsMMsLAA",
+            "ts": 1798865585790,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -223,6 +234,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-owasp-wich: reach the gold standard (bronze today, 1 step)",
-    "updatedAt": 1798865571420,
+    "updatedAt": 1798865585790,
     "votes": 0
 }
