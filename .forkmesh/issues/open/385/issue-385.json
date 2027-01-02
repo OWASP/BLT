@@ -19,6 +19,17 @@
             "title": "`blt-jobs: Jobs expiring today incorrectly show \"Expires tomorrow\"`",
             "ts": 1798877414636,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "Rr2fFm7anMRbXORepjkRjZsIH1149ReJ_EQDZuSkGfU",
+            "authorName": "samarthcodes",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798877474795",
+            "sig": "CEnDrhGjwniaNIK7wmGk1aKVWgwx2ipH3T4VEMEcVfxiqQz6DJUpVKrpJZg0on4Te2C9pFVJJ3pO-_kMm1D-BA",
+            "ts": 1798877474795,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "`blt-jobs: Jobs expiring today incorrectly show \"Expires tomorrow\"`",
-    "updatedAt": 1798877414636,
+    "updatedAt": 1798877474795,
     "votes": 0
 }
