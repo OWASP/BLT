@@ -53,6 +53,17 @@
             "sig": "",
             "ts": 1797313701698,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "YmOUKyuQr26DV8WaxYTH3qgwVDvnF2jiVYjA2OSWsUU",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Thanks @himanshu-pandey! The missing CORS headers are already covered by [issue 300](https://git.owaspblt.org/BLT/issues/300), which was reported earlier, so I'm closing this one and keeping 300 open. The fix is in [pull request 299](https://git.owaspblt.org/BLT/pull/299), which also adds the first unit tests for this handler.\n\nYour extra 400 and 404 tests from [pull request 356](https://git.owaspblt.org/BLT/pull/356) are still welcome as a follow-up once 299 merges.",
+            "id": "comment-web-1798855212826-o6t9bp2iekwz",
+            "sig": "5aP1aVuP5iPcNgwdGIOjxGxCratB7asa2bgfzplV5bNsCs62HW1oZMb5P9a1l-O8gEwHusDzHF3W5ubFRFnNBA",
+            "ts": 1798855212826,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -64,6 +75,6 @@
     "startDate": 0,
     "status": "open",
     "title": "[blt-api] organizations handler omits CORS headers on 200 responses and lacks unit tests",
-    "updatedAt": 1797313701698,
+    "updatedAt": 1798855212826,
     "votes": 0
 }
