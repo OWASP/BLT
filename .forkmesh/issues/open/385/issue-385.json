@@ -54,6 +54,17 @@
             "sig": "rlHeRui3Ou6G9U_udxHqGD0TeRNTNNry5wPnNOwu7Q4brzDAoIE-bWuC1vN07KfW1GWobXKGUv5ImpEWVoMACA",
             "ts": 1798877522006,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThe issue clearly describes a bug with expiry labeling, provides reproduction steps and points to the problematic function, so it can be acted on.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-385-1798877565680",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798877565680,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -65,6 +76,6 @@
     "startDate": 0,
     "status": "open",
     "title": "`blt-jobs: Jobs expiring today incorrectly show \"Expires tomorrow\"`",
-    "updatedAt": 1798877522006,
+    "updatedAt": 1798877565680,
     "votes": 0
 }
