@@ -1,0 +1,38 @@
+{
+    "assignees": [],
+    "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+    "authorName": "aaudhkumar",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798910570515,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "K1-QtpgoOJ25tCSGshbn9BU5BoezN_pgsebdRNVeyzo",
+            "authorName": "aaudhkumar",
+            "authorVerified": true,
+            "body": "Part of [#283](https://git.owaspblt.org/BLT/issues/283) (\"Notifications; follow users and domains\").\n\n## Why\n\nThe API can store who follows whom, but the app has no button, and the follower lists aren't shown anywhere.\n\n## API and code to build on\n\n- On main: `GET /users/{id}/followers` and `GET /users/{id}/following`, both paginated.\n- [PR 261](https://git.owaspblt.org/BLT/pull/261) adds `GET`, `POST` and `DELETE /v2/users/{id}/follow`. Each answers `{\"user_id\", \"following\", \"followers_count\"}`. Repeating is safe, and following yourself gets 400.\n- [PR 384](https://git.owaspblt.org/BLT/pull/384) shows public profiles, with the follower and following numbers as buttons that do nothing yet. A profile opened by id always counts as public there, even your own, so compare the id with `currentUser.id`.\n\n## What to build\n\n- A Follow / Following button on other people's profiles, with the state loaded from the API.\n- Change it at once, and change it back if the call fails. Take the follower number from the answer.\n- Make the follower and following numbers open a paged list. Each row opens that profile.\n- No button on your own profile. Guests who press it get a sign-in prompt.\n\n## Depends on\n\n[PR 261](https://git.owaspblt.org/BLT/pull/261), [PR 325](https://git.owaspblt.org/BLT/pull/325), [PR 384](https://git.owaspblt.org/BLT/pull/384) and [#356](https://git.owaspblt.org/BLT/issues/356) (for your id). Like every app issue, also [PR 294](https://git.owaspblt.org/BLT/pull/294) (so the app compiles) and [PR 429](https://git.owaspblt.org/BLT/pull/429) (for `bltApiRequest` and `currentUserProvider`).\n\n## Done when\n\n- [ ] Follow and unfollow survive a restart\n- [ ] The number matches the API after each press\n- [ ] Both lists load more and have an empty state\n\n## Tests\n\nUnit tests for the three follow calls and both lists. Widget tests for following, not following, own profile and guest.\n\n**Do this work together with its tests, in the same pull request.** Every point under \"Done when\" needs a test that fails without your change. If a point can only be checked on a phone, say in the pull request how you checked it.\n\n## Not in this issue\n\nA feed of what people you follow do, and blocking.\n\n## Working in blt-flutter\n\n- Paths are inside `blt-flutter/`. Addresses go in `lib/src/util/endpoints/`, API calls in `lib/src/util/api/`, models in `lib/src/models/`, state in `lib/src/providers/` (Riverpod 1, `StateNotifier`), screens in `lib/src/pages/`, and routes in `lib/src/routes/routing.dart`.\n- The API is `https://api.owaspblt.org` (list of routes at `/routes`, try them at `/dashboard`). Make JSON calls to it with `bltApiRequest` in `lib/src/util/api/blt_api.dart` ([PR 429](https://git.owaspblt.org/BLT/pull/429)). It adds the headers and the session token, so never use it for another server. It has a 20-second timeout and throws a `BltApiException` with the API's message.\n- Show that error on the screen. Don't `print` it and return an empty list.\n- Guests have a made-up id and token (`guestUser`). Use `currentUserProvider` and `isSignedIn(user)` ([PR 429](https://git.owaspblt.org/BLT/pull/429)) to tell them from a signed-in user.\n- Every screen needs loading, empty, and error-with-retry states, and must work in dark mode.\n- Put texts in `lib/l10n/app_en.arb`. Missing translations fall back to English.\n- Tests: `MockClient` in `test/unit_tests/`, widgets in `test/integration_tests/`.\n- The app needs [PR 294](https://git.owaspblt.org/BLT/pull/294) to compile on current Flutter. [PR 403](https://git.owaspblt.org/BLT/pull/403) added Flutter tests to `blt-vanish`, and `scripts/ci/test.sh` runs them once [PR 325](https://git.owaspblt.org/BLT/pull/325) lands; run `flutter analyze` (no new problems) and `flutter test` locally, and paste both results and a screenshot in the pull request.\n\n---\nCheck the open issues and pull requests first, so two people don't build the same thing. If something here doesn't match the code, trust the code and say so in a comment.",
+            "id": "open-web-1798910570515",
+            "sig": "-H99XnbbMziTDhLtFoy-5_okLVWMe2oJ4NN-kyu9ZvuNsOSVYljuA71q6M5V6Drt1SO0zcsuSvASGkbTxHAxBg",
+            "title": "blt-flutter: follow and unfollow users",
+            "ts": 1798910570515,
+            "type": "open"
+        }
+    ],
+    "labels": [
+        "blt-flutter",
+        "enhancement"
+    ],
+    "milestone": "",
+    "number": 396,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: follow and unfollow users",
+    "updatedAt": 1798910570515,
+    "votes": 0
+}
