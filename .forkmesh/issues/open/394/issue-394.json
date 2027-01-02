@@ -54,6 +54,16 @@
             "sig": "aNUadyKeadY4LfzWm2BM4w9Mxe9Vt57ui_WAPYCZCNVvymuD0MQRLksuftKA2EfKctakGb7u5-W-pAAg9lVnBw",
             "ts": 1798904869745,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@hrinkar01 opened pull request #481 for this issue.",
+            "id": "forkbot-pull-481-issue-394",
+            "sig": "",
+            "ts": 1798917120818,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -65,6 +75,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-cli: triage updates fail with 401 because PATCH requires a Bearer JWT",
-    "updatedAt": 1798904869745,
+    "updatedAt": 1798917120818,
     "votes": 0
 }
