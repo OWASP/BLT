@@ -251,6 +251,17 @@
             "sig": "",
             "ts": 1797441237763,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@shishir there's been no pull request or comment from you here for 18 hours. If you're still working on this issue, please comment with an update or open a pull request; otherwise you'll be unassigned in about 6 hours so someone else can pick it up. \u003c!-- blt-assign-stale-warning:shishir:1797441233000 --\u003e",
+            "id": "actions-1798854833437-gtivo8MR",
+            "sig": "clx53gDww36fh1IAyLg7PjvapqIYw5bhtiDZM8zlrLjHblji9isetQUyy_xjJVSxeHgwBZfLDZ-j9JXlJ3sDDg",
+            "ts": 1798854833437,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -266,6 +277,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: add unit tests for generate_page.py and a CI entry",
-    "updatedAt": 1797441237763,
+    "updatedAt": 1798854833437,
     "votes": 0
 }
