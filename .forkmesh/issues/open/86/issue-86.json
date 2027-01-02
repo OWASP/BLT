@@ -1,7 +1,5 @@
 {
-    "assignees": [
-        "poorvansh"
-    ],
+    "assignees": [],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -131,6 +129,17 @@
             "sig": "HdjX2z-2gVLYCTx4_gS8xljqHatCMCMnkreNQ9zjN0mWxEnG1DYBUEvlKlDiBfLGC_64ujXvEMmaEtqboAv8Cg",
             "ts": 1798854834297,
             "type": "comment"
+        },
+        {
+            "assignee": "poorvansh",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "released",
+            "id": "actions-1798876423542-546O8M-P",
+            "sig": "9SHJGhU59s5dtLPjppLNzZratVnKjB5pbZnGsJU-zwnRSVNXzr_aKaCioV3KvrN4pgzdNmNw_gwWewTlEcaIDA",
+            "ts": 1798876423542,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -146,6 +155,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ideas: make the ideas table keyboard-sortable and show a \"no results\" message",
-    "updatedAt": 1798854834297,
+    "updatedAt": 1798876423542,
     "votes": 0
 }
