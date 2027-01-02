@@ -64,6 +64,16 @@
             "sig": "5aP1aVuP5iPcNgwdGIOjxGxCratB7asa2bgfzplV5bNsCs62HW1oZMb5P9a1l-O8gEwHusDzHF3W5ubFRFnNBA",
             "ts": 1798855212826,
             "type": "comment"
+        },
+        {
+            "author": "YmOUKyuQr26DV8WaxYTH3qgwVDvnF2jiVYjA2OSWsUU",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1798855213494-tjflexk2izbh",
+            "sig": "uldNyQBjOesJmMRBWjcDbXyg00RjPAvK07_4TLyjfnu72A2FzNzOiRf1lN4VZ4vlWNMdH0WXe0-9c7c_umlNBw",
+            "status": "closed",
+            "ts": 1798855213494,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -73,8 +83,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "[blt-api] organizations handler omits CORS headers on 200 responses and lacks unit tests",
-    "updatedAt": 1798855212826,
+    "updatedAt": 1798855213494,
     "votes": 0
 }
