@@ -65,6 +65,16 @@
             "sig": "gX9dD1ePcxZLQEtv2h6Llk1GoH-JlRMn59MmZfLZD_LsQYOVzrE7hEjL47aY3FZnXFFcJcM2RbJuwdM9PtprAg",
             "ts": 1798902008789,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@granger opened pull request #477 for this issue.",
+            "id": "forkbot-pull-477-issue-392",
+            "sig": "",
+            "ts": 1798902257020,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -76,6 +86,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: LeaderboardApiClient crashes on non-200 responses instead of throwing an HTTP error",
-    "updatedAt": 1798902008789,
+    "updatedAt": 1798902257020,
     "votes": 0
 }
