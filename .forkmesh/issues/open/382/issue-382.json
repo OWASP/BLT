@@ -30,6 +30,17 @@
             "triage": "accepted",
             "ts": 1798875754480,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "xP8W3X91Iym28V8rRGc5g9kJmYCRBUiCSI1sKA7ZQvM",
+            "authorName": "ojaswa",
+            "authorVerified": true,
+            "body": "wip",
+            "id": "comment-web-1798875780372",
+            "sig": "d3Uskb2n0DI7iveUAErS8iUh3u5fqJ9sszJ32h1o40p63mer74aOj1gSIazDzrFg6CQL0EivAfNJ7dLBostGDQ",
+            "ts": 1798875780372,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: use explicit public column allowlists on /domains and /organizations/{id}",
-    "updatedAt": 1798875754480,
+    "updatedAt": 1798875780372,
     "votes": 0
 }
