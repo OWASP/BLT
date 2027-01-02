@@ -5,10 +5,13 @@ This module provides a simple but powerful routing system that supports
 path parameters and different HTTP methods.
 """
 
+import logging
 import re
 from urllib.parse import parse_qs, urlparse
 from typing import Callable, Dict, List, Optional, Tuple, Any
 from utils import error_response, json_response
+
+logger = logging.getLogger(__name__)
 
 
 class Route:
@@ -186,9 +189,11 @@ class Router:
                         query_params=query_params,
                         path=path
                     )
-                except Exception as e:
+                except Exception:
+                    # The exception text can hold SQL or upstream details: log it, don't return it.
+                    logger.exception("Unhandled error in %s %s", method, route.pattern)
                     return error_response(
-                        message=f"Handler error: {str(e)}",
+                        message="Internal Server Error",
                         status=500
                     )
         

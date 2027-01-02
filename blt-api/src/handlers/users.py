@@ -15,6 +15,13 @@ from workers import Response
 from models import User, Bug, Domain, UserFollow
 import logging
 
+# The only user columns the public endpoints read, so a column added later stays private by default.
+_PUBLIC_USER_FIELDS = (
+    "id", "username_encrypted", "total_score",
+    "winnings", "date_joined", "is_active",
+    "user_avatar_encrypted", "description_encrypted",
+)
+
 _USERNAME_PATTERN = re.compile(r'^[a-zA-Z0-9_.-]{3,30}$')
 _EMAIL_PATTERN = re.compile(r'^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$')
 _USER_CREATE_RATE_LIMIT: Dict[str, list] = {}
@@ -279,27 +286,13 @@ async def handle_users(
         users = (
             await User.objects(db)
             .filter(is_active=1)
-            .values(
-                "id", "username_encrypted", "total_score",
-                "winnings", "date_joined", "is_active",
-                "user_avatar_encrypted", "description_encrypted"
-            )
+            .values(*_PUBLIC_USER_FIELDS)
             .order_by("-total_score")
             .paginate(page, per_page)
             .all()
         )
 
-        for user in users:
-            if user.get("username_encrypted"):
-                user["username"] = decrypt_sensitive(user.pop("username_encrypted"), env)
-            else:
-                user.pop("username_encrypted", None)
-            if user.get("user_avatar_encrypted"):
-                user["user_avatar"] = decrypt_sensitive(user.get("user_avatar_encrypted"), env)
-            if user.get("description_encrypted"):
-                user["description"] = decrypt_sensitive(user.get("description_encrypted"), env)
-            user.pop("user_avatar_encrypted", None)
-            user.pop("description_encrypted", None)
+        users = [_public_user(user, env) for user in users]
 
         return Response.json({
             "success": True,
@@ -316,6 +309,26 @@ async def handle_users(
         return error_response("Internal Server Error", status=500)
 
 
+def _public_user(row: Dict[str, Any], env: Any) -> Dict[str, Any]:
+    """Build the public view of a user row, decrypting the public encrypted fields."""
+    user = {field: row.get(field) for field in _PUBLIC_USER_FIELDS if not field.endswith("_encrypted")}
+    for field in ("username", "user_avatar", "description"):
+        if row.get(f"{field}_encrypted"):
+            user[field] = decrypt_sensitive(row[f"{field}_encrypted"], env)
+    return user
+
+
+async def _get_public_user(db: Any, env: Any, user_id: str) -> Any:
+    """Fetch the public view of an active user, or None (inactive accounts are not public)."""
+    row = (
+        await User.objects(db)
+        .filter(id=int(user_id), is_active=1)
+        .values(*_PUBLIC_USER_FIELDS)
+        .first()
+    )
+    return _public_user(row, env) if row else None
+
+
 async def get_user(db: Any, env: Any, user_id: str) -> Any:
     """
     Fetch basic user information by user ID.
@@ -330,33 +343,15 @@ async def get_user(db: Any, env: Any, user_id: str) -> Any:
     """
     logger = logging.getLogger(__name__)
     try:
-        user = await User.objects(db).get(id=int(user_id))
+        user = await _get_public_user(db, env, user_id)
 
         if not user:
             return error_response("User not found", status=404)
 
-        # Remove sensitive fields
-        user.pop('password', None)
-        user.pop('email', None)
-        user.pop('email_encrypted', None)
-        user.pop('email_hash', None)
-        user.pop('username_hash', None)
-
-        if user.get('username_encrypted'):
-            user['username'] = decrypt_sensitive(user.pop('username_encrypted'), env)
-        else:
-            user.pop('username_encrypted', None)
-        if user.get('user_avatar_encrypted'):
-            user['user_avatar'] = decrypt_sensitive(user.get('user_avatar_encrypted'), env)
-        if user.get('description_encrypted'):
-            user['description'] = decrypt_sensitive(user.get('description_encrypted'), env)
-        user.pop('user_avatar_encrypted', None)
-        user.pop('description_encrypted', None)
-
         return Response.json({"success": True, "data": user})
     except Exception as e:
         logger.error(f"Error fetching user: {str(e)}")
-        return error_response(f"Error fetching user: {str(e)}", status=500)
+        return error_response("Error fetching user", status=500)
 
 
 async def get_user_profile(db: Any, env: Any, user_id: str) -> Any:
@@ -378,27 +373,10 @@ async def get_user_profile(db: Any, env: Any, user_id: str) -> Any:
     """
     logger = logging.getLogger(__name__)
     try:
-        user = await User.objects(db).get(id=int(user_id))
+        user = await _get_public_user(db, env, user_id)
 
         if not user:
             return error_response("User not found", status=404)
-
-        user.pop('password', None)
-        user.pop('email', None)
-        user.pop('email_encrypted', None)
-        user.pop('email_hash', None)
-        user.pop('username_hash', None)
-
-        if user.get('username_encrypted'):
-            user['username'] = decrypt_sensitive(user.pop('username_encrypted'), env)
-        else:
-            user.pop('username_encrypted', None)
-        if user.get('user_avatar_encrypted'):
-            user['user_avatar'] = decrypt_sensitive(user.get('user_avatar_encrypted'), env)
-        if user.get('description_encrypted'):
-            user['description'] = decrypt_sensitive(user.get('description_encrypted'), env)
-        user.pop('user_avatar_encrypted', None)
-        user.pop('description_encrypted', None)
 
         # Aggregated statistics still use raw SQL (aggregate functions /
         # CASE expressions are outside the ORM's current scope).
@@ -428,7 +406,7 @@ async def get_user_profile(db: Any, env: Any, user_id: str) -> Any:
         return Response.json({"success": True, "data": user})
     except Exception as e:
         logger.error(f"Error fetching user profile: {str(e)}")
-        return error_response(f"Error fetching user profile: {str(e)}", status=500)
+        return error_response("Error fetching user profile", status=500)
 
 
 async def get_user_bugs(db: Any, user_id: str, query_params: Dict[str, str]) -> Any:
@@ -470,7 +448,7 @@ async def get_user_bugs(db: Any, user_id: str, query_params: Dict[str, str]) -> 
         })
     except Exception as e:
         logger.error(f"Error fetching user bugs: {str(e)}")
-        return error_response(f"Error fetching user bugs: {str(e)}", status=500)
+        return error_response("Error fetching user bugs", status=500)
 
 
 async def get_user_domains(db: Any, user_id: str, query_params: Dict[str, str]) -> Any:
@@ -512,7 +490,7 @@ async def get_user_domains(db: Any, user_id: str, query_params: Dict[str, str]) 
         })
     except Exception as e:
         logger.error(f"Error fetching user domains: {str(e)}")
-        return error_response(f"Error fetching user domains: {str(e)}", status=500)
+        return error_response("Error fetching user domains", status=500)
 
 
 async def get_user_followers(db: Any, env: Any, user_id: str, query_params: Dict[str, str]) -> Any:
@@ -570,7 +548,7 @@ async def get_user_followers(db: Any, env: Any, user_id: str, query_params: Dict
         })
     except Exception as e:
         logger.error(f"Error fetching user followers: {str(e)}")
-        return error_response(f"Error fetching user followers: {str(e)}", status=500)
+        return error_response("Error fetching user followers", status=500)
 
 async def get_user_following(db: Any, env: Any, user_id: str, query_params: Dict[str, str]) -> Any:
     """
@@ -626,4 +604,4 @@ async def get_user_following(db: Any, env: Any, user_id: str, query_params: Dict
         })
     except Exception as e:
         logger.error(f"Error fetching user following: {str(e)}")
-        return error_response(f"Error fetching user following: {str(e)}", status=500)
+        return error_response("Error fetching user following", status=500)

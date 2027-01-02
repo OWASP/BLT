@@ -13,6 +13,7 @@ except ImportError:
     _WORKERS_RUNTIME = False
     from utils import Response, Headers
 
+import logging
 from workers import WorkerEntrypoint # type: ignore [as worker instance is available at runtime]
 from os import path
 from router import Router
@@ -295,8 +296,9 @@ class Default(WorkerEntrypoint):
             
             return response
             
-        except Exception as e:
+        except Exception:
+            logging.getLogger(__name__).exception("Unhandled error while serving a request")
             return error_response(
-                message=f"Internal Server Error: {str(e)}",
+                message="Internal Server Error",
                 status=500
             )

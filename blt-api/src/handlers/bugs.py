@@ -104,7 +104,7 @@ async def handle_bugs(
         db = await get_db_safe(env)  
     except Exception as e:
         logger.error(f"Database connection error: {str(e)}")
-        return error_response(f"Database connection error: {str(e)}", status=500)
+        return error_response("Database connection error", status=500)
 
     client_ip = get_client_ip(request)
     
@@ -477,7 +477,7 @@ async def handle_bugs(
                 
         except Exception as e:
             logger.error(f"Error creating bug: {str(e)}")
-            return error_response(f"Failed to create bug: {str(e)}", status=500)
+            return error_response("Failed to create bug", status=500)
 
     # List bugs with pagination
     page, per_page = parse_pagination_params(query_params)
@@ -563,7 +563,7 @@ async def handle_bugs(
         })
     except Exception as e:
         logger.error(f"Error fetching bugs: {str(e)}")
-        return error_response(f"Failed to fetch bugs: {str(e)}", status=500)
+        return error_response("Failed to fetch bugs", status=500)
 
 
 async def update_bug(db: Any, request: Any, env: Any, bug_id_str: str, logger: Any) -> Any:
