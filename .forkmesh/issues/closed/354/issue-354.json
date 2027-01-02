@@ -51,6 +51,17 @@
             "status": "closed",
             "ts": 1798854397675,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nThis is a clear feature request for an automated duplicate‑issue detection script, which can be taken up as a new task.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-354-1798854417581",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798854417581,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -62,6 +73,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "Add script to detect duplicate issues to avoid duplication of work or conflict",
-    "updatedAt": 1798854397675,
+    "updatedAt": 1798854417581,
     "votes": 0
 }
