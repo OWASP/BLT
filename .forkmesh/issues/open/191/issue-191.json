@@ -187,6 +187,17 @@
             "sig": "qMccR7pF9cgF6S7y5zSM2q_IFTCIgfAXowwGxqOSOy85ryANp5MEY02xTcrENvFySAOxhA7xMiGGwX-5H3wVBw",
             "ts": 1798894577643,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "body": "@ayush54 you're assigned to this issue. Please open a pull request for it within 24 hours, with `Fixes #191` in its description so it is linked here. Without a pull request or an update from you here for 24 hours, you'll be unassigned (after a warning). If you stop working on it, comment `/unassign` so someone else can pick it up. Want guidance along the way? Comment `/mentor` to be matched with a mentor from https://pool.owaspblt.org. \u003c!-- blt-assign:ec1988c21454b772c16f --\u003e",
+            "id": "actions-1798894577952-UsRextVX",
+            "sig": "80HSVdNb9Te7TfO9X3CZVsZ1kZbdtP8df3tOvga1xBxlR6xqUOwLvpphlo-gtQmbtecbbzk1X1X_W7SncDxHBg",
+            "ts": 1798894577952,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -202,6 +213,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-autopatch: reach the gold standard (bronze today, 6 steps)",
-    "updatedAt": 1798894577643,
+    "updatedAt": 1798894577952,
     "votes": 0
 }
