@@ -54,6 +54,17 @@
             "sig": "ZcuBR_R7cGjDeNzRFd6uGr9zO0qC9gp21kJmEDEKOn2PYVAcV7XuUGtacSXCEat7dsugHy5D5k643YQF4zMzDg",
             "ts": 1798900720392,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "body": "Linked pull request #475",
+            "id": "comment-web-1798900773661",
+            "sig": "FV_K2zQohabg7A-2_bKH6qOnoKCDgnho7Wa_GQb0_7bNHKAhpJT0AV_YKreo-VT9pCTviRqh_ZGEqjz5RjTjDA",
+            "ts": 1798900773661,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -65,6 +76,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: include CORS headers on handler Response.json responses",
-    "updatedAt": 1798900720392,
+    "updatedAt": 1798900773661,
     "votes": 0
 }
