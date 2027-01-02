@@ -19,6 +19,17 @@
             "title": "BLT-Rewards shared temporary YAML file race condition",
             "ts": 1798912891734,
             "type": "open"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "ForkBot",
+            "body": "**🤖 Issue triage** · `@cf/openai/gpt-oss-120b`\n\nThis issue looks **accepted**.\n\nClear description of a race condition bug with a concrete fix; contributors can implement per-request temporary files.\n\nIt now counts on the Activity leaderboard.\n\n_Automated; may be wrong. A maintainer can ask for another look by commenting, and the author can add details the same way._",
+            "id": "issue-triage-399-1798913069736",
+            "sig": "",
+            "triage": "accepted",
+            "ts": 1798913069736,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -30,6 +41,6 @@
     "startDate": 0,
     "status": "open",
     "title": "BLT-Rewards shared temporary YAML file race condition",
-    "updatedAt": 1798912891734,
+    "updatedAt": 1798913069736,
     "votes": 0
 }
