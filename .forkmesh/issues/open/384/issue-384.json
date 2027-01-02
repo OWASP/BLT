@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "xP8W3X91Iym28V8rRGc5g9kJmYCRBUiCSI1sKA7ZQvM",
+    "authorName": "ojaswa",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798877143414,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "xP8W3X91Iym28V8rRGc5g9kJmYCRBUiCSI1sKA7ZQvM",
+            "authorName": "ojaswa",
+            "authorVerified": true,
+            "body": "## Summary\n\n`POST /webhook` in `blt-lettuce` currently logs full request bodies and headers to stdout and stores them indefinitely in `events.request_data`, and `handle_team_join` stores the full `event.user` profile dict under `inbound_payload`. This issue tracks switching webhook logging and `events.request_data` to minimal metadata only (matching `welcome_bot.log()`'s IDs/codes-only convention) and adding a daily retention cleanup job for old rows in `events`.\n\n## Steps to reproduce\n\n1. Send a signed Slack `event_callback` or form-encoded `slash_command` request to `POST /webhook` on a non-welcome workspace (with headers such as `X-Slack-Signature`, `CF-Connecting-IP`, or `X-Forwarded-For`, and message `text` or a `team_join` `event.user` dict).\n2. Inspect worker stdout logs for `[webhook_payload]` and `[webhook_debug]`.\n3. Query the `events` table in D1 for `Webhook_Received`, `Team_Join`, or `Team_Join_Duplicate` rows and inspect `request_data`.\n4. Check `Default.scheduled()` in `blt-lettuce/src/worker.py` for any pruning of old `events` rows.\n\n## Expected behavior\n\nWebhook stdout logs emit one compact JSON line containing only non-sensitive metadata (`body_type`, `event_id`, `event_time`, `event_type`, `event_subtype`, `team_id`, `channel_id`, `user_id` as an ID string only, `retry_num`, and `retry_reason`), matching `welcome_bot.log()`. D1 `events.request_data` stores only minimal event metadata without raw/parsed bodies, form data, headers, or `event.user` profiles, and a daily scheduled job deletes expired `events` rows (default 90-day retention).\n\n## Actual behavior\n\n- `POST /webhook` prints `[webhook_payload]` (including `query`, `headers` with `X-Slack-Signature`, `CF-Connecting-IP`, and `X-Forwarded-For`, `raw_body`, `parsed_body`, and `form_data`) and `[webhook_debug]` (including raw `event.user`).\n- `Webhook_Received` stores `headers`, `raw_body`, `parsed_body`, and `form_data` in `events.request_data`.\n- `handle_team_join` stores the full `event` payload as `inbound_payload` (including the `event.user` profile dict) in `events.request_data` on `Team_Join` and `Team_Join_Duplicate` rows.\n- `events` rows are never pruned on a schedule (only deleted when a workspace is deleted).\n\n## Environment\n\n- Project: `blt-lettuce` (Cloudflare Workers Python + D1)\n- Files: `blt-lettuce/src/worker.py`, `blt-lettuce/src/lettuce/welcome_bot.py`, `blt-lettuce/migrations/001_initial.sql`",
+            "id": "open-web-1798877143414",
+            "sig": "c15KiA2qkKsoTPTCk1Z8i2YH6bUdK7_Z1kGl16GCSOQqhVFmx03FFiAU5A7g0csCKvk-fcSOaHEdNcuaiSfAAw",
+            "title": "blt-lettuce: minimize webhook logs and events.request_data, add event retention",
+            "ts": 1798877143414,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 384,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-lettuce: minimize webhook logs and events.request_data, add event retention",
+    "updatedAt": 1798877143414,
+    "votes": 0
+}
