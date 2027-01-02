@@ -30,6 +30,16 @@
             "triage": "accepted",
             "ts": 1798901853771,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@granger opened pull request #478 for this issue.",
+            "id": "forkbot-pull-478-issue-393",
+            "sig": "",
+            "ts": 1798902956578,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +51,6 @@
     "startDate": 0,
     "status": "open",
     "title": "ci: normalize CRLF line endings in blt-home, blt-owasp-projects, and blt-profiles Node tests on Windows",
-    "updatedAt": 1798901853771,
+    "updatedAt": 1798902956578,
     "votes": 0
 }
