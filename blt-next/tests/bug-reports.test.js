@@ -118,7 +118,7 @@ test('a valid form is posted urlencoded and replaced by the real result', async 
   assert.equal(new URLSearchParams(init.body).get('title'), 'XSS in search');
   const panel = doc.replaced;
   assert.ok(panel, 'form replaced');
-  assert.match(panel.textContent, /Report #42 submitted/);
+  assert.match(panel.textContent, /Report Submitted!/);
   const link = panel.find((n) => n.tagName === 'A' && n.getAttribute('href') === '/pages/bugs.html?id=42');
   assert.ok(link, 'links to the saved report');
 });

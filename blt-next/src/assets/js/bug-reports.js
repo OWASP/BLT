@@ -94,7 +94,7 @@
     panel.setAttribute('role', 'status');
     panel.id = 'bugReportResult';
     const id = body && Number.isInteger(body.id) ? body.id : null;
-    panel.appendChild(el(doc, 'h2', 'text-xl font-bold text-green-800 dark:text-green-300 mb-2', id ? `Report #${id} submitted` : 'Report submitted'));
+    panel.appendChild(el(doc, 'h2', 'text-xl font-bold text-green-800 dark:text-green-300 mb-2', 'Report Submitted!'));
     panel.appendChild(el(doc, 'p', 'text-sm text-green-900 dark:text-green-200', 'Thank you for helping make the web safer. Your report has been saved.'));
     const actions = el(doc, 'div', 'mt-5 flex justify-center gap-3');
     const link = reportLink(id);
