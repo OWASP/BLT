@@ -30,6 +30,17 @@
             "triage": "accepted",
             "ts": 1798877848339,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "JQMdEeq98mzirVenkLBJ4HEo_Ng4W4ezxpEFWhSFvi0",
+            "authorName": "rohank3",
+            "authorVerified": true,
+            "body": "/assign",
+            "id": "comment-web-1798879823356",
+            "sig": "kX8G0x2PR7TnWVYvD8RoRWPF1DJVyIk2xuNOJwtb0s215gzMm5t88iS0lr-FjySuO3EaEswl3jg2X9Q8sDxMCQ",
+            "ts": 1798879823356,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -41,6 +52,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: include PATCH in Access-Control-Allow-Methods in cors_headers()",
-    "updatedAt": 1798877848339,
+    "updatedAt": 1798879823356,
     "votes": 0
 }
