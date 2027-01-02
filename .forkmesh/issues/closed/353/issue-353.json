@@ -40,6 +40,16 @@
             "sig": "",
             "ts": 1798218510095,
             "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1798852727759-1b8w5in",
+            "sig": "_z4cr5CJ7NkTclTTcoLMW00TjVKbfLGsrRtkA4E8pTT2EIEemnMNvN6KabuOsVSV0xKvTvOa-Irmpmp7AT7GAA",
+            "status": "closed",
+            "ts": 1798852727759,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -49,8 +59,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-api: add public threat intelligence trends endpoint (GET /intelligence/trends and /v2/intelligence/trends)",
-    "updatedAt": 1798218510095,
+    "updatedAt": 1798852727759,
     "votes": 0
 }
