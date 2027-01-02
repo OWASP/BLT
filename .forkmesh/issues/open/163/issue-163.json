@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "cherrybowcharm"
+    ],
     "author": "57n0Jzw6X_ZXGKepvtU22m2lizrPDrmq4ko2gUUSlmk",
     "authorName": "blt-tasks[bot]",
     "bountyAddress": "",
@@ -31,6 +33,17 @@
             "sig": "3LADTYLfjqdGvU_8FqZqW38AgOwj992PcbMWyR9MOV0HuwqS6-yCT0-nZKmr9TZC8jRTQ93wDYM4c9Ea-B7oAQ",
             "ts": 1792547524490,
             "type": "labels"
+        },
+        {
+            "assignee": "cherrybowcharm",
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798918961836-3zko7v",
+            "sig": "H3dt72Yr5b6fToWa3r3uKaCI5QVLX7u4ASepRG-qrp9pFAt54XjXxIK4VN272bmBvaB4a4x534QtRGaZCmeRDQ",
+            "ts": 1798918961836,
+            "type": "claim"
         }
     ],
     "labels": [
@@ -46,6 +59,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-ossh: update README structure and setup for the forge and .forkmesh workflows",
-    "updatedAt": 1792547524490,
+    "updatedAt": 1798918961836,
     "votes": 0
 }
