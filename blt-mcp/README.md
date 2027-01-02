@@ -333,6 +333,9 @@ To prevent unauthorized remote access, set the `BLT_MCP_TOKEN` environment varia
 - **Authorization header**: `Authorization: Bearer <your-token>`
 - **Query Parameter**: `?token=<your-token>`
 
+Without `BLT_MCP_TOKEN` the server only listens on loopback (`127.0.0.1`, `::1`, `localhost`). Any other
+`--host` is refused unless you pass `--allow-unauthenticated`, for example behind a proxy that authenticates.
+
 ### Authentication Commands
 
 BLT-MCP provides CLI commands to manage persistent tokens:

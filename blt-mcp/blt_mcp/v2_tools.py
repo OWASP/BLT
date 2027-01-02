@@ -22,7 +22,7 @@ Safety / Confirmation Flow:
 import logging
 
 from blt_mcp import server_base
-from blt_mcp.server_base import mcp
+from blt_mcp.server_base import mcp, path_segment
 from blt_mcp.tools import generate_ai_metadata
 
 logger = logging.getLogger("blt-mcp.v2_tools")
@@ -176,7 +176,7 @@ async def update_bug(
     }
     try:
         response = await _client().patch(
-            f"/v2/bugs/{id}", json=payload, headers=headers
+            f"/v2/bugs/{path_segment(id)}", json=payload, headers=headers
         )
         response.raise_for_status()
         return f"Successfully updated bug: {id}"
@@ -303,7 +303,7 @@ async def update_job(
     }
     try:
         response = await _client().patch(
-            f"/v2/jobs/{id}", json=payload, headers=headers
+            f"/v2/jobs/{path_segment(id)}", json=payload, headers=headers
         )
         response.raise_for_status()
         return f"Successfully updated job: {id}"
@@ -332,7 +332,7 @@ async def record_job_view(id: str, confirmed: bool = False) -> str:
     }
     try:
         response = await _client().post(
-            f"/v2/jobs/{id}/view", json=payload, headers=headers
+            f"/v2/jobs/{path_segment(id)}/view", json=payload, headers=headers
         )
         response.raise_for_status()
         return f"Successfully recorded view for job: {id}"
@@ -411,7 +411,7 @@ async def update_hackathon(
     }
     try:
         response = await _client().patch(
-            f"/v2/hackathons/{id}", json=payload, headers=headers
+            f"/v2/hackathons/{path_segment(id)}", json=payload, headers=headers
         )
         response.raise_for_status()
         return f"Successfully updated hackathon: {id}"
@@ -442,7 +442,7 @@ async def register_hackathon_participant(
     }
     try:
         response = await _client().post(
-            f"/v2/hackathons/{id}/register", json=payload, headers=headers
+            f"/v2/hackathons/{path_segment(id)}/register", json=payload, headers=headers
         )
         response.raise_for_status()
         return f"Successfully registered participant {user_id} for hackathon: {id}"

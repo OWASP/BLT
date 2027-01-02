@@ -17,10 +17,10 @@ Design Notes:
 import datetime
 import json
 import logging
-import re
-import urllib.parse
 from collections.abc import Callable
 from typing import Any
+
+from blt_mcp.server_base import path_segment
 
 logger = logging.getLogger("blt-mcp.tools")
 
@@ -45,9 +45,10 @@ async def summarize_issue_context_impl(
     logger.info(f"Summarizing context for issue: {issue_id}")
     # Validate issue_id format and sanitize for safe URL path construction
     issue_id = str(issue_id).strip()
-    if not issue_id or re.search(r"[/?#&]", issue_id):
+    try:
+        safe_id = path_segment(issue_id, "issue ID")
+    except ValueError:
         return f"Error: Invalid issue ID '{issue_id}'."
-    safe_id = urllib.parse.quote(issue_id, safe="")
     try:
         try:
             # Fetch issue details

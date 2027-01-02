@@ -191,9 +191,19 @@ async def _async_pkce_login(client_id: str, port: int):
 )
 @click.option("--host", default="127.0.0.1", help="Host to bind (SSE/HTTP only).")
 @click.option("--port", default=8080, type=int, help="Port to bind (SSE/HTTP only).")
-def run(transport, host, port):
+@click.option(
+    "--allow-unauthenticated",
+    is_flag=True,
+    help="Allow a non-loopback host without BLT_MCP_TOKEN (SSE/HTTP only).",
+)
+def run(transport, host, port, allow_unauthenticated):
     """Run the MCP server"""
-    main(transport=transport, host=host, port=port)
+    main(
+        transport=transport,
+        host=host,
+        port=port,
+        allow_unauthenticated=allow_unauthenticated,
+    )
 
 
 if __name__ == "__main__":

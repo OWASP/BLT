@@ -23,6 +23,7 @@ import logging
 import os
 import re
 import sys
+import urllib.parse
 from contextlib import asynccontextmanager
 
 import httpx
@@ -250,6 +251,19 @@ mcp = FastMCP(
     host="127.0.0.1",
     port=8080,
 )
+
+
+def path_segment(value: str, label: str = "ID") -> str:
+    """
+    Encode a caller-supplied value as one URL path segment or query value.
+
+    Raises ValueError for values that could change the request's path or query
+    (separators, percent-escapes and dot segments).
+    """
+    text = str(value).strip()
+    if not text or text in (".", "..") or re.search(r"[/\\?#&%\x00-\x1f\x7f]", text):
+        raise ValueError(f"Invalid {label} {text!r}.")
+    return urllib.parse.quote(text, safe="")
 
 
 async def _fetch(path: str, context: str | None = None) -> str:

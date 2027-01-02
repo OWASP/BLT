@@ -29,6 +29,7 @@ Entry Point:
 
 import asyncio
 import hmac
+import ipaddress
 import json
 import os
 import sys
@@ -46,7 +47,7 @@ if sys.platform == "win32":
 # Import v2 modular resources, tools and prompts to register them on the mcp instance
 import blt_mcp.prompts  # noqa: F401
 from blt_mcp import forge_issues, server_base, v2_resources, v2_tools  # noqa: F401
-from blt_mcp.server_base import _fetch, logger, mcp
+from blt_mcp.server_base import _fetch, logger, mcp, path_segment
 from blt_mcp.tools import generate_ai_metadata, summarize_issue_context_impl
 from blt_mcp.validation import InterceptingStdinBuffer, StdinWrapper
 from blt_mcp.vision import build_vision_prompt, parse_vision_response
@@ -128,14 +129,14 @@ async def list_repo_issues(repo_id: str) -> str:
     """Get the list of issues for a specific repository."""
     logger.info(f"Fetching issues for repository: {repo_id}")
     return await _fetch(
-        f"/bugs?repo_id={repo_id}", context=f"issues for repo {repo_id}"
+        f"/bugs?repo_id={path_segment(repo_id, 'repository ID')}", context=f"issues for repo {repo_id}"
     )
 
 
 @mcp.resource("blt://issues/{issue_id}")
 async def get_issue(issue_id: str) -> str:
     """Get details for a specific BLT issue."""
-    return await _fetch(f"/bugs/{issue_id}", context=f"issue {issue_id}")
+    return await _fetch(f"/bugs/{path_segment(issue_id, 'issue ID')}", context=f"issue {issue_id}")
 
 
 @mcp.resource("blt://good-first-issues")
@@ -430,7 +431,21 @@ async def draft_vision_issue(
         ) from e
 
 
-def main(transport: str = "stdio", host: str = "127.0.0.1", port: int = 8080) -> None:
+def _is_loopback(host: str) -> bool:
+    if host.lower() == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host.strip("[]")).is_loopback
+    except ValueError:
+        return False
+
+
+def main(
+    transport: str = "stdio",
+    host: str = "127.0.0.1",
+    port: int = 8080,
+    allow_unauthenticated: bool = False,
+) -> None:
     """Entry point for the BLT-MCP server."""
     if sys.platform == "win32":
         try:
@@ -445,18 +460,20 @@ def main(transport: str = "stdio", host: str = "127.0.0.1", port: int = 8080) ->
         mcp.settings.host = host
         mcp.settings.port = port
 
-        # Security check: remote transport must have BLT_MCP_TOKEN configured
+        # Anyone who can reach an unauthenticated server can use its API key, so only
+        # loopback may run without BLT_MCP_TOKEN.
         if transport != "stdio" and not os.getenv("BLT_MCP_TOKEN"):
+            if not _is_loopback(host) and not allow_unauthenticated:
+                raise SystemExit(
+                    f"Refusing to listen on {host} without authentication. Set BLT_MCP_TOKEN, "
+                    "bind to 127.0.0.1, or pass --allow-unauthenticated."
+                )
             msg = (
-                "\n"
-                "========================================================================\n"
-                "⚠️  SECURITY WARNING: Remote transport is enabled, but BLT_MCP_TOKEN    \n"
-                "   environment variable is not set. The server will run WITHOUT        \n"
-                "   authentication! Secure your server by setting BLT_MCP_TOKEN.         \n"
-                "========================================================================\n"
+                f"SECURITY WARNING: {transport} transport on {host} is running without "
+                "authentication. Set BLT_MCP_TOKEN to require a token."
             )
             print(msg, file=sys.stderr)
-            logger.warning(msg.strip())
+            logger.warning(msg)
 
         # Monkeypatch the Starlette apps to inject token-based auth middleware if configured
         _apply_token_auth_middleware()
