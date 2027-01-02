@@ -10,7 +10,7 @@ class Env:
     SENDGRID_FROM_NAME = "BLT-Zero"
 
 
-def test_send_email_turns_off_sendgrid_click_tracking(monkeypatch):
+def test_send_email_turns_off_sendgrid_tracking(monkeypatch):
     sent = {}
 
     class Accepted:
@@ -25,4 +25,5 @@ def test_send_email_turns_off_sendgrid_click_tracking(monkeypatch):
 
     assert sent["payload"]["tracking_settings"] == {
         "click_tracking": {"enable": False, "enable_text": False},
+        "open_tracking": {"enable": False},
     }

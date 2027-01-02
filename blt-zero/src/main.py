@@ -1,7 +1,7 @@
 import base64
-import re
+import binascii
+import json
 from datetime import datetime, timezone
-from urllib.parse import urlparse
 from workers import WorkerEntrypoint, Response
 from js import URL
 
@@ -13,6 +13,8 @@ from services.templates import (
     submit_page,
 )
 from services.email import send_email
+from services.submission import recipient_allowed, valid_email, valid_password, zip_problem
+from services.turnstile import turnstile_configured, turnstile_passed
 
 
 # ----------------------------
@@ -31,29 +33,13 @@ def sha256_hex(data: bytes) -> str:
 
 
 def get_client_ip(request):
-    try:
-        cf = request.headers.get("CF-Connecting-IP") or request.headers.get(
-            "cf-connecting-ip"
-        )
-        if cf:
-            return cf
-    except Exception:
-        pass
-    try:
-        xff = request.headers.get("X-Forwarded-For") or request.headers.get(
-            "x-forwarded-for"
-        )
-        if xff:
-            return xff.split(",")[0].strip()
-    except Exception:
-        pass
-    try:
-        ra = request.headers.get("Remote-Addr") or request.headers.get("remote-addr")
-        if ra:
-            return ra
-    except Exception:
-        pass
-    return "0.0.0.0"
+    """The address Cloudflare saw. Other headers, such as X-Forwarded-For, are the sender's to choose."""
+    return request.headers.get("CF-Connecting-IP") or "0.0.0.0"
+
+
+def page_error(error):
+    print(f"page failed to render: {type(error).__name__}: {error}")
+    return Response.json({"error": "the page could not be loaded"}, status=500)
 
 
 def minute_bucket_iso(dt: datetime) -> str:
@@ -66,9 +52,6 @@ def hour_bucket_iso(dt: datetime) -> str:
 
 def day_bucket_iso(dt: datetime) -> str:
     return dt.strftime("%Y-%m-%d")
-
-
-EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 
 
 # ----------------------------
@@ -129,7 +112,15 @@ def _limit_exceeded(current: int, limit: int) -> bool:
     return current > limit
 
 
-def _check_rate_limits(env, ip: str, org_email: str, url_host: str):
+async def _over_shared_limit(env, binding: str, key: str) -> bool:
+    """Checks a Workers rate limiting binding, which all isolates in a location share."""
+    limiter = getattr(env, binding, None)
+    if limiter is None:
+        return False
+    return not (await limiter.limit(key=key)).success
+
+
+def _check_rate_limits(env, ip: str, org_email: str):
     now = datetime.now(timezone.utc)
     now_ts = now.timestamp()
     global _RL_LAST_CLEANUP_TS
@@ -151,7 +142,6 @@ def _check_rate_limits(env, ip: str, org_email: str, url_host: str):
     emd_hr = int(getattr(env, "RL_EMAIL_DOMAIN_PER_HOUR", "20"))
     de_iphr = int(getattr(env, "RL_DISTINCT_EMAILS_PER_IP_PER_HOUR", "10"))
     glob_min = int(getattr(env, "RL_GLOBAL_PER_MINUTE", "30"))
-    url_host_limit = int(getattr(env, "RL_URL_PER_IP_PER_HOUR", "40"))
 
     org_email_lc = org_email.lower()
     email_domain = org_email_lc.split("@")[-1] if "@" in org_email_lc else "invalid"
@@ -174,10 +164,6 @@ def _check_rate_limits(env, ip: str, org_email: str, url_host: str):
     if len(s) > de_iphr:
         return "too many different recipient emails from this IP (per hour)"
 
-    c = _incr_counter(f"urlhost:{ip}:{url_host}:h:{b_hr}")
-    if c > url_host_limit:
-        return "too many submissions to the same host from this IP (per hour)"
-
     return None
 
 
@@ -198,42 +184,32 @@ class Default(WorkerEntrypoint):
                         "maxTotalBytes": int(
                             getattr(env, "ZIP_MAX_TOTAL_BYTES", "5242880")
                         ),
+                        "turnstileSiteKey": getattr(env, "TURNSTILE_SITE_KEY", None) or "",
                     }
                 )
                 status = _sendgrid_status(env)
                 html = html.replace("{{SENDGRID_STATUS}}", status)
                 return html_response(html)
             except Exception as e:
-                return Response.json(
-                    {"error": f"Failed to load UI template: {e}"}, status=500
-                )
+                return page_error(e)
 
         if request.method == "GET" and url.pathname == "/docs/security":
             try:
                 return html_response(docs_security())
             except Exception as e:
-                return Response.json(
-                    {"error": f"Failed to load security docs template: {e}"},
-                    status=500,
-                )
+                return page_error(e)
 
         if request.method == "GET" and url.pathname == "/docs/org-onboarding":
             try:
                 return html_response(docs_org_onboarding(_app_origin(env, url)))
             except Exception as e:
-                return Response.json(
-                    {"error": f"Failed to load onboarding docs template: {e}"},
-                    status=500,
-                )
+                return page_error(e)
 
         if request.method == "GET" and url.pathname == "/docs/decrypt":
             try:
                 return html_response(docs_decrypt())
             except Exception as e:
-                return Response.json(
-                    {"error": f"Failed to load decrypt docs template: {e}"},
-                    status=500,
-                )
+                return page_error(e)
 
         if request.method == "GET" and url.pathname == "/admin/onboard":
             try:
@@ -242,129 +218,103 @@ class Default(WorkerEntrypoint):
                     admin_onboard_page(turnstile_site_key=turnstile_site_key)
                 )
             except Exception as e:
-                return Response.json(
-                    {"error": f"Failed to load admin onboarding template: {e}"},
-                    status=500,
-                )
+                return page_error(e)
 
         # ZIP-only submission
         if request.method == "POST" and url.pathname == "/submit":
-            ip = get_client_ip(request)
+            return await self.submit(request)
 
-            try:
-                payload = await request.json()
-            except Exception:
-                return Response.json({"error": "invalid json"}, status=400)
+        return Response("Not found", status=404)
 
-            if not isinstance(payload, dict):
-                return Response.json({"error": "json object required"}, status=400)
+    async def submit(self, request):
+        """Emails an encrypted report. The body holds the recipient, the archive and its password only."""
+        env = self.env
+        ip = get_client_ip(request)
 
-            org_email = str(payload.get("org_email", "")).strip()
-            report = payload.get("report", {}) or {}
-            if not isinstance(report, dict):
-                return Response.json({"error": "report must be an object"}, status=400)
+        def refuse(message, status=400):
+            return Response.json({"error": message}, status=status)
 
-            reporter_email = str(report.get("reporter_email", "")).strip()
+        max_b64_size = int(getattr(env, "ZIP_MAX_B64_SIZE", "7000000"))
+        try:
+            length = int(request.headers.get("Content-Length") or "")
+        except ValueError:
+            return refuse("content-length required", 411)
+        if length > max_b64_size + 10_000:
+            return refuse("request too large", 413)
+        if await _over_shared_limit(env, "SUBMIT_IP_LIMITER", ip):
+            return refuse("ip rate limit exceeded (per minute)", 429)
 
-            zip_b64 = payload.get("zip_content_b64")
-            password = payload.get("password")
+        try:
+            # Parsed here because request.json() can hand back a JavaScript object.
+            payload = json.loads(await request.text())
+        except Exception:
+            return refuse("invalid json")
+        if not isinstance(payload, dict):
+            return refuse("json object required")
 
-            if not org_email or not EMAIL_RE.match(org_email):
-                return Response.json({"error": "valid org_email required"}, status=400)
+        org_email = payload.get("org_email")
+        password = payload.get("password")
+        zip_b64 = payload.get("zip_content_b64")
+        if not valid_email(org_email):
+            return refuse("valid org_email required")
+        if not recipient_allowed(org_email, getattr(env, "RECIPIENT_ALLOWLIST", None) or ""):
+            return refuse("this organization does not receive reports through BLT-Zero", 403)
+        if not valid_password(password):
+            return refuse("the password must be the one generated by the submit page")
+        if not isinstance(zip_b64, str) or not zip_b64:
+            return refuse("zip_content_b64 must be a base64 string")
+        if len(zip_b64) > max_b64_size:
+            return refuse("base64 payload too large")
+        try:
+            zip_bytes = base64.b64decode(zip_b64, validate=True)
+        except (binascii.Error, ValueError):
+            return refuse("invalid base64 encoding for zip")
+        max_total_bytes = int(getattr(env, "ZIP_MAX_TOTAL_BYTES", "5242880"))
+        if len(zip_bytes) > max_total_bytes:
+            return refuse(f"total size exceeds {max_total_bytes} bytes")
+        problem = zip_problem(zip_bytes, int(getattr(env, "ZIP_MAX_FILES", "5")))
+        if problem:
+            return refuse(problem)
 
-            url_val = str(report.get("url", "")).strip()
-            description = str(report.get("description", "")).strip()
-            markdown = str(report.get("markdown", "")) if report.get("markdown") else ""
+        if turnstile_configured(env) and not await turnstile_passed(
+            env, payload.get("turnstile_token"), ip
+        ):
+            return refuse("please complete the verification challenge and try again", 403)
 
-            if not url_val or not description:
-                return Response.json(
-                    {"error": "url and description required"}, status=400
-                )
+        if await _over_shared_limit(env, "SUBMIT_RECIPIENT_LIMITER", org_email.lower()):
+            return refuse("recipient email rate limit exceeded (per minute)", 429)
+        if await _over_shared_limit(env, "SUBMIT_GLOBAL_LIMITER", "all"):
+            return refuse("global rate limit exceeded (per minute)", 429)
+        err = _check_rate_limits(env, ip, org_email)
+        if err:
+            return refuse(err, 429)
 
-            if not zip_b64 or not password:
-                return Response.json(
-                    {"error": "missing encrypted zip payload or password"}, status=400
-                )
-
-            if not isinstance(zip_b64, str):
-                return Response.json(
-                    {"error": "zip_content_b64 must be a base64 string"}, status=400
-                )
-
-            # Pre-check base64 size to prevent memory abuse
-            max_b64_size = int(getattr(env, "ZIP_MAX_B64_SIZE", "7000000"))
-            if len(zip_b64) > max_b64_size:
-                return Response.json(
-                    {"error": "base64 payload too large"}, status=400
-                )
-
-            try:
-                parsed = urlparse(url_val)
-                if parsed.scheme not in ("http", "https") or not parsed.hostname:
-                    url_host = "invalid"
-                else:
-                    url_host = parsed.hostname.lower()
-            except Exception:
-                url_host = "invalid"
-
-            err = _check_rate_limits(env, ip, org_email, url_host)
-            if err:
-                return Response.json({"error": err}, status=429)
-
-            max_report_chars = int(getattr(env, "MAX_REPORT_CHARS", "20000"))
-            if len(description) + len(markdown) > max_report_chars:
-                return Response.json({"error": "report text too large"}, status=400)
-
-            try:
-                zip_bytes = base64.b64decode(zip_b64, validate=True)
-            except Exception:
-                return Response.json(
-                    {"error": "invalid base64 encoding for zip"}, status=400
-                )
-
-            max_total_bytes = int(getattr(env, "ZIP_MAX_TOTAL_BYTES", "5242880"))
-            if len(zip_bytes) > max_total_bytes:
-                return Response.json(
-                    {"error": f"total size exceeds {max_total_bytes} bytes"}, status=400
-                )
-
-            enc_used = "aes256"
-            artifact_hash = sha256_hex(zip_bytes)
-
-            subject = f"BLT-Zero ZIP Report — {artifact_hash[:12]}"
-            body_lines = [
+        artifact_hash = sha256_hex(zip_bytes)
+        body = "\n".join(
+            [
                 f"Recipient: {org_email}",
-                f"Target URL: {url_val}",
-                f"Reporter Email: {reporter_email or 'not provided'}",
                 "",
-                "Attached is the report as a single ZIP archive.",
+                "Someone used BLT-Zero to send you a vulnerability report. BLT has not reviewed it.",
+                "It is attached as an AES-256 encrypted ZIP archive; the details are inside.",
                 f"Password (store safely): {password}",
                 "",
                 f"Artifact SHA-256: {artifact_hash}",
             ]
-            body = "\n".join(body_lines)
-
-            try:
-                await send_email(
-                    env,
-                    org_email,
-                    subject,
-                    body,
-                    attachment_name=f"blt-zero-report-{artifact_hash[:12]}.zip",
-                    attachment_data=zip_bytes,
-                    attachment_content_type="application/zip",
-                )
-            except Exception as e:
-                return Response.json(
-                    {"error": f"email delivery failed: {e}"}, status=502
-                )
-
-            return Response.json(
-                {
-                    "ok": True,
-                    "artifact_hash": artifact_hash,
-                    "encryption_used": enc_used,
-                }
+        )
+        try:
+            await send_email(
+                env,
+                org_email,
+                f"BLT-Zero ZIP Report — {artifact_hash[:12]}",
+                body,
+                attachment_name=f"blt-zero-report-{artifact_hash[:12]}.zip",
+                attachment_data=zip_bytes,
+                attachment_content_type="application/zip",
             )
+        except Exception as error:
+            print(f"email delivery failed: {error}")
+            return refuse("the report could not be delivered; please try again later", 502)
 
-        return Response("Not found", status=404)
+        return Response.json(
+            {"ok": True, "artifact_hash": artifact_hash, "encryption_used": "aes256"}
+        )

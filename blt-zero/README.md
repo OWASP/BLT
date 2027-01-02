@@ -7,7 +7,7 @@
 
 **Zero-Trust Vulnerability Reporting — encrypted payload delivery.**
 
-BLT-Zero is a Cloudflare Workers site that lets security researchers submit sensitive vulnerability reports and screenshots **encrypted directly in the browser**. The Worker receives a pre-encrypted payload, forwards it directly to the organization’s security inbox, and stores only minimal metadata.
+BLT-Zero is a Cloudflare Workers site that lets security researchers submit sensitive vulnerability reports and screenshots **encrypted directly in the browser**. The Worker receives the encrypted archive and its password, emails both to the organization’s security inbox, and stores neither. Because the password passes through the Worker and SendGrid, this is not end-to-end encryption.
 
 It is an independent application under the OWASP BLT project family, intended to run on its own deployment and database.
 
@@ -18,14 +18,14 @@ It is an independent application under the OWASP BLT project family, intended to
 BLT-Zero provides a secure workflow for delivering vulnerability reports:
 
 - **Encryption happens client-side (browser)** using modern AES-256 ZIP encryption.
-- **BLT-Zero never stores plaintext** vulnerability details.
+- **BLT-Zero never stores** reports, passwords or addresses.
 - **Organizations decrypt locally** using standard archive tools.
 
 ### Key Principles
 
 | Principle | Description |
 |----------|-------------|
-| **Encrypted Transit** | Worker receives only an encrypted ZIP package in Base64 (no plaintext files). |
+| **Encrypted Transit** | The browser sends an encrypted ZIP, its password and the recipient. No report text is sent in plaintext. |
 | **Direct Delivery** | Reports are emailed directly to the organization's security team. |
 | **No tracking by design** | No analytics/cookies/fingerprinting in this project. |
 | **Abuse controls** | Rate limiting + optional Cloudflare Turnstile. |
@@ -39,11 +39,13 @@ BLT-Zero provides a secure workflow for delivering vulnerability reports:
 - **Client (Browser)**
   - Gathers the form data (Target URL, Description, Markdown) and dynamically builds a `report.json` in memory.
   - Bundles the JSON and uploaded screenshots using `@zip.js/zip.js`.
-  - Generates a strong, random 24-character password and encrypts the ZIP file (AES-256) entirely inside the browser.
+  - Generates a random 24-byte password (48 hex characters) and encrypts the ZIP file (AES-256) entirely inside the browser.
   - Sends the Base64-encoded encrypted ZIP and the generated password to the Worker.
 
 - **Worker (Python / FastAPI)**
-  - Validates request + (optional) Turnstile.
+  - Accepts only a ZIP whose files are all AES-256 encrypted and named `report.json` or `screenshots/<n>.<type>`, and a generated password.
+  - Applies shared rate limits and (optional) Turnstile.
+  - Can limit recipients with `RECIPIENT_ALLOWLIST` (addresses and `@domain` entries, comma separated).
   - Emails the encrypted ZIP attachment and the decryption password to the org inbox via SendGrid.
 
 ---
@@ -67,7 +69,7 @@ To decrypt the report, organizations must use a modern archive utility:
 
 - 🔒 Client-side ZIP encryption in the browser (`@zip.js`).
 - 📧 Direct email delivery to org security inbox via SendGrid.
-- 🧾 Minimal storage: domain + optional username + artifact hash only.
+- 🧾 No storage of submissions.
 - 🛡️ Rate limiting to prevent abuse.
 - 📊 Optional points sync to main BLT.
 
@@ -86,9 +88,9 @@ To decrypt the report, organizations must use a modern archive utility:
 ## 🛠️ Tech Stack
 
 - Runtime: Cloudflare Workers (Python support)
-- Frontend Crypto: `@zip.js/zip.js` (AES-256)
+- Frontend Crypto: `@zip.js/zip.js` 2.25.0 (AES-256), served from `static/vendor/`
 - Email: SendGrid
-- Protection: optional Turnstile + rate limiting
+- Protection: rate limiting, plus Turnstile on the submit form when both `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are set
 
 ---
 

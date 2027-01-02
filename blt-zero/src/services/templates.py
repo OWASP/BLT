@@ -1,5 +1,4 @@
 import html
-import re
 from pathlib import Path
 
 
@@ -11,7 +10,7 @@ def replace_template(template: str, replacements: dict) -> str:
     """Replace {{key}} placeholders in template with values."""
     result = template
     for key, value in replacements.items():
-        result = re.sub(r'\{\{' + key + r'\}\}', value, result)
+        result = result.replace('{{' + key + '}}', value)
     return result
 
 
@@ -56,7 +55,12 @@ def layout(title: str, body: str, include_turnstile_script: bool) -> str:
         "TURNSTILE_SCRIPT": turnstile_script
     })
 
+def turnstile_widget(site_key: str) -> str:
+    return f'<div class="cf-turnstile" data-sitekey="{esc(site_key)}"></div>' if site_key else ""
+
+
 def submit_page(context: dict) -> str:
+    site_key = context.get("turnstileSiteKey") or ""
     max_files = str(context.get("maxFiles", 5))
     max_total = str(context.get("maxTotalBytes", 5242880))
     
@@ -65,11 +69,12 @@ def submit_page(context: dict) -> str:
     
     body = replace_template(submit_html, {
         "MAX_FILES": max_files,
-        "MAX_TOTAL": max_total
+        "MAX_TOTAL": max_total,
+        "TURNSTILE_WIDGET": turnstile_widget(site_key),
     })
     
     # 3. Return wrapped in the standard layout
-    return layout("BLT-Zero — Submit Encrypted Report", body, False)
+    return layout("BLT-Zero — Submit Encrypted Report", body, bool(site_key))
 
 def docs_security() -> str:
     """Generate the security documentation page."""
@@ -101,13 +106,6 @@ def admin_onboard_page(turnstile_site_key: str = "") -> str:
 
     admin_onboard_html = read_html_file("admin-onboard.html")
     turnstile_enabled = bool(turnstile_site_key)
-    turnstile_widget = (
-        '<div class="cf-turnstile" data-sitekey="'
-        + esc(turnstile_site_key)
-        + '"></div>'
-        if turnstile_enabled
-        else ""
-    )
     turnstile_status = (
         "and Cloudflare Turnstile" if turnstile_enabled else "(Turnstile disabled)"
     )
@@ -117,7 +115,7 @@ def admin_onboard_page(turnstile_site_key: str = "") -> str:
         {
             "TURNSTILE_ENABLED": "true" if turnstile_enabled else "false",
             "TURNSTILE_STATUS": turnstile_status,
-            "TURNSTILE_WIDGET": turnstile_widget,
+            "TURNSTILE_WIDGET": turnstile_widget(turnstile_site_key),
         },
     )
 
@@ -131,9 +129,9 @@ def onboarding_email_body(app_origin: str, domain: str) -> str:
 You have been onboarded to BLT-Zero (zero.blt.owasp.org) for domain: {domain}
 
 How it works:
-- Reporters encrypt in their browser using your public key.
-- BLT-Zero receives only ciphertext and emails it to you.
-- Only your private key can decrypt.
+- Reporters encrypt the report in their browser as an AES-256 ZIP archive.
+- BLT-Zero emails you the archive and its password, and stores neither.
+- Anyone who can read that email can open the report, so limit access to the inbox.
 
 Next steps:
 - Decrypt guide: {app_origin}/docs/decrypt

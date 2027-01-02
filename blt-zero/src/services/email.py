@@ -43,8 +43,11 @@ async def send_email(
         "from": {"email": from_email, "name": from_name},
         "subject": subject,
         "content": [{"type": "text/plain", "value": body}],
-        # No SendGrid click tracking: disclosure links must reach the recipient as written.
-        "tracking_settings": {"click_tracking": {"enable": False, "enable_text": False}},
+        # No SendGrid tracking: text must reach the recipient as written, and nobody logs who read it.
+        "tracking_settings": {
+            "click_tracking": {"enable": False, "enable_text": False},
+            "open_tracking": {"enable": False},
+        },
     }
 
     if attachment_name and (attachment_data is not None or attachment_json is not None):
@@ -79,8 +82,8 @@ async def send_email(
 
     # SendGrid returns 202 on success
     if r.status != 202:
-        txt = await r.text() if hasattr(r, "text") else ""
-        raise Exception(f"Email delivery failed (SendGrid): {r.status} {txt}")
+        # The response text can repeat the recipient's address, so it stays out of the logs.
+        raise Exception(f"SendGrid answered {r.status}")
 
 
 async def sync_points(env, username, domain):

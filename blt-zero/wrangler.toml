@@ -19,7 +19,6 @@ POINTS_AWARD = "3" # Default points awarded per successful encrypted submission 
 # ZIP submission constraints
 ZIP_MAX_TOTAL_BYTES = "5242880"
 ZIP_MAX_FILES = "5"
-MAX_REPORT_CHARS = "20000"
 
 # In-memory rate limits (per Cloudflare isolate)
 RL_IP_PER_MINUTE = "5"
@@ -31,3 +30,24 @@ RL_EMAIL_DOMAIN_PER_HOUR = "20"
 RL_DISTINCT_EMAILS_PER_IP_PER_HOUR = "10"
 
 RL_GLOBAL_PER_MINUTE = "30"
+
+# Optional. RECIPIENT_ALLOWLIST limits who can receive reports: addresses and @domain entries,
+# comma separated. Turnstile on the submit form needs both TURNSTILE_SITE_KEY (a var) and
+# TURNSTILE_SECRET_KEY (a secret); with only one of them set, submissions are refused.
+
+# Shared limits on POST /submit. Unlike the in-memory ones above they hold across isolates.
+# namespace_id is any number unique to this account.
+[[ratelimits]]
+name = "SUBMIT_IP_LIMITER"
+namespace_id = "2111"
+simple = { limit = 5, period = 60 }
+
+[[ratelimits]]
+name = "SUBMIT_RECIPIENT_LIMITER"
+namespace_id = "2112"
+simple = { limit = 3, period = 60 }
+
+[[ratelimits]]
+name = "SUBMIT_GLOBAL_LIMITER"
+namespace_id = "2113"
+simple = { limit = 30, period = 60 }

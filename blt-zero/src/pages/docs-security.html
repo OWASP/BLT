@@ -9,21 +9,20 @@
       <div class="rounded-lg border border-gray-100 bg-gray-50 p-6 sm:p-8">
         <div class="grid gap-6 lg:grid-cols-[.95fr_1.05fr]">
           <section class="rounded-lg bg-white p-6 shadow-[inset_0_0_0_1px_rgba(17,24,39,.08)]">
-            <h2 class="section-kicker relative ml-3 text-xl font-semibold tracking-tight text-red-500">Zero-Knowledge Guarantee</h2>
+            <h2 class="section-kicker relative ml-3 text-xl font-semibold tracking-tight text-red-500">What BLT-Zero Can and Cannot See</h2>
             <p class="mt-4 leading-7 text-gray-600">
-              <strong class="font-semibold text-gray-900">Worker never receives plaintext vulnerability details.</strong>
-              All sensitive data is encrypted client-side before transmission.
+              <strong class="font-semibold text-gray-900">The report is encrypted in your browser before it is sent.</strong>
+              The server receives the encrypted archive, the recipient's address and the archive's password, and emails all three to the organization. It stores none of them. Because the password passes through the server and the email provider, this is not end-to-end encryption: if that matters for your report, encrypt it with the organization's own PGP key.
             </p>
           </section>
 
           <section class="rounded-lg bg-white p-6 shadow-[inset_0_0_0_1px_rgba(17,24,39,.08)]">
             <h3 class="text-lg font-semibold tracking-tight text-gray-900">Encryption Algorithm</h3>
             <div class="mt-4 space-y-3 font-mono text-sm text-gray-600">
-              <p>Key Exchange: <span class="text-gray-900">ECDH P-256</span></p>
-              <p>Key Derivation: <span class="text-gray-900">HKDF-SHA256</span></p>
-              <p>Encryption: <span class="text-gray-900">AES-256-GCM</span></p>
-              <p>Salt: <span class="text-gray-900">16 bytes random</span></p>
-              <p>IV: <span class="text-gray-900">12 bytes random</span></p>
+              <p>Container: <span class="text-gray-900">ZIP (WinZip AE-2)</span></p>
+              <p>Encryption: <span class="text-gray-900">AES-256-CTR with HMAC-SHA1</span></p>
+              <p>Key Derivation: <span class="text-gray-900">PBKDF2-SHA1</span></p>
+              <p>Password: <span class="text-gray-900">24 bytes random, new for every report</span></p>
             </div>
           </section>
         </div>
@@ -33,32 +32,29 @@
           <ul class="mt-4 grid gap-3 text-gray-600 md:grid-cols-2">
             <li class="flex gap-3 rounded-lg border border-gray-200 bg-gray-50 p-4">
               <span class="mt-1 h-2 w-2 flex-none rounded-full bg-red-500"></span>
-              <span>Reporter browser encrypts using org public key (P-256 ECDH + HKDF + AES-GCM).</span>
+              <span>Your browser makes a random password and encrypts the report and screenshots into one ZIP archive.</span>
             </li>
             <li class="flex gap-3 rounded-lg border border-gray-200 bg-gray-50 p-4">
               <span class="mt-1 h-2 w-2 flex-none rounded-full bg-red-500"></span>
-              <span>Worker receives ciphertext package and forwards to org inbox.</span>
+              <span>The Worker checks that the archive is encrypted and emails it, with the password, to the address you entered.</span>
             </li>
             <li class="flex gap-3 rounded-lg border border-gray-200 bg-gray-50 p-4">
               <span class="mt-1 h-2 w-2 flex-none rounded-full bg-red-500"></span>
-              <span>D1 database stores only domain, username (optional), hash, timestamp, and org public key.</span>
+              <span>File names inside the archive are not encrypted, so screenshots are renamed to numbers.</span>
             </li>
             <li class="flex gap-3 rounded-lg border border-gray-200 bg-gray-50 p-4">
               <span class="mt-1 h-2 w-2 flex-none rounded-full bg-red-500"></span>
-              <span>Only the organization with the private key can decrypt the vulnerability report.</span>
+              <span>Anyone who can read that email can open the report.</span>
             </li>
           </ul>
         </section>
 
         <section class="mt-6 rounded-lg bg-white p-6 shadow-[inset_0_0_0_1px_rgba(17,24,39,.08)]">
-          <h3 class="text-lg font-semibold tracking-tight text-gray-900">What's Stored in Database</h3>
+          <h3 class="text-lg font-semibold tracking-tight text-gray-900">What BLT-Zero Does Not Store</h3>
           <ul class="mt-4 grid gap-3 text-gray-600 sm:grid-cols-2">
-            <li class="flex gap-3"><span class="text-red-500">✓</span><span>Domain name</span></li>
-            <li class="flex gap-3"><span class="text-red-500">✓</span><span>BLT username (optional, for points)</span></li>
-            <li class="flex gap-3"><span class="text-red-500">✓</span><span>Submission ID and timestamp</span></li>
-            <li class="flex gap-3"><span class="text-red-500">✓</span><span>SHA-256 hash of encrypted package</span></li>
-            <li class="flex gap-3"><span class="text-red-500">✗</span><span class="line-through">Vulnerability details (encrypted, never stored)</span></li>
-            <li class="flex gap-3"><span class="text-red-500">✗</span><span class="line-through">Screenshots (encrypted, never stored)</span></li>
+            <li class="flex gap-3"><span class="text-red-500">✗</span><span class="line-through">Vulnerability details and screenshots</span></li>
+            <li class="flex gap-3"><span class="text-red-500">✗</span><span class="line-through">The password</span></li>
+            <li class="flex gap-3"><span class="text-red-500">✗</span><span class="line-through">Reporter and recipient addresses</span></li>
           </ul>
         </section>
       </div>

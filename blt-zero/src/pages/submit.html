@@ -36,7 +36,7 @@
           </div>
 
           <p class="mt-5 text-sm leading-6 text-gray-500">
-            The email body includes the generated decryption password for the organization to store safely.
+            The report is encrypted before it leaves your browser. BLT-Zero passes the archive and its password to the organization by email and stores neither, but the password goes through our server and email provider. For end-to-end secrecy, use the organization's own PGP key instead.
           </p>
         </div>
       </aside>
@@ -108,13 +108,15 @@
                 <input
                   id="shots"
                   type="file"
-                  accept="image/*"
+                  accept="image/png,image/jpeg,image/gif,image/webp,image/avif,image/bmp,image/heic"
                   multiple
                   class="w-full cursor-pointer rounded-lg border border-dashed border-gray-300 bg-white px-4 py-3 text-sm text-gray-600 shadow-sm outline-none transition file:mr-4 file:rounded-md file:border-0 file:bg-gray-900 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white hover:border-red-200 focus:border-red-300 focus:ring-4 focus:ring-red-100"
                 />
                 <div id="shots-info" class="mt-2 text-xs text-gray-600"></div>
                 <div id="shots-preview" class="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3"></div>
               </div>
+
+              {{TURNSTILE_WIDGET}}
 
               <button
                 type="submit"
@@ -135,10 +137,7 @@
   </div>
 </section>
 
-<script type="module">
-import * as zip from "https://unpkg.com/@zip.js/zip.js/index.js";
-window.zip = zip;
-</script>
+<script src="/vendor/zip-2.25.0.min.js"></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -154,6 +153,9 @@ const shotsInfo = document.getElementById("shots-info");
 const shotsPreview = document.getElementById("shots-preview");
 const MAX_FILES = Number(document.getElementById("limitFiles").textContent || 5);
 const MAX_TOTAL_BYTES = Number(document.getElementById("limitBytes").textContent || 5242880);
+
+// ZIP entry names are not encrypted, so files are numbered and keep only their type.
+const IMAGE_TYPES = {"image/png":"png","image/jpeg":"jpg","image/gif":"gif","image/webp":"webp","image/avif":"avif","image/bmp":"bmp","image/heic":"heic"};
 
 let selectedShots = []; // [{ file: File, url: string }]
 
@@ -206,7 +208,7 @@ function renderPreviews(){
 
 shotsInput.addEventListener("change", () => {
   for(const f of Array.from(shotsInput.files || [])){
-    if(!f.type || !f.type.startsWith("image/")) continue;
+    if(!Object.hasOwn(IMAGE_TYPES, f.type)) continue;
     const key = `${f.lastModified}:${f.name}:${f.size}`;
     if(selectedShots.some(s => `${s.file.lastModified}:${s.file.name}:${s.file.size}` === key)) continue;
     selectedShots.push({ file: f, url: URL.createObjectURL(f) });
@@ -258,6 +260,14 @@ const reporter_email=document.getElementById("reporter_email").value.trim();
 const org_email=document.getElementById("org_email").value.trim();
 const url=document.getElementById("url").value.trim();
 const description=document.getElementById("description").value.trim();
+if(!org_email||!url||!description){
+throw new Error("Organization email, target URL and description are required.");
+}
+const turnstileBox=document.querySelector(".cf-turnstile");
+const turnstile_token=document.querySelector('input[name="cf-turnstile-response"]')?.value||"";
+if(turnstileBox&&!turnstile_token){
+throw new Error("Please complete the verification challenge.");
+}
 const markdown=document.getElementById("markdown").value.trim();
 
 const files=selectedShots.map(s=>s.file);
@@ -277,7 +287,7 @@ crypto.getRandomValues(passwordBytes);
 const password=Array.from(passwordBytes,(b)=>b.toString(16).padStart(2,"0")).join("");
 
 const zipFileWriter=new window.zip.BlobWriter();
-const zipWriter=new window.zip.ZipWriter(zipFileWriter,{password:password});
+const zipWriter=new window.zip.ZipWriter(zipFileWriter,{password,encryptionStrength:3});
 
 const reportJsonStr=JSON.stringify({
 reporter_email,
@@ -290,8 +300,8 @@ submitted_at:new Date().toISOString()
 
 await zipWriter.add("report.json",new window.zip.TextReader(reportJsonStr));
 
-for(const f of files){
-await zipWriter.add(`screenshots/${f.name}`,new window.zip.BlobReader(f));
+for(const [i,f] of files.entries()){
+await zipWriter.add(`screenshots/${i+1}.${IMAGE_TYPES[f.type]}`,new window.zip.BlobReader(f));
 }
 
 const zipBlob=await zipWriter.close();
@@ -306,9 +316,9 @@ reader.readAsDataURL(zipBlob);
 
 const payload={
 org_email,
-report:{url,description,markdown,reporter_email},
 zip_content_b64:b64,
-password:password
+password,
+turnstile_token
 };
 
 const res=await fetch("/submit",{
@@ -329,6 +339,7 @@ showErr(err.message);
 }finally{
 btn.disabled=false;
 btn.textContent="Encrypt & Submit";
+window.turnstile?.reset();
 }
 
 });
