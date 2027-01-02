@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+    "authorName": "granger",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798899706872,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "body": "## Summary\n\nSeveral `blt-api` handlers return bare `Response.json(...)` without CORS headers (`Access-Control-Allow-Origin: *`). Because `blt-api/src/main.py` only attaches `cors_headers()` to `OPTIONS` preflight requests, browser clients fail with CORS errors on `GET`/`POST`/`PATCH`/`DELETE` responses from `/bugs`, `/bugs/search`, `/health`, `/domains`, `/organizations`, `/routes`, and `/users` even when preflight succeeds.\n\n## Steps to reproduce\n\n1. Send a preflight `OPTIONS` request to `https://api.owaspblt.org/bugs/search?q=massassign` with `Origin: http://localhost:8000` (returns `204` with `Access-Control-Allow-Origin: *`).\n2. Send a `GET` request to `https://api.owaspblt.org/bugs?per_page=1` or `https://api.owaspblt.org/health` with `Origin: http://localhost:8000`.\n3. Inspect the response headers (or call the endpoint from a browser app such as `blt-flutter` web).\n\n## Expected behavior\n\nAll JSON responses from `blt-api` handlers should include `Access-Control-Allow-Origin: *` (via `json_response(...)` in `src/utils.py` or `headers=cors_headers()`, matching `src/handlers/auth.py`).\n\n## Actual behavior\n\n`GET https://api.owaspblt.org/bugs?per_page=1`, `GET https://api.owaspblt.org/bugs/search?q=massassign`, and `GET https://api.owaspblt.org/health` return `200 OK` without `Access-Control-Allow-Origin`, causing browsers to block the response:\n\n```text\nHTTP/1.1 200 OK\nContent-Type: application/json\n(no Access-Control-Allow-Origin header)\n```\n\n## Environment\n\n- Production API: `https://api.owaspblt.org`\n- Tested from `curl` with `Origin: http://localhost:8000` and `blt-flutter` web on Google Chrome\n\n## Additional context\n\n25 `Response.json(...)` calls across `blt-api/src/handlers/` omit `cors_headers()`:\n- `src/handlers/bugs.py` (7 calls, including `/bugs/search` and `/bugs`)\n- `src/handlers/domains.py` (3 calls)\n- `src/handlers/health.py` (1 call)\n- `src/handlers/organizations.py` (5 calls)\n- `src/handlers/routes.py` (1 call)\n- `src/handlers/users.py` (8 calls)",
+            "id": "open-web-1798899706872",
+            "sig": "lPreLmXV2uFZfV444iiniZKJpJFoOFzBimlPVo8CZrhqrGgNbc29KcB281Sbjpyqii530ADA3Lra8emWAR9QBQ",
+            "title": "blt-api: include CORS headers on handler Response.json responses",
+            "ts": 1798899706872,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 391,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-api: include CORS headers on handler Response.json responses",
+    "updatedAt": 1798899706872,
+    "votes": 0
+}
