@@ -1,5 +1,7 @@
 {
-    "assignees": [],
+    "assignees": [
+        "rohank3"
+    ],
     "author": "Ha58hIe6mkAelX5Hl7DG8hPpRDiQXKx-f4IWD5HX1Qo",
     "authorName": "aryaman728",
     "bountyAddress": "",
@@ -41,6 +43,17 @@
             "sig": "kX8G0x2PR7TnWVYvD8RoRWPF1DJVyIk2xuNOJwtb0s215gzMm5t88iS0lr-FjySuO3EaEswl3jg2X9Q8sDxMCQ",
             "ts": 1798879823356,
             "type": "comment"
+        },
+        {
+            "assignee": "rohank3",
+            "author": "6I64fbHumctKTTTVZW0cDPBfOLWC46GD_JhZa7h9aX8",
+            "authorName": "owasp-blt-actions",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "actions-1798879860864-ddluxX4y",
+            "sig": "NLStiV4nmCarIMZu6zlClr90iDlh7EUJh035P4h9OWZuMpIEM_H8I4_SWBcX_cC-pX2jFMngM8PoRnmOF6QHDg",
+            "ts": 1798879860864,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -52,6 +65,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: include PATCH in Access-Control-Allow-Methods in cors_headers()",
-    "updatedAt": 1798879823356,
+    "updatedAt": 1798879860864,
     "votes": 0
 }
