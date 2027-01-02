@@ -54,6 +54,17 @@
             "sig": "wmhPGLP0_FdiQpatNbGF0J39RVjf19DFHsXNe2SpTg0jR96oeh3g0uU31Uz0UhAmTKRTABPTsOlzJF7ANqUkAg",
             "ts": 1798901809036,
             "type": "claim"
+        },
+        {
+            "assignee": "granger",
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "claimState": "assigned",
+            "id": "claim-web-1798902008789-1w7fbgc",
+            "sig": "gX9dD1ePcxZLQEtv2h6Llk1GoH-JlRMn59MmZfLZD_LsQYOVzrE7hEjL47aY3FZnXFFcJcM2RbJuwdM9PtprAg",
+            "ts": 1798902008789,
+            "type": "claim"
         }
     ],
     "labels": [],
@@ -65,6 +76,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-flutter: LeaderboardApiClient crashes on non-200 responses instead of throwing an HTTP error",
-    "updatedAt": 1798901809036,
+    "updatedAt": 1798902008789,
     "votes": 0
 }
