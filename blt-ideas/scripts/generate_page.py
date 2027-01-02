@@ -195,8 +195,13 @@ def github_graphql(query):
         return None
 
 
+def is_bot(name, email):
+    """True for commit authors that are bots or AI tools, not people."""
+    return name.lower().endswith("[bot]") or email.lower().endswith("@anthropic.com")
+
+
 def get_file_contributors(filepath):
-    """Get unique contributors for a specific file via git log."""
+    """Get unique human contributors for a specific file via git log."""
     try:
         result = subprocess.run(
             ["git", "log", "--format=%ae|||%an", "--follow", "--", filepath],
@@ -210,7 +215,7 @@ def get_file_contributors(filepath):
                 email, name = line.split("|||", 1)
                 email = email.strip()
                 name = name.strip()
-                if email and name:
+                if email and name and not is_bot(name, email):
                     contributors[email] = name
         return list(contributors.values())
     except Exception as e:

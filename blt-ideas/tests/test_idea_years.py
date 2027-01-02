@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -61,6 +62,17 @@ class IdeaYearTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, re.escape(name)):
                 gp.find_idea_files(self.dir)
             path.unlink()
+
+
+class ContributorTests(unittest.TestCase):
+    def test_bots_are_left_out(self):
+        log = "\n".join([
+            "noreply@anthropic.com|||Claude Opus 5.5",
+            "1+copilot-swe-agent[bot]@users.noreply.github.com|||copilot-swe-agent[bot]",
+            "ana@example.org|||Ana Abbot",
+        ])
+        with mock.patch.object(gp.subprocess, "run", return_value=mock.Mock(stdout=log)):
+            self.assertEqual(gp.get_file_contributors("Idea-A-26.md"), ["Ana Abbot"])
 
 
 class RepositoryIdeasTests(unittest.TestCase):
