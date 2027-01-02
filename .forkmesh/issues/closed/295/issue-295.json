@@ -29,6 +29,17 @@
             "status": "closed",
             "ts": 1798854996084,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #291.",
+            "id": "comment-web-1798854996756",
+            "sig": "kGLPrcuCA6oeU7pCPbcTQk3ON5A1QipC3Kou7CCMnLrC_JBGradFMnZwSMdd5Vas3Z_FO1yhh_95qOzkTPMJDw",
+            "ts": 1798854996756,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -40,6 +51,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-sizzle: stop org admins from making themselves owners or demoting owners",
-    "updatedAt": 1798854996084,
+    "updatedAt": 1798854996756,
     "votes": 0
 }
