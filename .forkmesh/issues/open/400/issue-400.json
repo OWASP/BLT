@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+    "authorName": "cherrybowcharm",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798912994536,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "## Summary\n\nIn `blt-newsletter/src/entry.py`, the `D1SubscriberStore.increment_send_job_counts` function updates a send job's status based on its completion state.\n\nThe status update can overwrite an existing `canceled` status with `running` or `completed`.\n\nIf a job is canceled while a queue consumer is already processing it, the subsequent completion update can change its status back to an active or completed state. This can allow queued messages to continue being processed even after cancellation.\n\n## Steps to reproduce\n\n1. Start processing a newsletter send job.\n2. Allow a queue consumer to pass its initial job-status check.\n3. Cancel the job using `POST /api/admin/jobs/{id}/cancel`.\n4. Allow the in-flight consumer to complete its processing and update the send job counts.\n5. Inspect the job status after the update.\n\n## Expected behavior\n\nOnce a send job is canceled, subsequent count updates should preserve its `canceled` status.\n\nCanceled jobs should not become active or completed again as a result of an in-flight queue consumer's completion update.\n\n## Actual behavior\n\n`increment_send_job_counts` can overwrite the `canceled` status with `running` or `completed`, potentially allowing further queued messages to be sent.\n\n## Environment\n\n- Repository: OWASP BLT\n- Component: `blt-newsletter`\n- File: `src/entry.py`\n\n## Additional context\n\nThe relevant implementation is in `D1SubscriberStore.increment_send_job_counts`, around lines 1720–1747.\n\nThe SQL status update uses a CASE expression that does not preserve the existing `canceled` status.\n\nA possible fix is to explicitly preserve `canceled` jobs in the status update.\n\nRegression tests should verify that incrementing send job counts does not change a canceled job's status.",
+            "id": "open-web-1798912994536",
+            "sig": "JmHjP_l8DFHQ9XMXVoOOTCRbraQZXCb6fWfjXYaVRn4A3Bg1krt8fghTHgoZvXX6CDijnWDZG0qjTa2vDQpQDQ",
+            "title": "BLT-Newsletter canceled jobs becoming active again",
+            "ts": 1798912994536,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 400,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "BLT-Newsletter canceled jobs becoming active again",
+    "updatedAt": 1798912994536,
+    "votes": 0
+}
