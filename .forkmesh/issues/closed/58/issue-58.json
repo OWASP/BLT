@@ -51,6 +51,17 @@
             "status": "closed",
             "ts": 1798850637815,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #403.",
+            "id": "comment-web-1798850638772",
+            "sig": "HVCI9Gvgq5n4cy_umj4SbPGrZN8S9x19BGAV6HsRgii7emg5GlkcOnr3qMjJAI2uMXqmJ9Tp14azRN-3wlhJCw",
+            "ts": 1798850638772,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -66,6 +77,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-vanish-flutter: make `flutter test` compile (wrong package import, missing generated files)",
-    "updatedAt": 1798850637815,
+    "updatedAt": 1798850638772,
     "votes": 0
 }
