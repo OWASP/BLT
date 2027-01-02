@@ -292,6 +292,17 @@
             "status": "closed",
             "ts": 1798913605244,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #226.",
+            "id": "comment-web-1798913609135",
+            "sig": "_aX7PoUPZxA9nieyPdSES9V1k0SVV9D9WQraIdWuLiSjnzL4qKXOISLcAkl9T3YSuv2FC2rilBU3Rtf_wrn4Aw",
+            "ts": 1798913609135,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -307,6 +318,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-ideas: add unit tests for generate_page.py and a CI entry",
-    "updatedAt": 1798913605244,
+    "updatedAt": 1798913609135,
     "votes": 0
 }
