@@ -41,6 +41,17 @@
             "triage": "accepted",
             "ts": 1798005018596,
             "type": "comment"
+        },
+        {
+            "attachments": [],
+            "author": "l6k8cOl8CJTINHOyEZG8VOoiJd814AtlBHhBb-Q6P5o",
+            "authorName": "krithi338",
+            "authorVerified": true,
+            "body": "Hi! I'm interested in contributing to this issue and would love to work on it. Could a maintainer or anyone familiar with the current status confirm whether this issue is available to be picked up? I'd be happy to take responsibility for investigating and implementing the fix.",
+            "id": "comment-web-1798895293595",
+            "sig": "stQJlcxubldyX8z5LeLRs1SIT9EAhk51heK-SO5U-zUOSmGZAnOoTO7WAJQsOg-UER8Ad1-jJvllq3hMgSjsBw",
+            "ts": 1798895293595,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -52,6 +63,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-next: fix misleading leaderboard loading state and inconsistent search and pagination",
-    "updatedAt": 1798005018596,
+    "updatedAt": 1798895293595,
     "votes": 0
 }
