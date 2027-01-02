@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+    "authorName": "cherrybowcharm",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798885777347,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "## Summary\n\n`parse_json_body()` in `blt-api/src/utils.py` returns parsed JSON without checking whether the result is an object (dictionary).\n\nSeveral API handlers assume the parsed body is a dictionary and call methods such as `.get()` or `.keys()`. When clients send valid JSON containing an array, string, number, or boolean instead of an object, some handlers raise unhandled exceptions and return `500 Internal Server Error`, while others return `400`.\n\nThis causes inconsistent request validation across the API.\n\n## Steps to reproduce\n\n1. Start the BLT API locally.\n2. Send a POST request to an affected endpoint with `Content-Type: application/json`.\n3. Use a non-object JSON body, for example:\n\n```bash\ncurl -i -X POST http://localhost:8787/auth/signin \\\n  -H \"Content-Type: application/json\" \\\n  -d '[1, 2]'\n```\n\n4. Repeat with other valid JSON values, such as `123`, `true`, and `\"hello\"`.\n\nNote: Protected endpoints require valid authentication and appropriate API-key scopes to reach the body parsing logic.\n\n## Expected behavior\n\nEndpoints expecting JSON objects should consistently return `400 Bad Request` when the request body contains an array, string, number, or boolean instead of an object.\n\n## Actual behavior\n\nSome affected handlers raise unhandled exceptions and return `500 Internal Server Error` for non-object JSON bodies, while others return `400`.\n\nThe inconsistent behaviour originates from `parse_json_body()`, which does not validate the type of the parsed JSON value.\n\n## Environment\n\n- Repository: OWASP BLT\n- Component: `blt-api`\n- Runtime: Cloudflare Workers Python\n\n## Additional context\n\nPotentially affected endpoints:\n\n- `POST /bugs`\n- `POST /auth/signup`\n- `POST /auth/signin`\n- `POST /auth/verify-local`\n- `POST /auth/api-keys`\n- `POST /v2/jobs`\n- `PATCH /v2/jobs/{id}`\n- `POST /v2/hackathons`\n- `PATCH /v2/hackathons/{id}`\n- `POST /v2/hackathons/{id}/register`\n- `POST /users`\n\n`PATCH /bugs/{id}` already validates the body type and returns `400`.\n\nA possible fix is to introduce shared JSON-object validation. Before changing `parse_json_body()`, check that no caller relies on non-object JSON. Regression tests should cover the affected handlers and input types.",
+            "id": "open-web-1798885777347",
+            "sig": "YFgaHO1sMxs_rWeEGZVJuLwNP6GLZnXNzmMXvnTMub2x89egtFY8r3v-0lWOQj3c8hwQ85J7HofCoggtouODCA",
+            "title": "fix(blt-api): return 400 for non-object JSON request bodies",
+            "ts": 1798885777347,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 388,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "fix(blt-api): return 400 for non-object JSON request bodies",
+    "updatedAt": 1798885777347,
+    "votes": 0
+}
