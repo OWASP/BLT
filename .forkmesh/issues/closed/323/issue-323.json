@@ -64,6 +64,16 @@
             "sig": "5ye-MaeH-VfgHSMmUvgVmDkD67BUyAPokQIkL1tAoXUCNqE1PofBI3-pdLacEfsFNPJr1LLHIV1MVAGbSx5bBw",
             "ts": 1798855211445,
             "type": "comment"
+        },
+        {
+            "author": "YmOUKyuQr26DV8WaxYTH3qgwVDvnF2jiVYjA2OSWsUU",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1798855212316-tnngztfpmed9",
+            "sig": "-YXzuTyciepzlKLIp2c9VIr_NJWOW3b-1VsF1u2pVRux1EAsmIbDtn47R6csklYe88eiHi1i-2OJQ73nS62SBw",
+            "status": "closed",
+            "ts": 1798855212316,
+            "type": "status"
         }
     ],
     "labels": [],
@@ -73,8 +83,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "[blt-api] users handler leaks internal exception details in 500 responses and omits CORS headers",
-    "updatedAt": 1798855211445,
+    "updatedAt": 1798855212316,
     "votes": 0
 }
