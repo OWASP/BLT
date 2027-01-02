@@ -115,6 +115,16 @@
             "sig": "Pn3IZMFHUrXT-4Zmz8SjbtmvyC69vEpNuZvARvhvQ0_66M_DyOF7nSBgypkH1qjFu81j88SEUVKBeLLYU8IQCA",
             "ts": 1798878211418,
             "type": "claim"
+        },
+        {
+            "attachments": [],
+            "author": "forkbot",
+            "authorName": "forkbot",
+            "body": "@aryaman728 opened pull request #473 for this issue.",
+            "id": "forkbot-pull-473-issue-383",
+            "sig": "",
+            "ts": 1798879507285,
+            "type": "comment"
         }
     ],
     "labels": [],
@@ -126,6 +136,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: PATCH /bugs/{id} returns 500 when setting status to \"in-progress\"",
-    "updatedAt": 1798878211418,
+    "updatedAt": 1798879507285,
     "votes": 0
 }
