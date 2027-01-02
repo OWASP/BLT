@@ -51,6 +51,17 @@
             "status": "closed",
             "ts": 1798850403972,
             "type": "status"
+        },
+        {
+            "attachments": [],
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "body": "Closed by merged pull request #391.",
+            "id": "comment-web-1798850408440",
+            "sig": "Gxn56d93uM-W-U9gxRcX2ZRes98Sza0mrppyZcmGWk90l6u-LxL5TkdTCQAFtclCaN06jnCs_fN1wXYbWxNzAA",
+            "ts": 1798850408440,
+            "type": "comment"
         }
     ],
     "labels": [
@@ -66,6 +77,6 @@
     "startDate": 0,
     "status": "closed",
     "title": "blt-flutter: replace stale github.com/OWASP links in README, CONTRIBUTING, landing page and About screen",
-    "updatedAt": 1798850403972,
+    "updatedAt": 1798850408440,
     "votes": 0
 }
