@@ -41,6 +41,16 @@
             "sig": "",
             "ts": 1798036529660,
             "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1798850637815-xylrjq",
+            "sig": "jsiJXLjBaChiERnBiiikPIBlFk9V-vwyey46Mu3P31iwxMRF7cOJVCKBdlycnUUvJJ3i321SPN3xwNJ8K1FWBQ",
+            "status": "closed",
+            "ts": 1798850637815,
+            "type": "status"
         }
     ],
     "labels": [
@@ -54,8 +64,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-vanish-flutter: make `flutter test` compile (wrong package import, missing generated files)",
-    "updatedAt": 1798036529660,
+    "updatedAt": 1798850637815,
     "votes": 0
 }
