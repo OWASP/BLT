@@ -66,6 +66,18 @@
             "target": "open-web-1798876071692",
             "ts": 1798876790295,
             "type": "edit"
+        },
+        {
+            "attachments": [],
+            "author": "Ha58hIe6mkAelX5Hl7DG8hPpRDiQXKx-f4IWD5HX1Qo",
+            "authorName": "aryaman728",
+            "authorVerified": true,
+            "body": "### Summary\n`PATCH /bugs/{id}` accepts `\"in-progress\"` in `_VALID_STATUSES`, but the D1 `bugs` table enforces `CHECK(status IS NULL OR LENGTH(status) \u003c= 10)`. Because `\"in-progress\"` is 11 characters long, updating a bug to `\"in-progress\"` raises a `sqlite3.IntegrityError` and returns `HTTP 500`.\n\n### Affected Files\n- `blt-api/src/handlers/bugs.py` — `_VALID_STATUSES` (line 37) and `update_bug()` (lines 628–634, 653–665)\n- `blt-api/src/libs/orm.py` — `update()` (line 449)\n- `blt-api/migrations/0002_add_bugs.sql` — line 14 (`status TEXT CHECK(status IS NULL OR LENGTH(status) \u003c= 10)`)\n\n### Local Reproduction \u0026 Verified Output\nTested locally by applying all 15 migrations (`blt-api/migrations/0001_init.sql` through `0015_add_bug_fields.sql`) to an in-memory SQLite database, seeding an active staff user (`id=1`, `is_staff=1`) and a bug (`id=1`), and invoking `update_bug()` against each status in `_VALID_STATUSES`:\n\n- `\"open\"` (4 chars), `\"closed\"` (6 chars), and `\"reviewing\"` (9 chars) all return `HTTP 200`.\n- `\"in-progress\"` (11 chars) fails with `HTTP 500`:\n\n```text\nLoaded 15 migrations from blt-api/migrations/\n_VALID_STATUSES = ['closed', 'in-progress', 'open', 'reviewing']\nRequest: PATCH /bugs/1  body={'status': 'in-progress'}\n\nERROR: Error updating bug: CHECK constraint failed: status IS NULL OR LENGTH(status) \u003c= 10\n\nTraceback (most recent call last):\n  ...\n  File \"blt-api/src/handlers/bugs.py\", line 653, in update_bug\n    await Bug.objects(db).filter(id=bug_id).update(**updates)\n  File \"blt-api/src/libs/orm.py\", line 449, in update\n    await self._db.prepare(sql).bind(*set_params, *where_params).run()\nsqlite3.IntegrityError: CHECK constraint failed: status IS NULL OR LENGTH(status) \u003c= 10\n\nHTTP Status : 500\nBody (JSON) : {\n  \"error\": true,\n  \"message\": \"Internal server error\",\n  \"status\": 500\n}\n```\n\nExisting tests in `blt-api/tests/test_bugs.py` mock `Bug.objects` and do not run `\"in-progress\"` against the migrated SQLite schema.\n\n### Expected Behavior\n`PATCH /bugs/{id}` with `{\"status\": \"in-progress\"}` should return `200 OK` and persist `\"in-progress\"` (or return `400` if `\"in-progress\"` is not intended to be supported).\n\n### Suggested Fix\nAdd a D1 migration widening the `bugs.status` length constraint (e.g., `LENGTH(status) \u003c= 20` or an explicit allowed-values check matching `_VALID_STATUSES`), and add a schema-backed regression test covering every value in `_VALID_STATUSES`.",
+            "id": "edit-web-1798876869349-7h0tpg",
+            "sig": "ZjIMSeosbp9hKXytoI-kTPug9Yy_rWJxWP-Zqlm7916TD5hPSYeLdheMUxvQn589-gG90H6_akDVr81SbXa-BA",
+            "target": "open-web-1798876071692",
+            "ts": 1798876869349,
+            "type": "edit"
         }
     ],
     "labels": [],
@@ -77,6 +89,6 @@
     "startDate": 0,
     "status": "open",
     "title": "blt-api: PATCH /bugs/{id} returns 500 when setting status to \"in-progress\"",
-    "updatedAt": 1798876790295,
+    "updatedAt": 1798876869349,
     "votes": 0
 }
