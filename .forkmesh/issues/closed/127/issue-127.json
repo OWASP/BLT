@@ -41,6 +41,16 @@
             "sig": "",
             "ts": 1797864574784,
             "type": "comment"
+        },
+        {
+            "author": "06i27RTeG-yuRIQEiYNOvAQNKfWxUF8gJ93JImp1yFw",
+            "authorName": "donnieblt",
+            "authorVerified": true,
+            "id": "status-web-1798850403972-mikjn0",
+            "sig": "SZ6KbUVMfTC76shlKY1lxcBumaVxXQBKD-Xs9fPAF8mP99-Sa0WMsmGO7lv4-HNkIehpoOESJ6kCJx60z32ZCg",
+            "status": "closed",
+            "ts": 1798850403972,
+            "type": "status"
         }
     ],
     "labels": [
@@ -54,8 +64,8 @@
     "progress": 0,
     "schema": "forkmesh-issue-v1",
     "startDate": 0,
-    "status": "open",
+    "status": "closed",
     "title": "blt-flutter: replace stale github.com/OWASP links in README, CONTRIBUTING, landing page and About screen",
-    "updatedAt": 1797864574784,
+    "updatedAt": 1798850403972,
     "votes": 0
 }
