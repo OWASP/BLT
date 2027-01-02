@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+    "authorName": "cherrybowcharm",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798912891734,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "Ha8HZgL7reI0kaO_NI8LRqz5rfeZvMKWXHYQrgGaxng",
+            "authorName": "cherrybowcharm",
+            "authorVerified": true,
+            "body": "## Summary\n\nIn `blt-rewards/ord-server/ord-api.py`, the `send_bacon_tokens` and `send_bacon_tokens_regtest` functions write transaction data to the same temporary file:\n\n`/blockchain/ord-flask-server/tmp-batch.yaml`\n\nBoth functions subsequently execute an `ord` command using this file.\n\nIf mainnet and regtest requests execute concurrently, one request can overwrite the temporary YAML file before the other command reads it. This can cause a request to process another request's transaction data.\n\n## Steps to reproduce\n\n1. Send a request that triggers `send_bacon_tokens`.\n2. Before its `ord` command reads the temporary YAML file, trigger `send_bacon_tokens_regtest`.\n3. Allow both operations to execute concurrently.\n4. Inspect the contents of the temporary YAML file and the arguments passed to each `ord` command.\n\n## Expected behavior\n\nEach request should use its own isolated temporary YAML file so concurrent operations cannot overwrite one another's transaction data.\n\n## Actual behavior\n\nBoth functions write to the same fixed temporary file without request-level isolation or locking. Concurrent requests can overwrite the file and interfere with each other's operations.\n\n## Environment\n\n- Repository: OWASP BLT\n- Component: `blt-rewards`\n- File: `ord-server/ord-api.py`\n\n## Additional context\n\nRelevant functions:\n- `send_bacon_tokens`\n- `send_bacon_tokens_regtest`\n\nBoth functions use `/blockchain/ord-flask-server/tmp-batch.yaml` before executing the `ord` command.\n\nA possible fix is to create a unique temporary YAML file for each request and clean it up after execution.\n\nRegression tests should cover concurrent mainnet and regtest requests.",
+            "id": "open-web-1798912891734",
+            "sig": "djP0jGmYkHgfaMqwkzqp7DxwjlXKLbsfl2YUY19945Q2HL0J0kOT6yPFQ8tUlK4zUR-de45tI_NG3jS0Bn-JBg",
+            "title": "BLT-Rewards shared temporary YAML file race condition",
+            "ts": 1798912891734,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 399,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "BLT-Rewards shared temporary YAML file race condition",
+    "updatedAt": 1798912891734,
+    "votes": 0
+}
