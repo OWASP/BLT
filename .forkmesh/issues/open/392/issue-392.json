@@ -1,0 +1,35 @@
+{
+    "assignees": [],
+    "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+    "authorName": "granger",
+    "bountyAddress": "",
+    "bountyStatus": "",
+    "bountyUsd": 0,
+    "createdAt": 1798901633564,
+    "endDate": 0,
+    "events": [
+        {
+            "attachments": [],
+            "author": "1IjcdW9JCaXjDBlKkyQReX4pPsdod5yjrnO8WZhfwh0",
+            "authorName": "granger",
+            "authorVerified": true,
+            "body": "## Summary\n\nAll four methods in `blt-flutter/lib/src/util/api/leaderboard_api.dart` (`getLeaderData`, `getMonthlyLeaderData`, `getMoreMonthlyLeaders`, and `getScoreBoardData`) decode `response.body` / `response.bodyBytes` without checking `response.statusCode == 200` first. When the backend returns an HTML error page or an error JSON payload (4xx/5xx/503), the client crashes with a `FormatException` or `NoSuchMethodError` (`null.forEach`) instead of raising a clear HTTP error.\n\n## Steps to reproduce\n\n1. Call `LeaderboardApiClient.getLeaderData(client, url)` (or `getMonthlyLeaderData`, `getMoreMonthlyLeaders`, `getScoreBoardData`) when the server returns HTTP 500/503 with an HTML body or `{\"error\": \"...\"}`.\n\n## Expected behavior\n\nEach `LeaderboardApiClient` method should check `response.statusCode == 200` before parsing JSON and throw a descriptive `Exception` (with the status code) on non-200 responses.\n\n## Actual behavior\n\n`jsonDecode` / `json.decode` runs unconditionally on non-200 bodies, throwing `FormatException` (on HTML/text errors) or `NoSuchMethodError` when `decodedResponse[\"results\"]` is `null`.\n\n## Additional context\n\n- Affected file: `blt-flutter/lib/src/util/api/leaderboard_api.dart`\n- Unit tests: `blt-flutter/test/unit_tests/leaderboard_test.dart` (currently only test `200` responses).",
+            "id": "open-web-1798901633564",
+            "sig": "qADJfnBSoLAMV1Y_8gSlWQZhQBom-hRvRDr7bnRmBclSTnAfhepZxPaNlUDHvXWqxJMf21OcLIbNNYT3TACbCQ",
+            "title": "blt-flutter: LeaderboardApiClient crashes on non-200 responses instead of throwing an HTTP error",
+            "ts": 1798901633564,
+            "type": "open"
+        }
+    ],
+    "labels": [],
+    "milestone": "",
+    "number": 392,
+    "priority": 0,
+    "progress": 0,
+    "schema": "forkmesh-issue-v1",
+    "startDate": 0,
+    "status": "open",
+    "title": "blt-flutter: LeaderboardApiClient crashes on non-200 responses instead of throwing an HTTP error",
+    "updatedAt": 1798901633564,
+    "votes": 0
+}
